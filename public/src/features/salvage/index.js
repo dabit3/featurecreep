@@ -171,7 +171,7 @@ export async function mountSalvage(root) {
     const bounds = canvas.getBoundingClientRect();
     const top = root.querySelector('.sp-mast').getBoundingClientRect().bottom - bounds.top;
     const bottom = root.querySelector('.sp-console').getBoundingClientRect().top - bounds.top;
-    scene.resize(top, Math.max(bottom, top + 100));
+    scene.resize(top, Math.max(bottom, top + 1));
     draw();
   }
 

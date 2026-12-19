@@ -145,7 +145,7 @@ test('a delivery from a stale tab keeps newer sites, plans and machines', () => 
 
 test('the usable field fits between touch controls on narrow and wide screens', () => {
   for (const [w, h, top, bottom] of [[320, 568, 60, 336], [390, 844, 60, 610],
-    [844, 390, 48, 270], [1600, 900, 90, 680]]) {
+    [667, 240, 44, 138], [844, 390, 48, 270], [1600, 900, 90, 680]]) {
     const f = layout(w, h, top, bottom);
     const x = u => f.x + u * f.sx * f.scale;
     const y = v => f.y + v * f.sy * f.scale;
