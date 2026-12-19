@@ -3,9 +3,26 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Don’t Wake the Moon (v0.9.0)
+
+Open `/` or `/?game=dont-wake-the-moon`. Pick a heading with the
+curved arrows, arrow keys or by dragging in the sky. Hold **Space** or
+**Hold to thrust** to build speed. When the path turns blue, let go.
+Gravity bends your silent coast around the Moon into the wormhole.
+Thrust too close or hit the Moon and it rolls over the exit, gives
+you one judgmental blink and goes back to sleep.
+
+**R** retries and **Esc** pauses. Select the night name to replay
+unlocked flights. Best star counts for seven nights stay on this device.
+Portrait touch play rotates the course to fly upward. The 120 Hz flight
+model also predicts the coast, including moving gates and drifting moons.
+Sound is opt-in. The original Canvas 2D artwork, made with Astra and
+Nano Banana 2, and the Figtree and DM Serif Display fonts and licenses
+are served locally. No WebGL or external asset API is needed.
+
 ## Salvage Planet (v0.8.0)
 
-Open `/` or `/?game=salvage-planet`. Combine a failed invention with
+Open `/?game=salvage-planet`. Combine a failed invention with
 a rejected law of physics. Salvage at least one gold paper plane and
 fly through the blue ring to bring a lost city back to life. Avoid
 spinning gears. The first two deliveries recover a fan and a new

@@ -1,0 +1,434 @@
+@font-face {
+  font-family: Figtree;
+  src: url('./fonts/figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('./fonts/dmserifdisplay.woff2') format('woff2');
+  font-display: swap;
+}
+
+body:has(#moon:not([hidden])) {
+  --ink: #fff8dc;
+  --amber: #ffdb91;
+  --accent: var(--amber);
+  --signal: #95f8ff;
+  --night: #101233;
+  --muted: #dbdef9;
+  --line: #ffde9e45;
+  --sans: Figtree, system-ui, sans-serif;
+  --display: 'DM Serif Display', Georgia, serif;
+  --edge: clamp(16px, 3.6vw, 80px);
+  font: 550 16px var(--sans);
+  background: #0a0c28;
+}
+#moon {
+  --mast: clamp(62px, 10svh, 96px);
+  --deck: clamp(160px, 21svh, 201px);
+  height: 100dvh;
+  min-height: 320px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0a0c28 url('./src/features/moon/art/night.webp') center / cover;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#moon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#030521a3, transparent 19% 69%, #070820d9);
+}
+#moon[data-screen=flight]::before {
+  background: linear-gradient(#060725d9, #0807261a 34%, #06082a2e 58%, #080828e0 89%, #070820);
+}
+#moon button { touch-action: manipulation; }
+.luna-mast {
+  display: flex;
+  position: relative;
+  z-index: 2;
+  align-items: center;
+  height: var(--mast);
+  margin-inline: var(--edge);
+  gap: clamp(10px, 1.4vw, 25px);
+  text-shadow: 0 2px 8px #070317;
+}
+.luna-brand {
+  font: 400 clamp(20px, 1.85vw, 30px)/1 var(--display);
+  letter-spacing: -.045em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+.luna-brand::before {
+  content: '';
+  width: 1.45em;
+  aspect-ratio: 1;
+  background: url('./src/features/moon/art/crescent.svg') center / contain no-repeat;
+}
+#moon .games-button { margin-right: auto; font-weight: 650; }
+#moon .games-button::before { border-color: var(--line); }
+#moon .games-button:hover, #luna-map:hover, .luna-link:hover { color: var(--amber); }
+.luna-key {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fce1ac70;
+  border-radius: 50%;
+  background: #0f123455;
+  color: var(--ink);
+}
+.luna-key svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.luna-key:hover, .luna-key:active { color: var(--amber); background: #ffe2ae1c; border-color: var(--amber); }
+#luna-sound[aria-pressed=false] .luna-on, #luna-sound[aria-pressed=true] .luna-off { display: none; }
+
+/* A sky on three planes: fixed stars, breathing Moon and drifting foreground. */
+#luna-cover, #luna-flight { position: absolute; inset: 0; }
+.luna-orb, .luna-cloud, .luna-shimmer, .luna-intro { position: absolute; }
+.luna-orb {
+  top: 44%;
+  left: 74%;
+  width: min(39vw, 66svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: url('./src/features/moon/art/moon.webp') center / contain no-repeat;
+  box-shadow: -12px -8px 57px #ffe09540, 0 0 110px #a8b8ff24;
+  animation: luna-breathe 7s ease-in-out infinite;
+}
+@keyframes luna-breathe {
+  50% { transform: translate(-50%, -52%) rotate(1.2deg); }
+}
+.luna-orb i {
+  position: absolute;
+  left: 14%;
+  top: 21%;
+  color: var(--ink);
+  font: 400 clamp(22px, 2.6vw, 45px)/1 var(--display);
+  text-shadow: 0 0 14px #ffd78e99;
+  animation: luna-dream 4.8s ease-out infinite;
+}
+.luna-orb i:nth-child(2) { animation-delay: -1.6s; }
+.luna-orb i:nth-child(3) { animation-delay: -3.2s; }
+@keyframes luna-dream {
+  0% { transform: scale(.35); opacity: 0; }
+  25%, 64% { opacity: .95; }
+  70% { transform: translate(-2em, -1.8em) scale(1.15) rotate(-15deg); }
+  100% { transform: translate(-2.1em, -2.9em) scale(1.35) rotate(9deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luna-orb i:not(:first-child) { display: none; }
+}
+.luna-cloud {
+  left: 45%;
+  width: max(65vw, 90svh);
+  top: calc(44% + min(7vw, 12svh));
+  aspect-ratio: 1680 / 712;
+  background: url('./src/features/moon/art/mist.webp') center / contain no-repeat;
+  animation: luna-drift 26s ease-in-out infinite alternate;
+}
+@keyframes luna-drift { to { transform: translate(-6%, 3%); } }
+.luna-shimmer {
+  inset: 0;
+  background: linear-gradient(transparent 65%, #0604208c);
+  pointer-events: none;
+}
+.luna-shimmer::before, .luna-shimmer::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #fff7ca;
+  box-shadow: 8vw 37vh 4px 1px, 46vw 15vh 3px, 50vw 65vh 6px 2px, 86vw 12vh 4px 1px, 95vw 47vh 6px, 27vw 86vh 3px;
+  animation: luna-glint 3.6s ease-in-out infinite;
+}
+.luna-shimmer::after { transform: translate(3vw, 9vh); animation-delay: -1.8s; }
+@keyframes luna-glint { 50% { opacity: .08; } }
+.luna-intro {
+  left: 28%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(40vw, 69svh);
+  text-align: center;
+  text-shadow: 0 2px 10px #050428;
+}
+.luna-intro h1 {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 1472 / 912;
+  font-size: 0;
+  background: url('./src/features/moon/art/title.webp') center / contain no-repeat;
+  filter: drop-shadow(0 2px 14px #0b032f88);
+}
+.luna-intro p { font-size: clamp(16px, 1.38vw, 22px); line-height: 1.3; margin: 2.4svh 0 3.8svh; }
+.luna-intro a { color: inherit; }
+.luna-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(#fff4c7 4%, #ffda8a 60%, #eeb263);
+  color: #251837;
+  border-radius: 50px;
+  border: 1px solid #fff1be;
+  min-width: 212px;
+  min-height: 56px;
+  padding: 6px 24px;
+  box-shadow: inset 0 -3px 0 #c28344, inset 0 2px 2px #fff7, 0 5px 18px #120d33a6, 0 0 25px #ffda871f;
+  font: 400 24px/1 var(--display);
+  transition: filter .15s, transform .15s;
+}
+.luna-gold:hover { filter: brightness(1.1); }
+.luna-gold:active, #luna-burn[data-held=true] { transform: translateY(2px); box-shadow: inset 0 3px 6px #b17539; }
+.luna-gold:disabled { cursor: default; filter: saturate(.6); }
+.luna-gold:not(#luna-burn)::before, .luna-gold:not(#luna-burn)::after {
+  content: '';
+  width: 14px;
+  height: 21px;
+  background: #9b562e;
+  clip-path: polygon(50% 0, 62% 39%, 100% 50%, 62% 61%, 50% 100%, 38% 61%, 0 50%, 38% 39%);
+  margin-inline: 3px 25px;
+}
+.luna-gold:not(#luna-burn)::after { margin-inline: 25px 3px; }
+.luna-link {
+  display: block;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 650;
+  border: 0;
+  background: none;
+  margin: 6px auto 0;
+  text-shadow: 0 2px 4px #0d0527;
+}
+.luna-link:hover { text-decoration: underline; text-underline-offset: .24em; }
+#moon-fallback { margin: 0; }
+
+/* Flight deck */
+#luna-map {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+  border: 0;
+  text-align: center;
+  padding: 3px 10px;
+}
+#luna-map strong { font: 400 clamp(20px, 3svh, 30px)/1 var(--display); display: block; }
+#luna-night, #luna-eyebrow, .luna-aim span, .luna-noise span {
+  color: var(--amber);
+  font: 750 12px/1.4 var(--sans);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+#luna-night::before, #luna-night::after { content: '✦'; margin: 0 10px; }
+#luna-sky {
+  position: absolute;
+  inset: var(--mast) 0 var(--deck);
+  height: calc(100% - var(--mast) - var(--deck));
+  width: 100%;
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+.luna-console {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  height: var(--deck);
+  text-align: center;
+  background: linear-gradient(transparent, #0b082984);
+}
+.luna-message {
+  color: var(--ink);
+  font: 400 clamp(20px, 2.75svh, 29px)/1.2 var(--display);
+  text-shadow: 0 1px 8px #080327, 0 1px 6px #090325;
+  padding: 0 8px;
+  min-height: 1.25em;
+}
+#moon[data-cue=cut] .luna-message, #moon[data-cue=safe] .luna-message { color: #a3fbff; }
+#moon[data-cue=alarm] .luna-message { color: #ffab9a; }
+.luna-instruments {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  column-gap: clamp(22px, 3.5vw, 72px);
+  margin-top: clamp(12px, 2.3svh, 24px);
+}
+.luna-aim, .luna-noise { font-variant-numeric: tabular-nums; }
+.luna-aim { display: flex; gap: 6px; align-items: center; }
+.luna-aim div { width: 54px; }
+.luna-aim b { display: block; font-size: 19px; }
+#moon .luna-aim button, #moon #luna-burn { touch-action: none; }
+#luna-burn { gap: 14px; min-width: 240px; font-size: 22px; }
+#luna-burn kbd {
+  font: 700 12px/1.35 var(--sans);
+  padding: 2px 7px;
+  border: 1px solid #64382488;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+#moon[data-cue=cut] #luna-burn { background: linear-gradient(#f6fffd,#93fffb,#60d2f3); box-shadow: 0 0 30px #50fff952; }
+#moon[data-cue=safe] #luna-burn, #luna-burn:disabled {
+  background: #10133388;
+  border-color: #b8f8ff80;
+  color: #b8f8ff;
+  box-shadow: none;
+}
+#moon[data-cue=safe] kbd, #luna-burn:disabled kbd { display: none; }
+.luna-noise { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; width: 138px; }
+.luna-noise b { font-size: 15px; }
+.luna-meter {
+  border-radius: 8px;
+  height: 11px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: #ffffff30;
+  width: 100%;
+  mask: repeating-linear-gradient(90deg, #000 0 calc(5% - 2px), transparent 0 5%);
+}
+#luna-level-bar { height: 100%; background: linear-gradient(90deg, #91fff9, #ffda80 55%, #ff7158 88%); }
+#luna-reset { position: absolute; left: calc(100% + 18px); }
+
+/* Star chart and menus */
+.luna-panel, body:has(#moon:not([hidden])) #games-menu {
+  background: radial-gradient(ellipse at top, #272952, #111234 60%, #10102d);
+  color: var(--ink);
+  border: 1px solid #fce5af9e;
+  border-radius: 25px;
+  box-shadow: 0 18px 90px #040021c9, inset 0 0 0 5px #10102d, inset 0 0 0 6px #ffde8d45;
+}
+.luna-panel {
+  width: min(420px, 93vw);
+  max-height: 94dvh;
+  text-align: center;
+  padding: 43px 32px 28px;
+}
+.luna-panel::backdrop { background: #03052299; }
+#luna-close { position: absolute; right: 9px; top: 8px; border: 0; background: transparent; }
+#luna-eyebrow { margin-bottom: 10px; }
+#luna-heading, body:has(#moon:not([hidden])) .history-header h2 {
+  font: 400 35px/1.08 var(--display);
+  text-transform: none;
+}
+.luna-panel p { line-height: 1.5; color: #efeaff; text-wrap: pretty; }
+#luna-guide p { text-align: left; }
+.luna-panel b { color: var(--amber); }
+#luna-actions { margin-top: 22px; }
+#luna-actions .luna-link { display: inline-block; }
+#luna-actions .luna-gold { display: flex; margin: 0 auto; font-size: 22px; }
+#luna-nights { display: grid; margin-top: 18px; }
+#luna-nights button, body:has(#moon:not([hidden])) #games-menu a {
+  border: 0;
+  background: none;
+  border-radius: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  min-height: 44px;
+  padding: 0 10px;
+}
+#luna-nights button:disabled { color: #b2b0c8; cursor: default; }
+#luna-nights button:enabled:hover, body:has(#moon:not([hidden])) #games-menu a:is(:hover,[aria-current],:focus-visible) {
+  background: #ffe4b00d;
+  color: var(--amber);
+}
+body:has(#moon:not([hidden])) #games-menu { width: 256px; padding: 10px 15px; max-height: calc(100dvh - 78px); }
+body:has(#moon:not([hidden])) #games-menu a:last-child { border: none; }
+body:has(#moon:not([hidden])) #games-menu a[aria-current]::after {
+  content: '✦';
+  background: none;
+  width: auto;
+  height: auto;
+}
+body:has(#moon:not([hidden])) .close-button { border-radius: 50%; }
+body:has(#moon:not([hidden])) :is(.version,.feature-count) { font: 650 13px var(--sans); }
+body:has(#moon:not([hidden])) .site-footer { bottom: max(4px, env(safe-area-inset-bottom)); color: #ece5ff; }
+body:has(#moon:not([hidden])) .status-dot { display: none; }
+
+@media (pointer: coarse), (max-width: 760px) {
+  #luna-burn kbd { display: none; }
+  #luna-burn { min-width: 178px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .luna-orb { top: 27%; left: 50%; width: min(70vw, 38svh); }
+  .luna-cloud { left: 50%; translate: -50% 0; top: 34%; width: max(113vw, 66svh); }
+  .luna-intro { top: 68%; left: 50%; width: min(78vw, 38svh); }
+  .luna-intro p { font-size: clamp(15px, 2svh, 20px); margin: 1.6svh -24px 2.5svh; }
+  .luna-shimmer { background: linear-gradient(transparent 38%, #060426a8 55%, #0b042880 80%, #070525e6); }
+}
+@media (max-width: 850px) {
+  #moon[data-screen=flight] .luna-brand { font-size: 0; gap: 0; }
+  #moon[data-screen=flight] .luna-brand::before { width: 34px; }
+  #moon .games-button::before { display: none; }
+  #moon .games-button { gap: 3px; }
+  #luna-reset { left: calc(100% + 2px); }
+}
+@media (max-width: 680px) {
+  #moon { --mast: clamp(58px, 8dvh, 76px); --deck: 186px; }
+  #moon[data-screen=flight] .luna-brand { display: none; }
+  .luna-mast { gap: 8px; }
+  #moon .games-button { font-size: 14px; }
+  .luna-brand { margin-right: 4px; }
+  #luna-night, #luna-eyebrow, .luna-aim span, .luna-noise span { font-size: 10px; }
+  #luna-night::before, #luna-night::after { margin: 0 4px; }
+  #luna-map { padding: 0 2px; white-space: nowrap; }
+  #luna-map strong { font-size: 18px; }
+  .luna-message { font-size: 18px; min-height: 2.4em; display: grid; place-items: center; }
+  .luna-instruments { display: flex; gap: 10px; justify-content: space-between; margin: 38px auto 0; width: min(94%, 454px); }
+  .luna-noise { position: absolute; top: -33px; width: 100%; gap: 10px; align-items: center; justify-content: center; }
+  .luna-noise b { order: 1; width: 38px; font-size: 13px; }
+  .luna-meter { margin: 0; width: 48%; height: 9px; }
+  .luna-aim { gap: 1px; }
+  .luna-aim div { width: 43px; }
+  .luna-aim b { font-size: 16px; }
+  #luna-burn { min-width: 0; padding-inline: 5px; flex: 1; font-size: 19px; min-height: 52px; }
+  #luna-reset { position: static; }
+  .luna-panel { padding-inline: 22px; }
+  body:has(#moon:not([hidden])) .site-footer { bottom: 0; }
+  body:has(#moon:not([hidden])) .version { margin-right: 0; padding-right: 8px; }
+  body:has(#moon:not([hidden])) :is(.devin-credit,.history-trigger,.version,.feature-count) { font-size: 12px; gap: 5px; }
+}
+@media (max-height: 700px) and (max-aspect-ratio: 1/1) {
+  .luna-orb { top: 26%; width: 32svh; }
+  .luna-intro { top: 66%; width: 34svh; }
+  .luna-intro p { margin: 1svh -55px 2svh; }
+  .luna-intro .luna-link { margin-top: 0; }
+  #luna-start { min-height: 48px; }
+}
+@media (max-width: 375px) {
+  .luna-instruments { gap: 4px; }
+  #luna-map { left: 46%; }
+  #luna-map strong, #luna-burn { font-size: 16px; }
+  body:has(#moon:not([hidden])) .devin-logo, body:has(#moon:not([hidden])) .history-trigger svg { display: none; }
+  body:has(#moon:not([hidden])) .site-footer { inset-inline: 8px; }
+}
+@media (max-height: 570px) and (min-aspect-ratio: 1/1) {
+  #moon { --mast: 50px; --deck: 84px; }
+  .luna-brand { font-size: 18px; }
+  .luna-intro { width: min(39vw, 63svh); }
+  .luna-intro p { display: none; }
+  #luna-start { min-height: 44px; margin-top: 3svh; font-size: 21px; min-width: 165px; padding-inline: 6px; }
+  .luna-link { margin-top: 0; }
+  #luna-map strong { display: inline; font-size: 17px; }
+  #luna-night { font-size: 10px; }
+  .luna-message { font-size: 17px; min-height: 1.2em; }
+  .luna-instruments { display: inline-grid; margin-top: 6px; width: auto; column-gap: 12px; }
+  #luna-burn { font-size: 18px; min-width: 144px; min-height: 44px; }
+  #luna-reset { position: absolute; left: calc(100% + 6px); }
+  .luna-noise { width: 110px; position: static; gap: 0; justify-content: space-between; }
+  .luna-noise b { order: 0; }
+  .luna-meter { width: 100%; }
+  body:has(#moon[data-screen=flight]:not([hidden])) .site-footer { display: none; }
+}

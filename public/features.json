@@ -286,15 +286,43 @@
   },
   {
     "id": "dont-wake-the-moon",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Don’t Wake the Moon",
     "description": "Build speed early, then cut your engines and coast past the sleeping moon. Wake it and it rolls over, blocking the wormhole.",
     "prompt": "Add “Don’t Wake the Moon.” The moon is asleep, and the wormhole is right behind it. \nThrust makes noise, so build speed early, cut your engines, and coast past. If you wake it, it rolls over and blocks the wormhole. You get one very judgmental blink before it falls asleep again.",
     "author": "@thenowhereway",
     "sourceUrl": "https://x.com/thenowhereway/status/2134355950303928320",
-    "plannedVersion": "v0.9.0",
+    "version": "v0.9.0",
     "queuedAt": "2026-12-19T18:45:56Z",
-    "startedAt": "2026-12-19T22:39:00Z"
+    "startedAt": "2026-12-19T22:39:00Z",
+    "shippedAt": "2026-12-19T23:15:00Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.9.0/moonrise.webp",
+        "alt": "The Moon sleeps above the clouds on the Don’t Wake the Moon title screen."
+      },
+      {
+        "src": "/media/v0.9.0/engine-cut.webp",
+        "alt": "The dotted path turns blue as the rocket burns toward the first star. Time to release."
+      },
+      {
+        "src": "/media/v0.9.0/blocked-gate.webp",
+        "alt": "At 100% noise, the Moon rolls over the wormhole and gives the pilot a sideways glare."
+      },
+      {
+        "src": "/media/v0.9.0/silent-coast.webp",
+        "alt": "With the engines off, the rocket coasts over the sleeping Moon toward the last star."
+      },
+      {
+        "src": "/media/v0.9.0/portrait-pass.webp",
+        "alt": "In portrait mode, the rocket slips up the Moon’s left side with the noise meter at zero."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.9.0/hush.mp4",
+      "poster": "/media/v0.9.0/silent-coast.webp",
+      "caption": "One long burn earns a judgmental blink. On the second try, cut the engines early and coast through all three stars."
+    }
   },
   {
     "id": "outrun-the-light",
