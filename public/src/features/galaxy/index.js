@@ -195,11 +195,11 @@ export function mountGalaxy() {
       const roll=(keys.has('KeyQ')?1:0)-(keys.has('KeyE')?1:0);
       quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch*turn,yaw*turn,roll*turn,'YXZ'))).normalize();
       const boost=keys.has('ShiftLeft')||keys.has('ShiftRight');
-      const acceleration=surface?.012:boost?35:12;
+      const acceleration=surface?(planet.gas?.4:.012):boost?35:12;
       if(keys.has('KeyW')||boost)speed+=dt*acceleration;
       if(keys.has('KeyS'))speed-=dt*acceleration;
       if(keys.has('Space'))speed*=Math.exp(-dt*5);
-      speed*=Math.exp(-dt*.12);speed=THREE.MathUtils.clamp(speed,surface?-.025:-10,surface?.04:boost?90:25);
+      speed*=Math.exp(-dt*.12);speed=THREE.MathUtils.clamp(speed,surface?(planet.gas?-1:-.025):-10,surface?(planet.gas?1.5:.04):boost?90:25);
       forward.set(0,0,-1).applyQuaternion(quaternion);position.addScaledVector(forward,speed*dt);
       if(!surface){
         temp.copy(position).sub(universe.center);const minimum=radius+.015;
@@ -208,7 +208,7 @@ export function mountGalaxy() {
         if(position.length()>radius*24){resetOrbit();toast('Deep-space navigation returned you safely to orbit.');}
       }else{
         // Keep manual exploration above the local landing patch; L is the safe lift-off.
-        position.z=Math.max(position.z,universe.center.z+radius+.005);
+        if(!planet.gas)position.z=Math.max(position.z,universe.center.z+radius+.005);
         if(position.distanceTo(universe.center.clone().add(new THREE.Vector3(0,0,radius)))>7){resetOrbit();toast('Leaving local terrain. Orbital navigation engaged.');}
       }
     }

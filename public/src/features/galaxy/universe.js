@@ -78,7 +78,7 @@ export function createUniverse(container) {
   const planetRoot = new THREE.Group();scene.add(planetRoot);
   const surfaceRoot = new THREE.Group();scene.add(surfaceRoot);
   const center=new THREE.Vector3(54,7,-52);
-  let globe,clouds,atmosphere,ring,moon,orbit,terrain;
+  let globe,clouds,atmosphere,ring,moon,orbit,terrain,cloudDeck=false,skyColor='#668397';
   const earthMap = new THREE.TextureLoader().load(new URL('./textures/earth.jpg',import.meta.url).href);
   earthMap.colorSpace=THREE.SRGBColorSpace; earthMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   const cloudMap = new THREE.TextureLoader().load(new URL('./textures/clouds.png',import.meta.url).href);
@@ -87,6 +87,7 @@ export function createUniverse(container) {
 
   function setPlanet(planet) {
     disposeObject(planetRoot); disposeObject(surfaceRoot);
+    cloudDeck=!!planet.gas;skyColor=planet.gas?planet.atmosphere:'#668397';
     const radius=planet.radius/100;
     // Keep a common angular size at arrival while preserving physical globe radii.
     center.set(radius*.8476,radius*.1099,-radius*.8162);
@@ -121,11 +122,15 @@ export function createUniverse(container) {
     const arr=geometry.attributes.position;const rng=seededRandom(planet.seed);
     for(let i=0;i<arr.count;i++){const x=arr.getX(i),y=arr.getY(i); const radial=Math.hypot(x,y);const hills=Math.sin(x*.7)*Math.cos(y*.56)*.35+Math.sin(x*1.5+y*.3)*.12;arr.setZ(i,Math.max(0,radial-1.8)*.06+hills*Math.min(1,Math.max(0,radial-1.5)) + rng()*.025 - .12);}
     geometry.computeVertexNormals();
-    terrain=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:planet.id==='earth'?0x536154:planet.color,roughness:.98,flatShading:true}));
+    terrain=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial(cloudDeck?{color:planet.color,map:cloudMap,roughness:1,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}:{color:planet.id==='earth'?0x536154:planet.color,roughness:.98,flatShading:true}));
     surfaceRoot.add(terrain);surfaceRoot.position.copy(center).add(new THREE.Vector3(0,0,radius));
+    if(cloudDeck){
+      for(let i=1;i<5;i++){const layer=terrain.clone();layer.geometry=geometry.clone();layer.material=terrain.material.clone();layer.position.z=-i*.25;layer.rotation.z=i*.6;surfaceRoot.add(layer);}
+    }else{
     const pad=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.025,48),new THREE.MeshStandardMaterial({color:0x1d3139,metalness:.6,roughness:.5}));pad.rotation.x=Math.PI/2;pad.position.z=.025;surfaceRoot.add(pad);
     const padRing=new THREE.Mesh(new THREE.TorusGeometry(.44,.009,6,60),new THREE.MeshBasicMaterial({color:0xb9ffd9}));padRing.position.z=.047;surfaceRoot.add(padRing);
     const crossGeometry=new THREE.BoxGeometry(.3,.035,.006);const crossMaterial=new THREE.MeshBasicMaterial({color:0xc5f5d2});const h1=new THREE.Mesh(crossGeometry,crossMaterial);h1.position.set(0,0,.049);surfaceRoot.add(h1);const h2=h1.clone();h2.rotation.z=Math.PI/2;surfaceRoot.add(h2);
+    }
     surfaceRoot.visible=false;
     return radius;
   }
@@ -182,7 +187,7 @@ export function createUniverse(container) {
     if(!reducedMotion){portalRings.forEach((r,i)=>{r.rotation.z=elapsed*(.08+i*.03);});portalDisk.material.uniforms.time.value=elapsed; if(clouds)clouds.rotation.y+=dt*.0015;}
     surfaceRoot.visible=surface;
     globe.visible=!surface; if(clouds)clouds.visible=!surface;atmosphere.visible=!surface; if(ring)ring.visible=!surface;orbit.visible=!surface;moon.visible=!surface;
-    if(surface){scene.background=new THREE.Color('#668397');scene.fog=new THREE.FogExp2('#668397',.042);portal.visible=false;stars.visible=false;galaxy.visible=false;}else{scene.background=null;scene.fog=null;portal.visible=!warping;stars.visible=true;galaxy.visible=true;}
+    if(surface){scene.background=new THREE.Color(skyColor);scene.fog=new THREE.FogExp2(skyColor,cloudDeck?.18:.042);portal.visible=false;stars.visible=false;galaxy.visible=false;}else{scene.background=null;scene.fog=null;portal.visible=!warping;stars.visible=true;galaxy.visible=true;}
     ship.children.filter(c=>c.name==='plume').forEach(p=>{p.material.opacity=.5+Math.min(Math.abs(speed)/30,.5);p.scale.y=1.3+Math.abs(speed)*.05;});
     tunnel.visible=warping;
     if(warping){scene.fog=null;scene.background=new THREE.Color('#010611');for(let i=0;i<tunnelRings.length;i++){tunnelRings[i].position.z=-((i*22-warpTime*180)%792+792)%792-10;tunnelRings[i].rotation.z+=dt*.35;}streakLines.position.z=(warpTime*250)%200;}
