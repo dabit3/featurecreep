@@ -168,15 +168,16 @@ export async function mountWedding(root) {
   });
 
   window.addEventListener('keydown', event => {
-    if (history.open || games.open || panel || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (history.open || games.open || event.ctrlKey || event.metaKey || event.altKey) return;
     const key = event.key.toLowerCase();
+    if (key === 'r' && game && !event.repeat) return play(true);
+    if (panel) return;
     if (key === 'escape' && game) {
       // Don't let the same keypress immediately cancel the new native dialog.
       event.preventDefault();
       pause();
       return;
     }
-    if (key === 'r' && game && !event.repeat) play(true);
     if (!game || game.result) return;
     if (key === ' ' && !event.target.closest('button,a')) {
       event.preventDefault();
