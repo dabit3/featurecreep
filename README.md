@@ -38,6 +38,9 @@ Run build regression checks with `python3 -m unittest discover -s tests`.
 - `public/src/history.js` — feature-history rendering and dialog behavior.
 - `public/src/features/registry.js` — shipped features, empty until one ships.
 
+The footer uses the official [Devin symbol](https://devin.ai/brand), served locally
+from `public/devin-symbol.svg` and tinted to match the version badge.
+
 ## Temporary blank canvas
 
 The monochrome laser uses Canvas UI's dependency-free vanilla WebGL component,
