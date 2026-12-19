@@ -34,6 +34,8 @@ Run history data checks with `node --test tests/history.test.mjs` (Node 22+).
 ## Structure
 
 - `public/index.html` — the shell and accessible native history dialog.
+- `public/rules.html` — concise rules and how it works, served at `/rules` by
+  Vercel's clean URLs (use `/rules.html` with the local Python server).
 - `public/styles.css` — responsive visual design and reduced-motion support.
 - `public/src/main.js` — the small entry point for wiring future modules.
 - `public/src/history.js` — feature-history rendering and dialog behavior.
@@ -62,8 +64,11 @@ marked temporary CSS block, and this README section.** See `AGENTS.md`.
 
 1. Moderate suggestions before selection. Reject racism, sexism, violence,
    inappropriate content, copyrighted material, and uncertain cases.
-2. Exclude ideas that have already shipped; select the remaining reply with the
-   most likes. The X post and recurring selection are configured separately;
+2. Exclude ideas that are not game-related or have already shipped. Rank eligible
+   replies by `(likes + 1) * (creativity ** 1.5)`, with creativity rated 1–10 for
+   how creative or ridiculous the idea is, and select the highest score every
+   15 minutes during the 30-hour contest, starting at the announcement.
+   The X post and recurring selection are configured separately;
    this site does not claim that a polling loop is already running.
 3. **Before implementation**, append an `in_progress` entry to `public/features.json`
    and merge/deploy that small status-only PR. Include `id` (stable slug), `title`,

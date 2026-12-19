@@ -27,17 +27,21 @@ def build(source=ROOT / "public", output=ROOT / "dist"):
 
     # A shared directory versions the *whole* graph, including static imports,
     # dynamic imports and their dependencies, without rewriting JavaScript.
-    html = (source / "index.html").read_text()
-
     def version_asset(match):
         attribute, quote, url = match.groups()
         pathname = re.split(r"[?#]", url, maxsplit=1)[0]
-        if pathname.startswith("/") and (source / pathname.lstrip("/")).is_file():
+        if (pathname.startswith("/") and not pathname.endswith(".html")
+                and (source / pathname.lstrip("/")).is_file()):
             return f"{attribute}={quote}{prefix}{url}{quote}"
         return match.group(0)
 
-    html = re.sub(r'''\b(src|href)\s*=\s*(["'])([^"']+)\2''', version_asset, html)
-    (output / "index.html").write_text(html)
+    for page in source.rglob("*.html"):
+        html = re.sub(
+            r'''\b(src|href)\s*=\s*(["'])([^"']+)\2''',
+            version_asset,
+            page.read_text(),
+        )
+        (output / page.relative_to(source)).write_text(html)
     return prefix
 
 
