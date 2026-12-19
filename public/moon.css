@@ -235,6 +235,7 @@ body:has(#moon:not([hidden])) {
   inset: var(--mast) 0 var(--deck);
   height: calc(100% - var(--mast) - var(--deck));
   width: 100%;
+  outline: none;
   cursor: crosshair;
   touch-action: none;
 }
