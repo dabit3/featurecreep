@@ -3,9 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Salvage Planet (v0.8.0)
+
+Open `/` or `/?game=salvage-planet`. Combine a failed invention with
+a rejected law of physics. Salvage at least one gold paper plane and
+fly through the blue ring to bring a lost city back to life. Avoid
+spinning gears. The first two deliveries recover a fan and a new
+law for your workshop.
+
+Drag in the sky, use the angle slider or press the **arrow keys** to
+aim. Press **Launch** or **Space**, then press again on the green
+section of the arc to trigger your invention once. A coast route
+needs no boost. **Esc** pauses. The field guide offers a route if
+you get stuck. Revisit sites in the logbook to find all 18 plans and
+test all nine machines. Progress stays on this device.
+
+Canvas 2D draws the workshop and flight tests with a fixed 120 Hz
+simulation shared by the flight preview. Original Astra models and
+artwork made with Nano Banana 2, the Archivo and Saira Condensed fonts
+and their licenses are served locally. Sound is opt-in. No WebGL or
+external art service is required.
+
 ## Vampire Beach Wedding (v0.7.0)
 
-Open `/` or `/?game=vampire-beach-wedding`. Drag the spaceship or its
+Open `/?game=vampire-beach-wedding`. Drag the spaceship or its
 shadow, tap the sand, or steer with the arrows or **WASD**. Follow the
 40 dancers for 32 seconds. Guests glow orange in the sun; get them back
 under cover before anyone spends three seconds outside the shadow.
