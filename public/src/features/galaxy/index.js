@@ -4,6 +4,7 @@ import { planets, safeAltitude, sectorBand, surfaceClearance } from './data.js';
 import { createSectorLink } from './sectors.js';
 import { guidedPosition } from './navigation.js';
 import { mountIrlSpaces } from '../irl-spaces/index.js';
+import { mountWarehouse } from '../warehouse/index.js';
 
 export function mountGalaxy() {
   const $=(selector)=>document.querySelector(selector);
@@ -35,8 +36,20 @@ export function mountGalaxy() {
   });
 
   const irl=mountIrlSpaces({renderer:universe.renderer,keys,toast,onExit:()=>toggleIrl()});
+  const warehouse=mountWarehouse({
+    renderer:universe.renderer, onExit:toggleWarehouse, toggleSound,
+    getAudio:()=>soundOn?audioContext:null,
+  });
+  function toggleWarehouse() {
+    if(warp||irl.active)return;
+    keys.clear();pointer=null;
+    if(warehouse.active)warehouse.exit();
+    else warehouse.enter();
+  }
+  $('#warehouse-button').addEventListener('click',toggleWarehouse);
   function toggleIrl(spaceId) {
     if(warp)return;
+    if(warehouse.active)warehouse.exit();
     if(irl.active){irl.exit();resetOrbit();updatePlanetUi();toast('Back in Earth orbit. The Commons keeps your spaces.');return;}
     startFlight(true);keys.clear();approach=null;
     if(planet.id!=='earth'){planet=planets[2];radius=universe.setPlanet(planet);visited.add(planet.id);}
@@ -141,6 +154,8 @@ export function mountGalaxy() {
   function manualInput(){if(approach){approach=null;$('#approach-button').disabled=false;toast('Guidance released. Manual flight.');}}
   window.addEventListener('keydown',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName))return;
+    if(warehouse.active){if(!modalOpen())warehouse.onKey(event);return;}
+    if(!modalOpen()&&!event.repeat&&event.code==='KeyB'){toggleWarehouse();return;}
     if(['BUTTON','SUMMARY','A'].includes(event.target.tagName)&&['Space','Enter'].includes(event.code))return;
     if(modalOpen())return;
     if(flightKeys.has(event.code)){event.preventDefault();if(warp)return;startFlight(true);manualInput();keys.add(event.code);}
@@ -155,7 +170,7 @@ export function mountGalaxy() {
   window.addEventListener('blur',()=>{keys.clear();pointer=null;});
   document.addEventListener('visibilitychange',()=>{keys.clear();lastTime=performance.now();if(document.hidden)audioContext?.suspend();else if(soundOn)audioContext?.resume();});
   const canvas=universe.renderer.domElement;
-  canvas.addEventListener('pointerdown',event=>{if(!flying||warp||modalOpen())return;pointer={id:event.pointerId,x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);});
+  canvas.addEventListener('pointerdown',event=>{if(warehouse.active||!flying||warp||modalOpen())return;pointer={id:event.pointerId,x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);});
   canvas.addEventListener('pointermove',event=>{
     if(!pointer||pointer.id!==event.pointerId)return;
     if(irl.active){irl.look(event.clientX-pointer.x,event.clientY-pointer.y);pointer.x=event.clientX;pointer.y=event.clientY;return;}
@@ -188,6 +203,7 @@ export function mountGalaxy() {
     if(document.hidden)return;
     clock+=frameDt;
     const paused=modalOpen();
+    if(warehouse.active){warehouse.update(paused?0:frameDt,reducedMotion);return;}
     if(irl.active){irl.update(paused?0:dt);return;}
     if(warp&&!paused) {
       warp.time+=frameDt;
