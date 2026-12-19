@@ -32,7 +32,7 @@ export async function mountBlankCanvas(content) {
     context.fillStyle = getComputedStyle(document.body).backgroundColor;
     context.fillRect(0, 0, bounds.width, bounds.height);
 
-    // Measure the actual heading to retain font, spacing, and period styling.
+    // Measure the actual heading to retain font, pair-specific kerning, and period styling.
     const nodes = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
     for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
