@@ -53,3 +53,9 @@ test('pending entries lead, while releases follow version order rather than sele
   assert.deepEqual(orderHistory(data).map(({ id }) => id), ['new', 'a', 'patch', 'later', 'earlier']);
   assert.equal(data[0].id, 'later');
 });
+
+test('equally dated pending builds use newest-added-first as their tie breaker', () => {
+  const older = { ...pending, startedAt: '2026-12-20' };
+  const newer = { ...older, id: 'newer' };
+  assert.deepEqual(orderHistory([older, newer]).map(({ id }) => id), ['newer', 'a']);
+});

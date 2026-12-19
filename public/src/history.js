@@ -1,6 +1,6 @@
 /** Active builds come first; only shipped features count toward the version. */
 export function orderHistory(features) {
-  return [...features].sort((a, b) => {
+  return [...features].reverse().sort((a, b) => {
     if (a.status !== b.status) return a.status === 'in_progress' ? -1 : 1;
     if (a.status === 'in_progress') return Date.parse(b.startedAt) - Date.parse(a.startedAt);
     return b.version.localeCompare(a.version, 'en', { numeric: true });
