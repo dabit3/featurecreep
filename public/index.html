@@ -7,6 +7,7 @@
     <meta name="description" content="Fly through three gates in Earth orbit, then take a wormhole to Mars in FeatureCreep, a game built from community ideas." />
     <title>FeatureCreep</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <script type="module" src="/src/main.js"></script>
@@ -101,21 +102,21 @@
       <div class="mobile-controls" id="mobile-controls" hidden><div class="steer-pad"><button data-key="ArrowUp" aria-label="Pitch up">↑</button><button data-key="ArrowLeft" aria-label="Turn left">←</button><button data-key="ArrowDown" aria-label="Pitch down">↓</button><button data-key="ArrowRight" aria-label="Turn right">→</button></div><div class="thrust-pad"><button data-key="Space" aria-label="Brake">Brake</button><button data-key="KeyW" aria-label="Thrust forward">Thrust</button><button data-key="ShiftLeft" aria-label="Boost">Boost</button></div></div>
       <section id="irl-panel" class="irl-panel" hidden aria-labelledby="irl-title">
         <div class="irl-panel-head">
-          <div><p class="eyebrow"><span></span> EARTH  /  COMMONS</p><h2 id="irl-title">IRL Spaces</h2></div>
-          <button id="irl-panel-toggle" class="irl-panel-toggle" type="button" aria-expanded="false" aria-controls="irl-panel-body">Spaces <b id="irl-count">00</b></button>
+          <h2 id="irl-title">IRL Spaces</h2>
+          <button id="irl-panel-toggle" class="irl-panel-toggle" type="button" aria-expanded="false" aria-controls="irl-panel-body">Browse <b id="irl-count">00</b></button>
+          <button type="button" class="irl-exit" id="irl-exit">Orbit <kbd>K</kbd></button>
         </div>
         <div class="irl-panel-body" id="irl-panel-body">
           <p class="irl-copy">Walk through a shared space or scan a place of your own.</p>
           <div class="irl-scan">
             <label class="irl-action primary"><input type="file" id="irl-camera" accept="image/*,video/*" capture="environment"><span>Scan with camera</span><span aria-hidden="true">↗</span></label>
             <label class="irl-action"><input type="file" id="irl-file" accept="image/*,video/*,.ply,.splat"><span>Upload photo, video, PLY or splat</span></label>
-            <div class="irl-row"><button type="button" class="irl-action ghost" id="irl-sample">Try a sample photo</button><label class="irl-sweep">Video pan <select id="irl-sweep"><option value="180">Half turn</option><option value="360">Full turn</option></select></label></div>
+            <div class="irl-row"><button type="button" class="irl-action" id="irl-sample">Try a sample</button><label class="irl-sweep">Video pan <select id="irl-sweep"><option value="180">Half turn</option><option value="360">Full turn</option></select></label></div>
             <div class="irl-progress" id="irl-progress" hidden><span id="irl-progress-label"></span><div><span id="irl-progress-bar"></span></div></div>
           </div>
           <p class="irl-label">COMMUNITY SPACES</p>
           <ul class="irl-list" id="irl-list"></ul>
-          <p class="irl-note">Scans are processed and saved in this browser. A share link carries the whole space, so anyone who opens it can walk in.</p>
-          <button type="button" class="irl-exit" id="irl-exit">Back to orbit <kbd>K</kbd></button>
+          <p class="irl-note">Scans stay in this browser. Anyone with your share link can explore a copy of the space.</p>
         </div>
       </section>
       <section id="irl-here" class="irl-here" hidden aria-live="polite" aria-label="Current IRL space">
@@ -191,15 +192,14 @@
     <dialog class="history-dialog" id="history-dialog" aria-labelledby="history-title">
       <div class="history-content">
         <header class="history-header">
+          <h2 id="history-title">Feature history</h2>
           <button type="button" class="close-button" id="history-close" aria-label="Close feature history" autofocus>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg>
           </button>
         </header>
-        <h2 id="history-title">Feature history</h2>
         <div id="history-entries" class="history-entries">
           <div class="empty-history">
-            <span class="empty-cross" aria-hidden="true">+</span>
-            <span>No features have been added yet.</span>
+            <span>Loading feature history…</span>
           </div>
         </div>
       </div>
