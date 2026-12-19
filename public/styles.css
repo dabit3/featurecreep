@@ -42,9 +42,13 @@ main { position: relative; min-height: 100svh; display: grid; place-items: cente
 .title-block { text-align: center; transform: translateY(-12px); animation: arrive 1s ease both; }
 h1 { font-family: 'Manrope', sans-serif; font-weight: 400; font-size: clamp(40px, 8.3vw, 116px); letter-spacing: -.075em; line-height: 1.1; margin: 0; }
 .period { color: var(--accent); }
-.site-footer { bottom: 34px; }
+.site-footer { bottom: 34px; flex-wrap: wrap; gap: 8px 24px; }
+.footer-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; }
 .version { font-size: 11px; letter-spacing: .03em; color: var(--muted); display: inline-flex; align-items: center; gap: 9px; }
 .status-dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+.devin-credit { display: inline-flex; align-items: center; gap: 7px; min-height: 35px; font-size: 11px; color: var(--muted); text-decoration: none; transition: color .2s; }
+.devin-credit:hover { color: var(--ink); }
+.devin-logo { width: 11px; height: 13px; flex: none; background: currentColor; -webkit-mask: url('./devin-symbol.svg') center / contain no-repeat; mask: url('./devin-symbol.svg') center / contain no-repeat; }
 .history-trigger { border: 0; background: none; display: inline-flex; gap: 10px; align-items: center; padding: 10px 0 10px 10px; font-size: 11px; color: var(--muted); transition: color .2s; }
 .history-trigger:hover { color: var(--ink); }
 .feature-count { border-left: 1px solid var(--line); padding-left: 10px; font-size: 10px; font-variant-numeric: tabular-nums; }

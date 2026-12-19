@@ -40,6 +40,9 @@ Run history data checks with `node --test tests/history.test.mjs` (Node 22+).
 - `public/features.json` — public feature history, empty until an idea is selected.
 - `public/src/features/registry.js` — validates and fetches fresh history data.
 
+The footer uses the official [Devin symbol](https://devin.ai/brand), served locally
+from `public/devin-symbol.svg` and tinted to match the version badge.
+
 ## Temporary blank canvas
 
 The monochrome laser uses Canvas UI's dependency-free vanilla WebGL component,
