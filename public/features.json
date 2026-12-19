@@ -132,5 +132,16 @@
     "sourceUrl": "https://x.com/SalanMeteh77802/status/2134348133949739429",
     "plannedVersion": "v0.7.0",
     "queuedAt": "2026-12-19T18:14:49Z"
+  },
+  {
+    "id": "salvage-planet",
+    "status": "queued",
+    "title": "Salvage planet.",
+    "description": "Explore a planet built from ideas that didn’t win. Salvage parts from half-finished inventions and combine them into something that works.",
+    "prompt": "Build a planet out of all the ideas that didn't win. Half-finished inventions, abandoned civilizations, rejected laws of\n physics. Let players salvage parts from failed ideas and combine them into working ones. If this tweet loses, at least put it near the entrance.",
+    "author": "@DrAkshayR_7",
+    "sourceUrl": "https://x.com/DrAkshayR_7/status/2134347131918090731",
+    "plannedVersion": "v0.8.0",
+    "queuedAt": "2026-12-19T18:29:56Z"
   }
 ]
