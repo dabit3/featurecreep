@@ -39,9 +39,41 @@ window.addEventListener('focus', refreshHistory);
 
 const game = gameForUrl(location);
 const night = game === 'night-shift';
-document.querySelector(night ? '#night-game' : '#main').hidden = false;
+const gravity = game === 'gravity-day-job';
+const games = document.querySelector('#games-menu');
+const section = document.querySelector(gravity ? '#gravity-game' : night ? '#night-game' : '#main');
+section.hidden = false;
+if (night || gravity) {
+  const button = section.querySelector('.games-button');
+  games.querySelector('[data-game="' + game + '"]').setAttribute('aria-current', 'page');
+  button.addEventListener('click', () => {
+    const { left, bottom } = button.getBoundingClientRect();
+    games.showModal();
+    games.style.left = Math.max(0, Math.min(left, innerWidth - games.offsetWidth - 8)) + 'px';
+    games.style.top = bottom + 6 + 'px';
+    button.setAttribute('aria-expanded', 'true');
+  });
+  games.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
+  games.addEventListener('click', event => {
+    if (event.target === games || event.target.closest('[aria-current]')) {
+      event.preventDefault();
+      games.close();
+    }
+  });
+  window.addEventListener('resize', () => games.close());
+  window.addEventListener('hashchange', () => {
+    if (gameForUrl(location) === 'irl-spaces') location.reload();
+  });
+}
 try {
-  if (night) {
+  if (!gravity) {
+    document.title = (night ? 'Night Shift' : game === 'marsbound' ? 'Marsbound' : 'IRL Spaces') + ' · FeatureCreep';
+    document.querySelector('link[rel="icon"]').href = new URL('../favicon.svg', import.meta.url).href;
+  }
+  if (gravity) {
+    const { mountGravity } = await import('./features/gravity/index.js');
+    await mountGravity();
+  } else if (night) {
     const { mountWarehouse } = await import('./features/warehouse/index.js');
     mountWarehouse();
   } else {
@@ -49,10 +81,7 @@ try {
     mountGalaxy(game === 'irl-spaces');
   }
 } catch (error) {
-  document.querySelector(night ? '#shift-fallback' : '#webgl-fallback').hidden = false;
-  if (!night) document.querySelector('#launch-label').textContent = 'WebGL unavailable';
+  document.querySelector(gravity ? '#gravity-fallback' : night ? '#shift-fallback' : '#webgl-fallback').hidden = false;
+  if (!night && !gravity) document.querySelector('#launch-label').textContent = 'WebGL unavailable';
   console.error('Game initialization failed', error);
 }
-if (night) window.addEventListener('hashchange', () => {
-  if (gameForUrl(location) === 'irl-spaces') location.reload();
-});

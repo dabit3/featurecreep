@@ -34,7 +34,8 @@ export function mountWarehouse() {
   const $ = selector => document.querySelector(selector);
   const panel = $('#warehouse'), rig = $('#shift-config');
   const history = $('#history-dialog');
-  const inDialog = () => rig.open || history.open;
+  const games = $('#games-menu');
+  const inDialog = () => rig.open || history.open || games.open;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const cell = createWorkcell($('#workcell'));
   const pins = [...panel.querySelectorAll('[data-bay]')];
