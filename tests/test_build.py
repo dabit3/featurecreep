@@ -80,6 +80,11 @@ class BuildTests(unittest.TestCase):
             rules = (output / "rules.html").read_text()
             self.assertIn(f'href="{prefix}/styles.css"', rules)
             self.assertIn(f'href="{prefix}/favicon.svg"', rules)
+            for page_html in (html, rules):
+                bootstrap = page_html.index("window.va = window.va || function")
+                loader = '<script defer src="/_vercel/insights/script.js"></script>'
+                self.assertEqual(page_html.count(loader), 1)
+                self.assertLess(bootstrap, page_html.index(loader))
             # Resolve every relative static/dynamic import from the built entry.
             pending = [output / prefix.lstrip("/") / "src/main.js"]
             visited = set()
