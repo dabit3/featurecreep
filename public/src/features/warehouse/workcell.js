@@ -49,7 +49,7 @@ export function createWorkcell(renderer) {
   const { shadow, dust, flare } = buildHangar(scene);
   const arm = createArm(), partner = createPartner(), box = makeCase();
   arm.root.position.set(-1.45, 0, -.85);
-  partner.root.position.set(1.55, 0, -.85);
+  partner.root.position.set(1.06, 0, -.45);
   scene.add(arm.root, partner.root, box.root);
   const contact = shadow(0, deck + .004, 0, 1.58, 1.19);
   const lights = bays.map(x => {
@@ -99,7 +99,8 @@ export function createWorkcell(renderer) {
     shift.joints = arm.pose(x + 1.45, y, laneZ + .85, grip, shift.tool);
     const working = shift.partner !== 'off' && shift.holding;
     const activity = working ? (phase === 'lift' ? progress : 1) : 0;
-    partner.pose(x - 1.55, y, laneZ + .85, activity, time, shift.partner);
+    const station = partner.root.position;
+    partner.pose(x - station.x, y, laneZ - station.z, activity, time, shift.partner);
     partner.root.visible = shift.partner !== 'off';
     const moved = ['open', 'dispatch'].includes(phase);
     const lane = moved ? job.to : job.from;

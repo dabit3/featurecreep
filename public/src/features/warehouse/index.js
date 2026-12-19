@@ -86,10 +86,8 @@ export function mountWarehouse({ renderer, onExit, getAudio, toggleSound }) {
     const remaining = Math.ceil(shift.seconds);
     const clock = Math.floor(remaining / 60) + ':' + twoDigits(remaining % 60);
     if ($('#shift-clock').textContent !== clock) $('#shift-clock').textContent = clock;
-    if (phase === 'align') {
-      sync.querySelector('b').style.left = shift.needle * 100 + '%';
-      sync.classList.toggle('locked', shift.locked);
-    }
+    sync.classList.toggle('locked', shift.locked);
+    if (phase === 'align') sync.querySelector('b').style.left = shift.needle * 100 + '%';
     const next = [job.id, phase, tool, partner, stopped, warning, shift.scanned].join('/');
     if (status === next) return;
     status = next;

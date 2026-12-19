@@ -37,7 +37,7 @@
 }
 #warehouse button:hover:not(:disabled), #shift-config button:hover:not(:disabled) { background-color: #ffffff1c; }
 #warehouse button:focus-visible, #shift-config button:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
-#warehouse button:disabled, #shift-config button:disabled { cursor: default; }
+#warehouse button:disabled, #shift-config button:disabled { cursor: default; opacity: 1; -webkit-text-fill-color: currentColor; }
 #warehouse svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; flex: none; }
 #warehouse kbd { font: 11px/1 var(--instrument); border: 1px solid #ffffff50; padding: 5px 6px; border-radius: 3px; color: #ced3d6; }
 #warehouse :is(h2, p), #shift-config h2 { margin: 0; }
@@ -150,7 +150,7 @@
 #shift-sync { height: 12px; position: relative; margin: 0 0 12px; background: #142231; border: var(--rule); }
 #shift-sync i { position: absolute; inset: 0 calc(50% - var(--lock)); background: #61b99c; }
 #shift-sync b { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: white; box-shadow: 0 0 5px black; }
-#shift-sync.locked i, #warehouse #shift-sync.locked + #shift-action { background: var(--good); }
+#shift-sync.locked i, #warehouse #shift-sync.locked + #shift-action:enabled { background: var(--good); }
 #warehouse.interrupted :is(.shift-console, #shift-bays, .shift-order) { display: none; }
 #warehouse.interrupted #shift-sensors { top: max(66px, calc(env(safe-area-inset-top) + 50px)); }
 #shift-sensors:not([hidden]) ~ #shift-break { padding-right: min(55%, 350px); }
