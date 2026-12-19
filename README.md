@@ -29,6 +29,7 @@ HTML revalidates on each visit. Use relative URLs for local JS imports and
 assets referenced from CSS/JS to keep them in the versioned namespace.
 
 Run build regression checks with `python3 -m unittest discover -s tests`.
+Run history data checks with `node --test tests/history.test.mjs` (Node 22+).
 
 ## Structure
 
@@ -36,7 +37,8 @@ Run build regression checks with `python3 -m unittest discover -s tests`.
 - `public/styles.css` — responsive visual design and reduced-motion support.
 - `public/src/main.js` — the small entry point for wiring future modules.
 - `public/src/history.js` — feature-history rendering and dialog behavior.
-- `public/src/features/registry.js` — shipped features, empty until one ships.
+- `public/features.json` — public feature history, empty until an idea is selected.
+- `public/src/features/registry.js` — validates and fetches fresh history data.
 
 ## Temporary blank canvas
 
@@ -46,7 +48,7 @@ The title and controls stay regular HTML. WebGL-unavailable browsers get a stati
 light line; reduced motion freezes the effect and hidden tabs pause rendering.
 
 This is decoration, not a shipped community feature. The effect only loads while
-the registry is empty. **In the first feature PR, delete the entire
+no community feature has shipped. **In the first feature implementation PR, delete the entire
 `public/src/blank-canvas/` directory, its conditional import in `main.js`, the
 marked temporary CSS block, and this README section.** See `AGENTS.md`.
 
@@ -57,12 +59,31 @@ marked temporary CSS block, and this README section.** See `AGENTS.md`.
 2. Exclude ideas that have already shipped; select the remaining reply with the
    most likes. The X post and recurring selection are configured separately;
    this site does not claim that a polling loop is already running.
-3. Implement the chosen idea as a focused module under `public/src/features/`
+3. **Before implementation**, append an `in_progress` entry to `public/features.json`
+   and merge/deploy that small status-only PR. Include `id` (stable slug), `title`,
+   `description` (plain-language scope), `prompt` (the full public feature request),
+   `sourceUrl` (the original tweet), and `startedAt` (ISO 8601). For example, the
+   shape is `{ "id": "chosen-idea", "status": "in_progress", "title": "…",
+   "description": "…", "prompt": "…", "sourceUrl": "https://x.com/author/status/123",
+   "startedAt": "2026-12-19T04:00:00Z" }`. This is documentation, not a seed entry.
+4. Implement the chosen idea as a focused module under `public/src/features/`
    and wire it from `main.js`. Add dependencies or a build tool only when needed.
-4. Append an entry to `features` with `id`, `title`, `description`, `shippedAt`
-   (ISO date), and optionally `sourceUrl`. History displays newest first and
-   derives the feature count from the same registry. Do not add placeholder entries.
-5. Open a PR and verify the page and history on desktop and mobile before merging.
+5. In the implementation PR, update the **same** entry to `status: "shipped"`,
+   add `shippedAt` and `version` (`v0.1.0` for the first feature, then minor bumps).
+   Retain the prompt and tweet for history. The badge and count only reflect shipped
+   entries; pending work never bumps the version. Keep entries oldest first.
+6. Verify the page and history on desktop and mobile before merging. If work is
+   abandoned, remove its pending entry rather than leaving it permanently active.
+
+History refreshes on load, when opened, on tab return, and every 15 seconds while
+the tab is visible. Updates become visible after the status deployment is live,
+without a page reload. The root JSON feed intentionally stays outside the hashed
+asset graph, uses `no-store`, and gets a fresh query per request to avoid old CDN
+entries. Network failures keep the last successful state and retry automatically.
+Unchanged data does not rerender, preserving keyboard focus and expanded prompts.
+No deployment or X polling happens in the browser; the selection/build loop must
+publish the status PR as its first step. Never include private implementation
+instructions, credentials, or unmoderated suggestions in the public prompt.
 
 Registry content is displayed with `textContent`, not raw HTML. No API keys,
 moderation services, user-submitted content, or X credentials belong in the client.
