@@ -42,7 +42,8 @@ export function createFlightCamera(camera, ship) {
       const distance = lerp(Math.max(18, 13 / camera.aspect), Math.max(13, 11 / camera.aspect), intro);
       const elevation = lerp(.27, .34, intro) + bob * .012;
       offset.set(-2.2 * wide * intro, distance * elevation, distance + boost * 1.8);
-      attitude.set(-lerp(.116, lerp(.38, .22, wide), intro), 0, bank * .12);
+      const portrait = 1 - smoothstep(camera.aspect, .58, .94);
+      attitude.set(-lerp(.116 + .069 * portrait, lerp(.38, .22, wide) + .032 * portrait, intro), 0, bank * .12);
     }
     camera.position.copy(offset).multiplyScalar(scale).applyQuaternion(quaternion).add(position);
     camera.quaternion.copy(quaternion).multiply(trim.setFromEuler(attitude));
