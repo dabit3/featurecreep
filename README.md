@@ -31,6 +31,12 @@ assets referenced from CSS/JS to keep them in the versioned namespace.
 Run build regression checks with `python3 -m unittest discover -s tests`.
 Run history data checks with `node --test tests/history.test.mjs` (Node 22+).
 
+## Web Analytics
+
+To start tracking page views on `/` and `/rules`, enable Web Analytics in the
+FeatureCreep project's **Analytics** tab in Vercel before deploying. Vercel
+serves the analytics script after deployment; the local Python server does not.
+
 ## Structure
 
 - `public/index.html` — the shell and accessible native history dialog.
