@@ -30,8 +30,8 @@ together to raise the multiplier. The blue gems up high are worth four gold
 ones. At dawn, pink gems appear under cows. Get out from under falling objects
 by 9 AM or lose half your loot; land on clear ground early for a bonus.
 
-One shift takes about a minute. **Escape**, the pause button and feature
-history pause the clock. Sound is opt-in. Best hauls are saved per planet
+One shift takes about a minute. **Escape**, the pause button and **Game History**
+pause the clock. Sound is opt-in. Best hauls are saved per planet
 on this device. The renderer uses Canvas 2D, not WebGL. The original landscapes,
 lettering and sprites were made with Astra and Nano Banana 2, then composited
 and animated locally. No external art service is used at runtime. Fraunces
@@ -78,8 +78,8 @@ serves the analytics script after deployment; the local Python server does not.
   Vercel's clean URLs (use `/rules.html` with the local Python server).
 - `public/styles.css` — responsive visual design and reduced-motion support.
 - `public/src/main.js` — the small entry point for wiring future modules.
-- `public/src/history.js` — feature-history rendering and dialog behavior.
-- `public/features.json` — live community-feature history, empty until an idea is selected.
+- `public/src/history.js` — Game History rendering and dialog behavior.
+- `public/features.json` — live feed of community picks and releases for Game History.
 - `public/src/starting-state.js` — immutable v0.0.0 screenshot record, composed into history locally.
 - `public/src/features/registry.js` — validates and fetches fresh history data.
 
@@ -118,7 +118,7 @@ sky maps and terrain textures. Assets and all
 imports stay in the existing content-hashed build graph. Rendering pauses in
 hidden tabs and gameplay pauses while dialogs are open. Reduced motion disables
 ambient movement and boost FOV effects. Sound is opt-in. Without WebGL, a clear
-fallback preserves feature history and the version badge.
+fallback preserves **Game History** and the version badge.
 
 Run gameplay and router checks with `node --test tests/*.test.mjs` (Node 22+).
 

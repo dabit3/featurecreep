@@ -263,7 +263,7 @@
       </section>
       <section id="shift-fallback" hidden>
         <h1>Night shift</h1>
-        <p>Night shift needs WebGL. Enable hardware acceleration or use a current browser. You can still browse feature history.</p>
+        <p>Night shift needs WebGL. Enable hardware acceleration or use a current browser. You can still browse Game History.</p>
         <a href="/?game=gravity-day-job">Play Gravity Day Job without WebGL</a>
       </section>
     </main>
@@ -351,7 +351,7 @@
         </nav>
         <div class="webgl-fallback" id="webgl-fallback" hidden>
           <h2>Flight needs WebGL</h2>
-          <p>Enable hardware acceleration or try another browser. You can still browse feature history.</p>
+          <p>Enable hardware acceleration or try another browser. You can still browse Game History.</p>
         </div>
       </div>
 
@@ -451,8 +451,8 @@
         <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M3 8a7 7 0 1 1 .8 5.4M3 3v5h5M10 6v4l2.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span>Feature history</span>
-        <span class="history-progress" id="history-progress" aria-label="Feature in progress" hidden></span>
+        <span>Game History</span>
+        <span class="history-progress" id="history-progress" aria-label="Game in progress" hidden></span>
         <span class="feature-count" id="feature-count">00</span>
       </button>
     </footer>
@@ -460,14 +460,14 @@
     <dialog class="history-dialog" id="history-dialog" aria-labelledby="history-title">
       <div class="history-content">
         <header class="history-header">
-          <h2 id="history-title">Feature history</h2>
-          <button type="button" class="close-button" id="history-close" aria-label="Close feature history" autofocus>
+          <h2 id="history-title">Game History</h2>
+          <button type="button" class="close-button" id="history-close" aria-label="Close Game History" autofocus>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg>
           </button>
         </header>
         <div id="history-entries" class="history-entries">
           <div class="empty-history">
-            <span>Loading feature history…</span>
+            <span>Loading Game History…</span>
           </div>
         </div>
       </div>

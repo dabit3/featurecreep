@@ -148,6 +148,15 @@
     }
   },
   {
+    "id": "game-history",
+    "status": "shipped",
+    "patch": true,
+    "version": "v0.5.1",
+    "shippedAt": "2026-12-19T20:02:00Z",
+    "title": "Game History",
+    "description": "The history button and panel now say “Game History” in every game."
+  },
+  {
     "id": "fragile-mars-delivery",
     "status": "in_progress",
     "title": "Handle Mars with care.",
