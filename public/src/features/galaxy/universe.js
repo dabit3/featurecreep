@@ -1,5 +1,10 @@
 import * as THREE from './vendor/three.module.js';
-import { seededRandom, terrainElevation, surfaceClearance } from './data.js';
+import { seededRandom, surfaceClearance } from './data.js';
+import { createEarthMaps } from './earth.js';
+import { createSpacecraft, updateEngines } from './spacecraft.js';
+import { createFlightCamera } from './camera.js';
+import { createLandscape } from './landscape.js';
+import { createContactShadow, createLandingGear, createLandingPad } from './landing-pad.js';
 
 const vertex = `varying vec3 vNormal; varying vec3 vPosition;
 void main(){ vNormal=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); vPosition=p.xyz; gl_Position=projectionMatrix*p; }`;
@@ -39,15 +44,20 @@ function proceduralTexture(planet) {
 export function createUniverse(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-  renderer.setSize(innerWidth,innerHeight); renderer.setClearColor('#03070d');
-  renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.28;
+  renderer.setSize(innerWidth,innerHeight); renderer.setClearColor('#02050a');
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.08;
   container.append(renderer.domElement);
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(53,innerWidth/innerHeight,.008,16000);
+  const camera = new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.01,16000);
   scene.add(camera);
-  scene.add(new THREE.AmbientLight('#b8d5ff',.20));
-  const sunlight = new THREE.DirectionalLight('#fff0d9',3.5); sunlight.position.set(-150,110,180); scene.add(sunlight);
-  const shipLight = new THREE.PointLight('#b8d6ff',35,30,1); scene.add(shipLight);
+  const sunDirection = new THREE.Vector3(-.82, .56, -.33).normalize();
+  const sunlight = new THREE.DirectionalLight('#fff1d9', 4.1);
+  sunlight.position.copy(sunDirection);
+  const bounce = new THREE.DirectionalLight('#80bbff', 1.25);
+  bounce.position.set(1, -.25, .65);
+  scene.add(sunlight, bounce, new THREE.HemisphereLight('#c7deff', '#3c5a86', .86));
   const starTexture=glowTexture();
   const random=seededRandom(431);
   const starsGeometry=new THREE.BufferGeometry(); const positions=[],colors=[];
@@ -73,65 +83,100 @@ export function createUniverse(container) {
   }
   const galaxyGeometry=new THREE.BufferGeometry();galaxyGeometry.setAttribute('position',new THREE.Float32BufferAttribute(galaxyPositions,3));galaxyGeometry.setAttribute('color',new THREE.Float32BufferAttribute(galaxyColors,3));
   const galaxy=new THREE.Points(galaxyGeometry,new THREE.PointsMaterial({size:12,vertexColors:true,map:starTexture,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));galaxy.rotation.set(.27,.1,.42);scene.add(galaxy);
-  const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:starTexture,color:'#cce5ff',transparent:true,opacity:.65,blending:THREE.AdditiveBlending,depthWrite:false}));sun.position.set(-1300,850,-2600);sun.scale.set(500,500,1);scene.add(sun);
+  const skyMap = new THREE.TextureLoader().load(new URL('./textures/milky-way.webp', import.meta.url).href);
+  skyMap.colorSpace = THREE.SRGBColorSpace;
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(8000, 48, 32),
+    new THREE.MeshBasicMaterial({map: skyMap, side: THREE.BackSide, depthWrite: false, toneMapped: false, color: 0x526383}));
+  sky.renderOrder = -1;
+  sky.rotation.set(.03, 1.72, .52, 'ZXY');
+  scene.add(sky);
+  const sun = new THREE.Sprite(new THREE.SpriteMaterial({map:starTexture, color:'#fff3d9', blending:THREE.AdditiveBlending, depthWrite:false}));
+  sun.scale.set(520,520,1);
+  scene.add(sun);
 
   const planetRoot = new THREE.Group();scene.add(planetRoot);
   const surfaceRoot = new THREE.Group();scene.add(surfaceRoot);
   const center=new THREE.Vector3(54,7,-52);
-  let globe,clouds,atmosphere,ring,moon,orbit,terrain,cloudDeck=false,skyColor='#668397';
-  const earthMap = new THREE.TextureLoader().load(new URL('./textures/earth.jpg',import.meta.url).href);
-  earthMap.colorSpace=THREE.SRGBColorSpace; earthMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  let horizon, cloudDeck=false, skyColor='#668397';
   const cloudMap = new THREE.TextureLoader().load(new URL('./textures/clouds.png',import.meta.url).href);
   cloudMap.colorSpace=THREE.SRGBColorSpace;
-  const disposeObject=(group)=>{ group.traverse(object=>{object.geometry?.dispose(); if(object.material){ for(const material of Array.isArray(object.material)?object.material:[object.material]) {if(material.map&&material.map!==earthMap&&material.map!==cloudMap&&material.map!==starTexture)material.map.dispose();material.dispose();} }});group.clear(); };
+  const earth = createEarthMaps(renderer, cloudMap, sunDirection);
+  const moonMap = new THREE.TextureLoader().load(new URL('./textures/moon.webp',import.meta.url).href);
+  moonMap.colorSpace = THREE.SRGBColorSpace;
+  const pad = createLandingPad();
+  const shadow = createContactShadow();
+  pad.add(shadow);
+  shadow.position.z = .051;
+  scene.add(pad);
+  const disposeObject = group => {
+    group.traverse(object => {
+      if (object.isInstancedMesh) object.dispose();
+      object.geometry?.dispose();
+      const map = object.material?.map;
+      if (map && map !== cloudMap && map !== moonMap) map.dispose();
+      object.material?.normalMap?.dispose();
+      object.material?.dispose();
+    });
+    group.clear();
+  };
 
   function setPlanet(planet) {
     disposeObject(planetRoot); disposeObject(surfaceRoot);
-    cloudDeck=!!planet.gas;skyColor=planet.gas?planet.atmosphere:'#668397';
+    cloudDeck=!!planet.gas;
+    skyColor=planet.id==='earth'?'#adc0cf':planet.id==='mars'?'#d7966b':planet.atmosphere;
     const radius=planet.radius/100;
     // Keep a common angular size at arrival while preserving physical globe radii.
     center.set(radius*.8476,radius*.1099,-radius*.8162);
-    const map=planet.id==='earth'?earthMap:proceduralTexture(planet);
-    globe=new THREE.Mesh(new THREE.SphereGeometry(radius,128,80),new THREE.MeshPhongMaterial({map,color:0xffffff,shininess:planet.id==='earth'?16:3,specular:planet.id==='earth'?0x365d73:0x111111}));
-    globe.position.copy(center);globe.rotation.set(0,planet.id==='earth'?3.7:.7,.12);planetRoot.add(globe);
-    clouds=null;
-    if(planet.id==='earth') {
-      clouds=new THREE.Mesh(new THREE.SphereGeometry(radius*1.006,96,64),new THREE.MeshPhongMaterial({map:cloudMap,transparent:true,opacity:.72,depthWrite:false,shininess:0}));clouds.position.copy(center);clouds.rotation.copy(globe.rotation);planetRoot.add(clouds);
-    }
-    atmosphere=new THREE.Mesh(new THREE.SphereGeometry(radius*1.038,96,64),new THREE.ShaderMaterial({
+    const isEarth = planet.id === 'earth';
+    const globe = isEarth ? earth.createGlobe(radius) : new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 128, 80),
+      new THREE.MeshStandardMaterial({map: planet.id==='mars'
+        ? new THREE.TextureLoader().load(new URL('./textures/mars.webp',import.meta.url).href)
+        : proceduralTexture(planet), roughness: .93}));
+    if (!isEarth) globe.material.map.colorSpace = THREE.SRGBColorSpace;
+    globe.position.copy(center);
+    globe.rotation.set(.24, isEarth ? 3.85 : .7, .12);
+    planetRoot.add(globe);
+    const atmosphere = isEarth ? earth.createLimb(radius) : new THREE.Mesh(new THREE.SphereGeometry(radius*1.02,96,64),new THREE.ShaderMaterial({
       vertexShader:vertex,
       fragmentShader:`varying vec3 vNormal; varying vec3 vPosition; uniform vec3 color;
       void main(){float f=pow(max(0.,1.-abs(dot(normalize(vNormal),normalize(-vPosition)))),4.);gl_FragColor=vec4(color,f*.7);}`,
       uniforms:{color:{value:new THREE.Color(planet.atmosphere)}},transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.FrontSide,
     }));atmosphere.position.copy(center);planetRoot.add(atmosphere);
-    ring=null;
     if(planet.rings) {
       const ringGeometry=new THREE.RingGeometry(radius*1.25,radius*2.05,180,1);
       const ringColors=[];
       for(let i=0;i<ringGeometry.attributes.position.count;i++){const p=new THREE.Vector3().fromBufferAttribute(ringGeometry.attributes.position,i); const f=(p.length()/radius-1.25)/.8; const color=new THREE.Color().setHSL(.11,.25,.35+Math.sin(f*58)*.1+f*.2);ringColors.push(color.r,color.g,color.b);}
       ringGeometry.setAttribute('color',new THREE.Float32BufferAttribute(ringColors,3));
-      ring=new THREE.Mesh(ringGeometry,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.82,roughness:1}));ring.rotation.set(-1.2,.25,-.3);ring.position.copy(center);planetRoot.add(ring);
+      const ring=new THREE.Mesh(ringGeometry,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.82,roughness:1}));ring.rotation.set(-1.2,.25,-.3);ring.position.copy(center);planetRoot.add(ring);
     }
-    moon=new THREE.Mesh(new THREE.SphereGeometry(radius*.18,32,24),new THREE.MeshStandardMaterial({color:0x8b8b87,roughness:1}));moon.position.copy(center).add(new THREE.Vector3(-radius*2.9,radius*.7,-radius*1.5));planetRoot.add(moon);
-    const orbitPoints=[];for(let i=0;i<=200;i++){const a=i/200*Math.PI*2;orbitPoints.push(new THREE.Vector3(Math.cos(a)*radius*1.55,Math.sin(a)*radius*.2,Math.sin(a)*radius*1.55));}
-    orbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(orbitPoints),new THREE.LineDashedMaterial({color:0x769da9,transparent:true,opacity:.22,dashSize:2,gapSize:2}));orbit.computeLineDistances();orbit.position.copy(center);orbit.rotation.z=.18;planetRoot.add(orbit);
+    if (isEarth) {
+      const moon = new THREE.Mesh(new THREE.SphereGeometry(radius * .134, 40, 24),
+        new THREE.MeshStandardMaterial({ map: moonMap, roughness: 1 }));
+      moon.position.set(-2.9, .7, -1.5).multiplyScalar(radius).add(center);
+      planetRoot.add(moon);
+    }
 
-    // A small procedural landing zone supplies local detail without pretending to
-    // contain street-level Earth data. The geographic globe remains the orbit view.
-    const terrainSize=32,segments=100,geometry=new THREE.PlaneGeometry(terrainSize,terrainSize,segments,segments);
-    const arr=geometry.attributes.position;const rng=seededRandom(planet.seed);
-    for(let i=0;i<arr.count;i++){const x=arr.getX(i),y=arr.getY(i);arr.setZ(i,terrainElevation(x,y)+rng()*.025);}
-    geometry.computeVertexNormals();
-    terrain=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial(cloudDeck?{color:planet.color,map:cloudMap,roughness:1,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}:{color:planet.id==='earth'?0x536154:planet.color,roughness:.98,flatShading:true}));
-    surfaceRoot.add(terrain);surfaceRoot.position.copy(center).add(new THREE.Vector3(0,0,radius));
-    if(cloudDeck){
-      for(let i=1;i<5;i++){const layer=terrain.clone();layer.geometry=geometry.clone();layer.material=terrain.material.clone();layer.position.z=-i*.25;layer.rotation.z=i*.6;surfaceRoot.add(layer);}
-    }else{
-    const pad=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.025,48),new THREE.MeshStandardMaterial({color:0x1d3139,metalness:.6,roughness:.5}));pad.rotation.x=Math.PI/2;pad.position.z=.025;surfaceRoot.add(pad);
-    const padRing=new THREE.Mesh(new THREE.TorusGeometry(.44,.009,6,60),new THREE.MeshBasicMaterial({color:0xb9ffd9}));padRing.position.z=.047;surfaceRoot.add(padRing);
-    const crossGeometry=new THREE.BoxGeometry(.3,.035,.006);const crossMaterial=new THREE.MeshBasicMaterial({color:0xc5f5d2});const h1=new THREE.Mesh(crossGeometry,crossMaterial);h1.position.set(0,0,.049);surfaceRoot.add(h1);const h2=h1.clone();h2.rotation.z=Math.PI/2;surfaceRoot.add(h2);
+    surfaceRoot.position.copy(center);
+    surfaceRoot.position.z += radius;
+    pad.position.copy(surfaceRoot.position);
+    horizon = null;
+    if (cloudDeck) {
+      const geometry = new THREE.PlaneGeometry(32, 32);
+      const material = new THREE.MeshStandardMaterial({
+        color: planet.color, map: cloudMap, transparent: true, opacity: .6,
+        depthWrite: false, side: THREE.DoubleSide,
+      });
+      for (let i = 0; i < 5; i++) {
+        const layer = new THREE.Mesh(geometry, material);
+        layer.position.z = -i * .25;
+        layer.rotation.z = i * .6;
+        surfaceRoot.add(layer);
+      }
+    } else {
+      horizon = createLandscape(surfaceRoot, planet);
     }
-    surfaceRoot.visible=false;
+    surfaceRoot.visible = false;
     return radius;
   }
 
@@ -147,21 +192,11 @@ export function createUniverse(container) {
   }));portal.add(portalDisk);
   const portalHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:starTexture,color:0x54dbd0,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));portalHalo.scale.set(65,65,1);portal.add(portalHalo);
 
-  const ship=new THREE.Group();scene.add(ship);
-  const hullMat=new THREE.MeshStandardMaterial({color:0x8e9da4,metalness:.75,roughness:.46,flatShading:true});
-  const darkMat=new THREE.MeshStandardMaterial({color:0x253039,metalness:.8,roughness:.5});
-  const orangeMat=new THREE.MeshStandardMaterial({color:0xd2a16a,metalness:.4,roughness:.45});
-  const points=new Float32Array([0,.45,-3.4,-.7,-.12,1.7,.7,-.12,1.7, 0,.45,-3.4,.7,-.12,1.7,0,.7,.7, 0,.45,-3.4,0,.7,.7,-.7,-.12,1.7, -.7,-.12,1.7,0,.7,.7,.7,-.12,1.7]);
-  const hullGeo=new THREE.BufferGeometry();hullGeo.setAttribute('position',new THREE.BufferAttribute(points,3));hullGeo.computeVertexNormals();ship.add(new THREE.Mesh(hullGeo,hullMat));
-  for(const side of [-1,1]) {
-    const wingGeo=new THREE.BufferGeometry();wingGeo.setAttribute('position',new THREE.Float32BufferAttribute([side*.4,0,-1,side*3.4,-.25,2.1,side*.6,0,1.4,side*.4,-.08,-1,side*.6,-.08,1.4,side*3.4,-.33,2.1,side*.4,0,-1,side*.4,-.08,-1,side*3.4,-.33,2.1,side*.4,0,-1,side*3.4,-.33,2.1,side*3.4,-.25,2.1],3));wingGeo.computeVertexNormals();ship.add(new THREE.Mesh(wingGeo,hullMat));
-    const nacelle=new THREE.Mesh(new THREE.BoxGeometry(.48,.38,2.3),darkMat);nacelle.position.set(side*1.65,-.06,.95);ship.add(nacelle);
-    const stripe=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,1.7),orangeMat);stripe.position.set(side*1.65,.145,.85);ship.add(stripe);
-    const engine=new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,.12,16),new THREE.MeshBasicMaterial({color:0xafffff}));engine.rotation.x=Math.PI/2;engine.position.set(side*1.65,-.06,2.13);ship.add(engine);
-    const plume=new THREE.Sprite(new THREE.SpriteMaterial({map:starTexture,color:0x6ee7ff,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));plume.position.set(side*1.65,-.06,2.4);plume.scale.set(.8,1.9,1);plume.name='plume';ship.add(plume);
-  }
-  const cockpit=new THREE.Mesh(new THREE.SphereGeometry(.33,16,12),new THREE.MeshStandardMaterial({color:0x143843,emissive:0x153d49,emissiveIntensity:.4,metalness:.85,roughness:.15}));cockpit.scale.set(1,.6,2.6);cockpit.position.set(0,.45,-.55);ship.add(cockpit);
-
+  const ship = createSpacecraft(starTexture);
+  const gear = createLandingGear();
+  ship.add(gear);
+  scene.add(ship);
+  const follow = createFlightCamera(camera, ship);
   const tunnel=new THREE.Group();camera.add(tunnel);tunnel.visible=false;
   const tunnelRings=[];
   for(let i=0;i<36;i++){
@@ -173,33 +208,66 @@ export function createUniverse(container) {
   function resize() {camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
   window.addEventListener('resize',resize);
   let elapsed=0,qualityTime=0,qualityFrames=0;
-  function animate(dt,{position,quaternion,speed,warping,warpTime,firstPerson,surface,planetRadius,reducedMotion}) {
+  function animate(dt,state) {
+    const {speed, warping, warpTime, surface, planetRadius, reducedMotion, flying, thrust} = state;
     elapsed+=dt;
     // Adapt fill rate on integrated/software renderers without changing the UI.
     if(dt>0){qualityTime+=dt;qualityFrames++;if(qualityTime>2){
       if(qualityFrames/qualityTime<28&&renderer.getPixelRatio()>.65){renderer.setPixelRatio(Math.max(.65,renderer.getPixelRatio()*.8));renderer.setSize(innerWidth,innerHeight);galaxyGeometry.setDrawRange(0,Math.floor(galaxyGeometry.attributes.position.count*.65));}
       qualityTime=0;qualityFrames=0;
     }}
-    ship.position.copy(position);ship.quaternion.copy(quaternion);ship.visible=!firstPerson&&!warping;
-    ship.scale.setScalar(surface?.028:1);
-    const cameraOffset=new THREE.Vector3(0,surface?(firstPerson?.018:.13):firstPerson?.3:3.2,surface?(firstPerson?-.025:.32):firstPerson?-1:11).applyQuaternion(quaternion);
-    const cameraTarget=new THREE.Vector3(0,surface?.018:firstPerson?.3:1.1,surface?-2:firstPerson?-30:-35).applyQuaternion(quaternion).add(position);
-    const targetPosition=position.clone().add(cameraOffset);
-    camera.position.lerp(targetPosition,1-Math.exp(-dt*8));camera.up.set(0,1,0).applyQuaternion(quaternion);camera.lookAt(cameraTarget);
-    if(surface&&!cloudDeck){camera.position.z=Math.max(camera.position.z,surfaceRoot.position.z+surfaceClearance(camera.position.x-center.x,camera.position.y-center.y));camera.lookAt(cameraTarget);}
-    shipLight.position.copy(position).add(new THREE.Vector3(-2,5,7).applyQuaternion(quaternion));
-    portal.position.copy(center).add(new THREE.Vector3(-planetRadius*1.55,planetRadius*.18,planetRadius*1.8));portal.lookAt(camera.position);
-    portal.scale.setScalar(Math.max(.55,planetRadius/63.71));
-    if(!reducedMotion){portalRings.forEach((r,i)=>{r.rotation.z=elapsed*(.08+i*.03);});portalDisk.material.uniforms.time.value=elapsed; if(clouds)clouds.rotation.y+=dt*.0015;}
-    surfaceRoot.visible=surface;
-    globe.visible=!surface; if(clouds)clouds.visible=!surface;atmosphere.visible=!surface; if(ring)ring.visible=!surface;orbit.visible=!surface;moon.visible=!surface;
-    if(surface){scene.background=new THREE.Color(skyColor);scene.fog=new THREE.FogExp2(skyColor,cloudDeck?.18:.042);portal.visible=false;stars.visible=false;galaxy.visible=false;}else{scene.background=null;scene.fog=null;portal.visible=!warping;stars.visible=true;galaxy.visible=true;}
-    ship.children.filter(c=>c.name==='plume').forEach(p=>{p.material.opacity=.5+Math.min(Math.abs(speed)/30,.5);p.scale.y=1.3+Math.abs(speed)*.05;});
-    tunnel.visible=warping;
-    if(warping){scene.fog=null;scene.background=new THREE.Color('#010611');for(let i=0;i<tunnelRings.length;i++){tunnelRings[i].position.z=-((i*22-warpTime*180)%792+792)%792-10;tunnelRings[i].rotation.z+=dt*.35;}streakLines.position.z=(warpTime*250)%200;}
-    const targetFov=warping?(reducedMotion?60:94):53+(Math.abs(speed)>35&&!reducedMotion?8:0);
-    camera.fov=THREE.MathUtils.lerp(camera.fov,targetFov,1-Math.exp(-dt*4));camera.updateProjectionMatrix();
+    follow(dt, state);
+    const onGround = surface && !cloudDeck;
+    if (surface) sunlight.position.set(-.86, .61, .95);
+    else sunlight.position.copy(sunDirection);
+    gear.visible = onGround && state.parked;
+    pad.visible = onGround;
+    shadow.visible = gear.visible;
+    if (gear.visible) {
+      const clearance = Math.max(0, ship.position.z - pad.position.z - .085);
+      shadow.material.opacity = 1 / (1 + clearance * 32);
+      shadow.scale.setScalar(1 + clearance * 2);
+    }
+    if (surface && !cloudDeck) {
+      const height = surfaceClearance(camera.position.x - center.x, camera.position.y - center.y);
+      camera.position.z = Math.max(camera.position.z, surfaceRoot.position.z + height);
+      if (horizon) horizon.position.copy(camera.position).sub(surfaceRoot.position);
+    }
+    updateEngines(ship, Math.min(1, thrust + Math.abs(speed) / 105));
+    sky.position.copy(camera.position);
+    sun.position.copy(camera.position).addScaledVector(sunDirection, 6000);
+    if(state.portalTarget)portal.position.copy(state.portalTarget);
+    else portal.position.set(-1.55, .72, .24).multiplyScalar(planetRadius).add(center);
+    portal.lookAt(camera.position);
+    portal.scale.setScalar(planetRadius / 63.71);
+    if (!reducedMotion) {
+      portalRings.forEach((r,i) => { r.rotation.z = elapsed * (.08 + i * .03); });
+      portalDisk.material.uniforms.time.value = elapsed;
+      earth.advance(dt);
+    }
+    surfaceRoot.visible = surface;
+    planetRoot.visible = !surface && !warping;
+    portal.visible = flying && planetRoot.visible && state.portalOpen;
+    sky.visible = sun.visible = stars.visible = galaxy.visible = planetRoot.visible;
+    if (surface) {
+      if (!scene.fog) {
+        scene.background = new THREE.Color(skyColor);
+        scene.fog = new THREE.FogExp2(skyColor, cloudDeck ? .18 : .14);
+      }
+    } else {
+      scene.background = null;
+      scene.fog = null;
+    }
+    tunnel.visible = warping;
+    if (warping) {
+      const time = reducedMotion ? 0 : warpTime;
+      tunnelRings.forEach((r, i) => {
+        r.position.z = -((i * 22 - time * 180) % 792 + 792) % 792 - 10;
+        r.rotation.z = i * .34 + time * .35;
+      });
+      streakLines.position.z = (time * 250) % 200;
+    }
     renderer.render(scene,camera);
   }
-  return {renderer,scene,camera,center,setPlanet,animate,ship,portal};
+  return {renderer,scene,camera,center,setPlanet,animate,ship,portal,earth};
 }

@@ -43,10 +43,10 @@ function makeCase() {
   return { root, label };
 }
 
-export function createWorkcell(renderer) {
+export function createWorkcell(renderer, earth) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(41, 1, .06, 95);
-  const { shadow, dust, flare } = buildHangar(scene);
+  const { shadow, dust, flare } = buildHangar(scene, earth);
   const arm = createArm(), partner = createPartner(), box = makeCase();
   arm.root.position.set(-1.45, 0, -.85);
   partner.root.position.set(1.06, 0, -.45);

@@ -30,7 +30,7 @@ function cue(shift) {
   return [motion[phase], phase === 'lift' && partner !== 'off' ? 'Devin is scanning the case.' : '', true];
 }
 
-export function mountWarehouse({ renderer, onExit, getAudio, toggleSound }) {
+export function mountWarehouse({ renderer, earth, onExit, getAudio, toggleSound }) {
   const $ = selector => document.querySelector(selector);
   const main = $('#main'), panel = $('#warehouse'), rig = $('#shift-config');
   const pins = [...panel.querySelectorAll('[data-bay]')];
@@ -204,7 +204,7 @@ export function mountWarehouse({ renderer, onExit, getAudio, toggleSound }) {
   }
 
   function enter() {
-    cell ??= createWorkcell(renderer);
+    cell ??= createWorkcell(renderer, earth);
     cell.enter();
     active = true;
     main.classList.add('warehouse-mode');

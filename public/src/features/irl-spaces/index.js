@@ -78,18 +78,25 @@ export function mountIrlSpaces({ renderer, keys, toast, onExit }) {
     $('#irl-share-link').hidden = true;
   }
 
+  function setPanelOpen(open) {
+    panel.classList.toggle('open', open);
+    $('#irl-panel-toggle').setAttribute('aria-expanded', String(open));
+  }
+
   function visit(space, instant = false) {
     const view = commons.viewpoint(space.id); if (!view) return;
     const target = { x: view.x, z: view.z, yaw: view.yaw };
     if (instant || reducedQuery.matches) { Object.assign(position, { x: target.x, z: target.z, y: EYE_HEIGHT }); yaw = target.yaw; pitch = -.05; fly = false; }
     else glide = { time: 0, from: { ...position, yaw }, to: target };
-    if (matchMedia('(max-width: 700px)').matches) panel.classList.remove('open');
-    toast(`Walking into ${space.name}. W to step inside.`);
+    setPanelOpen(false);
+    toast(`Entering ${space.name}.`);
   }
 
   function enter(spaceId) {
     ensureCommons();
     active = true; keys.clear(); main.classList.add('irl-mode');
+    setPanelOpen(false);
+    setTouchLabels(true);
     panel.hidden = false; $('#irl-hint').hidden = false;
     $('#location-label').textContent = 'EARTH';
     Object.assign(position, { x: 4, y: EYE_HEIGHT, z: -4 }); yaw = .12; pitch = -.05; fly = false; current = undefined;
@@ -100,8 +107,17 @@ export function mountIrlSpaces({ renderer, keys, toast, onExit }) {
 
   function exit() {
     active = false; glide = null; keys.clear(); main.classList.remove('irl-mode');
+    setTouchLabels(false);
     panel.hidden = true; here.hidden = true; $('#irl-hint').hidden = true;
     $('#location-label').textContent = 'SOL SYSTEM';
+  }
+
+  function setTouchLabels(walking) {
+    for (const [code, flight, walk] of [['KeyW', 'Thrust', 'Walk'], ['ShiftLeft', 'Boost', 'Run']]) {
+      const button = $(`#mobile-controls [data-key="${code}"]`);
+      button.textContent = walking ? walk : flight;
+      button.setAttribute('aria-label', button.textContent);
+    }
   }
 
   function toggleFly() {
@@ -184,7 +200,7 @@ export function mountIrlSpaces({ renderer, keys, toast, onExit }) {
     importCapture(() => projectImage(canvas, canvas.width, canvas.height, progress), 'Projecting sample photo');
   });
   $('#irl-panel-toggle').addEventListener('click', () => {
-    const open = panel.classList.toggle('open'); $('#irl-panel-toggle').setAttribute('aria-expanded', String(open));
+    setPanelOpen(!panel.classList.contains('open'));
   });
   $('#irl-share').addEventListener('click', async () => {
     if (!current) return;
@@ -193,7 +209,7 @@ export function mountIrlSpaces({ renderer, keys, toast, onExit }) {
       const url = `${location.origin}${location.pathname}#space=${code}`;
       const field = $('#irl-share-link'); field.value = url; field.hidden = false; field.select();
       if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: `${current.name} on FeatureCreep`, url });
-      else { await navigator.clipboard.writeText(url); toast('Link copied. The whole space rides inside it, so nothing is uploaded.'); }
+      else { await navigator.clipboard.writeText(url); toast('Link copied. It includes a copy of your space.'); }
     } catch (error) { if (error?.name !== 'AbortError') toast('Copy the link from the box below.'); }
   });
   $('#irl-download').addEventListener('click', () => {

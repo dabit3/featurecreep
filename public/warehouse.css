@@ -179,7 +179,6 @@
   #warehouse :is(#shift-tool, #shift-rig) { min-width: 135px; gap: 8px; }
   #warehouse #shift-action { justify-content: center; }
   #warehouse [data-bay] { width: 50px; }
-  .flying .destination-dock kbd { display: none; }
 }
 @media (max-width: 700px) {
   #shift-sensors:not([hidden]) ~ #shift-break { padding: 0 12px 72px; align-content: end; gap: 8px; }
@@ -204,15 +203,6 @@
   #shift-sync { margin-inline: -45%; }
   #warehouse :is(#shift-tool, #shift-rig) svg { display: none; }
   #warehouse [data-bay] { width: 46px; height: 44px; }
-  .galaxy-app .destination-dock { gap: 0; }
-  .galaxy-app .destination-dock :is(.dock-divider, .dock-arrow, kbd) { display: none; }
-  .galaxy-app .destination-dock button {
-    flex: 1; min-width: 0; min-height: 44px; padding: 3px 1px;
-    flex-direction: column; gap: 3px; font-size: clamp(10px, 2.85vw, 13px);
-  }
-  .galaxy-app .destination-dock button > span {
-    white-space: normal; text-align: center; line-height: 1.14; overflow-wrap: anywhere;
-  }
 }
 @media (max-width: 365px) {
   .shift-results { flex-direction: column; gap: 3px; }

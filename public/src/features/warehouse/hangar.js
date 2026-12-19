@@ -7,42 +7,12 @@ const iron = 0x26303a, alloy = 0x8b99a3, orange = 0xb85c23, rubber = 0x10161b;
 const warm = 0xffdea0, ice = 0xb8e7ff;
 const halfPi = Math.PI / 2;
 
-function observationWindow(scene) {
-  // The same Blue Marble and cloud layer seen from the cockpit.
-  const loader = new THREE.TextureLoader();
-  const earth = loader.load(new URL('../galaxy/textures/earth.jpg', import.meta.url).href);
-  const clouds = loader.load(new URL('../galaxy/textures/clouds.png', import.meta.url).href);
-  earth.colorSpace = clouds.colorSpace = THREE.SRGBColorSpace;
-  const globe = new THREE.Mesh(new THREE.SphereGeometry(22, 96, 64), new THREE.ShaderMaterial({
-    uniforms: { earth: { value: earth }, clouds: { value: clouds } },
-    vertexShader: `
-      varying vec2 st;
-      varying vec3 n, v;
-      void main() {
-        vec4 pos = modelViewMatrix * vec4(position, 1.);
-        st = uv; n = normalMatrix * normal; v = -pos.xyz;
-        gl_Position = projectionMatrix * pos;
-      }`,
-    fragmentShader: `
-      varying vec2 st;
-      varying vec3 n, v;
-      uniform sampler2D earth, clouds;
-      void main() {
-        vec3 N = normalize(n);
-        float rim = pow(1. - max(0.,dot(N,normalize(v))), 3.);
-        float light = smoothstep(-.22,.56,dot(N,normalize(vec3(-1.,.42,-.14))));
-        vec3 sea = texture2D(earth,st).rgb;
-        vec3 surface = mix(sea,vec3(.72,.88,1.),texture2D(clouds,st).a * .84);
-        vec3 color = surface * (.03 + light * .62) + vec3(.002,.011,.043);
-        color += rim * vec3(.015,.19,.67) + pow(rim,5.) * vec3(.6,1.3,2.);
-        gl_FragColor = vec4(color,1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-  }));
+function observationWindow(scene, earth) {
+  const globe = earth.createGlobe(22), limb = earth.createLimb(22);
   globe.position.set(8, -19, -34);
   globe.rotation.set(1.18, 3.5, -.32);
-  scene.add(globe);
+  limb.position.copy(globe.position);
+  scene.add(globe, limb);
 
   const random = seededRandom(127);
   const stars = new THREE.BufferGeometry();
@@ -54,7 +24,7 @@ function observationWindow(scene) {
   })));
 }
 
-export function buildHangar(scene) {
+export function buildHangar(scene, earth) {
   scene.background = new THREE.Color(0x050c17);
   scene.fog = new THREE.FogExp2(0x1b2c42, .048);
   scene.environment = lightMap();
@@ -77,7 +47,7 @@ export function buildHangar(scene) {
   const rimLamp = new THREE.PointLight(0x6dcdff, 19, 5);
   rimLamp.position.set(1.6, 1.5, -2.2);
   scene.add(rimLamp);
-  observationWindow(scene);
+  observationWindow(scene, earth);
 
   const random = seededRandom(272);
   const halo = haloMap();

@@ -2,7 +2,7 @@
   {
     "id": "galaxy-spacecraft-wormholes",
     "status": "shipped",
-    "title": "A galaxy. A spacecraft. No reasonable limits.",
+    "title": "Orbital flight and wormholes",
     "description": "A real-time 3D galaxy with Earth, spacecraft flight, wormhole travel, and planetary sector handoffs.",
     "prompt": "Build a fully rendered version of our Galaxy. Including a full 1:1 version of our Earth, Spacecraft and real time rendering when flying around in spacecraft. Real time travel through wormholes and dynamic server switching when on or near planets. Be unreasonably ambitious!",
     "author": "@JoGe007",
@@ -25,7 +25,7 @@
   {
     "id": "scanned-irl-open-world",
     "status": "shipped",
-    "title": "Walk around each other's real spaces.",
+    "title": "Walkable room scans",
     "description": "An open 3D world where players upload camera scans of their surroundings, turned into Gaussian splats or other 3D captures, so everyone can explore each other's real-life spaces.",
     "prompt": "Build an open world where users can upload a camera scan of their environment, which gets turned into a Gaussian splat or through other means is embedded within this 3D world so that everyone can walk around and navigate each other's IRL spaces",
     "author": "@Britannioj",
@@ -47,9 +47,18 @@
     }
   },
   {
+    "id": "marsbound",
+    "status": "shipped",
+    "patch": true,
+    "version": "v0.2.1",
+    "shippedAt": "2026-12-19T17:56:00Z",
+    "title": "Marsbound",
+    "description": "Steer through three gates above Earth and fly into the wormhole to Mars. A new ship, chase camera and touch controls carry you from orbit to the landing pad."
+  },
+  {
     "id": "after-hours-warehouse-robots",
     "status": "shipped",
-    "title": "Robots on the night shift.",
+    "title": "Night shift",
     "description": "Customize warehouse robots, pairing a large-payload cobot arm with the top half of a humanoid, then team up with Devin over MCP as an after-hours AI replacing as many human-handled tasks as possible.",
     "prompt": "Warehouse robots, customize say large payload cobot arm and pair it with top-half of a humanoid. Parity with existing robot SDKs/Telemetry, play with Devin through MCP and you are tasked with replacing as many human-handled tasks.\n\nPremise is you're an AI that works after-hours.",
     "author": "@noor_tekk",
@@ -57,7 +66,7 @@
     "version": "v0.3.0",
     "queuedAt": "2026-12-19T17:12:00Z",
     "startedAt": "2026-12-19T17:44:00Z",
-    "shippedAt": "2026-12-19T17:53:00Z"
+    "shippedAt": "2026-12-19T18:03:00Z"
   },
   {
     "id": "gravity-day-job",
