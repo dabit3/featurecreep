@@ -52,12 +52,15 @@ serves the analytics script after deployment; the local Python server does not.
 The footer uses the official [Devin symbol](https://devin.ai/brand), served locally
 from `public/devin-symbol.svg` and tinted to match the version badge.
 
-## Galaxy flight (v0.1.0)
+## Galaxy flight
 
-A real-time WebGL expedition through eight planetary destinations. Launch with
+Open Marsbound directly at `/?game=marsbound` to explore eight planets. Launch with
 **Take flight**, use W/S for thrust, arrow keys or A/D to steer, Q/E to roll,
 Shift to boost, Space to brake, and drag the scene to look around. The flight
-manual is available from **?**. Touch devices have steering and thrust controls.
+manual is available from **Controls**. Touch devices have steering and thrust controls.
+Fly through three gold gates above Earth and into the wormhole to Mars.
+**Line up** (**F**) steers to the next marker while you control thrust. Dragging
+or steering manually releases the lock. **K** enters or leaves IRL Spaces.
 **L** guides a surface/cloud-deck approach or returns to orbit, **J** traverses a
 wormhole, **M** opens the star chart, **C** changes camera, and **R** resets orbit.
 
@@ -75,8 +78,9 @@ has no `/api/sector` route, so it clearly shows **LOCAL** and retries in the
 background; all exploration remains playable. Production shows the real Vercel
 region returned by the router. No API keys or external services are needed.
 
-Three.js r170 is vendored locally with its MIT license. The Earth and cloud
-textures are NASA imagery; remaining visuals are procedural. Assets and all
+Three.js r170 is vendored locally with its MIT license. See the [galaxy asset
+credits](public/src/features/galaxy/ATTRIBUTION.md) for planetary imagery,
+sky maps and terrain textures. Assets and all
 imports stay in the existing content-hashed build graph. Rendering pauses in
 hidden tabs and gameplay pauses while dialogs are open. Reduced motion disables
 ambient movement and boost FOV effects. Sound is opt-in. Without WebGL, a clear
