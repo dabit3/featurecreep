@@ -45,11 +45,14 @@ section.hidden = false;
 const button = section.querySelector('.games-button');
 if (button) {
   games.querySelector('[data-game="' + game + '"]').setAttribute('aria-current', 'page');
-  button.addEventListener('click', () => {
+  function positionMenu() {
     const { left, bottom } = button.getBoundingClientRect();
-    games.showModal();
     games.style.left = Math.max(0, Math.min(left, innerWidth - games.offsetWidth - 8)) + 'px';
     games.style.top = bottom + 6 + 'px';
+  }
+  button.addEventListener('click', () => {
+    games.showModal();
+    positionMenu();
     button.setAttribute('aria-expanded', 'true');
   });
   games.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
@@ -59,7 +62,9 @@ if (button) {
       games.close();
     }
   });
-  window.addEventListener('resize', () => games.close());
+  window.addEventListener('resize', () => {
+    if (games.open) positionMenu();
+  });
   window.addEventListener('hashchange', () => {
     if (gameForUrl(location) === 'irl-spaces') location.reload();
   });

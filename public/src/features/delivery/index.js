@@ -93,6 +93,7 @@ export async function mountDelivery(root) {
     $('cover').hidden = true;
     $('flight').hidden = $('pause').hidden = false;
     $('route').textContent = run.route.name;
+    scene.resize(true);
     canvas.focus({ preventScroll: true });
     sound.play('start');
     last = 0;
@@ -108,7 +109,7 @@ export async function mountDelivery(root) {
     $('cover').hidden = false;
     $('flight').hidden = $('pause').hidden = true;
     $('start').focus({ preventScroll: true });
-    scene.draw(null, 0, reduced.matches);
+    resize();
   }
 
   function pause() {
@@ -128,9 +129,9 @@ export async function mountDelivery(root) {
       }
       return run.fed > 0 ? 'Hold to push · ' + Math.floor(run.fed * 100) + '% through' : 'Hold to push Mars through!';
     }
-    const gate = run.gates.find(g => g.at > run.distance - .1);
+    const gate = run.gates.find(g => g.at > run.distance - .18);
     if (!gate) return 'Line up with the wormhole';
-    if (gate.at - run.distance < .43 && !gate.hit) {
+    if (gate.at - run.distance < .43 && !gate.hit && !gate.stamped) {
       if (Math.abs(gate.lane - run.lane) > .1) return 'Aim for the gold stamp';
       if (run.radius > gate.gap) return 'Squeeze now!';
     }
@@ -181,12 +182,15 @@ export async function mountDelivery(root) {
 
   scene = await createScene(canvas);
   function resize() {
-    release();
-    scene.resize();
+    scene.resize(!!run);
     $('steer').textContent = (scene.portrait ? '↔' : '↕') + (coarse.matches ? ' Drag to steer' : ' Drag or arrows');
     scene.draw(run, 0, reduced.matches);
   }
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => {
+    const portrait = scene.portrait;
+    resize();
+    if (portrait !== scene.portrait) release();
+  });
   window.addEventListener('blur', () => { release(); pause(); });
   document.addEventListener('visibilitychange', () => {
     last = 0;

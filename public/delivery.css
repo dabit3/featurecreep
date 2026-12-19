@@ -181,6 +181,13 @@ body:has(#delivery-game:not([hidden])) .feature-entry h3 { font-weight: 700; }
 body:has(#delivery-game:not([hidden])) .history-dialog { border-left: 4px solid var(--amber); }
 
 .dm-playing { touch-action: none; }
+#delivery-game.dm-playing {
+  background-image: linear-gradient(#02071354, #02071354), url('./src/features/delivery/art/drift.webp');
+}
+#delivery-game.dm-playing::after {
+  background: linear-gradient(to bottom, #030718ed, #030718aa calc(var(--nav) + 38px), transparent calc(var(--nav) + 78px)),
+    linear-gradient(to top, #030717dc, transparent 16%);
+}
 #dm-flight {
   position: absolute;
   z-index: 1;
@@ -403,6 +410,10 @@ body:has(#delivery-game.dm-playing) .version { border: 0; }
   .dm-playing .dm-brand { font-size: clamp(19px, 4.9vw, 27px); }
   .dm-playing .dm-brand img { width: 1.7em; }
   .dm-telemetry { left: var(--edge); right: var(--edge); width: auto; transform: none; top: calc(var(--nav) + 55px); }
+  #delivery-game.dm-playing::after {
+    background: linear-gradient(to bottom, #030718e8, #030718c7 calc(var(--nav) + 96px), transparent calc(var(--nav) + 142px)),
+      linear-gradient(to top, #030717e0, transparent 26%);
+  }
   .dm-console { bottom: calc(var(--bottom) + 53px); width: 100%; }
   .dm-controls { flex-wrap: wrap; gap: 12px; justify-content: center; }
   #dm-steer, .dm-heat { flex: 0 0 auto; font-size: 13px; }

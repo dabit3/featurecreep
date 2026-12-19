@@ -64,23 +64,24 @@ export async function createScene(canvas) {
   const white = bloom('#fff7ce');
   const stamp = postage();
   const particles = [];
-  const dust = Array.from({ length: 120 }, (_, i) => ({
+  const dust = Array.from({ length: 84 }, (_, i) => ({
     x: (i * .64198) % 1, y: (i * .43234 + Math.cos(i) * .13 + 1) % 1,
     z: .1 + .9 * Math.pow(Math.sin(i * 7.12), 4),
   }));
-  let w, h, unit, portrait, pixels, clock = 0, reduced = false;
+  let w, h, unit, portrait, portraitMars, clock = 0, reduced = false;
 
-  function resize() {
+  function resize(playing) {
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     portrait = h >= w;
     unit = portrait ? Math.min(w * .96, h * .55) : Math.min(h * .79, w * .615);
-    pixels = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2600000 / (w * h)));
+    // Keep the detailed cover at higher resolution than the moving flight layer.
+    const budget = playing ? 1440000 : 2600000;
+    const pixels = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(budget / (w * h)));
     canvas.width = Math.round(w * pixels);
     canvas.height = Math.round(h * pixels);
     ctx.setTransform(pixels, 0, 0, pixels, 0, 0);
   }
-  resize();
 
   function draw(image, x, y, width, height = width) {
     ctx.drawImage(image, x - width / 2, y - height / 2, width, height);
@@ -116,7 +117,7 @@ export async function createScene(canvas) {
       const y = h * (vertical ? (p.y + distance * p.z) % 1 : p.y);
       const size = 1 + p.z * 1.6;
       const len = size + (1 + 65 * warp) * p.z;
-      ctx.globalAlpha = (.43 + .33 * Math.sin(clock * 1.8 + i)) * p.z;
+      ctx.globalAlpha = (.43 + .33 * Math.sin(clock * 1.8 + i)) * p.z * (run ? .68 : 1);
       if (i % 19 === 1 && !warp) spark(x, y, size * 6);
       else {
         ctx.fillStyle = '#b6e8ff';
@@ -271,18 +272,29 @@ export async function createScene(canvas) {
   // Feed the globe through the throat slice by slice. The nose stretches first;
   // the trailing hemisphere stays round until it reaches the lens.
   function feed(x, y, holeX, holeY, r, fraction) {
-    const count = 72;
+    // In portrait the whole flight path is rotated, not the label on Mars.
+    if (portrait && !portraitMars) {
+      portraitMars = document.createElement('canvas');
+      portraitMars.width = portraitMars.height = 768;
+      const p = portraitMars.getContext('2d');
+      p.translate(768, 0);
+      p.rotate(Math.PI / 2);
+      p.drawImage(mars, 0, 0, 768, 768);
+    }
+    const surface = portrait ? portraitMars : mars;
     const span = r * 2.12;
     const length = holeX - x + span / 2;
     const pull = ease(fraction * 5);
+    const stretched = mix(span, length, pull);
+    const count = clamp(Math.ceil(stretched / 2.5), 20, 192);
     for (let i = 0; i < count; i++) {
       const u = i / count;
       const pinch = ease((u - .46) / .55);
       const height = span * (1 - pinch * .72 * pull);
-      const left = x - span / 2 + mix(span, length, pull) * u;
+      const left = x - span / 2 + stretched * u;
       const top = mix(y, holeY, u * pull) - height / 2;
-      ctx.drawImage(mars, u * mars.width, 0, mars.width / count, mars.height,
-        left, top, mix(span, length, pull) / count + .68, height);
+      ctx.drawImage(surface, u * surface.width, 0, surface.width / count, surface.height,
+        left, top, stretched / count + .68, height);
     }
   }
 
@@ -292,17 +304,18 @@ export async function createScene(canvas) {
     const remaining = run.end - run.distance;
     const dock = ease((1.12 - remaining) / .68);
     const warp = ease(run.transit);
-    const zoom = Math.min(length * 1.01, cross * 1.35);
+    // Fit both the throat and the courier between the two rows of phone controls.
+    const zoom = Math.min(portrait ? Math.max(unit, (h - 310) / .84) : length * 1.01, cross * 1.35);
     const scale = mix(unit, zoom, dock);
-    const origin = mix(length * (portrait ? .665 : .236), length * (portrait ? .648 : .31), dock);
-    const center = mix(portrait ? w * .5 : h * .48, cross * .5, dock);
+    const origin = portrait
+      ? clamp(h - 186 - scale * .29, h * .51, h * mix(.615, .586, dock))
+      : length * mix(.236, .31, dock);
+    const center = cross * (portrait ? .5 : .48) - dock * scale * run.lane * .3;
     const y = run.lane * scale;
     const x = remaining * scale;
     const target = run.mouth * scale;
     const radius = scale * run.radius;
     const shake = !reduced && run.flash > .75 ? (run.flash - .75) * 17 : 0;
-    ctx.fillStyle = '#02071354';
-    ctx.fillRect(0, 0, w, h);
     ctx.save();
     if (portrait) {
       ctx.translate(center, origin);
@@ -312,9 +325,9 @@ export async function createScene(canvas) {
 
     for (const gate of run.gates) {
       const gx = (gate.at - run.distance) * scale;
-      if (Math.abs(gx) <= length + scale * .54) asteroid(gate, gx, scale);
+      if (gx > -origin - scale * .4 && gx < length - origin + scale * .4) asteroid(gate, gx, scale);
     }
-    if (remaining < 4) {
+    if (x < length - origin + scale * .4) {
       const aperture = throat * scale * (1 + (reduced ? 0 : 1.08 * warp));
       wormhole(x, target, aperture, !!dock);
       if (dock > .6 && !run.transit) {
@@ -342,14 +355,16 @@ export async function createScene(canvas) {
     if (run.flash > .74) light(amber, px, py, r * 4, r * 4, .9);
     if (run.fed > 0 && r > 1) {
       feed(px, py, x, target, r, f);
-      light(blue, x, target, scale * .42, scale * .25, .62);
+      const rim = x - throat * scale;
+      light(blue, rim, target, scale * .37, scale * .25, .62);
+      light(white, rim, target, scale * .12, scale * .042, ease(f * 6) * .8);
     } else if (r > 1) parcel(px, py, r, rotation + leaning * .5, squeeze, run.heat);
 
     const size = mix(Math.max(r * .84, unit * .099), scale * .102, dock);
     const angle = leaning + .036 * Math.sin(clock * 3);
     const hand = px - r * .96 - warp * scale * .23;
     pilot(hand, py + .14 * r, size, angle, power);
-    if (run.heat > .05 && !run.transit) {
+    if (run.heat > .05 && !run.fed) {
       const extent = Math.max(r + 11, 23);
       ctx.beginPath();
       ctx.strokeStyle = run.heat > .73 ? '#ff5e3b' : '#ffcd2c';
