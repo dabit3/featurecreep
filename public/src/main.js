@@ -1,6 +1,6 @@
 import { loadFeatures } from './features/registry.js';
 import { renderHistory, setupHistory } from './history.js';
-import { gameForUrl } from './features/games.js';
+import { gameForUrl, gamePages } from './features/games.js';
 
 const dialog = document.querySelector('#history-dialog');
 const trigger = document.querySelector('#history-trigger');
@@ -38,14 +38,12 @@ document.addEventListener('visibilitychange', refreshHistory);
 window.addEventListener('focus', refreshHistory);
 
 const game = gameForUrl(location);
-const night = game === 'night-shift';
-const gravity = game === 'gravity-day-job';
-const rewind = game === 'rewind-the-room';
+const page = gamePages[game];
 const games = document.querySelector('#games-menu');
-const section = document.querySelector(rewind ? '#rewind-game' : gravity ? '#gravity-game' : night ? '#night-game' : '#main');
+const section = document.querySelector(page.section);
 section.hidden = false;
-if (night || gravity || rewind) {
-  const button = section.querySelector('.games-button');
+const button = section.querySelector('.games-button');
+if (button) {
   games.querySelector('[data-game="' + game + '"]').setAttribute('aria-current', 'page');
   button.addEventListener('click', () => {
     const { left, bottom } = button.getBoundingClientRect();
@@ -67,17 +65,19 @@ if (night || gravity || rewind) {
   });
 }
 try {
-  if (!rewind) {
-    document.title = (gravity ? 'Gravity Day Job' : night ? 'Night Shift' : game === 'marsbound' ? 'Marsbound' : 'IRL Spaces') + ' · FeatureCreep';
-    document.querySelector('link[rel="icon"]').href = new URL(gravity ? './features/gravity/art/bell.svg' : '../favicon.svg', import.meta.url).href;
-  }
-  if (rewind) {
+  document.title = page.title + ' · FeatureCreep';
+  document.querySelector('link[rel="icon"]').href = new URL(
+    page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
+  if (game === 'fragile-mars-delivery') {
+    const { mountDelivery } = await import('./features/delivery/index.js');
+    await mountDelivery(section);
+  } else if (game === 'rewind-the-room') {
     const { mountRewind } = await import('./features/rewind/index.js');
     await mountRewind(section);
-  } else if (gravity) {
+  } else if (game === 'gravity-day-job') {
     const { mountGravity } = await import('./features/gravity/index.js');
     await mountGravity();
-  } else if (night) {
+  } else if (game === 'night-shift') {
     const { mountWarehouse } = await import('./features/warehouse/index.js');
     mountWarehouse();
   } else {
@@ -85,7 +85,7 @@ try {
     mountGalaxy(game === 'irl-spaces');
   }
 } catch (error) {
-  document.querySelector(rewind ? '#rewind-fallback' : gravity ? '#gravity-fallback' : night ? '#shift-fallback' : '#webgl-fallback').hidden = false;
-  if (!night && !gravity && !rewind) document.querySelector('#launch-label').textContent = 'WebGL unavailable';
+  document.querySelector(page.fallback).hidden = false;
+  if (page.section === '#main') document.querySelector('#launch-label').textContent = 'WebGL unavailable';
   console.error('Game initialization failed', error);
 }
