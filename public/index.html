@@ -4,14 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Unbuild the wall. Keep the bridge. Walk through six versions of a sunlit archive in Rewind the Room, a community puzzle by FeatureCreep." />
-    <title>Rewind the Room · FeatureCreep</title>
-    <link rel="icon" href="/src/features/rewind/art/arch.svg" type="image/svg+xml" />
+    <meta name="description" content="Devin missed the “on” in “deliver on Mars.” Squeeze an entire planet through a tiny wormhole without cracking it in Fragile Mars Delivery, a community game by FeatureCreep." />
+    <title>Fragile Mars Delivery · FeatureCreep</title>
+    <link rel="icon" href="/src/features/delivery/art/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
     <link rel="stylesheet" href="/gravity.css" />
     <link rel="stylesheet" href="/rewind.css" />
+    <link rel="stylesheet" href="/delivery.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -21,11 +22,116 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=fragile-mars-delivery" data-game="fragile-mars-delivery">Fragile Mars Delivery</a>
         <a href="/?game=rewind-the-room" data-game="rewind-the-room">Rewind the Room</a>
         <a href="/?game=gravity-day-job" data-game="gravity-day-job">Gravity Day Job</a>
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="delivery-game" hidden>
+      <canvas id="dm-space" tabindex="-1" aria-label="Push Mars through a tiny wormhole. Drag to steer, hold to squeeze and release to cool. Arrow keys steer and Space squeezes."></canvas>
+      <header class="dm-nav">
+        <a href="/" class="dm-brand" aria-label="FeatureCreep home">
+          <img src="/src/features/delivery/art/mark.svg" width="48" height="36" alt=""/>
+          FeatureCreep
+        </a>
+        <nav aria-label="Delivery options">
+          <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+            Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+          <button id="dm-sound" class="dm-icon" aria-label="Sound" aria-pressed="false" title="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l6-5v16l-6-5H3Z"/>
+              <path class="dm-off" d="m17 10 5 5m0-5-5 5"/><path class="dm-on" d="M17 9q3 3 0 6m3-9q6 6 0 12"/>
+            </svg>
+          </button>
+          <button id="dm-pause" class="dm-icon" aria-label="Pause" title="Pause (Esc)" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+          </button>
+        </nav>
+      </header>
+      <section id="dm-cover" aria-labelledby="dm-title">
+        <h1 id="dm-title"><img src="/src/features/delivery/art/title.svg" width="738" height="406" alt="Fragile Mars Delivery"/></h1>
+        <div class="dm-invite">
+          <p>Devin missed the “on” in “deliver on Mars.”<br/>Squeeze the planet through a tiny wormhole.</p>
+          <div class="dm-actions">
+            <button class="dm-launch" id="dm-start" disabled>
+              <span>Loading…</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m0 4 7 8-7 8h7l7-8-7-8zm10 0 7 8-7 8h7l7-8-7-8Z" fill="currentColor"/></svg>
+            </button>
+            <button id="dm-how" class="dm-link" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h14l-4 18H3zM9 8h7m-8 4h7m-8 4h3"/></svg>
+              How to play
+            </button>
+          </div>
+          <p id="delivery-fallback" role="alert" hidden>Couldn’t load the cargo. <a href="/">Try again</a></p>
+        </div>
+      </section>
+      <section id="dm-flight" aria-label="Delivery" hidden>
+        <div class="dm-telemetry">
+          <div class="dm-condition">
+            <span id="dm-route"></span>
+            <div id="dm-seals" role="img" aria-label="3 of 3 seals intact"><i></i><i></i><i></i></div>
+          </div>
+          <div class="dm-path" role="progressbar" aria-label="Journey" aria-valuenow="0">
+            <div id="dm-position"></div>
+          </div>
+          <div class="dm-postage" aria-label="Stamps collected">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <path fill="#ffc431" d="M2 2h24v24H2z" stroke="#fff4d4" stroke-width="3" stroke-dasharray="3 2"/>
+              <path d="m14 5 2.3 6 6.7.4-5 4.2 1.6 6.4-5.6-3.8L8.4 22l1.6-6.4-5-4.2 6.7-.4Z" fill="#4c2811"/>
+            </svg><strong id="dm-count"></strong>
+          </div>
+        </div>
+        <div class="dm-console">
+          <div id="dm-cue" role="status"></div>
+          <div class="dm-controls">
+            <div id="dm-steer"></div>
+            <button id="dm-squeeze">
+              <svg viewBox="0 0 22 24" aria-hidden="true"><path d="m6 2 5 6 5-6M6 22l5-6 5 6M3 12h16"/></svg>
+              <span>Hold to squeeze</span><kbd>Space</kbd>
+            </button>
+            <div class="dm-heat">
+              <span>Heat</span>
+              <meter id="dm-heat" min="0" max="100" value="0" aria-label="Squeeze heat"></meter>
+            </div>
+          </div>
+        </div>
+      </section>
+      <dialog id="dm-label" aria-labelledby="dm-heading">
+        <div class="dm-paper">
+          <button id="dm-close" class="dm-icon" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+          </button>
+          <div class="dm-waybill"><span id="dm-id"></span><i></i></div>
+          <h2 id="dm-heading"></h2>
+          <div id="dm-guide" hidden>
+            <p>Get all of Mars through the wormhole with at least one of its three seals intact.</p>
+            <ol>
+              <li><strong>Steer.</strong> Drag anywhere or use the arrow keys. Aim for the gold stamps between rocks.</li>
+              <li><strong>Squeeze.</strong> Hold down or press Space to shrink Mars. Let go between gaps to cool off. Overheating or hitting a rock breaks a seal.</li>
+              <li><strong>Deliver.</strong> Line up with the tiny wormhole and hold to push the planet through.</li>
+            </ol>
+            <a href="https://x.com/SPAC89/status/2134346260261855490" rel="noopener noreferrer" target="_blank">An idea by @SPAC89 ↗</a>
+          </div>
+          <div id="dm-result" hidden>
+            <p id="dm-note"></p>
+            <dl>
+              <div><dt>Seals</dt><dd id="dm-intact"></dd></div>
+              <div><dt>Stamps</dt><dd id="dm-stamps"></dd></div>
+              <div><dt>Time</dt><dd id="dm-time"></dd></div>
+            </dl>
+            <strong id="dm-best"></strong>
+          </div>
+          <div class="dm-options">
+            <button id="dm-go" class="dm-launch"></button>
+            <button id="dm-retry">Retry</button>
+            <button id="dm-instructions">How to play</button>
+            <button id="dm-home">Main menu</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
     <main id="rewind-game" hidden>
       <canvas id="rr-scene" tabindex="-1" aria-label="Rewind the Room. Tap a destination or move with the arrow keys. Space rewinds. Z undoes a move."></canvas>
       <header class="rr-mast">

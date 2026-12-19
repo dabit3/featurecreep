@@ -158,15 +158,16 @@
   },
   {
     "id": "fragile-mars-delivery",
-    "status": "in_progress",
-    "title": "Handle Mars with care.",
-    "description": "Devin missed the “on” in “deliver on Mars.” Now you have to squeeze the entire planet through a tiny wormhole without breaking the package marked “Fragile.”",
+    "status": "shipped",
+    "title": "Fragile Mars Delivery",
+    "description": "Devin missed the “on” in “deliver on Mars.” Squeeze the entire planet between asteroids, cool its crust and push it through a tiny wormhole with the fragile seals intact.",
     "prompt": "imagine devin gets a assigment to delivey on mars, butt he forget the ON part , now have to shove an entire planet through a tiny wormhole , and to top it off the package is labeled fragile hehahe",
     "author": "@SPAC89",
     "sourceUrl": "https://x.com/SPAC89/status/2134346260261855490",
-    "plannedVersion": "v0.6.0",
+    "version": "v0.6.0",
     "queuedAt": "2026-12-19T18:01:50Z",
-    "startedAt": "2026-12-19T20:02:10Z"
+    "startedAt": "2026-12-19T20:02:10Z",
+    "shippedAt": "2026-12-19T20:15:00Z"
   },
   {
     "id": "vampire-beach-wedding",
