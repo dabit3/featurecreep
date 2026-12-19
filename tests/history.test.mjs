@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateFeatures, loadFeatures } from '../public/src/features/registry.js';
 import { orderHistory } from '../public/src/history.js';
+import { getFeatureMedia } from '../public/src/history-media.js';
 
 const pending = {
   id: 'a', title: 'An idea', description: 'A public description',
@@ -58,4 +59,40 @@ test('equally dated pending builds use newest-added-first as their tie breaker',
   const older = { ...pending, startedAt: '2026-12-20' };
   const newer = { ...older, id: 'newer' };
   assert.deepEqual(orderHistory([older, newer]).map(({ id }) => id), ['newer', 'a']);
+});
+
+test('shipped media can be attached later without changing feature identity or version', () => {
+  const feature = { ...pending, status: 'shipped', shippedAt: '2026-12-20', version: 'v0.1.0' };
+  assert.deepEqual(getFeatureMedia(feature), { screenshots: [], video: null });
+  const updated = { ...feature,
+    screenshots: [{ src: '/media/v0.1.0/playing.webp', alt: 'Trying the new mechanic' }],
+    video: { src: 'https://cdn.example.com/gameplay.mp4', poster: '/media/v0.1.0/playing.webp',
+      caption: 'A short playthrough' },
+  };
+  assert.deepEqual(validateFeatures([updated]), [updated]);
+  assert.deepEqual(getFeatureMedia(updated), {
+    screenshots: updated.screenshots, video: updated.video,
+  });
+  assert.equal(updated.id, feature.id);
+  assert.equal(updated.version, feature.version);
+  assert.deepEqual(getFeatureMedia({ ...updated, status: 'in_progress' }), { screenshots: [], video: null });
+});
+
+test('optional media rejects unsafe URLs and malformed attachments without hiding valid ones', () => {
+  const feature = { ...pending, status: 'shipped', shippedAt: '2026-12-20', version: 'v0.1.0' };
+  for (const src of ['javascript:alert(1)', 'data:image/svg+xml,test', '//example.com/a.png',
+    'http://example.com/a.png', '/media/../src/main.js', '/other/a.png',
+    'https://user:password@example.com/a.png', '', null, {}]) {
+    const updated = { ...feature, screenshots: [{ src, alt: 'Screenshot' }], video: { src } };
+    assert.deepEqual(getFeatureMedia(updated), { screenshots: [], video: null });
+    assert.deepEqual(validateFeatures([updated]), [updated]);
+  }
+  const valid = { src: '/media/v0.1.0/playing.webp', alt: '<img onerror="alert(1)"> gameplay' };
+  assert.deepEqual(getFeatureMedia({ ...feature,
+    screenshots: [null, false, 'bad', {}, { ...valid, alt: '' }, { ...valid, alt: '  ' }, valid],
+    video: { src: '/media/v0.1.0/demo.webm', poster: 'javascript:bad()', caption: {} },
+  }), { screenshots: [valid], video: { src: '/media/v0.1.0/demo.webm', poster: null, caption: '' } });
+  for (const screenshots of [null, 'bad', {}]) {
+    assert.deepEqual(getFeatureMedia({ ...feature, screenshots, video: [] }), { screenshots: [], video: null });
+  }
 });

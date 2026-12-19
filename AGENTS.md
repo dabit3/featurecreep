@@ -18,6 +18,14 @@ visitors see the work begin. Keep its stable id and change it to `shipped` with
 `shippedAt` and the new version in the implementation PR. Never publish internal
 instructions or secrets as a prompt. Do not add demo entries to production.
 
+For each shipped community feature, include a few screenshots and one short
+video demo of that exact gameplay state in its history entry. Use the optional
+`screenshots` / `video` fields documented in README.md. If captures would delay
+shipping, merge the game first and attach them in a follow-up PR to the same
+entry, without bumping its version. Keep media in immutable, release-specific
+`public/media/<version>/` paths (referenced as `/media/...`) or stable public
+HTTPS URLs. Do not substitute screenshots of the history UI for gameplay.
+
 Production is built with `python3 scripts/build.py` into ignored `dist/`.
 Edit `public/`, never generated files. Keep JS imports and CSS/JS asset references
 relative so they stay under the content-versioned `/assets/<hash>/` directory.

@@ -75,6 +75,18 @@ h2 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; lett
 .feature-prompt summary { width: fit-content; color: var(--accent); font-size: 11px; cursor: pointer; text-underline-offset: 3px; }
 .feature-prompt summary:hover { text-decoration: underline; }
 .feature-prompt p { margin-top: 12px; padding: 12px 14px; border-left: 1px solid #b6cfbb50; background: #ffffff03; white-space: pre-wrap; }
+.feature-media { margin-top: 16px; }
+.feature-media summary { width: fit-content; color: var(--accent); font-size: 11px; line-height: 1.6; cursor: pointer; }
+.feature-media summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.feature-screenshots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.feature-screenshots a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+.feature-screenshots a:focus-visible { outline-offset: 2px; }
+.feature-screenshots img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; color: var(--muted); font-size: 11px; }
+.feature-demo { margin: 14px 0 0; }
+.feature-demo video { display: block; width: 100%; max-height: 50svh; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+.feature-demo video:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.feature-demo figcaption { color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 8px; }
+.feature-demo > a { display: inline-block; color: var(--muted); font-size: 11px; margin-top: 10px; text-underline-offset: 3px; }
 @keyframes breathe { 50% { opacity: .35; } }
 @keyframes arrive { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(-12px); } }
 @keyframes slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }

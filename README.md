@@ -80,6 +80,51 @@ marked temporary CSS block, and this README section.** See `AGENTS.md`.
    entries; pending work never bumps the version. Keep entries oldest first.
 6. Verify the page and history on desktop and mobile before merging. If work is
    abandoned, remove its pending entry rather than leaving it permanently active.
+7. Capture a few screenshots and **one short gameplay demo** of that released
+   state and attach them to the same history entry as described below. Media must
+   not delay shipping: merge the game first and add the captures in a follow-up
+   PR if needed, without changing its version or adding another history entry.
+
+### Gameplay captures in history
+
+Shipped entries may include `screenshots` and a single `video`. Entries without
+media keep their current appearance; attachments appear under a collapsed
+**View gameplay** disclosure. Screenshots open at full size in a new tab, and
+the inline video uses native controls with no autoplay. Media only loads when
+expanded, and playback pauses when the disclosure/drawer closes or the tab hides.
+History refreshes also pick up media attached after shipping.
+
+Store optimized images and a short, browser-compatible MP4 (H.264) or WebM under
+`public/media/<version>/`, or use stable public HTTPS asset URLs. Use root-relative
+`/media/...` URLs for repository files: history is a mutable feed outside the
+hashed module graph. Give captures descriptive, immutable filenames; do not
+overwrite a previous release's assets. Keep clips small and preferably silent;
+use a plain-text `caption` to describe what the demo shows. Each screenshot needs
+meaningful `alt` text. Capture the released gameplay, not the history drawer or
+a later version; if necessary, check out that release in a separate worktree.
+
+Example optional fields on a shipped entry (documentation only, not seed data):
+
+```json
+{
+  "screenshots": [
+    { "src": "/media/v0.1.0/opening.webp", "alt": "The player at the start of the new level" },
+    { "src": "/media/v0.1.0/playing.webp", "alt": "The player using the new game mechanic" }
+  ],
+  "video": {
+    "src": "/media/v0.1.0/gameplay.mp4",
+    "poster": "/media/v0.1.0/opening.webp",
+    "caption": "A short playthrough of the new mechanic."
+  }
+}
+```
+
+`poster` and `caption` are optional. Missing or malformed attachments are ignored
+without hiding the feature; media on `in_progress` entries is not displayed.
+Only root-relative `/media/` paths and absolute HTTPS URLs are accepted. Do not
+use watch-page URLs (for example YouTube) as video sources; use direct media URLs.
+Never commit demo history entries or bump the empty canvas above `v0.0.0` for
+history infrastructure or media-only updates.
 
 History refreshes on load, when opened, on tab return, and every 15 seconds while
 the tab is visible. Updates become visible after the status deployment is live,
