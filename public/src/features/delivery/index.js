@@ -224,13 +224,16 @@ export async function mountDelivery(root) {
   }
 
   window.addEventListener('keydown', event => {
-    if (!run || covered() || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (!run || event.ctrlKey || event.altKey || event.metaKey) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === 'r' && !event.repeat && (!covered() || (label.open && panel !== 'help'))) {
+      start(index);
+      return;
+    }
+    if (covered()) return;
     if (key === 'Escape' || key === 'p') {
       event.preventDefault();
       pause();
-    } else if (key === 'r' && !event.repeat) {
-      start(index);
     } else if (minus.includes(key) || plus.includes(key) || key === ' ') {
       if (key === ' ' && event.target.closest('a,button') && event.target !== squeeze) return;
       event.preventDefault();
