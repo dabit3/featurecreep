@@ -292,6 +292,7 @@ export async function mountMoon(root) {
       return;
     }
     if (menuOpen()) return;
+    if (e.code === 'Space' && e.target !== burn && e.target.closest('button, a')) return;
     if (flight && Object.hasOwn(controls, e.code)) {
       e.preventDefault();
       if (!e.repeat) press(e.code, controls[e.code]);
