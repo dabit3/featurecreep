@@ -49,7 +49,6 @@ h2 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; lett
 .history-entries { flex: 1; }
 .empty-history { padding: 70px 0; text-align: center; border-top: 1px solid var(--line); }
 .empty-cross { display: inline-block; font-size: 26px; font-weight: 400; color: var(--accent); margin-bottom: 20px; }
-.empty-history p { margin: 0 0 10px; font-size: 17px; }
 .empty-history > span:last-child { color: var(--muted); font-size: 12px; }
 .history-footnote { font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-bottom: 0; }
 .feature-entry { border-top: 1px solid var(--line); padding: 22px 0; }
