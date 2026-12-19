@@ -2,6 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Flight, GATE_X, MOON_X, mix, nights, STEP, wakePose } from '../public/src/features/moon/flight.js';
 import { bearing, layout, wakeCamera } from '../public/src/features/moon/scene.js';
+import { mergeScores } from '../public/src/features/moon/index.js';
+
+test('saving a replay preserves the best stars and unlocked nights across tabs', () => {
+  assert.deepEqual(mergeScores([1], [3, 2, 0]), [3, 2, 0]);
+  assert.deepEqual(mergeScores([3, 2, 0], [1, 3]), [3, 3, 0]);
+  for (const invalid of [null, {}, [4], [null], Array(8).fill(2)]) {
+    assert.deepEqual(mergeScores([2], invalid), [2]);
+  }
+});
 
 function run(flight, seconds, burn = false) {
   for (let i = 0; i < Math.round(seconds / STEP); i++) flight.step(burn);

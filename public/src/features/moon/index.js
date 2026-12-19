@@ -4,13 +4,18 @@ import { Lullaby } from './sound.js';
 
 const saveKey = 'featurecreep.moon.nights';
 
-function scores() {
+export function mergeScores(current, saved) {
+  if (!Array.isArray(saved) || saved.length > nights.length ||
+      !saved.every(n => Number.isInteger(n) && n >= 0 && n <= 3)) return current;
+  return Array.from({ length: Math.max(current.length, saved.length) },
+    (_, i) => Math.max(current[i] ?? 0, saved[i] ?? 0));
+}
+
+function scores(current = []) {
   try {
-    const stars = JSON.parse(localStorage.getItem(saveKey));
-    if (Array.isArray(stars) && stars.length <= nights.length &&
-        stars.every(n => Number.isInteger(n) && n >= 0 && n <= 3)) return stars;
+    return mergeScores(current, JSON.parse(localStorage.getItem(saveKey)));
   } catch { /* Storage is optional. */ }
-  return [];
+  return current;
 }
 
 const stars = count => '★'.repeat(count) + '☆'.repeat(3 - count);
@@ -42,7 +47,7 @@ export async function mountMoon(root) {
   const book = el('book');
   const burn = el('burn');
   const audio = new Lullaby();
-  const best = scores();
+  let best = scores();
   const turns = new Map();
   const engines = new Set();
   const menuOpen = () => !!document.querySelector('dialog[open]');
@@ -158,6 +163,7 @@ export async function mountMoon(root) {
       return;
     }
     best[nightIndex] = Math.max(collected.size, best[nightIndex] || 0);
+    best = scores(best);
     try { localStorage.setItem(saveKey, JSON.stringify(best)); } catch { /* Keep session progress. */ }
     const last = nightIndex === nights.length - 1;
     const total = best.reduce((a, b) => a + b, 0);
