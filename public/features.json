@@ -86,7 +86,18 @@
     "version": "v0.3.0",
     "queuedAt": "2026-12-19T17:12:00Z",
     "startedAt": "2026-12-19T17:44:00Z",
-    "shippedAt": "2026-12-19T18:20:00Z"
+    "shippedAt": "2026-12-19T18:20:00Z",
+    "screenshots": [
+      { "src": "/media/v0.3.0/freight-03.webp", "alt": "A robotic arm and its humanoid partner stand by three cargo bays as Earth rises beyond the warehouse windows." },
+      { "src": "/media/v0.3.0/power-cell.webp", "alt": "The clamp lifts an 84 kg power cell from bay 1 as the simulated Devin partner clears bay 3." },
+      { "src": "/media/v0.3.0/touch-release.webp", "alt": "On a phone, the Release button turns mint as the power cell lines up above bay 3." },
+      { "src": "/media/v0.3.0/dispatch.webp", "alt": "The arm releases the crate onto the third conveyor and a clean handoff earns three tasks." }
+    ],
+    "video": {
+      "src": "/media/v0.3.0/night-shift.mp4",
+      "poster": "/media/v0.3.0/freight-03.webp",
+      "caption": "The arm carries a power cell from bay 1 to bay 3. Releasing on mint earns three tasks before the next order calls for a vacuum."
+    }
   },
   {
     "id": "gravity-day-job",
