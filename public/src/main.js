@@ -7,3 +7,12 @@ setupHistory(
   document.querySelector('#history-trigger'),
   document.querySelector('#history-close'),
 );
+
+// Temporary: delete this block and blank-canvas/ when the first feature ships.
+if (features.length === 0) {
+  import('./blank-canvas/index.js').then(({ mountBlankCanvas }) => {
+    mountBlankCanvas(document.querySelector('main'));
+  }).catch(() => {
+    // The title and history remain usable if the optional effect cannot load.
+  });
+}

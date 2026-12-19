@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap');
 
 :root {
-  color-scheme: light;
-  --paper: #f3f2ec;
-  --ink: #262a24;
-  --muted: #72766a;
-  --accent: #6b7e50;
-  --line: #dddfd3;
+  color-scheme: dark;
+  --paper: #080808;
+  --ink: #eaeaea;
+  --muted: #8b8b8b;
+  --accent: #dedede;
+  --line: #292929;
   font-family: 'DM Sans', sans-serif;
   font-synthesis: none;
 }
@@ -19,16 +19,26 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 46%, #e5e8d847, transparent 55%);
+  background: radial-gradient(ellipse at 50% 46%, #ffffff04, transparent 55%);
 }
+/* Temporary blank-canvas treatment: delete this block with the first feature. */
+.blank-canvas { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.blank-canvas-output { position: absolute; bottom: 0; left: 0; width: 100%; height: min(65svh, 520px); }
+.blank-canvas::after { content: ''; position: absolute; bottom: min(18vh, 160px); left: 20%; width: 60%; height: 1px; background: linear-gradient(90deg, transparent, #d8d8d8, transparent); box-shadow: 0 0 24px 3px #ffffff16; }
+.blank-canvas[data-renderer='webgl']::after { display: none; }
+@media (max-height: 420px) {
+  /* Keep the decorative beam out of the title/footer on short viewports. */
+  .blank-canvas { display: none; }
+}
+/* End temporary blank-canvas treatment. */
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
-.site-header, .site-footer { display: flex; align-items: center; justify-content: space-between; position: absolute; left: 48px; right: 48px; }
+.site-header, .site-footer { display: flex; align-items: center; justify-content: space-between; position: absolute; z-index: 1; left: 48px; right: 48px; }
 .site-header { top: 38px; }
 .mark { color: var(--accent); display: flex; padding: 4px; }
 .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .19em; color: var(--muted); }
-main { min-height: 100svh; display: grid; place-items: center; padding: 130px 24px; }
+main { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 130px 24px; }
 .title-block { text-align: center; transform: translateY(-12px); animation: arrive 1s ease both; }
 h1 { font-family: 'Manrope', sans-serif; font-weight: 400; font-size: clamp(40px, 8.3vw, 116px); letter-spacing: -.075em; line-height: 1.1; margin: 0; }
 .period { color: var(--accent); }
@@ -37,14 +47,14 @@ h1 { font-family: 'Manrope', sans-serif; font-weight: 400; font-size: clamp(40px
 .status-dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
 .history-trigger { border: 0; background: none; display: inline-flex; gap: 10px; align-items: center; padding: 10px 0 10px 10px; font-size: 11px; color: var(--muted); transition: color .2s; }
 .history-trigger:hover { color: var(--ink); }
-.feature-count { border-left: 1px solid #cdd0c2; padding-left: 10px; font-size: 10px; font-variant-numeric: tabular-nums; }
-.history-dialog { position: fixed; inset: 0 0 0 auto; width: min(480px, 100%); height: 100%; max-height: 100%; max-width: 100%; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--line); color: var(--ink); background: #f7f7f1; }
+.feature-count { border-left: 1px solid var(--line); padding-left: 10px; font-size: 10px; font-variant-numeric: tabular-nums; }
+.history-dialog { position: fixed; inset: 0 0 0 auto; width: min(480px, 100%); height: 100%; max-height: 100%; max-width: 100%; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--line); color: var(--ink); background: #101010; }
 .history-dialog[open] { animation: slide-in .3s ease; }
-.history-dialog::backdrop { background: #242a2438; backdrop-filter: blur(3px); }
+.history-dialog::backdrop { background: #00000070; backdrop-filter: blur(3px); }
 .history-content { display: flex; flex-direction: column; min-height: 100%; padding: 36px; }
 .history-header { display: flex; align-items: center; justify-content: space-between; }
 .close-button { border: 1px solid var(--line); background: transparent; border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; }
-.close-button:hover { background: #e9ebdf; }
+.close-button:hover { background: #242424; }
 h2 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; letter-spacing: -.055em; margin: 38px 0 28px; }
 .history-entries { flex: 1; }
 .empty-history { padding: 70px 0; text-align: center; border-top: 1px solid var(--line); }
