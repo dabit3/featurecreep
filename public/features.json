@@ -67,6 +67,15 @@
     }
   },
   {
+    "id": "marsbound-landing",
+    "status": "shipped",
+    "patch": true,
+    "version": "v0.2.2",
+    "shippedAt": "2026-12-19T18:18:00Z",
+    "title": "Earth landing and flight menus",
+    "description": "The landing pad now sits in a continuous alpine meadow. Flight menus dim the scene without mirroring the title. The Approach button and the full Star chart legend fit on landscape phones."
+  },
+  {
     "id": "after-hours-warehouse-robots",
     "status": "in_progress",
     "title": "Robots on the night shift.",
