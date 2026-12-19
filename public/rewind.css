@@ -197,15 +197,16 @@ body:has(#rewind-game:not([hidden])) {
   top: 47%;
   left: 50%;
   width: min(72vw, 340px);
-  padding: 36px 20px;
+  padding: 28px 16px 12px;
   color: #352012;
   background: linear-gradient(135deg, #ffecac, #ffe192);
   transform: translate(-50%, -50%) rotate(-4deg);
   text-align: center;
   box-shadow: 1px 12px 40px #07152375;
 }
-#rr-void p { font: 600 40px/1 var(--display); margin: 14px auto 34px; transform: skew(-11deg); }
+#rr-void p { font: 600 40px/1 var(--display); margin: 14px auto 24px; transform: skew(-11deg); }
 #rr-void span { font: 650 14px/1 var(--mono); }
+#rr-restore { display: block; margin: 10px auto 0; font-size: 14px; font-weight: 750; text-decoration: underline; }
 #rewind-game.rr-empty::before { background: radial-gradient(ellipse at 50% 40%, #175356, #071b23); }
 #rewind-game.rr-empty::after { background: linear-gradient(#fff9eb, transparent 21%); }
 .rr-empty :is(.rr-heading, .rr-bench) { visibility: hidden; }
@@ -358,6 +359,8 @@ body:has(#rewind-game:not([hidden])) .status-dot { display: none; }
   #rewind-game .rr-action { padding: 0 18px; font-size: 14px; min-height: 45px; gap: 12px; }
   #rewind-game .rr-action svg { width: 24px; }
   #rr-book { padding-block: 32px 20px; }
+  #rr-void { top: 50%; padding-block: 14px 4px; }
+  #rr-void p { margin: 6px auto 14px; }
   .rr-heading { top: 0; width: 43%; }
   #rr-name { display: none; }
   #rr-tip { display: block; margin: -5px auto 0; font-size: 12px; }

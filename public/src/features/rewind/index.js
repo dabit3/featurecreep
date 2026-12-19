@@ -192,7 +192,7 @@ export async function mountRewind(root) {
   $('begin').onclick = () => enter(Math.max(0, unlocked()));
   $('reset').onclick = $('retry').onclick = $('restore').onclick = () => enter(index);
   $('next').onclick = () => index < rooms.length - 1 ? enter(index + 1) : showRooms();
-  $('undo').onclick = () => command('undo');
+  $('undo').onclick = $('undo-void').onclick = () => command('undo');
   $('cast').onclick = () => command('rewind');
   $('hint').onclick = suggest;
   root.addEventListener('click', e => {
