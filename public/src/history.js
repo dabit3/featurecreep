@@ -67,7 +67,7 @@ export function renderHistory(features, container, count, progress, version) {
           const link = document.createElement('a');
           link.className = 'feature-source';
           link.href = url.href;
-          link.textContent = baseline ? 'View announcement ↗' : 'View original tweet ↗';
+          link.textContent = baseline ? 'View announcement ↗' : feature.author ? `View ${feature.author}'s original tweet ↗` : 'View original tweet ↗';
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
           entry.append(link);

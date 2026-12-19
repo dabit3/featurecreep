@@ -8,6 +8,7 @@
     <title>FeatureCreep</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/galaxy.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -15,11 +16,59 @@
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
-    <main id="main">
-      <div class="title-block">
-        <h1>Featu<span class="kern-re">r</span>eC<span class="kern-re">r</span>eep<span class="period">.</span></h1>
-      </div>
+    <main id="main" class="galaxy-app">
+      <div id="universe" aria-label="Interactive 3D galaxy and spacecraft flight"></div>
+      <div class="space-vignette" aria-hidden="true"></div>
+      <header class="flight-header">
+        <a class="wordmark" href="/" aria-label="FeatureCreep home">featurecreep<span>✳</span></a>
+        <div class="location"><span class="live-light"></span><span id="location-label">SOL SYSTEM</span><span class="location-divider">/</span><span id="flight-mode">EARTH ORBIT</span></div>
+        <div class="header-actions"><button id="sound-toggle" class="icon-button" aria-label="Enable sound" aria-pressed="false">Sound <span id="sound-state">off</span></button><button id="help-toggle" class="icon-button" aria-label="Show flight controls">?</button></div>
+      </header>
+
+      <section class="intro-panel" id="intro-panel" aria-labelledby="mission-title">
+        <p class="eyebrow"><span></span> COMMUNITY MISSION 001</p>
+        <h1 id="mission-title">A little further<br>than <em>possible.</em></h1>
+        <p class="intro-copy">One galaxy. Your spacecraft. No reasonable limits.<br>Leave Earth behind and find out what’s out there.</p>
+        <button class="launch-button" id="launch-button" disabled><span id="launch-label">Preparing spacecraft</span><span aria-hidden="true">↗</span></button>
+        <div class="launch-note"><span class="tiny-cross">+</span> NO DOWNLOAD. JUST GO.</div>
+        <div class="community-credit"><span>AN UNREASONABLY AMBITIOUS IDEA BY</span><a href="https://x.com/JoGe007/status/2134326499482239444" target="_blank" rel="noopener noreferrer">@JoGe007 <span>↗</span></a></div>
+      </section>
+
+      <section id="mission-panel" class="mission-panel" hidden aria-label="Exploration progress">
+        <p class="eyebrow">YOUR EXPEDITION</p><h2>Stay curious.</h2>
+        <div class="mission-step" id="objective-launch"><span>01</span><p>Leave the ordinary<small>Launch your spacecraft</small></p><b>✓</b></div>
+        <div class="mission-step" id="objective-land"><span>02</span><p>A closer look<small>Approach a planetary surface</small></p><b>○</b></div>
+        <div class="mission-step" id="objective-warp"><span>03</span><p>Take a shortcut<small>Travel through a wormhole</small></p><b>○</b></div>
+        <p class="explored-count"><strong id="explored-count">01</strong> / 08 WORLDS DISCOVERED</p>
+      </section>
+
+      <div class="planet-tag" id="planet-tag"><span class="target-corner"></span><div><span id="planet-tag-code">SOL III</span><strong id="planet-tag-name">Earth</strong><small id="planet-tag-detail">OUR PALE BLUE DOT</small></div></div>
+      <div class="reticle" id="reticle" aria-hidden="true" hidden><span></span><i></i><span></span></div>
+
+      <aside class="telemetry" aria-label="Flight telemetry">
+        <div class="telemetry-heading"><span class="live-light"></span> ODYSSEY / EXPLORER CLASS <span>01</span></div>
+        <div class="telemetry-values"><div><span>VELOCITY</span><strong id="speed-value">0.0<small> KM/S</small></strong></div><div><span>ALTITUDE</span><strong id="altitude-value">15,500<small> KM</small></strong></div></div>
+        <div class="telemetry-bar"><span id="throttle-bar"></span></div>
+        <div class="sector-status"><span id="sector-dot" class="live-light"></span><span id="sector-label">CONNECTING TO SECTOR</span><span id="connection-label">...</span></div>
+        <p id="handoff-note">Continuous flight. Seamless horizons.</p>
+      </aside>
+
+      <nav class="destination-dock" aria-label="Flight actions">
+        <button id="chart-button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-35 12 12)"/></svg><span>Star chart<kbd>M</kbd></span></button>
+        <span class="dock-divider"></span>
+        <button id="approach-button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg><span id="approach-label">Approach Earth<kbd>L</kbd></span></button>
+        <span class="dock-divider"></span>
+        <button id="warp-button" class="warp-action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="3" ry="5" transform="rotate(35 12 12)"/></svg><span>Enter wormhole<kbd>J</kbd></span><span class="dock-arrow">↗</span></button>
+      </nav>
+      <div class="control-hint" id="control-hint"><kbd>W</kbd><kbd>S</kbd> thrust <span>·</span> <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> steer <span>·</span> <kbd>SHIFT</kbd> boost <span>·</span> <kbd>SPACE</kbd> brake <span>·</span> drag to look</div>
+      <div class="mobile-controls" id="mobile-controls" hidden><div class="steer-pad"><button data-key="ArrowUp" aria-label="Pitch up">↑</button><button data-key="ArrowLeft" aria-label="Turn left">←</button><button data-key="ArrowDown" aria-label="Pitch down">↓</button><button data-key="ArrowRight" aria-label="Turn right">→</button></div><div class="thrust-pad"><button data-key="Space" aria-label="Brake">STOP</button><button data-key="KeyW" aria-label="Thrust forward">THRUST</button><button data-key="ShiftLeft" aria-label="Boost">BOOST</button></div></div>
+      <div id="flight-toast" class="flight-toast" role="status" aria-live="polite"></div>
+      <div id="warp-overlay" class="warp-overlay" hidden><span>FOLDING SPACETIME</span><strong id="warp-destination">MARS</strong><p>Same universe. A different neighborhood.</p></div>
+      <div id="webgl-fallback" class="webgl-fallback" hidden><h2>Your galaxy needs WebGL.</h2><p>Enable hardware acceleration or try a current browser. Feature history is still available below.</p></div>
     </main>
+
+    <dialog id="star-chart" class="chart-dialog" aria-labelledby="chart-title"><div class="chart-header"><div><p class="eyebrow">THE SOL NEIGHBORHOOD</p><h2 id="chart-title">Where to next?</h2></div><button id="chart-close" class="close-button" aria-label="Close star chart">×</button></div><p class="chart-intro">Eight worlds. One very good excuse to get lost. Select a destination to open a wormhole.</p><div class="planet-grid" id="planet-grid"></div><div class="chart-footer"><span class="live-light"></span> WORMHOLE NETWORK ONLINE <span>Distances compressed for exploration.</span></div></dialog>
+    <dialog id="controls-dialog" class="controls-dialog" aria-labelledby="controls-title"><button id="controls-close" class="close-button" aria-label="Close controls">×</button><p class="eyebrow">ODYSSEY FLIGHT MANUAL</p><h2 id="controls-title">You have the controls.</h2><dl><div><dt>Thrust / reverse</dt><dd>W / S</dd></div><div><dt>Pitch / turn</dt><dd>Arrow keys or A / D</dd></div><div><dt>Roll</dt><dd>Q / E</dd></div><div><dt>Boost / brake</dt><dd>Shift / Space</dd></div><div><dt>Look around</dt><dd>Drag the scene</dd></div><div><dt>Approach / lift off</dt><dd>L</dd></div><div><dt>Wormhole / star chart</dt><dd>J / M</dd></div><div><dt>Return to orbit</dt><dd>R</dd></div><div><dt>Change camera</dt><dd>C</dd></div></dl><p>Visit planets, skim the atmosphere, and discover every world. Surface approaches and wormholes are guided. Manual input returns you to free flight.</p></dialog>
 
     <footer class="site-footer">
       <div class="footer-meta">

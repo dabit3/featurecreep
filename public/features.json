@@ -1,12 +1,14 @@
 [
   {
     "id": "galaxy-spacecraft-wormholes",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "A galaxy. A spacecraft. No reasonable limits.",
     "description": "A real-time 3D galaxy with Earth, spacecraft flight, wormhole travel, and planetary sector handoffs.",
     "prompt": "Build a fully rendered version of our Galaxy. Including a full 1:1 version of our Earth, Spacecraft and real time rendering when flying around in spacecraft. Real time travel through wormholes and dynamic server switching when on or near planets. Be unreasonably ambitious!",
     "author": "@JoGe007",
     "sourceUrl": "https://x.com/JoGe007/status/2134326499482239444",
-    "startedAt": "2026-12-19T16:44:00Z"
+    "startedAt": "2026-12-19T16:44:00Z",
+    "shippedAt": "2026-12-19T17:00:00Z",
+    "version": "v0.1.0"
   }
 ]
