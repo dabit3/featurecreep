@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { planets, safeAltitude, sectorBand, seededRandom } from '../public/src/features/galaxy/data.js';
+import { planets, safeAltitude, sectorBand, seededRandom, terrainElevation, surfaceClearance } from '../public/src/features/galaxy/data.js';
 import * as THREE from '../public/src/features/galaxy/vendor/three.module.js';
 import { guidedPosition } from '../public/src/features/galaxy/navigation.js';
 const require = createRequire(import.meta.url);
@@ -48,5 +48,12 @@ test('guided descents stay outside Earth from near, far, and opposite hemisphere
     const start=center.clone().add(new THREE.Vector3(...offset));
     for(let i=0;i<=100;i++)assert.ok(guidedPosition(start,end,center,i/100).distanceTo(center)>radius);
     assert.ok(guidedPosition(start,end,center,1).distanceTo(end)<1e-8);
+  }
+});
+
+test('surface cameras and spacecraft stay above the pad and procedural hills',()=>{
+  for(let x=-16;x<=16;x+=.25)for(let y=-16;y<=16;y+=.25){
+    assert.ok(surfaceClearance(x,y)>terrainElevation(x,y)+.025);
+    assert.ok(surfaceClearance(x,y)>=.08);
   }
 });

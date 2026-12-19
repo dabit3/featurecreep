@@ -24,3 +24,14 @@ export function sectorBand(altitude, gas = false) {
 export function safeAltitude(position, center, radius) {
   return Math.max(0, Math.hypot(position.x - center.x, position.y - center.y, position.z - center.z) * 100 - radius);
 }
+
+export function terrainElevation(x,y) {
+  const radial=Math.hypot(x,y);
+  const hills=Math.sin(x*.7)*Math.cos(y*.56)*.35+Math.sin(x*1.5+y*.3)*.12;
+  return Math.max(0,radial-1.8)*.06+hills*Math.min(1,Math.max(0,radial-1.5))-.12;
+}
+
+// Includes the small procedural roughness and the landing-pad top.
+export function surfaceClearance(x,y) {
+  return Math.max(.08,terrainElevation(x,y)+.06);
+}

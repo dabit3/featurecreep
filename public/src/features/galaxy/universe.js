@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import { seededRandom } from './data.js';
+import { seededRandom, terrainElevation, surfaceClearance } from './data.js';
 
 const vertex = `varying vec3 vNormal; varying vec3 vPosition;
 void main(){ vNormal=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); vPosition=p.xyz; gl_Position=projectionMatrix*p; }`;
@@ -120,7 +120,7 @@ export function createUniverse(container) {
     // contain street-level Earth data. The geographic globe remains the orbit view.
     const terrainSize=32,segments=100,geometry=new THREE.PlaneGeometry(terrainSize,terrainSize,segments,segments);
     const arr=geometry.attributes.position;const rng=seededRandom(planet.seed);
-    for(let i=0;i<arr.count;i++){const x=arr.getX(i),y=arr.getY(i); const radial=Math.hypot(x,y);const hills=Math.sin(x*.7)*Math.cos(y*.56)*.35+Math.sin(x*1.5+y*.3)*.12;arr.setZ(i,Math.max(0,radial-1.8)*.06+hills*Math.min(1,Math.max(0,radial-1.5)) + rng()*.025 - .12);}
+    for(let i=0;i<arr.count;i++){const x=arr.getX(i),y=arr.getY(i);arr.setZ(i,terrainElevation(x,y)+rng()*.025);}
     geometry.computeVertexNormals();
     terrain=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial(cloudDeck?{color:planet.color,map:cloudMap,roughness:1,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}:{color:planet.id==='earth'?0x536154:planet.color,roughness:.98,flatShading:true}));
     surfaceRoot.add(terrain);surfaceRoot.position.copy(center).add(new THREE.Vector3(0,0,radius));
@@ -177,10 +177,11 @@ export function createUniverse(container) {
     elapsed+=dt;
     ship.position.copy(position);ship.quaternion.copy(quaternion);ship.visible=!firstPerson&&!warping;
     ship.scale.setScalar(surface?.028:1);
-    const cameraOffset=new THREE.Vector3(0,firstPerson?.3:surface?.13:3.2,firstPerson?-1:surface?.32:11).applyQuaternion(quaternion);
-    const cameraTarget=new THREE.Vector3(0,firstPerson?.3:surface?.08:1.1,firstPerson?-30:surface?-2:-35).applyQuaternion(quaternion).add(position);
+    const cameraOffset=new THREE.Vector3(0,surface?(firstPerson?.018:.13):firstPerson?.3:3.2,surface?(firstPerson?-.025:.32):firstPerson?-1:11).applyQuaternion(quaternion);
+    const cameraTarget=new THREE.Vector3(0,surface?.018:firstPerson?.3:1.1,surface?-2:firstPerson?-30:-35).applyQuaternion(quaternion).add(position);
     const targetPosition=position.clone().add(cameraOffset);
     camera.position.lerp(targetPosition,1-Math.exp(-dt*8));camera.up.set(0,1,0).applyQuaternion(quaternion);camera.lookAt(cameraTarget);
+    if(surface&&!cloudDeck){camera.position.z=Math.max(camera.position.z,surfaceRoot.position.z+surfaceClearance(camera.position.x-center.x,camera.position.y-center.y));camera.lookAt(cameraTarget);}
     shipLight.position.copy(position).add(new THREE.Vector3(-2,5,7).applyQuaternion(quaternion));
     portal.position.copy(center).add(new THREE.Vector3(-planetRadius*1.55,planetRadius*.18,planetRadius*1.8));portal.lookAt(camera.position);
     portal.scale.setScalar(Math.max(.55,planetRadius/63.71));

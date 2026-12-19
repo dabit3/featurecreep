@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import { createUniverse } from './universe.js';
-import { planets, safeAltitude, sectorBand } from './data.js';
+import { planets, safeAltitude, sectorBand, surfaceClearance } from './data.js';
 import { createSectorLink } from './sectors.js';
 import { guidedPosition } from './navigation.js';
 
@@ -83,7 +83,7 @@ export function mountGalaxy() {
     if(warp||approach)return;
     startFlight(true);keys.clear();
     if(surface){resetOrbit();toast('Liftoff complete. Welcome back to the big picture.');return;}
-    const end=universe.center.clone().add(new THREE.Vector3(0,-.4,radius+.005));
+    const end=universe.center.clone().add(new THREE.Vector3(0,-.4,radius+.085));
     const direction=universe.center.clone().sub(position).normalize();
     approach={time:0,start:position.clone(),end,startRotation:quaternion.clone(),targetRotation:rotationToward(direction),surfaceRotation:rotationToward(new THREE.Vector3(0,1,-.03),new THREE.Vector3(0,0,1))};
     $('#approach-button').disabled=true;
@@ -208,7 +208,7 @@ export function mountGalaxy() {
         if(position.length()>radius*24){resetOrbit();toast('Deep-space navigation returned you safely to orbit.');}
       }else{
         // Keep manual exploration above the local landing patch; L is the safe lift-off.
-        if(!planet.gas)position.z=Math.max(position.z,universe.center.z+radius+.005);
+        if(!planet.gas)position.z=Math.max(position.z,universe.center.z+radius+surfaceClearance(position.x-universe.center.x,position.y-universe.center.y));
         if(position.distanceTo(universe.center.clone().add(new THREE.Vector3(0,0,radius)))>7){resetOrbit();toast('Leaving local terrain. Orbital navigation engaged.');}
       }
     }
