@@ -7,7 +7,7 @@ body:not(.rules-page) { overflow: hidden; background: #03070d; font-family: 'Spa
 #universe, #universe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #universe { touch-action: none; }
 .space-vignette { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,#03070d9c 0%,transparent 55%),linear-gradient(0deg,#03070df5 0%,#03070d66 15%,transparent 36%,transparent 80%,#03070d66); }
-.flight-header { position: absolute; top: 31px; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.flight-header { position: absolute; z-index: 3; top: 31px; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .wordmark { font-size: 23px; color: var(--space-ink); text-decoration: none; letter-spacing: -1.3px; font-weight: 700; }
 .wordmark > span { display: inline-block; margin-left: 3px; color: var(--mint); font-size: 27px; vertical-align: -2px; }
 .location { display: flex; align-items: center; gap: 12px; font: 9px ui-monospace, monospace; letter-spacing: 1.6px; color: #c4d1d3; }
@@ -38,7 +38,7 @@ body:not(.rules-page) { overflow: hidden; background: #03070d; font-family: 'Spa
 .planet-tag div > span { font: 8px ui-monospace,monospace; letter-spacing: 1.5px; color: #92b6b5; }
 .planet-tag strong { display: block; font-size: 28px; font-weight: 400; letter-spacing: -.8px; margin-top: 7px; }
 .planet-tag small { display: block; color: #89a19f; letter-spacing: 1.6px; font: 7px ui-monospace,monospace; margin-top: 7px; }
-.telemetry { position: absolute; right: 40px; bottom: 167px; width: 244px; border-top: 1px solid #a0c8d236; padding-top: 13px; }
+.telemetry { position: absolute; pointer-events: none; right: 40px; bottom: 167px; width: 244px; border-top: 1px solid #a0c8d236; padding-top: 13px; }
 .telemetry-heading { font: 7px ui-monospace,monospace; letter-spacing: .9px; color: #a6b7bb; display: flex; align-items: center; gap: 7px; }
 .telemetry-heading > span:last-child { margin-left: auto; color: #627a83; }
 .telemetry-values { display: flex; justify-content: space-between; margin-top: 20px; }
