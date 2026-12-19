@@ -235,5 +235,16 @@
     "sourceUrl": "https://x.com/SPAC89/status/2134370639737942520",
     "plannedVersion": "v0.13.0",
     "queuedAt": "2026-12-19T19:47:32Z"
+  },
+  {
+    "id": "time-loop-junkyard",
+    "status": "queued",
+    "title": "Time-loop Junkyard",
+    "description": "Push debris out of the way in 30-second loops. Each reset adds a ghost ship that repeats your last flight. Time your moves with the growing fleet to clear a path.",
+    "prompt": "Put a junkyard inside a time loop. I get 30 seconds to move debris, then my ship resets and a ghost repeats my last flight. Each loop adds another ghost, so I can build a tiny fleet out of my own past runs and clear a path no single pilot could.",
+    "author": "@jhahimanshu653",
+    "sourceUrl": "https://x.com/jhahimanshu653/status/2134345093343830029",
+    "plannedVersion": "v0.14.0",
+    "queuedAt": "2026-12-19T20:02:32Z"
   }
 ]
