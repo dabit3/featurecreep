@@ -25,6 +25,9 @@ export class Logbook {
 
   save() {
     try {
+      const saved = Logbook.load();
+      saved.plans.forEach((mask, i) => { this.plans[i] |= mask; });
+      for (const name of saved.built) this.built.add(name);
       localStorage.setItem(saveKey, JSON.stringify({ plans: this.plans, built: [...this.built] }));
     } catch {
       // Keep the current expedition playable when storage is unavailable.

@@ -118,6 +118,31 @@ test('the logbook unions distinct plans, not repeated deliveries, between visits
   assert.equal(log.cleared, 1);
 });
 
+test('a delivery from a stale tab keeps newer sites, plans and machines', () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const data = new Map();
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: key => data.get(key) ?? null,
+    setItem: (key, value) => data.set(key, value),
+  } });
+  try {
+    const newer = Logbook.load(), older = Logbook.load();
+    newer.deliver(0, inventions[0][0], 3);
+    newer.deliver(1, inventions[1][0], 7);
+    newer.save();
+    older.deliver(0, inventions[1][1], 4);
+    older.save();
+    const saved = Logbook.load();
+    assert.equal(saved.cleared, 2);
+    assert.equal(saved.total, 6);
+    assert.equal(saved.built.size, 3);
+    assert.deepEqual(older, saved);
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete globalThis.localStorage;
+  }
+});
+
 test('the usable field fits between touch controls on narrow and wide screens', () => {
   for (const [w, h, top, bottom] of [[320, 568, 60, 336], [390, 844, 60, 610],
     [844, 390, 48, 270], [1600, 900, 90, 680]]) {
