@@ -4,6 +4,7 @@
   "buildCommand": "python3 scripts/build.py",
   "installCommand": "",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/features.json",
@@ -22,6 +23,10 @@
     },
     {
       "source": "/index.html",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/rules",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     }
   ]
