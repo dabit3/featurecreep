@@ -23,6 +23,18 @@ Vercel to deploy each merged change automatically.
 - `public/src/history.js` — feature-history rendering and dialog behavior.
 - `public/src/features/registry.js` — shipped features, empty until one ships.
 
+## Temporary blank canvas
+
+The monochrome laser uses Canvas UI's dependency-free vanilla WebGL component,
+vendored under `public/src/blank-canvas/` with its license and source attribution.
+The title and controls stay regular HTML. WebGL-unavailable browsers get a static
+light line; reduced motion freezes the effect and hidden tabs pause rendering.
+
+This is decoration, not a shipped community feature. The effect only loads while
+the registry is empty. **In the first feature PR, delete the entire
+`public/src/blank-canvas/` directory, its conditional import in `main.js`, the
+marked temporary CSS block, and this README section.** See `AGENTS.md`.
+
 ## Add a community feature
 
 1. Moderate suggestions before selection. Reject racism, sexism, violence,
