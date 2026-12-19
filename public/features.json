@@ -200,5 +200,16 @@
     "sourceUrl": "https://x.com/TheTinyMaker/status/2134363458934100264",
     "plannedVersion": "v0.11.0",
     "queuedAt": "2026-12-19T19:16:00Z"
+  },
+  {
+    "id": "intergalactic-movers",
+    "status": "queued",
+    "title": "Intergalactic Movers",
+    "description": "You and Devin each steer a robot holding one end of a couch. Choose who leads, pivot through the apartment doorway and get the couch onto your ship before dawn.",
+    "prompt": "Add INTERGALACTIC MOVERS. Fly through a wormhole to a player’s scanned apartment. You and Devin each control a warehouse robot holding one end of a couch. Get it onto your ship before dawn. The final boss is their actual doorway.",
+    "author": "@cryptowolf07",
+    "sourceUrl": "https://x.com/cryptowolf07/status/2134338026549739774",
+    "plannedVersion": "v0.12.0",
+    "queuedAt": "2026-12-19T19:33:00Z"
   }
 ]
