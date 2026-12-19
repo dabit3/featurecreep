@@ -279,5 +279,16 @@
     "sourceUrl": "https://x.com/pipipepe229222/status/2134382318634643536",
     "plannedVersion": "v0.16.0",
     "queuedAt": "2026-12-19T20:32:06Z"
+  },
+  {
+    "id": "the-floor-has-a-return-policy",
+    "status": "queued",
+    "title": "The Floor Has a Return Policy",
+    "description": "Step on a tile twice and a tiny clerk takes it away. Stick to the safe route or carry one tile at a time to build shortcuts across gaps.",
+    "prompt": "The Floor Has a Return Policy: step on the same tile twice and a tiny clerk repossesses it. You can carry one repossessed tile and slap it down over a gap. Speedrunning becomes a choice: take the safe route, or steal the floor to build a shortcut?",
+    "author": "@diogoratomas",
+    "sourceUrl": "https://x.com/diogoratomas/status/2134384261104824667",
+    "plannedVersion": "v0.17.0",
+    "queuedAt": "2026-12-19T20:47:47Z"
   }
 ]
