@@ -57,7 +57,7 @@ export const sites = [
 ];
 
 export const step = 1 / 120;
-export const sampleSteps = 6;
+const sampleSteps = 6;
 export const floor = 530;
 export const launchX = 107;
 export const radius = 21;
@@ -175,4 +175,20 @@ export function trace(site, part, law, angle) {
     for (let i = 0; i < sampleSteps; i++) flight.tick();
   }
   return { samples, coast: flight.result === 'lit', duration: flight.time };
+}
+
+// At launch the meter needs exact tick boundaries, not the spacing of the aim dots.
+export function boostWindows({ site, part, law, angle }) {
+  const probe = new Flight(site, part, law, angle);
+  const windows = [];
+  while (!probe.result) {
+    if (!probe.canDeliverNow()) {
+      probe.tick();
+      continue;
+    }
+    const start = probe.time - step / 2;
+    do { probe.tick(); } while (probe.canDeliverNow());
+    windows.push({ start, end: probe.time - step / 2 });
+  }
+  return windows;
 }

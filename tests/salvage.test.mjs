@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
-  Flight, sites, laws, parts, inventions, trace, step, floor, launchX, ringY, drumY,
+  Flight, sites, laws, parts, inventions, trace, boostWindows, step, floor, launchX, ringY, drumY,
 } from '../public/src/features/salvage/flight.js';
 import { Logbook, countPlans } from '../public/src/features/salvage/logbook.js';
 import { Scene, artUrl, layout } from '../public/src/features/salvage/scene.js';
@@ -92,6 +92,20 @@ test('every site has a reachable three-plan solution using already unlocked scra
     assert.equal(log.cleared, i + 1);
   }
   assert.equal(log.total, 18);
+});
+
+test('every green meter interval matches the live action tick for tick, including moving gears', () => {
+  for (const site of sites) {
+    const [p, l, angle] = site.hint;
+    const f = new Flight(site, parts[p].id, laws[l].id, angle);
+    const windows = boostWindows(f);
+    assert.equal(f.time, 0);
+    while (!f.result) {
+      const green = windows.some(({ start, end }) => start <= f.time && f.time < end);
+      assert.equal(green, f.canDeliverNow(), site.title + ' at ' + f.time);
+      f.tick();
+    }
+  }
 });
 
 test('the live green signal predicts from the exact tick without moving the pod', () => {

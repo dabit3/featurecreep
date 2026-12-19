@@ -1,10 +1,9 @@
-import { Flight, parts, laws, inventions, sites, minAngle, maxAngle, step, sampleSteps, trace } from './flight.js';
+import { Flight, parts, laws, inventions, sites, minAngle, maxAngle, step, boostWindows, trace } from './flight.js';
 import { Logbook, countPlans } from './logbook.js';
 import { Scene, preview, loadArt, artUrl } from './scene.js';
 import { soundboard } from './sound.js';
 
 const firstAngles = [[43, 57, 57], [39, 57, 57], [42, 47, 56]];
-const samplePeriod = sampleSteps * step;
 const misses = {
   drum: ['Jammed the works', 'Steer clear of the spinning gears. Moving ones follow the striped rails.'],
   down: ['Back to earth', 'Aim higher or let the runaway toaster pop you up.'],
@@ -231,11 +230,10 @@ export async function mountSalvage(root) {
     const bar = el('time');
     const needle = bar.querySelector('i');
     bar.replaceChildren(needle);
-    for (const sample of path.samples) {
-      if (path.coast || !sample.fire) continue;
+    for (const { start, end } of path.coast ? [] : boostWindows(flight)) {
       const band = document.createElement('b');
-      band.style.left = (sample.time - samplePeriod / 2) * 100 / path.duration + '%';
-      band.style.width = samplePeriod * 100 / path.duration + '%';
+      band.style.left = start * 100 / path.duration + '%';
+      band.style.width = (end - start) * 100 / path.duration + '%';
       bar.append(band);
     }
     needle.style.left = 0;
