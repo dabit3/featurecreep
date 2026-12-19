@@ -242,15 +242,47 @@
   },
   {
     "id": "salvage-planet",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Salvage Planet",
-    "description": "Explore a planet built from ideas that didn’t win. Salvage parts from half-finished inventions and combine them into something that works.",
+    "description": "Combine failed inventions with rejected laws of physics. Launch your creation through six lost cities and carry their discarded ideas to the blue rings.",
     "prompt": "Build a planet out of all the ideas that didn't win. Half-finished inventions, abandoned civilizations, rejected laws of\n physics. Let players salvage parts from failed ideas and combine them into working ones. If this tweet loses, at least put it near the entrance.",
     "author": "@DrAkshayR_7",
     "sourceUrl": "https://x.com/DrAkshayR_7/status/2134347131918090731",
-    "plannedVersion": "v0.8.0",
+    "version": "v0.8.0",
     "queuedAt": "2026-12-19T18:29:56Z",
-    "startedAt": "2026-12-19T21:32:00Z"
+    "startedAt": "2026-12-19T21:32:00Z",
+    "shippedAt": "2026-12-19T22:26:00Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.8.0/workshop.webp",
+        "alt": "The workshop pairs a leaky kettle with rubber air to build the Skipping Teapot."
+      },
+      {
+        "src": "/media/v0.8.0/steam-dash.webp",
+        "alt": "The Skipping Teapot vents steam over the Scrap Hills after recovering its first lost idea."
+      },
+      {
+        "src": "/media/v0.8.0/hourglass-bay.webp",
+        "alt": "A salvaged fan keeps the Breeze Spring level under a spinning gear at Hourglass Bay."
+      },
+      {
+        "src": "/media/v0.8.0/portrait-arc.webp",
+        "alt": "The portrait launch controls show a 57-degree arc and a green window for the steam dash."
+      },
+      {
+        "src": "/media/v0.8.0/pendulum-works.webp",
+        "alt": "The Steam Comet passes above moving machinery at the Pendulum Works."
+      },
+      {
+        "src": "/media/v0.8.0/last-observatory.webp",
+        "alt": "The Moth Machine approaches the last gold plan and a moving ring at the observatory."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.8.0/skipping-teapot.mp4",
+      "poster": "/media/v0.8.0/steam-dash.webp",
+      "caption": "Build a Skipping Teapot, launch at 57° and time a steam dash to deliver all three plans in the Scrap Hills."
+    }
   },
   {
     "id": "dont-wake-the-moon",
