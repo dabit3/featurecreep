@@ -255,5 +255,16 @@
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134345093343830029",
     "plannedVersion": "v0.14.0",
     "queuedAt": "2026-12-19T20:02:32Z"
+  },
+  {
+    "id": "asteroid-fetch",
+    "status": "queued",
+    "title": "Asteroid Fetch",
+    "description": "Use your spaceship to keep an asteroid away from Earth for 60 seconds. A giant golden retriever brings it back faster each time. You get one fake throw.",
+    "prompt": "you just saved the dinosaurs by knocking the asteroid away from earth.\n\na giant golden retriever brings it back.\n\nuse your spaceship to keep knocking it away for 60 seconds. he gets faster every time.\n\nyou get one fake throw",
+    "author": "@momonothome",
+    "sourceUrl": "https://x.com/momonothome/status/2134358326154801189",
+    "plannedVersion": "v0.15.0",
+    "queuedAt": "2026-12-19T20:17:31Z"
   }
 ]
