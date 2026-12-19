@@ -1,0 +1,71 @@
+from pathlib import Path
+import re
+import tempfile
+import unittest
+
+from scripts.build import build
+
+
+class BuildTests(unittest.TestCase):
+    def test_versions_full_module_graph_and_invalidates_on_nested_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, output = root / "public", root / "dist"
+            (source / "src" / "lazy").mkdir(parents=True)
+            (source / "index.html").write_text(
+                '<a href="/">Home</a><link href="/styles.css" rel="stylesheet">'
+                '<script type="module" src="/src/main.js"></script>'
+            )
+            (source / "styles.css").write_text("body { color: white; }")
+            main = "import './history.js'; import('./lazy/index.js');"
+            (source / "src" / "main.js").write_text(main)
+            (source / "src" / "history.js").write_text("export const history = [];")
+            lazy = source / "src" / "lazy" / "index.js"
+            lazy.write_text("import '../history.js'; export const version = 1;")
+
+            first = build(source, output)
+            html = (output / "index.html").read_text()
+            self.assertIn(f'href="{first}/styles.css"', html)
+            self.assertIn(f'src="{first}/src/main.js"', html)
+            self.assertIn('<a href="/">', html)
+            for relative in ("src/main.js", "src/history.js", "src/lazy/index.js"):
+                self.assertEqual(
+                    (output / first.lstrip("/") / relative).read_bytes(),
+                    (source / relative).read_bytes(),
+                )
+            self.assertEqual(first, build(source, output))
+            self.assertNotIn("/assets/", (source / "index.html").read_text())
+
+            # A nested dynamic module alone must also bust cached entry/CSS URLs.
+            lazy.write_text("export const version = 2;")
+            second = build(source, output)
+            self.assertNotEqual(first, second)
+            self.assertIn(f'src="{second}/src/main.js"', (output / "index.html").read_text())
+            self.assertFalse((output / first.lstrip("/")).exists())
+            self.assertEqual((output / second.lstrip("/") / "src/main.js").read_text(), main)
+
+    def test_real_site_uses_versioned_assets_and_resolvable_imports(self):
+        source = Path(__file__).resolve().parent.parent / "public"
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "dist"
+            prefix = build(source, output)
+            html = (output / "index.html").read_text()
+            self.assertIn('<meta name="theme-color" content="#080808"', html)
+            self.assertIn(f'href="{prefix}/styles.css"', html)
+            self.assertIn(f'src="{prefix}/src/main.js"', html)
+            # Resolve every relative static/dynamic import from the built entry.
+            pending = [output / prefix.lstrip("/") / "src/main.js"]
+            visited = set()
+            while pending:
+                path = pending.pop().resolve()
+                if path in visited:
+                    continue
+                visited.add(path)
+                self.assertTrue(path.is_relative_to(output.resolve() / prefix.lstrip("/")))
+                self.assertTrue(path.is_file(), path)
+                imports = re.findall(r'''(?:from\s*|import\s*\(?\s*)['"](\.[^'"]+)['"]''', path.read_text())
+                pending.extend(path.parent / dependency for dependency in imports)
+
+
+if __name__ == "__main__":
+    unittest.main()

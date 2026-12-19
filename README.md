@@ -5,15 +5,30 @@ only a name, an empty state, and a quiet feature-history drawer.
 
 ## Run locally
 
-No build step or dependencies are required. With Python 3 installed:
+No dependencies are required. With Python 3 installed, preview the source:
 
 ```sh
 python3 -m http.server 5173 --directory public
 ```
 
 Open http://localhost:5173. ES modules need an HTTP server, not a `file://` URL.
-Vercel serves `public/` directly using `vercel.json`. Connect this repository to
-Vercel to deploy each merged change automatically.
+Production uses a small dependency-free build:
+
+```sh
+python3 scripts/build.py
+python3 -m http.server 5173 --directory dist
+```
+
+Vercel runs the same build and serves `dist/` using `vercel.json`. Every public
+file contributes to a content hash. HTML loads CSS, the module entry point, and
+the favicon from `/assets/<hash>/`; relative static and dynamic imports stay
+inside that versioned directory, including the laser's vendor module. A change
+anywhere in `public/` gives the entire graph new URLs, avoiding Cloudflare and
+browser caches without manual version bumps or relying on query-string policy.
+HTML revalidates on each visit. Use relative URLs for local JS imports and
+assets referenced from CSS/JS to keep them in the versioned namespace.
+
+Run build regression checks with `python3 -m unittest discover -s tests`.
 
 ## Structure
 
