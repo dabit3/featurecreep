@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { planets, safeAltitude, sectorBand, seededRandom } from '../public/src/features/galaxy/data.js';
+import * as THREE from '../public/src/features/galaxy/vendor/three.module.js';
+import { guidedPosition } from '../public/src/features/galaxy/navigation.js';
 const require = createRequire(import.meta.url);
 const sector = require('../api/sector.js');
 
@@ -37,4 +39,14 @@ test('the sector router rejects unknown and impossible handoffs',()=>{
 
 test('procedural worlds are deterministic',()=>{
   const a=seededRandom(5),b=seededRandom(5);assert.deepEqual(Array.from({length:20},a),Array.from({length:20},b));
+});
+
+test('guided descents stay outside Earth from near, far, and opposite hemispheres',()=>{
+  const center=new THREE.Vector3(54,7,-52),radius=63.71;
+  const end=center.clone().add(new THREE.Vector3(0,-.4,radius+.005));
+  for(const offset of [[0,0,-64],[0,100,0],[64,0,0],[0,0,200],[-60,0,22]]){
+    const start=center.clone().add(new THREE.Vector3(...offset));
+    for(let i=0;i<=100;i++)assert.ok(guidedPosition(start,end,center,i/100).distanceTo(center)>radius);
+    assert.ok(guidedPosition(start,end,center,1).distanceTo(end)<1e-8);
+  }
 });

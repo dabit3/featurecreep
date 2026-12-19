@@ -2,6 +2,7 @@ import * as THREE from './vendor/three.module.js';
 import { createUniverse } from './universe.js';
 import { planets, safeAltitude, sectorBand } from './data.js';
 import { createSectorLink } from './sectors.js';
+import { guidedPosition } from './navigation.js';
 
 export function mountGalaxy() {
   const $=(selector)=>document.querySelector(selector);
@@ -182,7 +183,8 @@ export function mountGalaxy() {
     } else if(approach&&!paused) {
       approach.time+=dt;
       const t=Math.min(1,approach.time/8),ease=t*t*(3-2*t);
-      position.lerpVectors(approach.start,approach.end,ease);speed=(1-t)*12;
+      position.copy(guidedPosition(approach.start,approach.end,universe.center,ease));speed=(1-t)*12;
+      approach.targetRotation.copy(rotationToward(universe.center.clone().sub(position).normalize()));
       quaternion.slerpQuaternions(approach.startRotation,approach.targetRotation,Math.min(1,t*3));
       if(t>.94){surface=true;quaternion.slerpQuaternions(approach.targetRotation,approach.surfaceRotation,(t-.94)/.06);}
       if(t>=1){surface=true;approach=null;speed=0;markObjective('land');$('#approach-button').disabled=false;updatePlanetUi();handoff(planet,planet.gas?'atmosphere':'surface');toast(planet.gas?'Cloud deck reached. L to return to orbit.':`${planet.name} landing complete. L to lift off.`);}
