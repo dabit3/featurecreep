@@ -21,6 +21,9 @@ URL, and `startedAt`. Merge/deploy that status-only PR before implementation so
 visitors see the work begin. Keep its stable id and change it to `shipped` with
 `shippedAt` and the new version in the implementation PR. Never publish internal
 instructions or secrets as a prompt. Do not add demo entries to production.
+If an earlier feature is still being built, publish the new winner as a `queued`
+entry (`author`, `plannedVersion`, `queuedAt`) so it is visible immediately, then
+move that same entry to `in_progress` with `startedAt` when its build begins.
 
 For each shipped community feature, include a few screenshots and one short
 video demo of that exact gameplay state in its history entry. Use the optional
