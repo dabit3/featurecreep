@@ -3,9 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Fragile Mars Delivery (v0.6.0)
+
+Open `/` or `/?game=fragile-mars-delivery`. Get the whole planet through
+a tiny wormhole on three increasingly tricky postal routes. Drag to steer
+between asteroids (up and down on a wide screen, left and right in portrait)
+or use the arrow keys or WASD. Hold the pointer down or hold **Space** to
+compress Mars. Release between gaps to cool it. Overheating or hitting a rock
+breaks one of three seals. Collect the gold stamps for extra points. At the
+end, line up with the wormhole and hold to push Mars through.
+
+**Esc** pauses and **R** retries. Best scores are saved locally per route.
+Sound is opt-in. Canvas 2D composites original lit terrain, a jetpack courier
+and a gravitational lens. The planet deforms as it feeds through the aperture.
+The assets, including Space Grotesk and Chakra Petch (licenses in
+`public/fonts/`), are served locally. No WebGL or remote services are needed.
+
 ## Rewind the Room (v0.5.0)
 
-Open `/` or `/?game=rewind-the-room`. Guide the keeper through six rooms
+Open `/?game=rewind-the-room`. Guide the keeper through six rooms
 of a tidal archive. Tap a connected pier, bridge or arch to walk there, or
 use **WASD** or the **arrow keys** to step along the two isometric axes.
 Cast the clockwork dial with **Rewind** or **Space**. The room rolls back one

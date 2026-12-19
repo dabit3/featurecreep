@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 738 406">
+  <defs>
+    <linearGradient id="face" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fffef4"/><stop offset=".6" stop-color="#fff7dc"/><stop offset="1" stop-color="#f2d9b8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#ffe657"/><stop offset=".54" stop-color="#ffcb25"/><stop offset="1" stop-color="#ff9f12"/>
+    </linearGradient>
+    <g id="mars" fill-rule="evenodd">
+      <path d="M0 180V19L19 0H68L91 77 118 0H181V180H133V80L103 162H78L50 80V180Z"/>
+      <path d="M188 180 234 17Q239 0 256 0H322L372 180H313L307 151H250L243 180ZM260 109H298L280 39Z"/>
+      <path d="M377 180V0H506L533 27V87L508 110 544 180H480L452 119H434V180ZM434 77H470L478 69V50L470 42H434Z"/>
+      <path d="M547 126H603V137H650V113L572 101 548 76V26L574 0H678L704 26V54H649V42H603V65L680 76 705 100V152L677 180H573L547 154Z"/>
+    </g>
+    <g id="delivery" fill-rule="evenodd">
+      <path d="M0 0H63L80 16V77L63 93H0ZM28 22V71H48L52 67V26L48 22Z"/>
+      <path d="M89 0H160V22H117V36H155V56H117V71H161V93H89Z"/>
+      <path d="M170 0H198V70H238V93H170Z"/>
+      <path d="M246 0H274V93H246Z"/>
+      <path d="M280 0H310L326 67 342 0H371L343 93H306Z"/>
+      <path d="M377 0H448V22H405V36H443V56H405V71H449V93H377Z"/>
+      <path d="M458 0H524L539 15V44L526 57 546 93H514L498 62H486V93H458ZM486 40H507L511 36V26L507 22H486Z"/>
+      <path d="M541 0H573L590 35 607 0H638L604 60V93H576V60Z"/>
+    </g>
+    <g id="parcel" fill-rule="evenodd">
+      <path d="M0 0H39V10H13V20H34V30H13V50H0Z"/>
+      <path d="M45 0H79L87 8V23L80 30 91 50H76L67 33H59V50H45ZM59 10V23H72L74 21V12L72 10Z"/>
+      <path d="M94 50 109 0H128L143 50H129L127 41H111L108 50ZM113 31H124L119 11Z"/>
+      <path d="M149 8 157 0H185L192 7V16H179V11H162V39H179V32H169V22H192V43L185 50H157L149 42Z"/>
+      <path d="M200 0H214V50H200Z"/>
+      <path d="M223 0H237V39H259V50H223Z"/>
+      <path d="M266 0H305V10H279V20H302V30H279V40H305V50H266Z"/>
+    </g>
+  </defs>
+  <g transform="translate(71 90) skewX(-10) scale(.931 1)">
+    <use xlink:href="#mars" y="14" fill="#0c0c21" stroke="#0c0c21" stroke-width="14" stroke-linejoin="round"/>
+    <use xlink:href="#mars" y="10" fill="#a54326" stroke="#6f2c1d" stroke-width="3"/>
+    <use xlink:href="#mars" y="5" fill="#d16839"/>
+    <use xlink:href="#mars" fill="url(#face)"/>
+    <path d="M0 75V19L19 0H70L73 7H21L6 22V75ZM122 0H192V7H119ZM237 10Q242 0 256 0H322L324 7H256Z M377 42V0H506L529 23 503 7H384V42ZM548 34V26L574 0H678L694 16 675 7H577Z" fill="white"/>
+  </g>
+  <g transform="translate(106 289) skewX(-10) scale(.935 1)">
+    <use xlink:href="#delivery" y="10" fill="#0b0c21" stroke="#0b0c21" stroke-width="9"/>
+    <use xlink:href="#delivery" y="7" fill="#bb4720"/>
+    <use xlink:href="#delivery" fill="url(#gold)"/>
+    <path d="M-10 4V22H-90ZM-10 35V52H-101ZM-10 65V82H-71Z" fill="#ffc61b"/>
+  </g>
+  <g transform="translate(64 31) rotate(-4)">
+    <rect x="-4" y="3" width="376" height="80" rx="7" fill="#6e1421" stroke="#151023" stroke-width="6"/>
+    <rect x="-4" width="376" height="78" rx="7" fill="#ec3f2c"/>
+    <path fill="#fff9e3" d="M11 14H26L21 28 28 30 25 40Q11 38 11 25ZM29 14H45V26Q45 38 31 41V55H42V60H14V55H25V41L33 28 26 26Z"/>
+    <use xlink:href="#parcel" x="55" y="13" fill="#fff9e3"/>
+    <path d="M3 6H365V71H3Z" stroke="#ffede1" stroke-width="1.7" fill="none"/>
+  </g>
+  <path fill="#fffef7" d="M676 38C680 77 685 82 728 86 685 91 680 95 676 134 672 95 667 91 624 86 667 82 672 77 676 38Z"/>
+  <path fill="#ffcf2c" d="M708 14 711 30 727 33 711 36 708 52 705 36 689 33 705 30Z"/>
+</svg>

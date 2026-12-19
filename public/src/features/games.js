@@ -1,5 +1,23 @@
+export const gamePages = {
+  'fragile-mars-delivery': {
+    title: 'Fragile Mars Delivery', section: '#delivery-game', fallback: '#delivery-fallback',
+    icon: './delivery/art/mark.svg',
+  },
+  'rewind-the-room': {
+    title: 'Rewind the Room', section: '#rewind-game', fallback: '#rewind-fallback',
+    icon: './rewind/art/arch.svg',
+  },
+  'gravity-day-job': {
+    title: 'Gravity Day Job', section: '#gravity-game', fallback: '#gravity-fallback',
+    icon: './gravity/art/bell.svg',
+  },
+  'night-shift': { title: 'Night Shift', section: '#night-game', fallback: '#shift-fallback' },
+  marsbound: { title: 'Marsbound', section: '#main', fallback: '#webgl-fallback' },
+  'irl-spaces': { title: 'IRL Spaces', section: '#main', fallback: '#webgl-fallback' },
+};
+
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return ['marsbound', 'irl-spaces', 'night-shift', 'gravity-day-job'].includes(game) ? game : 'rewind-the-room';
+  return Object.hasOwn(gamePages, game) ? game : 'fragile-mars-delivery';
 }
