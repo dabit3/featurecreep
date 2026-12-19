@@ -8,6 +8,8 @@ export async function mountBlankCanvas(content) {
   // Let the one-time title entrance finish before taking its layout snapshot.
   await Promise.all(content.getAnimations({ subtree: true }).map((animation) =>
     animation.finished.catch(() => {})));
+  // Restoring the DOM after a renderer failure must not replay its fade-in.
+  title.parentElement.style.animation = 'none';
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const source = document.createElement('canvas');
