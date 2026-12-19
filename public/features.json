@@ -202,15 +202,43 @@
   },
   {
     "id": "vampire-beach-wedding",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Vampire Beach Wedding",
-    "description": "Keep 40 dancing vampires in your spaceship’s shadow at a noon beach wedding. You can open your solar sails just once to triple the shade for three seconds.",
+    "description": "Keep all 40 vampires dancing in your spaceship’s shadow at a noon beach wedding. Open your solar sails once for three seconds of triple shade, then catch the bride’s bouquet.",
     "prompt": "Two vampires booked a beach wedding at noon. They hired you to be the eclipse.\n\nFly low and keep all 40 dancing vampires in your spaceship’s shadow. You can unfurl your solar sails once to triple the shade for 3 seconds.\n\nThen the bride throws the bouquet.",
     "author": "@SalanMeteh77802",
     "sourceUrl": "https://x.com/SalanMeteh77802/status/2134348133949739429",
-    "plannedVersion": "v0.7.0",
+    "version": "v0.7.0",
     "queuedAt": "2026-12-19T18:14:49Z",
-    "startedAt": "2026-12-19T20:46:00Z"
+    "startedAt": "2026-12-19T20:46:00Z",
+    "shippedAt": "2026-12-19T21:18:00Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.7.0/first-dance.webp",
+        "alt": "The ruby saucer follows all 40 dancing vampires along the water’s edge."
+      },
+      {
+        "src": "/media/v0.7.0/solar-sails.webp",
+        "alt": "Gold and crimson solar sails open as the vampires spread across the sand for the big spin."
+      },
+      {
+        "src": "/media/v0.7.0/bouquet.webp",
+        "alt": "The bride tosses roses toward a gold ring in the ship’s shadow."
+      },
+      {
+        "src": "/media/v0.7.0/portrait-spin.webp",
+        "alt": "On a phone, the expanded shadow covers the dancers between two rows of wedding flowers."
+      },
+      {
+        "src": "/media/v0.7.0/portrait-catch.webp",
+        "alt": "In portrait mode, the bouquet arcs up the beach as the pilot holds the shadow over the landing ring."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.7.0/eclipse.mp4",
+      "poster": "/media/v0.7.0/solar-sails.webp",
+      "caption": "Follow the wedding party, open the sails for the big spin, then catch the bouquet in the shadow."
+    }
   },
   {
     "id": "salvage-planet",

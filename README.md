@@ -3,9 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Vampire Beach Wedding (v0.7.0)
+
+Open `/` or `/?game=vampire-beach-wedding`. Drag the spaceship or its
+shadow, tap the sand, or steer with the arrows or **WASD**. Follow the
+40 dancers for 32 seconds. Guests glow orange in the sun; get them back
+under cover before anyone spends three seconds outside the shadow.
+The meter tracks the hottest guest and drains twice as fast in shade.
+
+Press **Space** or **Solar sails** once to triple the shaded area for
+three seconds. Save it for the big spin. When the bride throws her bouquet,
+cover the gold ring with your shadow as the flowers land. A perfect dance
+earns 8,000 points and the bouquet adds 2,000.
+
+**Esc** pauses, **R** restarts. Sound is opt-in and the best score stays
+on this device. The animated shoreline, dancers and spacecraft run in
+Canvas 2D. The original artwork was made with Astra and Nano Banana 2
+and is served locally, as are Berkshire Swash and Outfit (licenses in
+`public/fonts/`). No WebGL or external art service is required.
+
 ## Fragile Mars Delivery (v0.6.0)
 
-Open `/` or `/?game=fragile-mars-delivery`. Get the whole planet through
+Open `/?game=fragile-mars-delivery`. Get the whole planet through
 a tiny wormhole on three increasingly tricky postal routes. Drag to steer
 between asteroids (up and down on a wide screen, left and right in portrait)
 or use the arrow keys or WASD. Hold the pointer down or hold **Space** to

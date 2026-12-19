@@ -1,4 +1,8 @@
 export const gamePages = {
+  'vampire-beach-wedding': {
+    title: 'Vampire Beach Wedding', section: '#wedding', fallback: '#wedding-fallback',
+    icon: './wedding/art/heart.svg',
+  },
   'fragile-mars-delivery': {
     title: 'Fragile Mars Delivery', section: '#delivery-game', fallback: '#delivery-fallback',
     icon: './delivery/art/mark.svg',
@@ -19,5 +23,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'fragile-mars-delivery';
+  return Object.hasOwn(gamePages, game) ? game : 'vampire-beach-wedding';
 }

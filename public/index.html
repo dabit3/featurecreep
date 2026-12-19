@@ -4,15 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Devin missed the “on” in “deliver on Mars.” Squeeze an entire planet through a tiny wormhole without cracking it in Fragile Mars Delivery, a community game by FeatureCreep." />
-    <title>Fragile Mars Delivery · FeatureCreep</title>
-    <link rel="icon" href="/src/features/delivery/art/mark.svg" type="image/svg+xml" />
+    <meta name="description" content="Two vampires booked a beach wedding at noon. Fly low, shade all 40 dancers and catch the bouquet in Vampire Beach Wedding, a community game by FeatureCreep." />
+    <title>Vampire Beach Wedding · FeatureCreep</title>
+    <link rel="icon" href="/src/features/wedding/art/heart.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
     <link rel="stylesheet" href="/gravity.css" />
     <link rel="stylesheet" href="/rewind.css" />
     <link rel="stylesheet" href="/delivery.css" />
+    <link rel="stylesheet" href="/wedding.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -22,12 +23,79 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=vampire-beach-wedding" data-game="vampire-beach-wedding">Vampire Beach Wedding</a>
         <a href="/?game=fragile-mars-delivery" data-game="fragile-mars-delivery">Fragile Mars Delivery</a>
         <a href="/?game=rewind-the-room" data-game="rewind-the-room">Rewind the Room</a>
         <a href="/?game=gravity-day-job" data-game="gravity-day-job">Gravity Day Job</a>
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="wedding" hidden>
+      <canvas id="w-scene" tabindex="-1" aria-label="Fly low to shade 40 dancing vampires. Drag or use the arrow keys. Space opens your solar sails once."></canvas>
+      <header class="w-top">
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <a class="w-brand" href="/" aria-label="FeatureCreep home">FeatureCreep</a>
+        <div class="w-options">
+          <button id="w-sound" aria-label="Sound" aria-pressed="false" title="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/>
+              <path class="w-muted" d="m17 10 5 5m0-5-5 5"/><path class="w-loud" d="M17 9q3 3 0 6m3-9q6 6 0 12"/>
+            </svg>
+          </button>
+          <button id="w-pause" title="Pause (Esc)" aria-label="Pause" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+          </button>
+        </div>
+      </header>
+      <section id="w-title" aria-labelledby="w-name">
+        <h1 id="w-name">Vampire Beach Wedding</h1>
+        <div class="w-play">
+          <button class="w-primary" id="w-start" disabled>Loading…</button>
+          <button id="w-help" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6q4 0 4 3 0-3 4-3h6v13h-6q-4 0-4 2-1-2-4-2H2Zm10 3v12"/></svg>
+            How to play
+          </button>
+          <p id="wedding-fallback" role="alert" hidden>Couldn’t load the wedding. <a href="/">Try again</a></p>
+        </div>
+      </section>
+      <section id="w-hud" aria-label="Wedding flight" hidden>
+        <div class="w-readout">
+          <div class="w-guests">
+            <div><strong id="w-count">40</strong><span>/40<br><span id="w-status">shaded</span></span></div>
+            <meter id="w-sun" min="0" max="3" value="0" aria-label="Longest sun exposure in seconds"></meter>
+          </div>
+          <div class="w-watch"><span id="w-seconds">32</span><small id="w-phase">Dance</small></div>
+        </div>
+        <div id="w-cue" role="status"></div>
+        <button id="w-sails">
+          <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 30 4 22 2 8l12 4ZM4 13l12 11m4 6 16-8 2-14-12 4Zm16-17L24 24M20 24V4m-5 5 5-5 5 5"/></svg>
+          <span>Solar sails<small id="w-boost">3× shade · 3s</small></span><kbd>Space</kbd>
+        </button>
+      </section>
+      <dialog id="w-invite" aria-labelledby="w-heading">
+        <button id="w-dismiss" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+        <div class="w-seal"></div>
+        <h2 id="w-heading"></h2>
+        <p id="w-message"></p>
+        <ol id="w-tips">
+          <li><b>Fly low.</b> Drag the shadow or steer with the arrow keys. Keep all 40 dancers in shade. Three seconds in the sun sends a guest home.</li>
+          <li><b>Open your sails</b> once with Space or the button. Triple your shade for 3 seconds. Save it for the big spin!</li>
+          <li><b>Catch the bouquet.</b> After the dance, move your shadow onto the gold ring before the roses land.</li>
+        </ol>
+        <div id="w-results" hidden>
+          <div><strong id="w-score"></strong>points</div>
+          <div><strong id="w-streak"></strong>full shade</div>
+          <div><strong id="w-record"></strong>best score</div>
+        </div>
+        <button class="w-primary" id="w-action" autofocus>Take flight</button>
+        <div class="w-links">
+          <button id="w-retry">Restart</button>
+          <button id="w-home">Title screen</button>
+        </div>
+      </dialog>
+    </main>
     <main id="delivery-game" hidden>
       <canvas id="dm-space" tabindex="-1" aria-label="Push Mars through a tiny wormhole. Drag to steer, hold to squeeze and release to cool. Arrow keys steer and Space squeezes."></canvas>
       <header class="dm-nav">
