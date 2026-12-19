@@ -510,5 +510,16 @@
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134344987521466567",
     "plannedVersion": "v0.26.0",
     "queuedAt": "2026-12-19T23:02:00Z"
+  },
+  {
+    "id": "physics-market",
+    "status": "queued",
+    "title": "Physics Market",
+    "description": "Mine gravity from Jupiter, steal time from Saturn and trade friction on the black market. Watch the planets change as you earn enough to rewrite the laws of physics.",
+    "prompt": "Make the laws of physics tradable resources. Mine gravity from Jupiter, steal time from Saturn and sell friction on the intergalactic black market. Removing these resources physically changes planets. Become rich enough to literally rewrite the laws of the universe.",
+    "author": "@ortexa1",
+    "sourceUrl": "https://x.com/ortexa1/status/2134354465453130171",
+    "plannedVersion": "v0.27.0",
+    "queuedAt": "2026-12-19T23:16:30Z"
   }
 ]
