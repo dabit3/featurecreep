@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { validateFeatures, loadFeatures } from '../public/src/features/registry.js';
-import { orderHistory } from '../public/src/history.js';
+import { orderHistory, releaseSummary } from '../public/src/history.js';
 import { getFeatureMedia } from '../public/src/history-media.js';
 import { startingState } from '../public/src/starting-state.js';
 
@@ -34,6 +34,16 @@ test('the starting state always stays below pending work and shipped releases', 
   for (const features of [[baseline, pending, shipped], [pending, shipped, baseline], [shipped, baseline, pending]]) {
     assert.deepEqual(orderHistory(features).map(({ id }) => id), ['a', 'shipped', 'starting-state']);
   }
+});
+
+test('a patch advances the version but never counts as a community idea', () => {
+  const feature = { ...pending, status: 'shipped', version: 'v0.9.0', shippedAt: '2026-12-19' };
+  const patch = { ...feature, id: 'fix', patch: true, version: 'v0.9.1' };
+  const next = { ...feature, id: 'next', version: 'v0.10.0' };
+  const feed = [baseline, patch, { ...pending, id: 'building' }, feature];
+  assert.deepEqual(releaseSummary(orderHistory([baseline, pending])), { version: 'v0.0.0', count: 0 });
+  assert.deepEqual(releaseSummary(orderHistory(feed)), { version: 'v0.9.1', count: 1 });
+  assert.deepEqual(releaseSummary(orderHistory([...feed, next])), { version: 'v0.10.0', count: 2 });
 });
 
 test('empty canvas and pending entries do not need a shipped version or date', () => {

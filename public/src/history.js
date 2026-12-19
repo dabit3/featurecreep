@@ -19,13 +19,25 @@ export function orderHistory(features) {
 
 const statusLabel = { queued: 'Queued', in_progress: 'In progress' };
 const dateLabel = { queued: 'Selected ', in_progress: 'Started ' };
+const timestamp = new Intl.DateTimeFormat('en', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short',
+});
+
+export function releaseSummary(ordered) {
+  const shipped = ordered.filter((feature) => feature.status === 'shipped');
+  return {
+    count: shipped.filter((feature) => feature.patch !== true).length,
+    version: shipped[0]?.version ?? 'v0.0.0',
+  };
+}
 
 export function renderHistory(features, container, count, progress, version) {
   const ordered = orderHistory([startingState, ...features]);
-  const shipped = ordered.filter((feature) => feature.status === 'shipped');
-  count.textContent = String(shipped.length).padStart(2, '0');
+  const release = releaseSummary(ordered);
+  count.textContent = String(release.count).padStart(2, '0');
   progress.hidden = !features.some((feature) => feature.status === 'in_progress');
-  version.textContent = shipped[0]?.version ?? 'v0.0.0';
+  version.textContent = release.version;
   const expanded = new Set([...container.querySelectorAll('details[open]')]
     .map((details) => `${details.dataset.featureId}:${details.dataset.section}`));
   container.querySelectorAll('video').forEach((video) => video.pause());
@@ -39,7 +51,8 @@ export function renderHistory(features, container, count, progress, version) {
     meta.className = 'feature-meta';
     const status = document.createElement('span');
     status.className = pending ? `feature-status${queued ? ' feature-status-queued' : ''}` : 'feature-version';
-    status.textContent = pending ? statusLabel[feature.status] : `${feature.version}${baseline ? ' · Starting state' : ''}`;
+    const suffix = baseline ? ' · Starting state' : feature.patch === true ? ' · Patch' : '';
+    status.textContent = pending ? statusLabel[feature.status] : feature.version + suffix;
     meta.append(status);
     if (queued && feature.plannedVersion) {
       const planned = document.createElement('span');
@@ -50,9 +63,7 @@ export function renderHistory(features, container, count, progress, version) {
     const time = document.createElement('time');
     time.dateTime = { baseline: feature.capturedAt, queued: feature.queuedAt,
       in_progress: feature.startedAt, shipped: feature.shippedAt }[feature.status];
-    time.textContent = `${dateLabel[feature.status] ?? ''}${new Intl.DateTimeFormat('en', {
-      month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-    }).format(new Date(time.dateTime))}`;
+    time.textContent = (dateLabel[feature.status] ?? '') + timestamp.format(new Date(time.dateTime));
     meta.append(time);
     const title = document.createElement('h3');
     title.textContent = feature.title;
@@ -67,7 +78,7 @@ export function renderHistory(features, container, count, progress, version) {
       details.dataset.section = 'prompt';
       details.open = expanded.has(`${feature.id}:prompt`);
       const summary = document.createElement('summary');
-      summary.textContent = 'View feature prompt';
+      summary.textContent = 'Original prompt';
       const prompt = document.createElement('p');
       prompt.textContent = feature.prompt;
       details.append(summary, prompt);
@@ -85,8 +96,8 @@ export function renderHistory(features, container, count, progress, version) {
           const link = document.createElement('a');
           link.className = 'feature-source';
           link.href = url.href;
-          const author = /^@\w{1,15}$/.test(feature.author ?? '') ? ` by ${feature.author}` : '';
-          link.textContent = baseline ? 'View announcement ↗' : `View original tweet${author} ↗`;
+          const author = /^@\w{1,15}$/.test(feature.author ?? '') ? `${feature.author} on X` : 'Original post on X';
+          link.textContent = baseline ? 'Announcement on X ↗' : `${author} ↗`;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
           entry.append(link);

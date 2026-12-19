@@ -4,9 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="FeatureCreep" />
+    <meta name="description" content="Fly through three gates in Earth orbit, then take a wormhole to Mars in FeatureCreep, a game built from community ideas." />
     <title>FeatureCreep</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <script type="module" src="/src/main.js"></script>
@@ -21,68 +22,101 @@
       <div class="space-vignette" aria-hidden="true"></div>
       <div class="irl-lens" aria-hidden="true"></div>
       <header class="flight-header">
-        <a class="wordmark" href="/" aria-label="FeatureCreep home">featurecreep<span>✳</span></a>
-        <div class="location"><span class="live-light"></span><span id="location-label">SOL SYSTEM</span><span class="location-divider">/</span><span id="flight-mode">EARTH ORBIT</span></div>
-        <div class="header-actions"><button id="sound-toggle" class="icon-button" aria-label="Enable sound" aria-pressed="false">Sound <span id="sound-state">off</span></button><button id="help-toggle" class="icon-button" aria-label="Show flight controls">?</button></div>
+        <a class="wordmark" href="/" aria-label="FeatureCreep home"><span class="insignia" aria-hidden="true"></span>FeatureCreep</a>
+        <div class="location"><span id="location-label">Sol</span><span class="location-divider">/</span><span id="flight-mode">Earth orbit</span></div>
+        <div class="header-actions">
+          <button id="sound-toggle" class="icon-button" aria-label="Enable sound" aria-pressed="false">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 7h3l5-4v14l-5-4H2Z"/>
+              <path class="muted" d="m13 8 5 5m0-5-5 5"/>
+              <path class="audible" d="M13 7q3 3 0 6m2-9q6 6 0 12"/>
+            </svg>
+            <span class="visually-hidden" id="sound-state">off</span>
+          </button>
+          <button id="help-toggle" class="icon-button" aria-label="Show flight controls">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3h5l3 2 3-2h5v12h-5l-3 2-3-2H2ZM10 5v12"/></svg><span>Controls</span>
+          </button>
+        </div>
       </header>
 
-      <section class="intro-panel" id="intro-panel" aria-labelledby="mission-title">
-        <p class="eyebrow"><span></span> COMMUNITY MISSION 001</p>
-        <h1 id="mission-title">A little further<br>than <em>possible.</em></h1>
-        <p class="intro-copy">One galaxy. Your spacecraft. No reasonable limits.<br>Leave Earth behind, or land in the IRL Commons and walk through real rooms people scanned.</p>
-        <button class="launch-button" id="launch-button" disabled><span id="launch-label">Preparing spacecraft</span><span aria-hidden="true">↗</span></button>
-        <div class="launch-note"><span class="tiny-cross">+</span> NO DOWNLOAD. JUST GO.</div>
-        <div class="community-credit"><span>AN UNREASONABLY AMBITIOUS IDEA BY</span><a href="https://x.com/JoGe007/status/2134326499482239444" target="_blank" rel="noopener noreferrer">@JoGe007 <span>↗</span></a><a href="https://x.com/Britannioj/status/2134328128163958843" target="_blank" rel="noopener noreferrer">@Britannioj <span>↗</span></a></div>
-      </section>
+      <div class="flight-menu">
+        <section class="intro-panel" id="intro-panel" aria-labelledby="mission-title">
+          <p class="route">
+            Earth
+            <svg viewBox="0 0 104 20" aria-hidden="true" fill="none" stroke="currentColor">
+              <path d="M0 10h101m-5-5 5 5-5 5"/>
+              <g transform="skewX(-18)" stroke-width="1.5">
+                <ellipse cx="40" cy="10" rx="4" ry="8"/>
+                <ellipse cx="54" cy="10" rx="4" ry="8"/>
+                <ellipse cx="68" cy="10" rx="4" ry="8"/>
+              </g>
+            </svg>
+            Mars
+          </p>
+          <h1 id="mission-title">Marsbound</h1>
+          <p class="intro-copy">Fly through three gates above Earth, then take the wormhole to Mars.</p>
+          <button class="launch-button" id="launch-button" disabled>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 16 10 3l8 13-8-3Z"/></svg>
+            <span id="launch-label">Loading flight</span>
+            <kbd>Enter</kbd>
+          </button>
+        </section>
+        <nav class="destination-dock" aria-label="Flight actions">
+          <button id="chart-button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 13 5-9 5 12 4-10M1 13h4M8 2v4m3 10h4m0-10h4"/></svg>
+            <span>Star chart<kbd>M</kbd></span>
+          </button>
+          <button id="approach-button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M2 14v3h16v-3"/></svg>
+            <span id="approach-label">Approach Earth<kbd>L</kbd></span>
+          </button>
+          <button id="irl-button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 6 8-4 8 4v8l-8 4-8-4Zm0 0 8 4 8-4m-8 4v8"/></svg>
+            <span>IRL Spaces<kbd>K</kbd></span>
+          </button>
+          <button id="warp-button" class="warp-action">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <g transform="rotate(32 10 10)"><ellipse cx="10" cy="10" rx="6" ry="9"/><ellipse cx="10" cy="10" rx="2.5" ry="5"/></g>
+            </svg>
+            <span>Wormhole<kbd>J</kbd></span>
+          </button>
+        </nav>
+        <div class="webgl-fallback" id="webgl-fallback" hidden>
+          <h2>Flight needs WebGL</h2>
+          <p>Enable hardware acceleration or try another browser. You can still browse feature history.</p>
+        </div>
+      </div>
 
-      <section id="mission-panel" class="mission-panel" hidden aria-label="Exploration progress">
-        <p class="eyebrow">YOUR EXPEDITION</p><h2>Stay curious.</h2>
-        <div class="mission-step" id="objective-launch"><span>01</span><p>Leave the ordinary<small>Launch your spacecraft</small></p><b>✓</b></div>
-        <div class="mission-step" id="objective-land"><span>02</span><p>A closer look<small>Approach a planetary surface</small></p><b>○</b></div>
-        <div class="mission-step" id="objective-warp"><span>03</span><p>Take a shortcut<small>Travel through a wormhole</small></p><b>○</b></div>
-        <div class="mission-step" id="objective-irl"><span>04</span><p>Somebody's somewhere<small>Walk into an IRL space</small></p><b>○</b></div>
-        <p class="explored-count"><strong id="explored-count">01</strong> / 08 WORLDS DISCOVERED</p>
-      </section>
-
-      <div class="planet-tag" id="planet-tag"><span class="target-corner"></span><div><span id="planet-tag-code">SOL III</span><strong id="planet-tag-name">Earth</strong><small id="planet-tag-detail">OUR PALE BLUE DOT</small></div></div>
+      <div class="planet-tag" id="planet-tag" hidden><span id="planet-tag-code"></span><strong id="planet-tag-name"></strong><small id="planet-tag-detail"></small></div>
       <div class="reticle" id="reticle" aria-hidden="true" hidden><span></span><i></i><span></span></div>
 
       <aside class="telemetry" aria-label="Flight telemetry">
-        <div class="telemetry-heading"><span class="live-light"></span> ODYSSEY / EXPLORER CLASS <span>01</span></div>
-        <div class="telemetry-values"><div><span>VELOCITY</span><strong id="speed-value">0.0<small> KM/S</small></strong></div><div><span>ALTITUDE</span><strong id="altitude-value">15,500<small> KM</small></strong></div></div>
+        <div class="telemetry-values">
+          <div><span>Speed</span><strong id="speed-value"></strong></div>
+          <div><span>Altitude</span><strong id="altitude-value"></strong></div>
+        </div>
         <div class="telemetry-bar"><span id="throttle-bar"></span></div>
-        <div class="sector-status"><span id="sector-dot" class="live-light"></span><span id="sector-label">CONNECTING TO SECTOR</span><span id="connection-label">...</span></div>
-        <p id="handoff-note">Continuous flight. Seamless horizons.</p>
       </aside>
 
-      <nav class="destination-dock" aria-label="Flight actions">
-        <button id="chart-button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-35 12 12)"/></svg><span>Star chart<kbd>M</kbd></span></button>
-        <span class="dock-divider"></span>
-        <button id="approach-button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg><span id="approach-label">Approach Earth<kbd>L</kbd></span></button>
-        <span class="dock-divider"></span>
-        <button id="irl-button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="7" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="19" cy="8" r="1"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="13" r="1"/><circle cx="4" cy="17" r="1"/><circle cx="12" cy="18" r="1"/><circle cx="20" cy="17" r="1"/></svg><span>IRL Spaces<kbd>K</kbd></span></button>
-        <span class="dock-divider"></span>
-        <button id="warp-button" class="warp-action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="3" ry="5" transform="rotate(35 12 12)"/></svg><span>Enter wormhole<kbd>J</kbd></span><span class="dock-arrow">↗</span></button>
-      </nav>
       <div class="control-hint" id="control-hint"><kbd>W</kbd><kbd>S</kbd> thrust <span>·</span> <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> steer <span>·</span> <kbd>SHIFT</kbd> boost <span>·</span> <kbd>SPACE</kbd> brake <span>·</span> drag to look</div>
-      <div class="mobile-controls" id="mobile-controls" hidden><div class="steer-pad"><button data-key="ArrowUp" aria-label="Pitch up">↑</button><button data-key="ArrowLeft" aria-label="Turn left">←</button><button data-key="ArrowDown" aria-label="Pitch down">↓</button><button data-key="ArrowRight" aria-label="Turn right">→</button></div><div class="thrust-pad"><button data-key="Space" aria-label="Brake">STOP</button><button data-key="KeyW" aria-label="Thrust forward">THRUST</button><button data-key="ShiftLeft" aria-label="Boost">BOOST</button></div></div>
+      <div class="mobile-controls" id="mobile-controls" hidden><div class="steer-pad"><button data-key="ArrowUp" aria-label="Pitch up">↑</button><button data-key="ArrowLeft" aria-label="Turn left">←</button><button data-key="ArrowDown" aria-label="Pitch down">↓</button><button data-key="ArrowRight" aria-label="Turn right">→</button></div><div class="thrust-pad"><button data-key="Space" aria-label="Brake">Brake</button><button data-key="KeyW" aria-label="Thrust forward">Thrust</button><button data-key="ShiftLeft" aria-label="Boost">Boost</button></div></div>
       <section id="irl-panel" class="irl-panel" hidden aria-labelledby="irl-title">
         <div class="irl-panel-head">
-          <div><p class="eyebrow"><span></span> IRL COMMONS / EARTH</p><h2 id="irl-title">Walk into each other's rooms.</h2></div>
-          <button id="irl-panel-toggle" class="irl-panel-toggle" type="button" aria-expanded="false" aria-controls="irl-panel-body">Spaces <b id="irl-count">00</b></button>
+          <h2 id="irl-title">IRL Spaces</h2>
+          <button id="irl-panel-toggle" class="irl-panel-toggle" type="button" aria-expanded="false" aria-controls="irl-panel-body">Browse <b id="irl-count">00</b></button>
+          <button type="button" class="irl-exit" id="irl-exit">Orbit <kbd>K</kbd></button>
         </div>
         <div class="irl-panel-body" id="irl-panel-body">
-          <p class="irl-copy">Scan a room, a yard, a café. It becomes a walkable splat plot in the Commons, next to everyone else's.</p>
+          <p class="irl-copy">Walk through a shared space or scan a place of your own.</p>
           <div class="irl-scan">
             <label class="irl-action primary"><input type="file" id="irl-camera" accept="image/*,video/*" capture="environment"><span>Scan with camera</span><span aria-hidden="true">↗</span></label>
             <label class="irl-action"><input type="file" id="irl-file" accept="image/*,video/*,.ply,.splat"><span>Upload photo, video, PLY or splat</span></label>
-            <div class="irl-row"><button type="button" class="irl-action ghost" id="irl-sample">Try a sample photo</button><label class="irl-sweep">Video pan <select id="irl-sweep"><option value="180">Half turn</option><option value="360">Full turn</option></select></label></div>
+            <div class="irl-row"><button type="button" class="irl-action" id="irl-sample">Try a sample</button><label class="irl-sweep">Video pan <select id="irl-sweep"><option value="180">Half turn</option><option value="360">Full turn</option></select></label></div>
             <div class="irl-progress" id="irl-progress" hidden><span id="irl-progress-label"></span><div><span id="irl-progress-bar"></span></div></div>
           </div>
           <p class="irl-label">COMMUNITY SPACES</p>
           <ul class="irl-list" id="irl-list"></ul>
-          <p class="irl-note">Scans are processed and saved in this browser. A share link carries the whole space, so anyone who opens it can walk in.</p>
-          <button type="button" class="irl-exit" id="irl-exit">Back to orbit <kbd>K</kbd></button>
+          <p class="irl-note">Scans stay in this browser. Anyone with your share link can explore a copy of the space.</p>
         </div>
       </section>
       <section id="irl-here" class="irl-here" hidden aria-live="polite" aria-label="Current IRL space">
@@ -94,12 +128,48 @@
       </section>
       <div class="control-hint irl-hint" id="irl-hint" hidden><kbd>W</kbd><kbd>S</kbd> walk <span>·</span> <kbd>A</kbd><kbd>D</kbd> turn <span>·</span> <kbd>Q</kbd><kbd>E</kbd> strafe <span>·</span> <kbd>SHIFT</kbd> run <span>·</span> <kbd>V</kbd> free camera <span>·</span> drag to look <span>·</span> <kbd>K</kbd> orbit</div>
       <div id="flight-toast" class="flight-toast" role="status" aria-live="polite"></div>
-      <div id="warp-overlay" class="warp-overlay" hidden><span>FOLDING SPACETIME</span><strong id="warp-destination">MARS</strong><p>Same universe. A different neighborhood.</p></div>
-      <div id="webgl-fallback" class="webgl-fallback" hidden><h2>Your galaxy needs WebGL.</h2><p>Enable hardware acceleration or try a current browser. Feature history is still available below.</p></div>
+      <div id="warp-overlay" class="warp-overlay" hidden><span>Wormhole transit</span><strong id="warp-destination">MARS</strong></div>
     </main>
 
-    <dialog id="star-chart" class="chart-dialog" aria-labelledby="chart-title"><div class="chart-header"><div><p class="eyebrow">THE SOL NEIGHBORHOOD</p><h2 id="chart-title">Where to next?</h2></div><button id="chart-close" class="close-button" aria-label="Close star chart">×</button></div><p class="chart-intro">Eight worlds. One very good excuse to get lost. Select a destination to open a wormhole.</p><div class="planet-grid" id="planet-grid"></div><div class="chart-footer"><span class="live-light"></span> WORMHOLE NETWORK ONLINE <span>Distances compressed for exploration.</span></div></dialog>
-    <dialog id="controls-dialog" class="controls-dialog" aria-labelledby="controls-title"><button id="controls-close" class="close-button" aria-label="Close controls">×</button><p class="eyebrow">ODYSSEY FLIGHT MANUAL</p><h2 id="controls-title">You have the controls.</h2><dl><div><dt>Thrust / reverse</dt><dd>W / S</dd></div><div><dt>Pitch / turn</dt><dd>Arrow keys or A / D</dd></div><div><dt>Roll</dt><dd>Q / E</dd></div><div><dt>Boost / brake</dt><dd>Shift / Space</dd></div><div><dt>Look around</dt><dd>Drag the scene</dd></div><div><dt>Approach / lift off</dt><dd>L</dd></div><div><dt>Wormhole / star chart</dt><dd>J / M</dd></div><div><dt>Return to orbit</dt><dd>R</dd></div><div><dt>Change camera</dt><dd>C</dd></div><div><dt>IRL Commons / back to orbit</dt><dd>K</dd></div><div><dt>Walk, turn, strafe (Commons)</dt><dd>W S / A D / Q E</dd></div><div><dt>Free camera (Commons)</dt><dd>V</dd></div></dl><p>Visit planets, skim the atmosphere, and discover every world. Surface approaches and wormholes are guided. Manual input returns you to free flight.</p></dialog>
+    <dialog id="star-chart" class="chart-dialog" aria-labelledby="chart-title">
+      <button id="chart-close" class="close-button" aria-label="Close star chart"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+      <h2 id="chart-title">Star chart</h2>
+      <p class="chart-intro">Choose a planet to travel there by wormhole.</p>
+      <div class="planet-grid" id="planet-grid"></div>
+      <div class="chart-footer"><span>✓ Visited</span><span>Distances compressed for flight</span></div>
+    </dialog>
+    <dialog id="controls-dialog" class="controls-dialog" aria-labelledby="controls-title">
+      <button id="controls-close" class="close-button" aria-label="Close controls"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+      <h2 id="controls-title">Flight controls</h2>
+      <p>Thrust through three gold gates, then fly into the wormhole to Mars. Line up steers for you; use thrust to keep moving. Steer to take over.</p>
+      <p class="touch-guide">Hold the arrows to steer. Hold thrust to accelerate, boost to fly faster and brake to slow down. Drag to look around.</p>
+      <dl>
+        <div><dt>Thrust / reverse</dt><dd>W / S</dd></div>
+        <div><dt>Pitch / turn</dt><dd>Arrow keys</dd></div>
+        <div><dt>Roll</dt><dd>Q / E</dd></div>
+        <div><dt>Boost / brake</dt><dd>Shift / Space</dd></div>
+        <div><dt>Look around</dt><dd>Drag</dd></div>
+        <div><dt>Line up with gate / release</dt><dd>F</dd></div>
+        <div><dt>Approach / lift off</dt><dd>L</dd></div>
+        <div><dt>Wormhole / star chart</dt><dd>J / M</dd></div>
+        <div><dt>Reset orbit</dt><dd>R</dd></div>
+        <div><dt>Switch camera</dt><dd>C</dd></div>
+        <div><dt>Enter or leave IRL Spaces</dt><dd>K</dd></div>
+        <div><dt>Walk / turn / strafe</dt><dd>W S / A D / Q E</dd></div>
+        <div><dt>Free camera in IRL Spaces</dt><dd>V</dd></div>
+      </dl>
+      <section id="mission-panel" class="mission-panel" hidden aria-label="Exploration progress">
+        <h3>Flight log</h3>
+        <div class="mission-step" id="objective-launch"><b>○</b>Take flight</div>
+        <div class="mission-step" id="objective-land"><b>○</b>Approach a planet</div>
+        <div class="mission-step" id="objective-warp"><b>○</b>Enter a wormhole</div>
+        <div class="mission-step" id="objective-irl"><b>○</b>Visit IRL Spaces</div>
+        <p><strong id="explored-count">01</strong> / 08 planets visited</p>
+      </section>
+      <div class="sector-status"><span id="sector-dot" class="live-light"></span><span id="sector-label">Connecting</span><span id="connection-label"></span></div>
+      <p id="handoff-note"></p>
+      <p class="community-credit">Flight by <a href="https://x.com/JoGe007/status/2134326499482239444" target="_blank" rel="noopener noreferrer">@JoGe007</a> · IRL Spaces by <a href="https://x.com/Britannioj/status/2134328128163958843" target="_blank" rel="noopener noreferrer">@Britannioj</a></p>
+    </dialog>
 
     <footer class="site-footer">
       <div class="footer-meta">
@@ -122,15 +192,14 @@
     <dialog class="history-dialog" id="history-dialog" aria-labelledby="history-title">
       <div class="history-content">
         <header class="history-header">
+          <h2 id="history-title">Feature history</h2>
           <button type="button" class="close-button" id="history-close" aria-label="Close feature history" autofocus>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg>
           </button>
         </header>
-        <h2 id="history-title">Feature history<span class="period">.</span></h2>
         <div id="history-entries" class="history-entries">
           <div class="empty-history">
-            <span class="empty-cross" aria-hidden="true">+</span>
-            <span>No features have been added yet.</span>
+            <span>Loading feature history…</span>
           </div>
         </div>
       </div>
