@@ -80,6 +80,13 @@ class BuildTests(unittest.TestCase):
             rules = (output / "rules.html").read_text()
             self.assertIn(f'href="{prefix}/styles.css"', rules)
             self.assertIn(f'href="{prefix}/favicon.svg"', rules)
+            entry, _, scoring = rules.partition("<h2>How we score ideas</h2>")
+            self.assertNotIn("game idea or feature", entry)
+            self.assertIn("Only brand-new standalone games qualify", entry)
+            self.assertIn("its own goal and distinct player decisions", entry)
+            self.assertIn("exclude feature requests, extensions, updates, add-ons and reskins before scoring", entry)
+            self.assertIn("Earlier picks keep their queue order", entry)
+            self.assertIn("(likes + 1) × creativity<sup>3</sup>", scoring)
             for page_html in (html, rules):
                 bootstrap = page_html.index("window.va = window.va || function")
                 loader = '<script defer src="/_vercel/insights/script.js"></script>'
