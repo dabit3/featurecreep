@@ -460,5 +460,16 @@
     "sourceUrl": "https://x.com/kernelKain/status/2134413095128981654",
     "plannedVersion": "v0.24.0",
     "queuedAt": "2026-12-19T22:33:00Z"
+  },
+  {
+    "id": "stitch-the-planet",
+    "status": "queued",
+    "title": "Stitch the Planet",
+    "description": "Fly your ship like a needle to sew a planet back together. Pull the last stitch tight from orbit. A second too early and you become the core.",
+    "prompt": "If your ship were a needle, you'd have to stitch a planet back together. Each stitch decreases the size of the tear. Go through the last stitch from orbit and pull it tight. If you do it a second too soon, you still save the planet. You just become the core",
+    "author": "@rimjhim35852",
+    "sourceUrl": "https://x.com/rimjhim35852/status/2134415183841808857",
+    "plannedVersion": "v0.25.0",
+    "queuedAt": "2026-12-19T22:47:13Z"
   }
 ]
