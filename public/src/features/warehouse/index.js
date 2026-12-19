@@ -217,7 +217,8 @@ export function mountWarehouse({ renderer, onExit, getAudio, toggleSound }) {
     active = false;
     main.classList.remove('warehouse-mode');
     panel.hidden = true;
-    $('#warehouse-button').focus({ preventScroll: true });
+    renderer.domElement.tabIndex = -1;
+    renderer.domElement.focus({ preventScroll: true });
   }
   function update(dt, reduced) {
     if (rig.open || shift.stopped || shift.complete) dt = 0;
