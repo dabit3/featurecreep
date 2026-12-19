@@ -1,13 +1,26 @@
 [
   {
     "id": "galaxy-spacecraft-wormholes",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "A galaxy. A spacecraft. No reasonable limits.",
     "description": "A real-time 3D galaxy with Earth, spacecraft flight, wormhole travel, and planetary sector handoffs.",
     "prompt": "Build a fully rendered version of our Galaxy. Including a full 1:1 version of our Earth, Spacecraft and real time rendering when flying around in spacecraft. Real time travel through wormholes and dynamic server switching when on or near planets. Be unreasonably ambitious!",
     "author": "@JoGe007",
     "sourceUrl": "https://x.com/JoGe007/status/2134326499482239444",
-    "startedAt": "2026-12-19T16:44:00Z"
+    "startedAt": "2026-12-19T16:44:00Z",
+    "shippedAt": "2026-12-19T17:00:00Z",
+    "version": "v0.1.0",
+    "screenshots": [
+      { "src": "/media/v0.1.0/earth-orbit.webp", "alt": "The Odyssey spacecraft in orbit above a geographically textured Earth, with a glowing wormhole nearby." },
+      { "src": "/media/v0.1.0/earth-surface.webp", "alt": "The spacecraft at a procedural Earth landing zone beneath an atmospheric sky." },
+      { "src": "/media/v0.1.0/wormhole-transit.webp", "alt": "Real-time wormhole transit folding spacetime on the way to Mars." },
+      { "src": "/media/v0.1.0/mars-orbit.webp", "alt": "Arrival in Mars orbit after a wormhole jump, with two worlds discovered." }
+    ],
+    "video": {
+      "src": "/media/v0.1.0/earth-descent.mp4",
+      "poster": "/media/v0.1.0/earth-orbit.webp",
+      "caption": "Launch from Earth orbit and descend to a procedural surface landing zone. Captured in the browser."
+    }
   },
   {
     "id": "scanned-irl-open-world",

@@ -1,7 +1,7 @@
 # FeatureCreep
 
-A community-driven game, starting with nothing. The initial site is intentionally
-only a name, a blank canvas, and a quiet feature-history drawer.
+A community-driven game, starting with nothing and growing one unreasonable idea
+at a time. The first mission is a playable 3D galaxy and spacecraft expedition.
 
 ## Run locally
 
@@ -52,20 +52,37 @@ serves the analytics script after deployment; the local Python server does not.
 The footer uses the official [Devin symbol](https://devin.ai/brand), served locally
 from `public/devin-symbol.svg` and tinted to match the version badge.
 
-## Temporary blank canvas
+## Galaxy flight (v0.1.0)
 
-The monochrome decrypt-reveal uses Canvas UI's dependency-free vanilla WebGL component,
-vendored under `public/src/blank-canvas/` with its license and source attribution.
-The title and controls stay regular HTML. A local canvas snapshot of just the
-heading feeds the shader, so no experimental HTML-in-canvas APIs are required.
-ASCII glyphs resolve into the title around the cursor; the footer/history never
-enter the effect. Without WebGL or with reduced motion, the plain title stays
-visible. Hidden tabs pause rendering.
+A real-time WebGL expedition through eight planetary destinations. Launch with
+**Take flight**, use W/S for thrust, arrow keys or A/D to steer, Q/E to roll,
+Shift to boost, Space to brake, and drag the scene to look around. The flight
+manual is available from **?**. Touch devices have steering and thrust controls.
+**L** guides a surface/cloud-deck approach or returns to orbit, **J** traverses a
+wormhole, **M** opens the star chart, **C** changes camera, and **R** resets orbit.
 
-This is decoration, not a shipped community feature. The effect only loads while
-no community feature has shipped. **In the first feature implementation PR, delete the entire
-`public/src/blank-canvas/` directory, its conditional import in `main.js`, the
-marked temporary CSS block, and this README section.** See `AGENTS.md`.
+The Earth is a complete geographically textured globe using its 6,371 km mean
+radius (100 km per world unit). Other planets retain their radii too. Distances,
+spacecraft scale, and velocities are adapted for play, and local landing zones
+are procedural rather than street-level geographic terrain. Gas giants allow
+cloud-deck approaches, not solid-surface landings. The star field is a seeded
+3D spiral-galaxy representation, not a catalog of every Milky Way star.
+
+`api/sector.js` runs as a Vercel serverless function. It assigns separate logical
+sectors for orbit, atmosphere, and surface, while the client retains continuous
+flight state. It is not a persistent multiplayer backend. A plain Python preview
+has no `/api/sector` route, so it clearly shows **LOCAL** and retries in the
+background; all exploration remains playable. Production shows the real Vercel
+region returned by the router. No API keys or external services are needed.
+
+Three.js r170 is vendored locally with its MIT license. The Earth and cloud
+textures are NASA imagery; remaining visuals are procedural. Assets and all
+imports stay in the existing content-hashed build graph. Rendering pauses in
+hidden tabs and gameplay pauses while dialogs are open. Reduced motion disables
+ambient movement and boost FOV effects. Sound is opt-in. Without WebGL, a clear
+fallback preserves feature history and the version badge.
+
+Run gameplay and router checks with `node --test tests/*.test.mjs` (Node 22+).
 
 ## Add a community feature
 
