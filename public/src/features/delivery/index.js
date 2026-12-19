@@ -166,7 +166,10 @@ export async function mountDelivery(root) {
     event.preventDefault();
     closePanel();
   });
-  $('sound').onclick = () => $('sound').setAttribute('aria-pressed', sound.toggle());
+  $('sound').onclick = () => {
+    $('sound').setAttribute('aria-pressed', sound.toggle());
+    if (run) canvas.focus({ preventScroll: true });
+  };
   $('pause').onclick = pause;
   $('go').onclick = () => {
     if (panel === 'result') start(run.seals ? (index + 1) % routes.length : index);
@@ -190,6 +193,9 @@ export async function mountDelivery(root) {
     if (document.hidden) pause();
   });
   for (const dialog of menus) {
+    dialog.addEventListener('close', () => {
+      if (run && !covered()) canvas.focus({ preventScroll: true });
+    });
     new MutationObserver(() => {
       last = 0;
       release();
