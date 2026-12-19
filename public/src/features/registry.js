@@ -2,18 +2,24 @@
 export function validateFeatures(data) {
   if (!Array.isArray(data)) throw new Error('Expected a feature list');
   const ids = new Set();
+  let hasBaseline = false;
   for (const feature of data) {
     if (!feature || typeof feature.id !== 'string' || !feature.id || ids.has(feature.id) ||
         typeof feature.title !== 'string' || typeof feature.description !== 'string' ||
-        !['in_progress', 'shipped'].includes(feature.status)) {
+        !['baseline', 'in_progress', 'shipped'].includes(feature.status)) {
       throw new Error('Invalid feature entry');
     }
-    const date = feature.status === 'in_progress' ? feature.startedAt : feature.shippedAt;
+    const date = feature.status === 'baseline' ? feature.capturedAt
+      : feature.status === 'in_progress' ? feature.startedAt : feature.shippedAt;
     if (typeof date !== 'string' || !Number.isFinite(Date.parse(date))) {
       throw new Error('Invalid feature date');
     }
     if (feature.status === 'shipped' && !/^v\d+\.\d+\.\d+$/.test(feature.version)) {
       throw new Error('Shipped features need a version');
+    }
+    if (feature.status === 'baseline') {
+      if (hasBaseline || feature.version !== 'v0.0.0') throw new Error('Expected one v0.0.0 starting state');
+      hasBaseline = true;
     }
     if (feature.prompt !== undefined && typeof feature.prompt !== 'string') {
       throw new Error('Invalid feature prompt');

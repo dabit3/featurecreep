@@ -11,7 +11,7 @@ function mediaUrl(value) {
 }
 
 export function getFeatureMedia(feature) {
-  if (feature.status !== 'shipped') return { screenshots: [], video: null };
+  if (!['shipped', 'baseline'].includes(feature.status)) return { screenshots: [], video: null };
   const screenshots = (Array.isArray(feature.screenshots) ? feature.screenshots : [])
     .flatMap((shot) => {
       const src = mediaUrl(shot?.src);
@@ -44,7 +44,7 @@ export function renderFeatureMedia(feature, open = false) {
   const labels = [];
   if (screenshots.length) labels.push(`${screenshots.length} screenshot${screenshots.length === 1 ? '' : 's'}`);
   if (video) labels.push('1 video demo');
-  summary.textContent = `View gameplay · ${labels.join(' · ')}`;
+  summary.textContent = `View ${feature.status === 'baseline' ? 'starting state' : 'gameplay'} · ${labels.join(' · ')}`;
   details.append(summary);
 
   let mounted = false;

@@ -1,7 +1,7 @@
 # FeatureCreep
 
 A community-driven game, starting with nothing. The initial site is intentionally
-only a name, an empty state, and a quiet feature-history drawer.
+only a name, a blank canvas, and a quiet feature-history drawer.
 
 ## Run locally
 
@@ -39,7 +39,7 @@ Run history data checks with `node --test tests/history.test.mjs` (Node 22+).
 - `public/styles.css` — responsive visual design and reduced-motion support.
 - `public/src/main.js` — the small entry point for wiring future modules.
 - `public/src/history.js` — feature-history rendering and dialog behavior.
-- `public/features.json` — public feature history, empty until an idea is selected.
+- `public/features.json` — public history, starting with the captured v0.0.0 baseline.
 - `public/src/features/registry.js` — validates and fetches fresh history data.
 
 The footer uses the official [Devin symbol](https://devin.ai/brand), served locally
@@ -91,6 +91,12 @@ marked temporary CSS block, and this README section.** See `AGENTS.md`.
    PR if needed, without changing its version or adding another history entry.
 
 ### Gameplay captures in history
+
+The `baseline` entry records the actual v0.0.0 app at the start of the contest,
+using `capturedAt` and a screenshot linked to the announcement post. It stays
+below active builds and shipped releases, does not count as a community feature,
+and does not disable the blank-canvas effect or change the version badge. Keep
+that historical screenshot when the first game feature replaces the canvas.
 
 Shipped entries may include `screenshots` and a single `video`. Entries without
 media keep their current appearance; attachments appear under a collapsed

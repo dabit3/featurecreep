@@ -10,6 +10,29 @@ const pending = {
   status: 'in_progress', startedAt: '2026-12-19T04:00:00Z',
 };
 
+const baseline = {
+  id: 'starting-state', status: 'baseline', title: 'The beginning',
+  description: 'The original blank canvas', version: 'v0.0.0',
+  capturedAt: '2026-12-19T16:28:49.173Z',
+  screenshots: [{ src: '/media/v0.0.0/starting-state.webp', alt: 'The original canvas' }],
+};
+
+test('the starting state is a real screenshot, not a shipped feature', () => {
+  assert.deepEqual(validateFeatures([baseline]), [baseline]);
+  assert.deepEqual(getFeatureMedia(baseline).screenshots, baseline.screenshots);
+  assert.equal([baseline].filter((feature) => feature.status === 'shipped').length, 0);
+  assert.throws(() => validateFeatures([{ ...baseline, version: 'v0.1.0' }]));
+  assert.throws(() => validateFeatures([{ ...baseline, capturedAt: undefined }]));
+  assert.throws(() => validateFeatures([baseline, { ...baseline, id: 'second-baseline' }]));
+});
+
+test('the starting state always stays below pending work and shipped releases', () => {
+  const shipped = { ...pending, id: 'shipped', status: 'shipped', shippedAt: '2026-12-20', version: 'v0.1.0' };
+  for (const features of [[baseline, pending, shipped], [pending, shipped, baseline], [shipped, baseline, pending]]) {
+    assert.deepEqual(orderHistory(features).map(({ id }) => id), ['a', 'shipped', 'starting-state']);
+  }
+});
+
 test('empty canvas and pending entries do not need a shipped version or date', () => {
   assert.deepEqual(validateFeatures([]), []);
   assert.deepEqual(validateFeatures([pending]), [pending]);
