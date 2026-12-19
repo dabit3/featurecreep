@@ -165,5 +165,16 @@
     "sourceUrl": "https://x.com/thenowhereway/status/2134355950303928320",
     "plannedVersion": "v0.9.0",
     "queuedAt": "2026-12-19T18:45:56Z"
+  },
+  {
+    "id": "outrun-the-light",
+    "status": "queued",
+    "title": "Outrun the Light",
+    "description": "Jump ahead of the light from a vanished station to watch an escape pod launch. Jump closer to see which moon it landed on, then rescue the pilot in the present.",
+    "prompt": "Build a game where you outrun the light to save a pilot. A station is gone, but its last moments are still racing through space. Jump through a wormhole to watch the escape pod launch. Jump closer to see which moon it lands on. Then fly there in the present to rescue the pilot.",
+    "author": "@swappyeth",
+    "sourceUrl": "https://x.com/swappyeth/status/2134347532444844190",
+    "plannedVersion": "v0.10.0",
+    "queuedAt": "2026-12-19T19:01:27Z"
   }
 ]
