@@ -1196,6 +1196,7 @@ export function createDecryptReveal(
   }
 
   listenTarget.addEventListener("pointermove", onPointerMove, { passive: true });
+  listenTarget.addEventListener("pointerdown", onPointerMove, { passive: true });
   listenTarget.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
   return {
@@ -1246,6 +1247,7 @@ export function createDecryptReveal(
       document.removeEventListener("visibilitychange", syncVisibility);
       motionQuery.removeEventListener("change", onMotionChange);
       listenTarget.removeEventListener("pointermove", onPointerMove);
+      listenTarget.removeEventListener("pointerdown", onPointerMove);
       listenTarget.removeEventListener("pointerleave", onPointerLeave);
       gl .deleteTexture(contentTexture);
       gl .deleteTexture(cellTexture);

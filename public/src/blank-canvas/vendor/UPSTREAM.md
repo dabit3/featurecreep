@@ -11,6 +11,7 @@ TypeScript annotations stripped using Node's `stripTypeScriptTypes`.
 Local patches check shader linking and add an opt-in `elements.snapshot` path:
 upload the caller's standard 2D canvas as content, refresh it on `resize()`, and
 run the original cipher/reveal shader without experimental HTML capture.
+Pointer-down also activates the reveal so stationary touch taps work.
 The caller snapshots only the heading; all actual HTML remains in place.
 Chromatic aberration and scene colors are disabled for a monochrome result.
 No external scripts or runtime dependencies are fetched. Upstream provides
