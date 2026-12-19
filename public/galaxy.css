@@ -161,7 +161,7 @@ body:not(.rules-page) { overflow: hidden; background: #03070d; font-family: 'Spa
   .telemetry { right: 25px; left: auto; bottom: 125px; width: 205px; }.telemetry-heading,.telemetry-bar,.telemetry > p { display: none; }.telemetry-values { margin-top: 5px; }.telemetry-values strong { font-size: 18px; }
   .mission-panel { top: 65px; width: 165px; }.mission-panel h2 { font-size: 24px; margin-bottom: 10px; }.mission-panel .eyebrow { font-size: 6px; margin-bottom: 8px; }.mission-step { padding: 8px 0; }.mission-step small { display: none; }.explored-count { margin-top: 10px; }
   .planet-tag { top: 30%; right: 25px; }.planet-tag strong { font-size: 22px; }.planet-tag small { display: none; }
-  .galaxy-app.flying .telemetry { bottom: 120px; }.mobile-controls { bottom: 120px; right: 25px; left: 25px; }.galaxy-app.flying .telemetry { right: 25px; width: min(205px,35vw); }.flight-toast { top: 53px; font-size: 8px; }
+  .galaxy-app.flying .telemetry { top: 52px; bottom: auto; left: auto; right: 25px; width: 205px; padding-top: 0; }.galaxy-app.flying .telemetry-values { margin-top: 0; gap: 14px; justify-content: space-between; }.galaxy-app.flying .sector-status { margin-top: 6px; }.mobile-controls { bottom: 120px; right: 25px; left: 25px; }.flight-toast { top: 53px; font-size: 8px; }
   .chart-dialog { padding: 20px; }.planet-grid { grid-template-columns: repeat(4,1fr); }.planet-card .planet-icon { width: 27px; height: 27px; margin-bottom: 8px; }.chart-intro { margin: 10px 0; }.chart-header h2 { font-size: 26px; }.chart-footer { margin-top: 12px; }
 }
 @media (max-height: 600px) and (max-width: 599px) and (orientation: portrait) {
