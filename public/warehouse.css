@@ -242,7 +242,17 @@
   #shift-sync { height: 8px; margin-bottom: 6px; }
   #warehouse [data-bay] { width: 44px; top: min(var(--pin-y), calc(100% - 110px)); }
   #shift-sensors { top: 50px; padding: 7px 10px; }
-  body:has(#warehouse:not([hidden])) .site-footer { display: none; }
+  body:has(#warehouse:not([hidden])) .site-footer {
+    inset: 0 50% auto auto;
+    transform: translateX(50%);
+    width: max-content;
+  }
+  body:has(#warehouse:not([hidden])) .devin-credit { display: none; }
+  body:has(#warehouse:not([hidden])) .history-trigger { gap: 2px; font-size: 0; min-width: 44px; justify-content: center; }
+  body:has(#warehouse:not([hidden])) .history-trigger svg { display: block; width: 18px; height: 18px; }
+}
+@media (max-width: 460px) and (orientation: landscape) {
+  body:has(#warehouse:not([hidden])) .footer-meta { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   #warehouse button, #shift-config button { transition: none; }
