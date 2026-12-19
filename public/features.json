@@ -110,7 +110,18 @@
     "queuedAt": "2026-12-19T17:27:00Z",
     "startedAt": "2026-12-19T18:29:00Z",
     "shippedAt": "2026-12-19T19:02:00Z",
-    "version": "v0.4.0"
+    "version": "v0.4.0",
+    "screenshots": [
+      { "src": "/media/v0.4.0/liftoff.webp", "alt": "A cow, two pickups and bales of hay rise above the barn as the courier takes off at sunset." },
+      { "src": "/media/v0.4.0/midnight-pulse.webp", "alt": "The courier fires Pulse beside a floating lake, collecting blue gems under a ringed planet." },
+      { "src": "/media/v0.4.0/cow-warning.webp", "alt": "On a phone, a chevron marks the cow overhead with five seconds left to dodge." },
+      { "src": "/media/v0.4.0/landing-lanes.webp", "alt": "The courier finds a clear strip of grass between the red landing lanes of a lake and a tractor." }
+    ],
+    "video": {
+      "src": "/media/v0.4.0/vesper-shift.mp4",
+      "poster": "/media/v0.4.0/liftoff.webp",
+      "caption": "One night on Vesper: chase blue gems above a floating lake, dodge its landing at sunrise and earn 250 extra loot for touching down safely."
+    }
   },
   {
     "id": "room-rewind",
