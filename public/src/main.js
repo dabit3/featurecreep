@@ -40,10 +40,11 @@ window.addEventListener('focus', refreshHistory);
 const game = gameForUrl(location);
 const night = game === 'night-shift';
 const gravity = game === 'gravity-day-job';
+const rewind = game === 'rewind-the-room';
 const games = document.querySelector('#games-menu');
-const section = document.querySelector(gravity ? '#gravity-game' : night ? '#night-game' : '#main');
+const section = document.querySelector(rewind ? '#rewind-game' : gravity ? '#gravity-game' : night ? '#night-game' : '#main');
 section.hidden = false;
-if (night || gravity) {
+if (night || gravity || rewind) {
   const button = section.querySelector('.games-button');
   games.querySelector('[data-game="' + game + '"]').setAttribute('aria-current', 'page');
   button.addEventListener('click', () => {
@@ -66,11 +67,14 @@ if (night || gravity) {
   });
 }
 try {
-  if (!gravity) {
-    document.title = (night ? 'Night Shift' : game === 'marsbound' ? 'Marsbound' : 'IRL Spaces') + ' · FeatureCreep';
-    document.querySelector('link[rel="icon"]').href = new URL('../favicon.svg', import.meta.url).href;
+  if (!rewind) {
+    document.title = (gravity ? 'Gravity Day Job' : night ? 'Night Shift' : game === 'marsbound' ? 'Marsbound' : 'IRL Spaces') + ' · FeatureCreep';
+    document.querySelector('link[rel="icon"]').href = new URL(gravity ? './features/gravity/art/bell.svg' : '../favicon.svg', import.meta.url).href;
   }
-  if (gravity) {
+  if (rewind) {
+    const { mountRewind } = await import('./features/rewind/index.js');
+    await mountRewind(section);
+  } else if (gravity) {
     const { mountGravity } = await import('./features/gravity/index.js');
     await mountGravity();
   } else if (night) {
@@ -81,7 +85,7 @@ try {
     mountGalaxy(game === 'irl-spaces');
   }
 } catch (error) {
-  document.querySelector(gravity ? '#gravity-fallback' : night ? '#shift-fallback' : '#webgl-fallback').hidden = false;
-  if (!night && !gravity) document.querySelector('#launch-label').textContent = 'WebGL unavailable';
+  document.querySelector(rewind ? '#rewind-fallback' : gravity ? '#gravity-fallback' : night ? '#shift-fallback' : '#webgl-fallback').hidden = false;
+  if (!night && !gravity && !rewind) document.querySelector('#launch-label').textContent = 'WebGL unavailable';
   console.error('Game initialization failed', error);
 }

@@ -3,9 +3,26 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Rewind the Room (v0.5.0)
+
+Open `/` or `/?game=rewind-the-room`. Guide the keeper through six rooms
+of a tidal archive. Tap a connected pier, bridge or arch to walk there, or
+use **WASD** or the **arrow keys** to step along the two isometric axes.
+Cast the clockwork dial with **Rewind** or **Space**. The room rolls back one
+revision; the keeper and any sun keys stay put. A wall can disappear, but so
+can the bridge you're standing on. Red dials mark bridges that disappear on
+the next cast. Get every sun key and reach the glowing arch.
+
+**Z** undoes one step or cast, **R** restores the room, and **H** offers
+the next step on a shortest route. Use the room number to revisit rooms.
+Best move counts are saved locally. Sound is opt-in; reduced motion skips
+the animated transitions. Canvas 2D composites original Cycles renders over
+locally served scenery. Cormorant Garamond and Manrope are licensed in
+`public/fonts/`. No WebGL, remote art service or extra build step is needed.
+
 ## Gravity Day Job (v0.4.0)
 
-Open `/` or `/?game=gravity-day-job`. Pick Vesper, Ember or Tide and press
+Choose **Games → Gravity Day Job** or open `/?game=gravity-day-job`. Pick Vesper, Ember or Tide and press
 **Play**. At 5 PM gravity clocks out. Fly with **WASD**, the arrows, or by
 dragging anywhere in the scene. Tap a gem to steer toward it. **Space** or
 **Pulse** pulls in nearby gems, with a four-second recharge. String pickups
