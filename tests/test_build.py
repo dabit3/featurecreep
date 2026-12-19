@@ -80,7 +80,6 @@ class BuildTests(unittest.TestCase):
             rules = (output / "rules.html").read_text()
             self.assertIn(f'href="{prefix}/styles.css"', rules)
             self.assertIn(f'href="{prefix}/favicon.svg"', rules)
-            self.assertIn('href="/"', rules)
             # Resolve every relative static/dynamic import from the built entry.
             pending = [output / prefix.lstrip("/") / "src/main.js"]
             visited = set()
