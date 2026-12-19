@@ -284,6 +284,13 @@ export async function mountMoon(root) {
   canvas.onpointermove = point;
   canvas.onlostpointercapture = e => release(e.pointerId);
 
+  // Pointer clicks should return Space to flight, even when a dialog restores focus.
+  root.addEventListener('click', e => {
+    if (flight && e.detail && !menuOpen() && e.target.closest('button')) {
+      canvas.focus({ preventScroll: true });
+    }
+  }, { capture: true });
+
   const controls = { Space: 0, ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 };
   window.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
