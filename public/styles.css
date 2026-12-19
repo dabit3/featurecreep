@@ -90,7 +90,6 @@ h2 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; lett
 .feature-demo video:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .feature-demo figcaption { color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 8px; }
 .feature-demo > a { display: inline-block; color: var(--muted); font-size: 11px; margin-top: 10px; text-underline-offset: 3px; }
-||||||| 9e61f87
 .rules-page { display: flex; flex-direction: column; }
 .rules-header, .rules-main, .rules-footer { width: min(100%, 728px); margin-inline: auto; padding-inline: 28px; }
 .rules-header { padding-top: 52px; }
