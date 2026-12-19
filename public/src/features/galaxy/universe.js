@@ -38,7 +38,7 @@ function proceduralTexture(planet) {
 
 export function createUniverse(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.setSize(innerWidth,innerHeight); renderer.setClearColor('#03070d');
   renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.28;
   container.append(renderer.domElement);
@@ -172,9 +172,14 @@ export function createUniverse(container) {
 
   function resize() {camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
   window.addEventListener('resize',resize);
-  let elapsed=0;
+  let elapsed=0,qualityTime=0,qualityFrames=0;
   function animate(dt,{position,quaternion,speed,warping,warpTime,firstPerson,surface,planetRadius,reducedMotion}) {
     elapsed+=dt;
+    // Adapt fill rate on integrated/software renderers without changing the UI.
+    if(dt>0){qualityTime+=dt;qualityFrames++;if(qualityTime>2){
+      if(qualityFrames/qualityTime<28&&renderer.getPixelRatio()>.65){renderer.setPixelRatio(Math.max(.65,renderer.getPixelRatio()*.8));renderer.setSize(innerWidth,innerHeight);galaxyGeometry.setDrawRange(0,Math.floor(galaxyGeometry.attributes.position.count*.65));}
+      qualityTime=0;qualityFrames=0;
+    }}
     ship.position.copy(position);ship.quaternion.copy(quaternion);ship.visible=!firstPerson&&!warping;
     ship.scale.setScalar(surface?.028:1);
     const cameraOffset=new THREE.Vector3(0,surface?(firstPerson?.018:.13):firstPerson?.3:3.2,surface?(firstPerson?-.025:.32):firstPerson?-1:11).applyQuaternion(quaternion);

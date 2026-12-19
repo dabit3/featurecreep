@@ -168,20 +168,20 @@ export function mountGalaxy() {
   }
 
   function frame(now) {
-    const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;
+    const frameDt=Math.min((now-lastTime)/1000,.5),dt=Math.min(frameDt,.05);lastTime=now;
     requestAnimationFrame(frame);
     if(document.hidden)return;
-    clock+=dt;
+    clock+=frameDt;
     const paused=modalOpen();
     if(warp&&!paused) {
-      warp.time+=dt;
+      warp.time+=frameDt;
       if(warp.time>2.5&&!warp.switched){
         planet=warp.destination;radius=universe.setPlanet(planet);surface=false;position.set(0,radius*.11,radius*2.5);quaternion.identity();
         universe.camera.position.copy(position).add(new THREE.Vector3(0,3.2,11));visited.add(planet.id);warp.switched=true;handoff(planet,'orbit');
       }
       if(warp.time>5.2)finishWarp();
     } else if(approach&&!paused) {
-      approach.time+=dt;
+      approach.time+=frameDt;
       const t=Math.min(1,approach.time/8),ease=t*t*(3-2*t);
       position.copy(guidedPosition(approach.start,approach.end,universe.center,ease));speed=(1-t)*12;
       approach.targetRotation.copy(rotationToward(universe.center.clone().sub(position).normalize()));
@@ -214,7 +214,7 @@ export function mountGalaxy() {
     }
     if(audioContext&&soundOn&&gain){hum.frequency.setTargetAtTime(48+Math.abs(speed)*1.5,audioContext.currentTime,.15);gain.gain.setTargetAtTime(paused?.006:.018+Math.min(Math.abs(speed)/2000,.04),audioContext.currentTime,.2);}
     if(clock-lastHud>.12){updateHud();lastHud=clock;}
-    universe.animate(paused?0:dt,{position,quaternion,speed,warping:!!warp,warpTime:warp?.time||0,firstPerson,surface,planetRadius:radius,reducedMotion});
+    universe.animate(paused?0:frameDt,{position,quaternion,speed,warping:!!warp,warpTime:warp?.time||0,firstPerson,surface,planetRadius:radius,reducedMotion});
   }
 
   updatePlanetUi();handoff(planet,'orbit');
