@@ -1,19 +1,30 @@
 # FeatureCreep
 
-The current decrypt-reveal is temporary blank-canvas decoration, not a community feature.
-In the PR that ships the first approved feature in `public/features.json`:
+## Every game update
 
-1. Delete `public/src/blank-canvas/` entirely, including Canvas UI and its license.
-2. Remove the conditional `blank-canvas` import block from `public/src/main.js`.
-3. Remove the temporary `.blank-canvas` CSS block from `public/styles.css`.
-4. Remove the temporary-effect section from `README.md`.
+Follow the [game quality pass](README.md#game-quality-pass) for every feature,
+fix and polish change, not just new releases:
 
-The `baseline` history entry in `public/src/starting-state.js` preserves a real screenshot of the starting canvas;
-it is not a shipped community feature. Keep it at v0.0.0 and at the bottom of the
-history, excluded from feature counts and the current shipped version. Retain
-its screenshot after removing the temporary effect. Keep the title/history
-usable without WebGL and preserve reduced-motion support. Keep the baseline out
-of `public/features.json` so older open tabs can still parse the live feature feed.
+1. Start in GPT-6.3 Astra Persistent mode with an explicit time budget. Reserve
+   time to play and refine. The 15-minute selection cadence is not a build limit.
+2. Inspect reference images, clips or a playable URL. Specify the player action,
+   desired feel and visual quality in concrete, observable terms before coding.
+3. Delegate separable modeling work to subagents with those references and a
+   shared scale, style and performance budget. Check the result in the game.
+4. Play an early build with real controls on desktop and touch. Review captured
+   frames, motion, state and performance against the target. Improve it and
+   replay the same journey before merging. Unit tests alone aren't a playtest.
+5. Include the reference, playtest evidence, change made after review and
+   retest result in the PR. Report gaps honestly. Only non-game changes such as
+   queue/status, media-only or documentation updates skip this pass.
+
+## History and releases
+
+Keep the `baseline` screenshot of the starting canvas in `public/src/starting-state.js`
+at v0.0.0 at the bottom of history. It is not a shipped feature: exclude it
+from feature counts and the current version. Keep it out of `public/features.json`
+so older open tabs can still parse the live feed. Preserve reduced-motion support
+and keep the title and history usable without WebGL.
 
 When a community feature is selected, first publish an `in_progress` entry in
 `public/features.json` with its description, full public prompt, original tweet

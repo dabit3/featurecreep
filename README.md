@@ -84,6 +84,88 @@ fallback preserves feature history and the version badge.
 
 Run gameplay and router checks with `node --test tests/*.test.mjs` (Node 22+).
 
+## Game quality pass
+
+Apply [Nader's game development advice](https://x.com/dabit3/status/2133968616542326813)
+to **every game change**, including bug fixes and polish. Queue, status, media-only
+and documentation changes don't need a gameplay pass.
+
+### Before building
+
+1. **Budget for iteration.** Start GPT-6.3 Astra in
+   [Persistent mode](https://developers.openai.com/api/docs/guides/persistent-reasoning)
+   with an explicit time budget. Use the assigned window; for a large scene that
+   might be “work for at least three hours.” Get a playable version early and
+   leave time for feedback, fixes and another run. Keep selecting and queuing
+   ideas every 15 minutes independently of build time.
+2. **Give the builder a reference and a testable goal.** Inspect images, a short
+   clip or a playable URL. If none were supplied, use a related shipped clip
+   (e.g. [Earth descent](public/media/v0.1.0/earth-descent.mp4)) and pick a
+   [showcase example](https://developers.openai.com/showcase/games). Name what
+   to match; keep all work original. Specify the player's action, camera, lighting,
+   materials, motion and feedback. For example: “During descent, keep the ship
+   readable against bright clouds, ease into the chase view without a snap and
+   keep the altitude legible on a phone.”
+3. **Use subagents for independent modeling work.** Give each a distinct asset,
+   reference views, scale, pivot, palette, triangle/draw-call budget and output
+   path. Review silhouettes, materials and animation at gameplay distance in the
+   integrated scene. Keep one owner for controls, collisions and integration.
+
+### Make the target visible and playable
+
+- For photorealistic 3D, use [Afterlight](https://developers.openai.com/blog/building-afterlight-with-astra)
+  as a guide: establish direct light, bounce and contact shadows, then tune
+  physically based materials (roughness, normals, reflections) in motion. Compare
+  at fixed exposure before tuning HDR tone mapping, anti-aliasing or lens effects.
+  Pick [lighting], [rendering] and [graphics techniques] that improve readability
+  within the frame budget, not every effect at once.
+- For [arcade] or stylized play, prioritize distinct silhouettes, animation
+  timing and clear anticipation and follow-through. For [teamwork], test whether
+  actors cooperate rather than crowding the same target.
+- In every style, tune [game feel] through input response, acceleration, camera
+  damping, immediate visual feedback and opt-in sound. Keep touch controls,
+  reduced motion and the non-WebGL fallback usable.
+
+### Play, inspect, improve, replay
+
+1. **Play the journey** in a browser on desktop and mobile/touch. Start from a
+   repeatable scene; note the seed or starting state, camera and inputs. Use
+   real controls to reach the change, try an edge case, exit and re-enter.
+   For example, choose **Take flight** → **Approach Earth** (**L**), interrupt
+   with thrust, retry the approach and wait for **Lift off**. Use it to return
+   to orbit. A staged screenshot doesn't test that transition.
+2. **Inspect what happened.** Follow the [playtesting guide](https://developers.openai.com/blog/how-to-build-games-with-astra#give-astra-a-way-to-inspect-and-play):
+   compare visible feedback with actual game state and check the console.
+   For rendering changes, compare frame times and draw calls on the same
+   device and scene. Add test-only state or timing hooks if needed. Review a
+   [recording of the run](https://developers.openai.com/api/docs/guides/tools-video-understanding)
+   for input lag, camera jumps, flicker and audio timing. Use a [capture atlas]
+   to compare key frames with the reference, then zoom in on suspect moments.
+3. **Iterate before merging.** Fix the biggest mismatch, replay the same inputs
+   and compare before/after captures. Check an existing interaction for
+   regressions and add a repeatable test for the failure where practical.
+   In the PR, give the reference and target, controls/devices tested, evidence,
+   what changed after playing, retest result and any unverified paths. Review
+   captures are separate from the final [history media](#gameplay-captures-in-history).
+
+To make a 12-frame atlas with FFmpeg, substitute your clip below. Use different
+output names for each pass and keep review files outside `public/`.
+
+```sh
+clip=public/media/v0.1.0/earth-descent.mp4
+seconds=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$clip")
+ffmpeg -v error -i "$clip" -vf "fps=12/$seconds,scale=320:-2,tile=4x3" \
+  -frames:v 1 /tmp/featurecreep-before.jpg
+```
+
+[lighting]: https://x.com/Dimillian/status/2132153148768985162
+[rendering]: https://x.com/dkundel/status/2131537806073684464
+[arcade]: https://x.com/reach_vb/status/2125665954495336764
+[capture atlas]: https://x.com/pvncher/status/2086137945979773180
+[teamwork]: https://x.com/nickbaumann_/status/2131796222448894131
+[game feel]: https://x.com/ziwenxu_/status/2129076297951322265
+[graphics techniques]: https://x.com/Dimillian/status/2123333836268294258
+
 ## Add a community feature
 
 1. Moderate suggestions before selection. Reject racism, sexism, violence,
@@ -106,14 +188,16 @@ Run gameplay and router checks with `node --test tests/*.test.mjs` (Node 22+).
    example `v0.2.0`) and `queuedAt` in place of `startedAt`. Queued picks show a quiet
    "Queued" pill above active builds. When work starts, switch the same entry to
    `in_progress` and add `startedAt`.
-4. Implement the chosen idea as a focused module under `public/src/features/`
+4. Start the [game quality pass](#game-quality-pass) before coding. Implement
+   the chosen idea as a focused module under `public/src/features/`
    and wire it from `main.js`. Add dependencies or a build tool only when needed.
 5. In the implementation PR, update the **same** entry to `status: "shipped"`,
    add `shippedAt` and `version` (`v0.1.0` for the first feature, then minor bumps).
    Retain the prompt and tweet for history. The badge and count only reflect shipped
    entries; pending work never bumps the version. Keep entries oldest first.
-6. Verify the page and history on desktop and mobile before merging. If work is
-   abandoned, remove its pending entry rather than leaving it permanently active.
+6. Finish the playtest and retest, including the page and history on desktop
+   and mobile, before merging. If work is abandoned, remove its pending entry
+   rather than leaving it permanently active.
 7. Capture a few screenshots and **one short gameplay demo** of that released
    state and attach them to the same history entry as described below. Media must
    not delay shipping: merge the game first and add the captures in a follow-up
