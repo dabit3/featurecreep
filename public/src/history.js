@@ -1,3 +1,5 @@
+import { renderFeatureMedia } from './history-media.js';
+
 /** Active builds come first; only shipped features count toward the version. */
 export function orderHistory(features) {
   return [...features].reverse().sort((a, b) => {
@@ -14,7 +16,8 @@ export function renderHistory(features, container, count, progress, version) {
   progress.hidden = !features.some((feature) => feature.status === 'in_progress');
   version.textContent = shipped[0]?.version ?? 'v0.0.0';
   const expanded = new Set([...container.querySelectorAll('details[open]')]
-    .map((details) => details.dataset.featureId));
+    .map((details) => `${details.dataset.featureId}:${details.dataset.section}`));
+  container.querySelectorAll('video').forEach((video) => video.pause());
   if (!features.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-history';
@@ -54,7 +57,8 @@ export function renderHistory(features, container, count, progress, version) {
       const details = document.createElement('details');
       details.className = 'feature-prompt';
       details.dataset.featureId = feature.id;
-      details.open = expanded.has(feature.id);
+      details.dataset.section = 'prompt';
+      details.open = expanded.has(`${feature.id}:prompt`);
       const summary = document.createElement('summary');
       summary.textContent = 'View feature prompt';
       const prompt = document.createElement('p');
@@ -62,6 +66,9 @@ export function renderHistory(features, container, count, progress, version) {
       details.append(summary, prompt);
       entry.append(details);
     }
+
+    const media = renderFeatureMedia(feature, expanded.has(`${feature.id}:media`));
+    if (media) entry.append(media);
 
     // Treat registry text as text, never HTML; only link to public X suggestions.
     if (feature.sourceUrl) {
@@ -93,5 +100,12 @@ export function setupHistory(dialog, trigger, close) {
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => trigger.focus());
+  const pauseDemos = () => dialog.querySelectorAll('video').forEach((video) => video.pause());
+  dialog.addEventListener('close', () => {
+    pauseDemos();
+    trigger.focus();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseDemos();
+  });
 }
