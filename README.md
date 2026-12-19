@@ -22,7 +22,7 @@ python3 -m http.server 5173 --directory dist
 Vercel runs the same build and serves `dist/` using `vercel.json`. Every public
 file contributes to a content hash. HTML loads CSS, the module entry point, and
 the favicon from `/assets/<hash>/`; relative static and dynamic imports stay
-inside that versioned directory, including the laser's vendor module. A change
+inside that versioned directory, including the effect's vendor module. A change
 anywhere in `public/` gives the entire graph new URLs, avoiding Cloudflare and
 browser caches without manual version bumps or relying on query-string policy.
 HTML revalidates on each visit. Use relative URLs for local JS imports and
@@ -45,10 +45,13 @@ from `public/devin-symbol.svg` and tinted to match the version badge.
 
 ## Temporary blank canvas
 
-The monochrome laser uses Canvas UI's dependency-free vanilla WebGL component,
+The monochrome decrypt-reveal uses Canvas UI's dependency-free vanilla WebGL component,
 vendored under `public/src/blank-canvas/` with its license and source attribution.
-The title and controls stay regular HTML. WebGL-unavailable browsers get a static
-light line; reduced motion freezes the effect and hidden tabs pause rendering.
+The title and controls stay regular HTML. A local canvas snapshot of just the
+heading feeds the shader, so no experimental HTML-in-canvas APIs are required.
+ASCII glyphs resolve into the title around the cursor; the footer/history never
+enter the effect. Without WebGL or with reduced motion, the plain title stays
+visible. Hidden tabs pause rendering.
 
 This is decoration, not a shipped community feature. The effect only loads while
 no community feature has shipped. **In the first feature implementation PR, delete the entire

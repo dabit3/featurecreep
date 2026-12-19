@@ -1,6 +1,6 @@
 # FeatureCreep
 
-The current laser is temporary blank-canvas decoration, not a community feature.
+The current decrypt-reveal is temporary blank-canvas decoration, not a community feature.
 In the PR that ships the first approved feature in `public/features.json`:
 
 1. Delete `public/src/blank-canvas/` entirely, including Canvas UI and its license.
@@ -8,7 +8,7 @@ In the PR that ships the first approved feature in `public/features.json`:
 3. Remove the temporary `.blank-canvas` CSS block from `public/styles.css`.
 4. Remove the temporary-effect section from `README.md`.
 
-Do not add a registry/history entry for the laser. Keep the title/history usable
+Do not add a registry/history entry for the effect. Keep the title/history usable
 without WebGL and preserve reduced-motion support.
 
 When a community feature is selected, first publish an `in_progress` entry in
