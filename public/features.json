@@ -154,5 +154,16 @@
     "sourceUrl": "https://x.com/DrAkshayR_7/status/2134347131918090731",
     "plannedVersion": "v0.8.0",
     "queuedAt": "2026-12-19T18:29:56Z"
+  },
+  {
+    "id": "dont-wake-the-moon",
+    "status": "queued",
+    "title": "Don’t Wake the Moon",
+    "description": "Build speed early, then cut your engines and coast past the sleeping moon. Wake it and it rolls over, blocking the wormhole.",
+    "prompt": "Add “Don’t Wake the Moon.” The moon is asleep, and the wormhole is right behind it. \nThrust makes noise, so build speed early, cut your engines, and coast past. If you wake it, it rolls over and blocks the wormhole. You get one very judgmental blink before it falls asleep again.",
+    "author": "@thenowhereway",
+    "sourceUrl": "https://x.com/thenowhereway/status/2134355950303928320",
+    "plannedVersion": "v0.9.0",
+    "queuedAt": "2026-12-19T18:45:56Z"
   }
 ]
