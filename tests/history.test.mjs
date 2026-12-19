@@ -28,6 +28,7 @@ test('reject malformed snapshots and duplicate ids rather than replacing good hi
 });
 
 test('fetches the mutable root feed without using the versioned module URL or cache', async (t) => {
+  t.mock.method(AbortSignal, 'timeout', undefined);
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.match(url, /^\/features\.json\?updated=\d+$/);
     assert.equal(options.cache, 'no-store');

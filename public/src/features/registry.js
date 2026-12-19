@@ -24,10 +24,16 @@ export function validateFeatures(data) {
 }
 
 export async function loadFeatures() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
   // Bypass both browser caches and CDN entries from earlier deployments.
-  const response = await fetch(`/features.json?updated=${Date.now()}`, {
-    cache: 'no-store', signal: AbortSignal.timeout(8000),
-  });
-  if (!response.ok) throw new Error('Feature history is unavailable');
-  return validateFeatures(await response.json());
+  try {
+    const response = await fetch(`/features.json?updated=${Date.now()}`, {
+      cache: 'no-store', signal: controller.signal,
+    });
+    if (!response.ok) throw new Error('Feature history is unavailable');
+    return validateFeatures(await response.json());
+  } finally {
+    clearTimeout(timeout);
+  }
 }
