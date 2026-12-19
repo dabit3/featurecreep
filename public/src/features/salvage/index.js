@@ -269,13 +269,10 @@ export async function mountSalvage(root) {
   function finish() {
     const won = flight.result === 'lit';
     if (won) {
-      const before = log.cleared;
-      log.deliver(siteIndex, machine(), flight.plans);
-      log.save();
       const last = siteIndex === sites.length - 1;
-      const earned = slots.find(({ item }) => item.unlock === log.cleared && log.cleared > before);
+      const earned = slots.find(({ item }) => item.unlock === siteIndex + 1);
       const lines = [machine() + ' delivered ' + countPlans(flight.plans) + ' / 3 plans. ' + site.restore];
-      if (earned) lines.push('Salvaged: ' + earned.item.name + '. ' + earned.item.effect + ' on your next build.');
+      if (earned) lines.push('Salvaged here: ' + earned.item.name + '. ' + earned.item.effect + ' on your next build.');
       if (last) lines.push(log.total + ' / 18 plans saved · ' + log.built.size + ' / 9 machines flown.');
       page(sector(), last ? 'Planet restored' : 'It works!', lines,
         last ? ['Logbook', logbook] : ['Next site', () => shop(siteIndex + 1)], ['Fly again', retry]);
@@ -350,6 +347,10 @@ export async function mountSalvage(root) {
     }
     if (!flight.result) return;
     const won = flight.result === 'lit';
+    if (won) {
+      log.deliver(siteIndex, machine(), flight.plans);
+      log.save();
+    }
     phase = 'resolve';
     action.disabled = true;
     action.classList.remove('hot');
