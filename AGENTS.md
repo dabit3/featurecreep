@@ -10,3 +10,8 @@ In the PR that adds the first approved feature to `public/src/features/registry.
 
 Do not add a registry/history entry for the laser. Keep the title/history usable
 without WebGL and preserve reduced-motion support.
+
+Production is built with `python3 scripts/build.py` into ignored `dist/`.
+Edit `public/`, never generated files. Keep JS imports and CSS/JS asset references
+relative so they stay under the content-versioned `/assets/<hash>/` directory.
+Run `python3 -m unittest discover -s tests` after changing the build or assets.
