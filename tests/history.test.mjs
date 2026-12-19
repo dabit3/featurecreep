@@ -128,6 +128,8 @@ test('queued picks validate with their selection date and lead the history', () 
     queuedAt: '2026-12-19T17:08:00Z', plannedVersion: 'v0.2.0', author: '@someone' };
   assert.deepEqual(validateFeatures([pending, queued]), [pending, queued]);
   assert.throws(() => validateFeatures([{ ...queued, queuedAt: undefined }]));
+  assert.throws(() => validateFeatures([{ ...queued, queuedAt: undefined, shippedAt: '2026-12-20' }]));
+  assert.throws(() => validateFeatures([{ ...pending, startedAt: undefined, shippedAt: '2026-12-20' }]));
   assert.throws(() => validateFeatures([{ ...queued, plannedVersion: '0.2' }]));
   const shipped = { ...pending, id: 'shipped', status: 'shipped', shippedAt: '2026-12-20', version: 'v0.1.0' };
   const later = { ...queued, id: 'later', plannedVersion: 'v0.10.0' };

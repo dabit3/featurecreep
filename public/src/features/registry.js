@@ -8,7 +8,8 @@ export function validateFeatures(data) {
         !['queued', 'in_progress', 'shipped'].includes(feature.status)) {
       throw new Error('Invalid feature entry');
     }
-    const date = { queued: feature.queuedAt, in_progress: feature.startedAt }[feature.status] ?? feature.shippedAt;
+    const date = { queued: feature.queuedAt, in_progress: feature.startedAt,
+      shipped: feature.shippedAt }[feature.status];
     if (typeof date !== 'string' || !Number.isFinite(Date.parse(date))) {
       throw new Error('Invalid feature date');
     }

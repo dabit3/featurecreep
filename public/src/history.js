@@ -48,8 +48,8 @@ export function renderHistory(features, container, count, progress, version) {
       meta.append(planned);
     }
     const time = document.createElement('time');
-    time.dateTime = baseline ? feature.capturedAt : { queued: feature.queuedAt,
-      in_progress: feature.startedAt }[feature.status] ?? feature.shippedAt;
+    time.dateTime = { baseline: feature.capturedAt, queued: feature.queuedAt,
+      in_progress: feature.startedAt, shipped: feature.shippedAt }[feature.status];
     time.textContent = `${dateLabel[feature.status] ?? ''}${new Intl.DateTimeFormat('en', {
       month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
     }).format(new Date(time.dateTime))}`;
