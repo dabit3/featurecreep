@@ -121,6 +121,8 @@ test('stopping holds the TCP and countdown; expiry cannot add tasks or leak into
   s.step(.2);
   s.command('stop');
   const before = s.telemetry();
+  assert.equal(before.velocity_m_s, 0);
+  assert.equal(before.mode, 'stopped');
   s.step(100);
   assert.deepEqual(s.telemetry(), before);
   assert.ok(s.command('move', 0));

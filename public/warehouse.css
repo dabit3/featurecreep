@@ -150,7 +150,9 @@
 #shift-sync i { position: absolute; inset: 0 calc(50% - var(--lock)); background: #61b99c; }
 #shift-sync b { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: white; box-shadow: 0 0 5px black; }
 #shift-sync.locked i, #warehouse #shift-sync.locked + #shift-action { background: var(--good); }
-#warehouse.interrupted :is(.shift-console, #shift-bays, #shift-sensors, .shift-order) { display: none; }
+#warehouse.interrupted :is(.shift-console, #shift-bays, .shift-order) { display: none; }
+#warehouse.interrupted #shift-sensors { top: max(66px, calc(env(safe-area-inset-top) + 50px)); }
+#shift-sensors:not([hidden]) ~ #shift-break { padding-right: min(55%, 350px); }
 #shift-break, #shift-end { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: 18px; padding: 12px; text-align: center; background: #030609b8; }
 #warehouse.interrupted .shift-header { z-index: 2; }
 #shift-config {
@@ -179,6 +181,7 @@
   .flying .destination-dock kbd { display: none; }
 }
 @media (max-width: 700px) {
+  #shift-sensors:not([hidden]) ~ #shift-break { padding: 0 12px 72px; align-content: end; gap: 8px; }
   #warehouse { --margin: max(15px,env(safe-area-inset-left)); }
   #warehouse #shift-telemetry span { display: none; }
   .shift-header > div { gap: 0; }
@@ -217,6 +220,8 @@
   #shift-config fieldset button { min-width: 100%; }
 }
 @media (max-height: 590px) and (orientation: landscape) {
+  #shift-sensors:not([hidden]) ~ #shift-break { padding: 24px 55% 0 0; align-content: center; }
+  #warehouse.interrupted #shift-sensors { top: 46px; width: min(49%, 310px); }
   .shift-location, .shift-order > span, .shift-results span, .shift-order p, #warehouse kbd { display: none; }
   .shift-header { top: 0; }
   .shift-order, .shift-results { top: 43px; }

@@ -103,6 +103,8 @@ export function mountWarehouse({ renderer, onExit, getAudio, toggleSound }) {
     $('#shift-pause').setAttribute('aria-pressed', String(stopped));
     $('#shift-pause').setAttribute('aria-label', stopped ? 'Resume shift' : 'Pause shift');
     $('#shift-pause').disabled = complete;
+    $('#shift-telemetry').disabled = complete;
+    if (complete && !sensors.hidden) telemetry();
     $('#shift-tool-name').textContent = names[tool];
     $('#shift-tool').disabled = !shift.idle;
     $('#shift-tool').classList.toggle('required', shift.idle && tool !== job.tool);
@@ -163,6 +165,7 @@ export function mountWarehouse({ renderer, onExit, getAudio, toggleSound }) {
   }
   function configure() { renderRig(); rig.showModal(); }
   function telemetry() {
+    if (shift.complete && sensors.hidden) return;
     sensors.hidden = !sensors.hidden;
     $('#shift-telemetry').setAttribute('aria-expanded', String(!sensors.hidden));
     readSensors();

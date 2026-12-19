@@ -160,7 +160,7 @@ export class Shift {
   telemetry() {
     return {
       mode: this.stopped ? 'stopped' : this.phase,
-      tcp_m: [this.x, this.y, laneZ], velocity_m_s: this.velocity,
+      tcp_m: [this.x, this.y, laneZ], velocity_m_s: this.stopped ? 0 : this.velocity,
       joints_rad: this.joints && { ...this.joints },
       gripper: this.grip, tool: this.tool, payload_kg: this.holding ? this.job.kg : 0,
       target_bay: this.target + 1, inspected: this.scanned, aligned: this.locked,
