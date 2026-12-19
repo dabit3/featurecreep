@@ -21,5 +21,27 @@
       "poster": "/media/v0.1.0/earth-orbit.webp",
       "caption": "Launch from Earth orbit and descend to a procedural surface landing zone. Captured in the browser."
     }
+  },
+  {
+    "id": "scanned-irl-open-world",
+    "status": "queued",
+    "title": "Walk around each other's real spaces.",
+    "description": "An open 3D world where players upload camera scans of their surroundings, turned into Gaussian splats or other 3D captures, so everyone can explore each other's real-life spaces.",
+    "prompt": "Build an open world where users can upload a camera scan of their environment, which gets turned into a Gaussian splat or through other means is embedded within this 3D world so that everyone can walk around and navigate each other's IRL spaces",
+    "author": "@Britannioj",
+    "sourceUrl": "https://x.com/Britannioj/status/2134328128163958843",
+    "plannedVersion": "v0.2.0",
+    "queuedAt": "2026-12-19T17:08:00Z"
+  },
+  {
+    "id": "after-hours-warehouse-robots",
+    "status": "queued",
+    "title": "Robots on the night shift.",
+    "description": "Customize warehouse robots, pairing a large-payload cobot arm with the top half of a humanoid, then team up with Devin over MCP as an after-hours AI replacing as many human-handled tasks as possible.",
+    "prompt": "Warehouse robots, customize say large payload cobot arm and pair it with top-half of a humanoid. Parity with existing robot SDKs/Telemetry, play with Devin through MCP and you are tasked with replacing as many human-handled tasks.\n\nPremise is you're an AI that works after-hours.",
+    "author": "@noor_tekk",
+    "sourceUrl": "https://x.com/noor_tekk/status/2134326253381415383",
+    "plannedVersion": "v0.3.0",
+    "queuedAt": "2026-12-19T17:12:00Z"
   }
 ]

@@ -101,6 +101,11 @@ Run gameplay and router checks with `node --test tests/*.test.mjs` (Node 22+).
    shape is `{ "id": "chosen-idea", "status": "in_progress", "title": "…",
    "description": "…", "prompt": "…", "sourceUrl": "https://x.com/author/status/123",
    "startedAt": "2026-12-19T04:00:00Z" }`. This is documentation, not a seed entry.
+   If another feature is still being built, publish the new winner right away as a
+   `queued` entry instead: the same fields, plus `author`, `plannedVersion` (for
+   example `v0.2.0`) and `queuedAt` in place of `startedAt`. Queued picks show a quiet
+   "Queued" pill above active builds. When work starts, switch the same entry to
+   `in_progress` and add `startedAt`.
 4. Implement the chosen idea as a focused module under `public/src/features/`
    and wire it from `main.js`. Add dependencies or a build tool only when needed.
 5. In the implementation PR, update the **same** entry to `status: "shipped"`,

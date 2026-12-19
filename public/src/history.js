@@ -1,15 +1,24 @@
 import { renderFeatureMedia } from './history-media.js';
 import { startingState } from './starting-state.js';
 
-/** Active builds come first; only shipped features count toward the version. */
+const compareVersions = (a = '', b = '') => b.localeCompare(a, 'en', { numeric: true });
+
+/** Newest first: queued picks, active builds, then releases. Only shipped features count. */
 export function orderHistory(features) {
-  const rank = { in_progress: 0, shipped: 1, baseline: 2 };
+  const rank = { queued: 0, in_progress: 1, shipped: 2, baseline: 3 };
   return [...features].reverse().sort((a, b) => {
     if (a.status !== b.status) return rank[a.status] - rank[b.status];
+    if (a.status === 'queued') {
+      return compareVersions(a.plannedVersion, b.plannedVersion) ||
+        Date.parse(b.queuedAt) - Date.parse(a.queuedAt);
+    }
     if (a.status === 'in_progress') return Date.parse(b.startedAt) - Date.parse(a.startedAt);
-    return b.version.localeCompare(a.version, 'en', { numeric: true });
+    return compareVersions(a.version, b.version);
   });
 }
+
+const statusLabel = { queued: 'Queued', in_progress: 'In progress' };
+const dateLabel = { queued: 'Selected ', in_progress: 'Started ' };
 
 export function renderHistory(features, container, count, progress, version) {
   const ordered = orderHistory([startingState, ...features]);
@@ -21,21 +30,30 @@ export function renderHistory(features, container, count, progress, version) {
     .map((details) => `${details.dataset.featureId}:${details.dataset.section}`));
   container.querySelectorAll('video').forEach((video) => video.pause());
   const entries = ordered.map((feature) => {
-    const pending = feature.status === 'in_progress';
+    const queued = feature.status === 'queued';
+    const pending = queued || feature.status === 'in_progress';
     const baseline = feature.status === 'baseline';
     const entry = document.createElement('article');
     entry.className = `feature-entry${pending ? ' feature-entry-pending' : ''}`;
     const meta = document.createElement('div');
     meta.className = 'feature-meta';
     const status = document.createElement('span');
-    status.className = pending ? 'feature-status' : 'feature-version';
-    status.textContent = pending ? 'In progress' : `${feature.version}${baseline ? ' · Starting state' : ''}`;
+    status.className = pending ? `feature-status${queued ? ' feature-status-queued' : ''}` : 'feature-version';
+    status.textContent = pending ? statusLabel[feature.status] : `${feature.version}${baseline ? ' · Starting state' : ''}`;
+    meta.append(status);
+    if (queued && feature.plannedVersion) {
+      const planned = document.createElement('span');
+      planned.className = 'feature-planned';
+      planned.textContent = `Planned ${feature.plannedVersion}`;
+      meta.append(planned);
+    }
     const time = document.createElement('time');
-    time.dateTime = baseline ? feature.capturedAt : pending ? feature.startedAt : feature.shippedAt;
-    time.textContent = `${pending ? 'Started ' : ''}${new Intl.DateTimeFormat('en', {
+    time.dateTime = { baseline: feature.capturedAt, queued: feature.queuedAt,
+      in_progress: feature.startedAt, shipped: feature.shippedAt }[feature.status];
+    time.textContent = `${dateLabel[feature.status] ?? ''}${new Intl.DateTimeFormat('en', {
       month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
     }).format(new Date(time.dateTime))}`;
-    meta.append(status, time);
+    meta.append(time);
     const title = document.createElement('h3');
     title.textContent = feature.title;
     const description = document.createElement('p');
@@ -67,7 +85,8 @@ export function renderHistory(features, container, count, progress, version) {
           const link = document.createElement('a');
           link.className = 'feature-source';
           link.href = url.href;
-          link.textContent = baseline ? 'View announcement ↗' : feature.author ? `View ${feature.author}'s original tweet ↗` : 'View original tweet ↗';
+          const author = /^@\w{1,15}$/.test(feature.author ?? '') ? ` by ${feature.author}` : '';
+          link.textContent = baseline ? 'View announcement ↗' : `View original tweet${author} ↗`;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
           entry.append(link);
