@@ -2,6 +2,12 @@ import { clamp, fullRadius, throat } from './run.js';
 
 const tau = 2 * Math.PI;
 const mix = (a, b, t) => a + (b - a) * t;
+
+export function inFlightView(distance, origin, length, margin, portrait) {
+  const position = portrait ? origin - distance : origin + distance;
+  return position > -margin && position < length + margin;
+}
+
 function ease(t) {
   t = clamp(t, 0, 1);
   return t * t * (3 - 2 * t);
@@ -325,9 +331,9 @@ export async function createScene(canvas) {
 
     for (const gate of run.gates) {
       const gx = (gate.at - run.distance) * scale;
-      if (gx > -origin - scale * .4 && gx < length - origin + scale * .4) asteroid(gate, gx, scale);
+      if (inFlightView(gx, origin, length, scale * .4, portrait)) asteroid(gate, gx, scale);
     }
-    if (x < length - origin + scale * .4) {
+    if (inFlightView(x, origin, length, scale * .4, portrait)) {
       const aperture = throat * scale * (1 + (reduced ? 0 : 1.08 * warp));
       wormhole(x, target, aperture, !!dock);
       if (dock > .6 && !run.transit) {

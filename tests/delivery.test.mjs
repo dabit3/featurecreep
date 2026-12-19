@@ -1,11 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Delivery, fullRadius, grade, routes, score, throat } from '../public/src/features/delivery/run.js';
+import { inFlightView } from '../public/src/features/delivery/scene.js';
 
 const dt = 1 / 120;
 function advance(run, seconds, held = false, steer = 0) {
   for (let i = 0; i < Math.round(seconds / dt); i++) run.step(dt, steer, held);
 }
+
+test('formations enter from above in portrait and from the right in landscape', () => {
+  // Portrait origin is 519 px down the screen, not 519 px from the bottom.
+  assert.equal(inFlightView(500, 519, 844, 150, true), true);
+  assert.equal(inFlightView(660, 519, 844, 150, true), true);
+  assert.equal(inFlightView(680, 519, 844, 150, true), false);
+  assert.equal(inFlightView(-490, 519, 844, 150, true), false);
+  assert.equal(inFlightView(700, 200, 844, 150, false), true);
+  assert.equal(inFlightView(-370, 200, 844, 150, false), false);
+});
 
 test('the cargo waits for input, shrinks to fit and regains size when released', () => {
   const run = new Delivery(0);
