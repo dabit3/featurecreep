@@ -32,16 +32,16 @@ function observationWindow(scene) {
         float rim = pow(1. - max(0.,dot(N,normalize(v))), 3.);
         float light = smoothstep(-.22,.56,dot(N,normalize(vec3(-1.,.42,-.14))));
         vec3 sea = texture2D(earth,st).rgb;
-        vec3 surface = mix(sea,vec3(.8,.91,1.),texture2D(clouds,st).r * .85);
-        vec3 color = surface * (.08 + light * .8) + vec3(.006,.026,.065);
-        color += rim * vec3(.08,.4,.96) + pow(rim,5.) * vec3(.86,1.4,2.);
+        vec3 surface = mix(sea,vec3(.72,.88,1.),texture2D(clouds,st).a * .84);
+        vec3 color = surface * (.03 + light * .62) + vec3(.002,.011,.043);
+        color += rim * vec3(.015,.19,.67) + pow(rim,5.) * vec3(.6,1.3,2.);
         gl_FragColor = vec4(color,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   }));
   globe.position.set(8, -19, -34);
-  globe.rotation.set(.45, 3.5, -.32);
+  globe.rotation.set(1.18, 3.5, -.32);
   scene.add(globe);
 
   const random = seededRandom(127);
@@ -58,9 +58,9 @@ export function buildHangar(scene) {
   scene.background = new THREE.Color(0x050c17);
   scene.fog = new THREE.FogExp2(0x1b2c42, .048);
   scene.environment = lightMap();
-  scene.environmentIntensity = 1.02;
-  scene.add(new THREE.HemisphereLight(0xc9e3ff, 0xb78b69, 1.03));
-  const key = new THREE.DirectionalLight(0xffe3ba, 2.55);
+  scene.environmentIntensity = .86;
+  scene.add(new THREE.HemisphereLight(0xc9e3ff, 0xb78b69, .64));
+  const key = new THREE.DirectionalLight(0xffdfb5, 2.2);
   key.position.set(-3.3, 6, 3.7);
   key.castShadow = true;
   key.shadow.mapSize.setScalar(innerWidth < 720 ? 512 : 1024);
@@ -68,12 +68,15 @@ export function buildHangar(scene) {
   key.shadow.normalBias = .012;
   key.shadow.bias = -.00032;
   scene.add(key);
-  const moon = new THREE.DirectionalLight(0x99d4ff, 3.2);
+  const moon = new THREE.DirectionalLight(0x87caff, 3.9);
   moon.position.set(2, 3, -5);
   scene.add(moon);
   const taskLamp = new THREE.PointLight(0xffaf5e, 9, 6);
   taskLamp.position.set(-2.8, 2.8, -.5);
   scene.add(taskLamp);
+  const rimLamp = new THREE.PointLight(0x6dcdff, 19, 5);
+  rimLamp.position.set(1.6, 1.5, -2.2);
+  scene.add(rimLamp);
   observationWindow(scene);
 
   const random = seededRandom(272);
@@ -130,6 +133,15 @@ export function buildHangar(scene) {
     if (i % 4 === 0) part(i * .61, 1.05, -5.92, .17, .04, .06, warm, 'lamp');
   }
   for (const y of [.54, .96]) part(0, y, -5.95, 10, .042, .042, 0xe89438);
+  for (const s of [-1, 1]) {
+    part(s * 2.56, .21, -4.93, 4.7, .37, .49, iron, 'steel');
+    for (let i = 0; i < 9; i++) {
+      const x = s * (.46 + i * .52);
+      part(x, .24, -4.66, .43, .23, .05, rubber);
+      part(x, .251, -4.624, .32, .04, .02, i % 3 ? alloy : ice, i % 3 ? 'steel' : 'lamp');
+      if (i % 3 === 0) flare(x, .25, -4.59, 0x74c8ff, 1.05, .59, .48);
+    }
+  }
 
   // Long runs of pallet racking, ribs and enamel crates, receding in depth.
   const rackColors = [0x424a53, 0x92674a, 0x4f5756, 0x6d777b, 0x503d35];
@@ -160,10 +172,15 @@ export function buildHangar(scene) {
       part(x, 4 + k * .05, -2.48, .8, .018, .04, rubber);
     }
     for (let j = 0; j < 3; j++) {
-      const h = .75 + random() * .44;
-      part(s * (3.03 + j * .7), h * .5, -1.72, .67, h, .91, 0x40494e);
-      part(s * (3.03 + j * .7), h * .85, -1.25, .55, .08, .03, orange);
-      part(s * (3.03 + j * .7), h * .55, -1.25, .2, .11, .03, 0xbeb7a1);
+      const h = .75 + random() * .44, cx = s * (3.03 + j * .7);
+      part(cx, h * .5, -1.72, .67, h, .91, 0x40494e);
+      part(cx, h * .85, -1.25, .55, .08, .03, orange);
+      part(cx, h * .55, -1.25, .2, .11, .03, 0xbeb7a1);
+      for (const dx of [-.23, .23]) {
+        part(cx + dx, h * .5, -1.72, .047, h + .02, .953, rubber);
+        part(cx + dx, h * .73, -1.228, .077, .084, .04, alloy, 'steel');
+      }
+      for (const y of [.06, h - .048]) part(cx, y, -1.72, .686, .079, .935, iron, 'steel');
     }
     for (let j = 0; j < 6; j++) {
       const z = 3 - j * 1.65;
@@ -187,6 +204,7 @@ export function buildHangar(scene) {
       }
       for (let j = 0; j < 14; j++) {
         part(x + s * .626, .7, .5 + j * .31, .046, .008, .081, rubber);
+        part(x + s * .626, .706, .5 + j * .31, .014, .006, .014, alloy, 'steel', 0, true);
       }
     }
     for (let j = 0; j < 31; j++) {

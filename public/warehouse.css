@@ -69,12 +69,12 @@
 #shift-sensors {
   right: var(--margin);
   top: clamp(165px, 24vh, 250px);
-  width: min(310px, calc(100% - 2 * var(--margin)));
-  padding: 17px;
+  width: min(254px, calc(100% - 2 * var(--margin)));
+  padding: 12px;
   border-left: 2px solid var(--good);
   background: #0a0f15f2;
   z-index: 3;
-  font: 12px/1.55 var(--instrument);
+  font: 11px/1.5 var(--instrument);
   pointer-events: none;
 }
 #shift-sensors div { text-transform: uppercase; letter-spacing: .08em; color: var(--good); }
@@ -139,7 +139,8 @@
   clip-path: var(--chamfer);
   justify-content: space-between;
 }
-#warehouse #shift-action { width: 100%; }
+#warehouse #shift-action { width: 100%; transition: none; }
+#warehouse #shift-action span { color: inherit; }
 #warehouse #shift-action:hover:not(:disabled), #warehouse :is(#shift-resume,#shift-replay):hover, #shift-config #rig-done:hover { background: #ffebcf; }
 #warehouse #shift-action:active:not(:disabled) { background: #e6ac61; }
 #warehouse #shift-action:focus-visible, #shift-config #rig-done:focus-visible { outline: 2px solid var(--night, #161a22); outline-offset: -5px; }
