@@ -235,6 +235,14 @@ export function mountWarehouse() {
     requestAnimationFrame(frame);
   }
   window.addEventListener('keydown', onKey);
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted || !games.open) return;
+    games.close();
+    shift.reset();
+    warning = '';
+    if (!sensors.hidden) telemetry();
+    renderHud();
+  });
   document.addEventListener('visibilitychange', () => {
     lastTime = performance.now();
     if (soundOn) document.hidden ? context.suspend() : context.resume();
