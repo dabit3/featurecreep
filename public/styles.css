@@ -61,6 +61,9 @@ h2 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; lett
 .feature-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .feature-status { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #b6cfbb30; background: #b6cfbb09; color: #b6cfbb; border-radius: 20px; padding: 5px 9px; font-size: 10px; letter-spacing: .02em; }
 .feature-status::before, .history-progress { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #b6cfbb; animation: breathe 2.8s ease-in-out infinite; }
+.feature-status-queued { border-color: var(--line); background: none; color: var(--muted); }
+.feature-status-queued::before { background: none; border: 1px solid var(--muted); width: 3px; height: 3px; animation: none; }
+.feature-planned { color: var(--muted); font-size: 10px; letter-spacing: .03em; }
 .history-progress { flex: 0 0 5px; }
 .history-progress[hidden] { display: none; }
 .feature-version { color: var(--accent); font-size: 10px; letter-spacing: .03em; }

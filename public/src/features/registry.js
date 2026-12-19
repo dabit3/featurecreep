@@ -5,15 +5,19 @@ export function validateFeatures(data) {
   for (const feature of data) {
     if (!feature || typeof feature.id !== 'string' || !feature.id || ids.has(feature.id) ||
         typeof feature.title !== 'string' || typeof feature.description !== 'string' ||
-        !['in_progress', 'shipped'].includes(feature.status)) {
+        !['queued', 'in_progress', 'shipped'].includes(feature.status)) {
       throw new Error('Invalid feature entry');
     }
-    const date = feature.status === 'in_progress' ? feature.startedAt : feature.shippedAt;
+    const date = { queued: feature.queuedAt, in_progress: feature.startedAt }[feature.status] ?? feature.shippedAt;
     if (typeof date !== 'string' || !Number.isFinite(Date.parse(date))) {
       throw new Error('Invalid feature date');
     }
     if (feature.status === 'shipped' && !/^v\d+\.\d+\.\d+$/.test(feature.version)) {
       throw new Error('Shipped features need a version');
+    }
+    if (feature.status === 'queued' && feature.plannedVersion !== undefined &&
+        !/^v\d+\.\d+\.\d+$/.test(feature.plannedVersion)) {
+      throw new Error('Invalid planned version');
     }
     if (feature.prompt !== undefined && typeof feature.prompt !== 'string') {
       throw new Error('Invalid feature prompt');
