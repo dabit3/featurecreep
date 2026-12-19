@@ -143,7 +143,10 @@ export async function mountWedding(root) {
   get('dismiss').onclick = close;
   get('pause').onclick = pause;
   get('retry').onclick = () => play(true);
-  get('sound').onclick = () => get('sound').setAttribute('aria-pressed', String(music.toggle()));
+  get('sound').onclick = event => {
+    get('sound').setAttribute('aria-pressed', String(music.toggle()));
+    if (game && event.detail > 0) canvas.focus({ preventScroll: true });
+  };
   sails.onclick = unfurl;
   invite.oncancel = event => {
     event.preventDefault();
