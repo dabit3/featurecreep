@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateFeatures, loadFeatures } from '../public/src/features/registry.js';
+import { orderHistory } from '../public/src/history.js';
 
 const pending = {
   id: 'a', title: 'An idea', description: 'A public description',
@@ -43,4 +44,12 @@ test('failed or malformed responses reject so the caller can retain the last goo
   await assert.rejects(loadFeatures());
   mock.mock.mockImplementation(async () => ({ ok: true, json: async () => ({ error: 'bad data' }) }));
   await assert.rejects(loadFeatures());
+});
+
+test('pending entries lead, while releases follow version order rather than selection order', () => {
+  const shipped = (id, version) => ({ ...pending, id, status: 'shipped', shippedAt: '2026-12-20', version });
+  const data = [shipped('later', 'v0.10.0'), shipped('earlier', 'v0.9.0'),
+    pending, { ...pending, id: 'new', startedAt: '2026-12-20' }, shipped('patch', 'v0.10.1')];
+  assert.deepEqual(orderHistory(data).map(({ id }) => id), ['new', 'a', 'patch', 'later', 'earlier']);
+  assert.equal(data[0].id, 'later');
 });

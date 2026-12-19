@@ -1,9 +1,18 @@
 /** Active builds come first; only shipped features count toward the version. */
+export function orderHistory(features) {
+  return [...features].sort((a, b) => {
+    if (a.status !== b.status) return a.status === 'in_progress' ? -1 : 1;
+    if (a.status === 'in_progress') return Date.parse(b.startedAt) - Date.parse(a.startedAt);
+    return b.version.localeCompare(a.version, 'en', { numeric: true });
+  });
+}
+
 export function renderHistory(features, container, count, progress, version) {
-  const shipped = features.filter((feature) => feature.status === 'shipped');
+  const ordered = orderHistory(features);
+  const shipped = ordered.filter((feature) => feature.status === 'shipped');
   count.textContent = String(shipped.length).padStart(2, '0');
   progress.hidden = !features.some((feature) => feature.status === 'in_progress');
-  version.textContent = shipped.at(-1)?.version ?? 'v0.0.0';
+  version.textContent = shipped[0]?.version ?? 'v0.0.0';
   const expanded = new Set([...container.querySelectorAll('details[open]')]
     .map((details) => details.dataset.featureId));
   if (!features.length) {
@@ -20,11 +29,6 @@ export function renderHistory(features, container, count, progress, version) {
     return;
   }
 
-  const newestFirst = [...features].reverse();
-  const ordered = [
-    ...newestFirst.filter((feature) => feature.status === 'in_progress'),
-    ...newestFirst.filter((feature) => feature.status === 'shipped'),
-  ];
   const entries = ordered.map((feature) => {
     const pending = feature.status === 'in_progress';
     const entry = document.createElement('article');
