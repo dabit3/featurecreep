@@ -7,6 +7,27 @@ from scripts.build import build
 
 
 class BuildTests(unittest.TestCase):
+    def test_versions_assets_on_every_page_and_preserves_navigation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, output = root / "public", root / "dist"
+            source.mkdir()
+            (source / "guide").mkdir()
+            (source / "index.html").write_text('<a href="/rules">Rules</a>')
+            page = '<link href="/styles.css" rel="stylesheet"><a href="/">Home</a>'
+            (source / "rules.html").write_text(page)
+            (source / "guide" / "index.html").write_text(page)
+            (source / "styles.css").write_text("body { color: white; }")
+
+            prefix = build(source, output)
+            for relative in ("rules.html", "guide/index.html"):
+                with self.subTest(page=relative):
+                    html = (output / relative).read_text()
+                    self.assertIn(f'href="{prefix}/styles.css"', html)
+                    self.assertIn('<a href="/">Home</a>', html)
+                    self.assertEqual((source / relative).read_text(), page)
+            self.assertIn('href="/rules"', (output / "index.html").read_text())
+
     def test_versions_full_module_graph_and_invalidates_on_nested_changes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -53,6 +74,10 @@ class BuildTests(unittest.TestCase):
             self.assertIn('<meta name="theme-color" content="#080808"', html)
             self.assertIn(f'href="{prefix}/styles.css"', html)
             self.assertIn(f'src="{prefix}/src/main.js"', html)
+            rules = (output / "rules.html").read_text()
+            self.assertIn(f'href="{prefix}/styles.css"', rules)
+            self.assertIn(f'href="{prefix}/favicon.svg"', rules)
+            self.assertIn('href="/"', rules)
             # Resolve every relative static/dynamic import from the built entry.
             pending = [output / prefix.lstrip("/") / "src/main.js"]
             visited = set()
