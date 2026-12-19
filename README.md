@@ -289,10 +289,14 @@ is connected. There is no warehouse API or credential requirement.
 
 1. Moderate suggestions before selection. Reject racism, sexism, violence,
    inappropriate content, copyrighted material, and uncertain cases.
-2. Exclude ideas that are not game-related or have already shipped. Rank eligible
-   replies by `(likes + 1) * (creativity ** 1.5)`, with creativity rated 1–10 for
-   how creative or ridiculous the idea is, and select the highest score every
-   15 minutes during the 30-hour contest, starting at the announcement.
+2. Exclude ideas that are not game-related or have already shipped. Every 15
+   minutes during the 30-hour contest, select the highest-scoring eligible
+   reply, breaking exact ties by earliest submission. Starting with the
+   2026-12-19 20:57 UTC round, rank by `(likes + 1) * (creativity ** 3)`.
+   Before looking at likes, add gameplay weirdness (0–5), fun (1–4) and one
+   standalone point per the [scoring rubric](https://www.featurecreep.fun/rules).
+   Earlier picks used `(likes + 1) * (creativity ** 1.5)`; keep their scores
+   and queue order unchanged.
    The X post and recurring selection are configured separately;
    this site does not claim that a polling loop is already running.
 3. **Before implementation**, append an `in_progress` entry to `public/features.json`
