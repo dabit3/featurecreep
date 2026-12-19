@@ -53,7 +53,18 @@
     "version": "v0.2.1",
     "shippedAt": "2026-12-19T17:56:00Z",
     "title": "Marsbound",
-    "description": "Steer through three gates above Earth and fly into the wormhole to Mars. A new ship, chase camera and touch controls carry you from orbit to the landing pad."
+    "description": "Steer through three gates above Earth and fly into the wormhole to Mars. A new ship, chase camera and touch controls carry you from orbit to the landing pad.",
+    "screenshots": [
+      { "src": "/media/v0.2.1/departure.webp", "alt": "The Marsbound spacecraft above Earth's sunlit edge at departure." },
+      { "src": "/media/v0.2.1/orbital-gate.webp", "alt": "Lined up with the second gold gate above Earth, with the Moon on the left." },
+      { "src": "/media/v0.2.1/mars-wormhole.webp", "alt": "The wormhole to Mars opens after all three gates are clear." },
+      { "src": "/media/v0.2.1/touchdown.webp", "alt": "The ship rests on its landing gear beneath the orange sky of Mars." }
+    ],
+    "video": {
+      "src": "/media/v0.2.1/marsbound.mp4",
+      "poster": "/media/v0.2.1/departure.webp",
+      "caption": "Take flight from Earth, follow the gates through the wormhole and land on Mars. Recorded in the live game and sped up."
+    }
   },
   {
     "id": "after-hours-warehouse-robots",
