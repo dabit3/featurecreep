@@ -1,8 +1,10 @@
 import * as THREE from './vendor/three.module.js';
-import { seededRandom, terrainElevation, surfaceClearance } from './data.js';
+import { seededRandom, surfaceClearance } from './data.js';
 import { createEarthMaps } from './earth.js';
 import { createSpacecraft, updateEngines } from './spacecraft.js';
 import { createFlightCamera } from './camera.js';
+import { createLandscape } from './landscape.js';
+import { createContactShadow, createLandingGear, createLandingPad } from './landing-pad.js';
 
 const vertex = `varying vec3 vNormal; varying vec3 vPosition;
 void main(){ vNormal=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); vPosition=p.xyz; gl_Position=projectionMatrix*p; }`;
@@ -95,15 +97,24 @@ export function createUniverse(container) {
   const planetRoot = new THREE.Group();scene.add(planetRoot);
   const surfaceRoot = new THREE.Group();scene.add(surfaceRoot);
   const center=new THREE.Vector3(54,7,-52);
-  let globe,atmosphere,ring,moon,terrain,cloudDeck=false,skyColor='#668397';
+  let horizon, cloudDeck=false, skyColor='#668397';
   const cloudMap = new THREE.TextureLoader().load(new URL('./textures/clouds.png',import.meta.url).href);
   cloudMap.colorSpace=THREE.SRGBColorSpace;
   const earth = createEarthMaps(renderer, cloudMap, sunDirection);
+  const moonMap = new THREE.TextureLoader().load(new URL('./textures/moon.webp',import.meta.url).href);
+  moonMap.colorSpace = THREE.SRGBColorSpace;
+  const pad = createLandingPad();
+  const shadow = createContactShadow();
+  pad.add(shadow);
+  shadow.position.z = .051;
+  scene.add(pad);
   const disposeObject = group => {
     group.traverse(object => {
+      if (object.isInstancedMesh) object.dispose();
       object.geometry?.dispose();
       const map = object.material?.map;
-      if (map && map !== cloudMap) map.dispose();
+      if (map && map !== cloudMap && map !== moonMap) map.dispose();
+      object.material?.normalMap?.dispose();
       object.material?.dispose();
     });
     group.clear();
@@ -111,50 +122,61 @@ export function createUniverse(container) {
 
   function setPlanet(planet) {
     disposeObject(planetRoot); disposeObject(surfaceRoot);
-    cloudDeck=!!planet.gas;skyColor=planet.gas?planet.atmosphere:'#668397';
+    cloudDeck=!!planet.gas;
+    skyColor=planet.id==='earth'?'#adc0cf':planet.id==='mars'?'#d7966b':planet.atmosphere;
     const radius=planet.radius/100;
     // Keep a common angular size at arrival while preserving physical globe radii.
     center.set(radius*.8476,radius*.1099,-radius*.8162);
     const isEarth = planet.id === 'earth';
-    globe = isEarth ? earth.createGlobe(radius) : new THREE.Mesh(
+    const globe = isEarth ? earth.createGlobe(radius) : new THREE.Mesh(
       new THREE.SphereGeometry(radius, 128, 80),
-      new THREE.MeshStandardMaterial({map: proceduralTexture(planet), roughness: .93}));
+      new THREE.MeshStandardMaterial({map: planet.id==='mars'
+        ? new THREE.TextureLoader().load(new URL('./textures/mars.webp',import.meta.url).href)
+        : proceduralTexture(planet), roughness: .93}));
+    if (!isEarth) globe.material.map.colorSpace = THREE.SRGBColorSpace;
     globe.position.copy(center);
     globe.rotation.set(.24, isEarth ? 3.85 : .7, .12);
     planetRoot.add(globe);
-    atmosphere = isEarth ? earth.createLimb(radius) : new THREE.Mesh(new THREE.SphereGeometry(radius*1.038,96,64),new THREE.ShaderMaterial({
+    const atmosphere = isEarth ? earth.createLimb(radius) : new THREE.Mesh(new THREE.SphereGeometry(radius*1.02,96,64),new THREE.ShaderMaterial({
       vertexShader:vertex,
       fragmentShader:`varying vec3 vNormal; varying vec3 vPosition; uniform vec3 color;
       void main(){float f=pow(max(0.,1.-abs(dot(normalize(vNormal),normalize(-vPosition)))),4.);gl_FragColor=vec4(color,f*.7);}`,
       uniforms:{color:{value:new THREE.Color(planet.atmosphere)}},transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.FrontSide,
     }));atmosphere.position.copy(center);planetRoot.add(atmosphere);
-    ring=null;
     if(planet.rings) {
       const ringGeometry=new THREE.RingGeometry(radius*1.25,radius*2.05,180,1);
       const ringColors=[];
       for(let i=0;i<ringGeometry.attributes.position.count;i++){const p=new THREE.Vector3().fromBufferAttribute(ringGeometry.attributes.position,i); const f=(p.length()/radius-1.25)/.8; const color=new THREE.Color().setHSL(.11,.25,.35+Math.sin(f*58)*.1+f*.2);ringColors.push(color.r,color.g,color.b);}
       ringGeometry.setAttribute('color',new THREE.Float32BufferAttribute(ringColors,3));
-      ring=new THREE.Mesh(ringGeometry,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.82,roughness:1}));ring.rotation.set(-1.2,.25,-.3);ring.position.copy(center);planetRoot.add(ring);
+      const ring=new THREE.Mesh(ringGeometry,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.82,roughness:1}));ring.rotation.set(-1.2,.25,-.3);ring.position.copy(center);planetRoot.add(ring);
     }
-    moon=new THREE.Mesh(new THREE.SphereGeometry(radius*.18,32,24),new THREE.MeshStandardMaterial({color:0x8b8b87,roughness:1}));moon.position.copy(center).add(new THREE.Vector3(-radius*2.9,radius*.7,-radius*1.5));planetRoot.add(moon);
-
-
-    // A small procedural landing zone supplies local detail without pretending to
-    // contain street-level Earth data. The geographic globe remains the orbit view.
-    const terrainSize=32,segments=100,geometry=new THREE.PlaneGeometry(terrainSize,terrainSize,segments,segments);
-    const arr=geometry.attributes.position;const rng=seededRandom(planet.seed);
-    for(let i=0;i<arr.count;i++){const x=arr.getX(i),y=arr.getY(i);arr.setZ(i,terrainElevation(x,y)+rng()*.025);}
-    geometry.computeVertexNormals();
-    terrain=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial(cloudDeck?{color:planet.color,map:cloudMap,roughness:1,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}:{color:planet.id==='earth'?0x536154:planet.color,roughness:.98,flatShading:true}));
-    surfaceRoot.add(terrain);surfaceRoot.position.copy(center).add(new THREE.Vector3(0,0,radius));
-    if(cloudDeck){
-      for(let i=1;i<5;i++){const layer=terrain.clone();layer.geometry=geometry.clone();layer.material=terrain.material.clone();layer.position.z=-i*.25;layer.rotation.z=i*.6;surfaceRoot.add(layer);}
-    }else{
-    const pad=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.025,48),new THREE.MeshStandardMaterial({color:0x1d3139,metalness:.6,roughness:.5}));pad.rotation.x=Math.PI/2;pad.position.z=.025;surfaceRoot.add(pad);
-    const padRing=new THREE.Mesh(new THREE.TorusGeometry(.44,.009,6,60),new THREE.MeshBasicMaterial({color:0xb9ffd9}));padRing.position.z=.047;surfaceRoot.add(padRing);
-    const crossGeometry=new THREE.BoxGeometry(.3,.035,.006);const crossMaterial=new THREE.MeshBasicMaterial({color:0xc5f5d2});const h1=new THREE.Mesh(crossGeometry,crossMaterial);h1.position.set(0,0,.049);surfaceRoot.add(h1);const h2=h1.clone();h2.rotation.z=Math.PI/2;surfaceRoot.add(h2);
+    if (isEarth) {
+      const moon = new THREE.Mesh(new THREE.SphereGeometry(radius * .134, 40, 24),
+        new THREE.MeshStandardMaterial({ map: moonMap, roughness: 1 }));
+      moon.position.set(-2.9, .7, -1.5).multiplyScalar(radius).add(center);
+      planetRoot.add(moon);
     }
-    surfaceRoot.visible=false;
+
+    surfaceRoot.position.copy(center);
+    surfaceRoot.position.z += radius;
+    pad.position.copy(surfaceRoot.position);
+    horizon = null;
+    if (cloudDeck) {
+      const geometry = new THREE.PlaneGeometry(32, 32);
+      const material = new THREE.MeshStandardMaterial({
+        color: planet.color, map: cloudMap, transparent: true, opacity: .6,
+        depthWrite: false, side: THREE.DoubleSide,
+      });
+      for (let i = 0; i < 5; i++) {
+        const layer = new THREE.Mesh(geometry, material);
+        layer.position.z = -i * .25;
+        layer.rotation.z = i * .6;
+        surfaceRoot.add(layer);
+      }
+    } else {
+      horizon = createLandscape(surfaceRoot, planet);
+    }
+    surfaceRoot.visible = false;
     return radius;
   }
 
@@ -171,6 +193,8 @@ export function createUniverse(container) {
   const portalHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:starTexture,color:0x54dbd0,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));portalHalo.scale.set(65,65,1);portal.add(portalHalo);
 
   const ship = createSpacecraft(starTexture);
+  const gear = createLandingGear();
+  ship.add(gear);
   scene.add(ship);
   const follow = createFlightCamera(camera, ship);
   const tunnel=new THREE.Group();camera.add(tunnel);tunnel.visible=false;
@@ -193,9 +217,21 @@ export function createUniverse(container) {
       qualityTime=0;qualityFrames=0;
     }}
     follow(dt, state);
+    const onGround = surface && !cloudDeck;
+    if (surface) sunlight.position.set(-.86, .61, .95);
+    else sunlight.position.copy(sunDirection);
+    gear.visible = onGround && state.parked;
+    pad.visible = onGround;
+    shadow.visible = gear.visible;
+    if (gear.visible) {
+      const clearance = Math.max(0, ship.position.z - pad.position.z - .085);
+      shadow.material.opacity = 1 / (1 + clearance * 32);
+      shadow.scale.setScalar(1 + clearance * 2);
+    }
     if (surface && !cloudDeck) {
       const height = surfaceClearance(camera.position.x - center.x, camera.position.y - center.y);
       camera.position.z = Math.max(camera.position.z, surfaceRoot.position.z + height);
+      if (horizon) horizon.position.copy(camera.position).sub(surfaceRoot.position);
     }
     updateEngines(ship, Math.min(1, thrust + Math.abs(speed) / 105));
     sky.position.copy(camera.position);
@@ -216,7 +252,7 @@ export function createUniverse(container) {
     if (surface) {
       if (!scene.fog) {
         scene.background = new THREE.Color(skyColor);
-        scene.fog = new THREE.FogExp2(skyColor, cloudDeck ? .18 : .042);
+        scene.fog = new THREE.FogExp2(skyColor, cloudDeck ? .18 : .14);
       }
     } else {
       scene.background = null;

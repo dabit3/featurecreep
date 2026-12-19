@@ -21,11 +21,12 @@ export function mountGalaxy() {
   let thrust=0;
   const course=createCourse(universe.scene,$('#main'));
   const previous=new THREE.Vector3();
-  let routeComplete=false, pulse=0;
+  let routeComplete=false, pulse=0, parked=false;
   function stageOrbit() {
     position.copy(orbitStart(universe.center,radius,universe.camera.aspect));
     rates.set(0,0,0);thrust=0;pulse=0;quaternion.identity();
     routeComplete=false;
+    parked=false;
     course.reset(position,radius);
   }
   stageOrbit();
@@ -53,11 +54,11 @@ export function mountGalaxy() {
   const irl=mountIrlSpaces({renderer:universe.renderer,keys,toast,onExit:()=>toggleIrl()});
   function toggleIrl(spaceId) {
     if(warp)return;
-    if(irl.active){irl.exit();resetOrbit();updatePlanetUi();toast('Back in Earth orbit. The Commons keeps your spaces.');return;}
+    if(irl.active){irl.exit();resetOrbit();toast('Back in Earth orbit.');return;}
     startFlight(true);keys.clear();approach=null;
     if(planet.id!=='earth'){planet=planets[2];radius=universe.setPlanet(planet);visited.add(planet.id);}
     resetOrbit();irl.enter(spaceId);markObjective('irl');handoff(planet,'surface');
-    toast(spaceId?'You are standing in a shared space. Look around, then explore the Commons.':'Welcome to the IRL Commons. Walk into a space, or scan your own.');
+    toast(spaceId?'Explore the shared space.':'Walk into a space, or scan your own.');
   }
 
   function markObjective(name){const element=$(`#objective-${name}`);element.classList.add('complete');element.querySelector('b').textContent='✓';}
@@ -91,7 +92,7 @@ export function mountGalaxy() {
       const type=document.createElement('small');type.textContent=destination.type;
       const mark=document.createElement('span');mark.className='visited-mark';mark.textContent=visited.has(destination.id)?'✓':'';
       card.append(icon,name,type,mark);
-      card.addEventListener('click',()=>{chart.close();if(destination.id===planet.id){resetOrbit();toast('Back in orbit. Home is a good destination too.');}else beginWarp(destination);});
+      card.addEventListener('click',()=>{chart.close();if(destination.id===planet.id){resetOrbit();toast('Back in orbit.');}else beginWarp(destination);});
       return card;
     }));
   }
@@ -111,17 +112,17 @@ export function mountGalaxy() {
   function beginApproach() {
     if(warp||approach)return;
     startFlight(true);keys.clear();
-    if(surface){resetOrbit();toast('Liftoff complete. Back in orbit.');return;}
-    const end=universe.center.clone().add(new THREE.Vector3(0,-.4,radius+.085));
+    if(surface){resetOrbit();toast('Back in orbit.');return;}
+    const end=universe.center.clone().add(new THREE.Vector3(0,0,radius+.085));
     const direction=universe.center.clone().sub(position).normalize();
-    approach={time:0,start:position.clone(),end,startRotation:quaternion.clone(),targetRotation:rotationToward(direction),surfaceRotation:rotationToward(new THREE.Vector3(0,1,-.03),new THREE.Vector3(0,0,1))};
+    approach={time:0,start:position.clone(),end,startRotation:quaternion.clone(),targetRotation:rotationToward(direction),surfaceRotation:rotationToward(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1))};
     $('#approach-button').disabled=true;
     toast(planet.gas?`Descending to ${planet.name}’s cloud deck.`:`Approaching ${planet.name}. Steer to take control.`);
   }
 
   function beginWarp(destination=planets[(planets.indexOf(planet)+1)%planets.length]) {
     if(warp)return;
-    startFlight(true);approach=null;surface=false;keys.clear();speed=0;
+    startFlight(true);approach=null;surface=false;parked=false;keys.clear();speed=0;
     warp={time:0,destination,switched:false};$('#warp-overlay').hidden=false;$('#warp-destination').textContent=destination.name.toUpperCase();
     $('#approach-button').disabled=true;$('#warp-button').disabled=true;$('#chart-button').disabled=true;
     if(soundOn)playWarp();
@@ -172,7 +173,10 @@ export function mountGalaxy() {
 
   const flightKeys=new Set(['KeyW','KeyS','KeyA','KeyD','KeyQ','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight']);
   const modalOpen=()=>chart.open||controls.open||history.open;
-  function manualInput(){if(approach){approach=null;$('#approach-button').disabled=false;toast('Guidance released. Manual flight.');}}
+  function manualInput(){
+    parked=false;
+    if(approach){approach=null;$('#approach-button').disabled=false;toast('Manual flight.');}
+  }
   window.addEventListener('keydown',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName))return;
     if(['BUTTON','SUMMARY','A'].includes(event.target.tagName)&&['Space','Enter'].includes(event.code))return;
@@ -236,12 +240,27 @@ export function mountGalaxy() {
       if(warp.time>5.2)finishWarp();
     } else if(approach&&!paused) {
       approach.time+=frameDt;
-      const t=Math.min(1,approach.time/8),ease=t*t*(3-2*t);
-      position.copy(guidedPosition(approach.start,approach.end,universe.center,ease));speed=(1-t)*12;
-      approach.targetRotation.copy(rotationToward(universe.center.clone().sub(position).normalize()));
-      quaternion.slerpQuaternions(approach.startRotation,approach.targetRotation,Math.min(1,t*3));
-      if(t>.94){surface=true;quaternion.slerpQuaternions(approach.targetRotation,approach.surfaceRotation,(t-.94)/.06);}
-      if(t>=1){surface=true;approach=null;speed=0;markObjective('land');$('#approach-button').disabled=false;updatePlanetUi();handoff(planet,planet.gas?'atmosphere':'surface');toast(planet.gas?'Cloud deck reached. L to return to orbit.':planet.id==='earth'?'Earth landing complete. K to walk into the IRL Commons, L to lift off.':`${planet.name} landing complete. L to lift off.`);}
+      const t=Math.min(1,approach.time/8);
+      if(t<.8){
+        const ease=THREE.MathUtils.smoothstep(t,0,.82);
+        position.copy(guidedPosition(approach.start,approach.end,universe.center,ease));
+        speed=(1-ease)*12;
+        approach.targetRotation.copy(rotationToward(universe.center.clone().sub(position).normalize()));
+        quaternion.slerpQuaternions(approach.startRotation,approach.targetRotation,Math.min(1,t*3));
+      }else{
+        surface=true;parked=!planet.gas;
+        position.copy(approach.end);
+        const remaining=(1-t)*5;
+        position.z+=.16*remaining*remaining;
+        speed=.2*remaining;
+        quaternion.copy(approach.surfaceRotation);
+      }
+      if(t>=1){
+        approach=null;speed=0;markObjective('land');$('#approach-button').disabled=false;
+        updatePlanetUi();handoff(planet,planet.gas?'atmosphere':'surface');
+        toast(planet.gas?'Cloud deck reached. Lift off to return to orbit.':planet.id==='earth'
+          ?'Earth landing complete. Explore IRL Spaces or lift off.':`${planet.name} landing complete. Lift off to return to orbit.`);
+      }
     } else if(flying&&!paused&&!warp) {
       const yaw=(keys.has('ArrowLeft')||keys.has('KeyA')?1:0)-(keys.has('ArrowRight')||keys.has('KeyD')?1:0);
       const pitch=(keys.has('ArrowUp')?1:0)-(keys.has('ArrowDown')?1:0);
@@ -256,7 +275,7 @@ export function mountGalaxy() {
       forward.set(0,0,-1).applyQuaternion(quaternion);position.addScaledVector(forward,speed*dt);
       if(!surface){
         temp.copy(position).sub(universe.center);const minimum=radius+.015;
-        if(temp.length()<minimum){position.copy(universe.center).add(temp.normalize().multiplyScalar(minimum));speed=0;toast('Surface proximity. Press L for a guided landing.');}
+        if(temp.length()<minimum){position.copy(universe.center).add(temp.normalize().multiplyScalar(minimum));speed=0;toast('Surface nearby. Choose Approach to land.');}
         const result=course.pass(previous,position);
         if(result==='warp'){routeComplete=true;beginWarp(planets[3]);}
         else if(result)passGate(result);
@@ -275,13 +294,14 @@ export function mountGalaxy() {
     pulse=Math.max(0,pulse-(paused?0:frameDt)*1.3);
     const power=keys.has('Space')?0:boost?1:keys.has('KeyW')?.65:approach?.22:0;
     thrust=THREE.MathUtils.damp(thrust,power,9,paused?0:frameDt);
-    const haze=THREE.MathUtils.smoothstep(descent,.83,.93)*(1-THREE.MathUtils.smoothstep(descent,.95,1));
+    const haze=THREE.MathUtils.smoothstep(descent,.68,.78)*(1-THREE.MathUtils.smoothstep(descent,.8,.88));
     course.entry(haze);
+    $('#reticle').hidden=!flying||parked||!!warp;
     const earth=planet.id==='earth';
     course.show(flying&&earth&&!surface&&!approach&&!warp);
     universe.animate(paused?0:frameDt,{position,quaternion,speed,warping:!!warp,warpTime:warp?.time||0,
       firstPerson,surface,planetRadius:radius,reducedMotion,flying,thrust:Math.max(thrust,pulse),
-      turn:approach?0:rates.y,descent,pulse,portalTarget:earth?course.destination:null,
+      turn:approach?0:rates.y,descent,pulse,parked,portalTarget:earth?course.destination:null,
       portalOpen:!earth||course.atWormhole});
     course.project(universe.camera,position);
   }

@@ -26,12 +26,14 @@ export function safeAltitude(position, center, radius) {
 }
 
 export function terrainElevation(x,y) {
-  const radial=Math.hypot(x,y);
-  const hills=Math.sin(x*.7)*Math.cos(y*.56)*.35+Math.sin(x*1.5+y*.3)*.12;
-  return Math.max(0,radial-1.8)*.06+hills*Math.min(1,Math.max(0,radial-1.5))-.12;
+  const r = Math.hypot(x, y);
+  const edge = Math.max(0, Math.min(1, (r - .43) * 2.2));
+  const ridges = Math.sin(x * 2.3 + y) * Math.cos(y * 1.7 - x * .55)
+    + Math.cos(x * 6.2 - y * 3.4) * .28 + Math.sin(x * 13 + y * 17) * .08;
+  return edge * (.044 * ridges + .009 * Math.cos(r * 24) - .034);
 }
 
 // Includes the small procedural roughness and the landing-pad top.
 export function surfaceClearance(x,y) {
-  return Math.max(.08,terrainElevation(x,y)+.06);
+  return Math.max(.085,terrainElevation(x,y)+.06);
 }

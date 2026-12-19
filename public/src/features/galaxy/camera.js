@@ -17,6 +17,7 @@ export function createFlightCamera(camera, ship) {
   let launch = 0;
   let bank = 0;
   let idle = 0;
+  let onPad = 0;
   return function follow(dt, state) {
     const { position, quaternion, flying, warping, reducedMotion, firstPerson, surface, speed, turn, descent } = state;
     if (flying) launch = reducedMotion || warping || firstPerson ? 1 : Math.min(1, launch + dt / 1.4);
@@ -27,6 +28,7 @@ export function createFlightCamera(camera, ship) {
     const boost = reducedMotion || surface ? 0 : smoothstep(Math.abs(speed), 15, 85);
     bank = reducedMotion || surface || warping ? 0 : damp(bank, turn * .38, 6, dt);
     const scale = surface ? .028 : lerp(1, .028, smoothstep(descent, .68, .94));
+    onPad = state.parked ? 1 : !surface || reducedMotion ? 0 : damp(onPad, 0, 5, dt);
     ship.visible = !firstPerson && !warping;
     ship.scale.setScalar(scale);
     ship.position.copy(position);
@@ -44,6 +46,12 @@ export function createFlightCamera(camera, ship) {
       offset.set(-2.2 * wide * intro, distance * elevation, distance + boost * 1.8);
       const portrait = 1 - smoothstep(camera.aspect, .58, .94);
       attitude.set(-lerp(.116 + .069 * portrait, lerp(.38, .22, wide) + .032 * portrait, intro), 0, bank * .12);
+      if (onPad > .001) {
+        const angle = .68 * onPad;
+        const setback = lerp(distance, Math.max(12.5, 10 / camera.aspect), onPad);
+        offset.set(Math.sin(angle) * setback, lerp(offset.y, setback * .235, onPad), Math.cos(angle) * setback);
+        attitude.set(lerp(attitude.x, -.148 - .081 * portrait, onPad), angle, 0);
+      }
     }
     camera.position.copy(offset).multiplyScalar(scale).applyQuaternion(quaternion).add(position);
     camera.quaternion.copy(quaternion).multiply(trim.setFromEuler(attitude));

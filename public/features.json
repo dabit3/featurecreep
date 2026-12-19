@@ -2,7 +2,7 @@
   {
     "id": "galaxy-spacecraft-wormholes",
     "status": "shipped",
-    "title": "A galaxy. A spacecraft. No reasonable limits.",
+    "title": "Orbital flight and wormholes",
     "description": "A real-time 3D galaxy with Earth, spacecraft flight, wormhole travel, and planetary sector handoffs.",
     "prompt": "Build a fully rendered version of our Galaxy. Including a full 1:1 version of our Earth, Spacecraft and real time rendering when flying around in spacecraft. Real time travel through wormholes and dynamic server switching when on or near planets. Be unreasonably ambitious!",
     "author": "@JoGe007",
@@ -25,7 +25,7 @@
   {
     "id": "scanned-irl-open-world",
     "status": "shipped",
-    "title": "Walk around each other's real spaces.",
+    "title": "Walkable room scans",
     "description": "An open 3D world where players upload camera scans of their surroundings, turned into Gaussian splats or other 3D captures, so everyone can explore each other's real-life spaces.",
     "prompt": "Build an open world where users can upload a camera scan of their environment, which gets turned into a Gaussian splat or through other means is embedded within this 3D world so that everyone can walk around and navigate each other's IRL spaces",
     "author": "@Britannioj",
@@ -45,6 +45,15 @@
       "poster": "/media/v0.2.0/commons-overview.webp",
       "caption": "Enter the IRL Commons from Earth orbit, walk into a community scan, then turn a photo into a walkable space. Captured in the browser."
     }
+  },
+  {
+    "id": "marsbound",
+    "status": "shipped",
+    "patch": true,
+    "version": "v0.2.1",
+    "shippedAt": "2026-12-19T17:56:00Z",
+    "title": "Marsbound",
+    "description": "Steer through three gates above Earth and fly into the wormhole to Mars. A new ship, chase camera and touch controls carry you from orbit to the landing pad."
   },
   {
     "id": "after-hours-warehouse-robots",
