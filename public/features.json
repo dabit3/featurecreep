@@ -114,14 +114,15 @@
   },
   {
     "id": "room-rewind",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Rewind the room.",
     "description": "Find the version where the bridge is in place but the wall blocking the exit hasn’t been built yet. Rewind too far and even the floor disappears.",
     "prompt": "A grenade that doesnt explode, it sends the room back to an older version of the game. Is a wall blocking the exit? Go back to before it existed. Go too far and you lose the bridge under you too. Version 0.0.0 has no floor only a note saying \"add floor later\"",
     "author": "@SophiaThomistic",
     "sourceUrl": "https://x.com/SophiaThomistic/status/2134343391936918014",
     "plannedVersion": "v0.5.0",
-    "queuedAt": "2026-12-19T17:46:42Z"
+    "queuedAt": "2026-12-19T17:46:42Z",
+    "startedAt": "2026-12-19T19:08:36Z"
   },
   {
     "id": "fragile-mars-delivery",
