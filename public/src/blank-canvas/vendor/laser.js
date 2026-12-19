@@ -1,7 +1,7 @@
 /**
  * Canvas UI Laser, Copyright (c) 2026 David Haz.
  * MIT + Commons Clause; see LICENSE.md and UPSTREAM.md in this directory.
- * Upstream TypeScript, type annotations stripped; runtime unchanged.
+ * Upstream TypeScript, type annotations stripped; link-failure cleanup added.
  */
 const canvasDimensionLimits = new WeakMap                                                        ();
 
@@ -419,6 +419,14 @@ export function createLaser(
   gl.attachShader(program, vertexShader);
   gl.attachShader(program, fragmentShader);
   gl.linkProgram(program);
+  // Some drivers provide WebGL2 but cannot link this shader. Preserve the
+  // caller's static fallback instead of returning a renderer that cannot draw.
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    gl.deleteProgram(program);
+    gl.deleteShader(vertexShader);
+    gl.deleteShader(fragmentShader);
+    return null;
+  }
 
   const uniforms                                       = {};
   const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
