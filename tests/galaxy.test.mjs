@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { planets, safeAltitude, sectorBand, seededRandom, terrainElevation, surfaceClearance } from '../public/src/features/galaxy/data.js';
 import * as THREE from '../public/src/features/galaxy/vendor/three.module.js';
-import { guidedPosition } from '../public/src/features/galaxy/navigation.js';
+import { flightSpeed, guidedPosition } from '../public/src/features/galaxy/navigation.js';
+import { orbitStart } from '../public/src/features/galaxy/camera.js';
+import { alignToGate, buildRoute, crossesGate } from '../public/src/features/galaxy/course.js';
 const require = createRequire(import.meta.url);
 const sector = require('../api/sector.js');
 
@@ -55,5 +57,54 @@ test('surface cameras and spacecraft stay above the pad and procedural hills',()
   for(let x=-16;x<=16;x+=.25)for(let y=-16;y<=16;y+=.25){
     assert.ok(surfaceClearance(x,y)>terrainElevation(x,y)+.025);
     assert.ok(surfaceClearance(x,y)>=.08);
+  }
+});
+
+test('a fast crossing counts inside the gate, not beside it or short of it', () => {
+  const gate = { center: new THREE.Vector3(), normal: new THREE.Vector3(0, 0, -1), radius: 1 };
+  const start = new THREE.Vector3(0, 0, 10);
+  assert.ok(crossesGate(start, new THREE.Vector3(1, 0, -10), gate));
+  assert.ok(!crossesGate(start, new THREE.Vector3(3, 0, -10), gate));
+  assert.ok(!crossesGate(start, new THREE.Vector3(0, 0, .01), gate));
+});
+
+test('Line up clears three gates and the portal above Earth on phone and desktop', () => {
+  const center = new THREE.Vector3(54, 7, -52);
+  const radius = planets.find(planet => planet.id === 'earth').radius / 100;
+  for (const aspect of [390 / 844, 375 / 667, 16 / 9]) {
+    for (const [key, dt] of [['KeyW', 1 / 60], ['ShiftLeft', .1]]) {
+      const keys = new Set([key]);
+      const ship = orbitStart(center, radius, aspect);
+      const route = buildRoute(ship, radius);
+      const attitude = new THREE.Quaternion();
+      const forward = new THREE.Vector3();
+      let speed = 4, leg = 0;
+      for (let t = 0; t < 15 && leg < route.length; t += dt) {
+        const start = ship.clone();
+        alignToGate(attitude, ship, route[leg], dt);
+        speed = flightSpeed(speed, keys, dt, false, false);
+        ship.addScaledVector(forward.set(0, 0, -1).applyQuaternion(attitude), speed * dt);
+        assert.ok(ship.distanceTo(center) > radius);
+        if (crossesGate(start, ship, route[leg])) {
+          leg++;
+          speed = Math.max(9, speed + 3);
+        }
+      }
+      assert.equal(leg, 4, `course failed with ${key} at aspect ${aspect}`);
+    }
+  }
+});
+
+test('releasing boost coasts toward cruise, while braking stops rather than reversing', () => {
+  const cruise = flightSpeed(90, new Set(), .1, false, false);
+  assert.ok(cruise > 25 && cruise < 90);
+  for (const initial of [cruise, -8]) {
+    let speed = initial;
+    const brake = new Set(['Space', 'KeyW']);
+    for (let i = 0; i < 20; i++) {
+      speed = flightSpeed(speed, brake, .1, false, false);
+      assert.ok(speed * initial >= 0);
+    }
+    assert.equal(speed, 0);
   }
 });

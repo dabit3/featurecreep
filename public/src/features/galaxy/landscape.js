@@ -32,7 +32,7 @@ function makeGround(planet) {
   }
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   geometry.computeVertexNormals();
-  const tint = earth ? 0xbfeeb7 : planet.id === 'mars' ? 0xff9763 : planet.color;
+  const tint = earth ? 0xd1fc8f : planet.id === 'mars' ? 0xff9763 : planet.color;
   const material = new THREE.MeshStandardMaterial({
     color: tint, map, normalMap, roughness: .94, vertexColors: true,
     normalScale: new THREE.Vector2(.65, .65),
@@ -64,7 +64,25 @@ function makeOutcrops(planet) {
 
 export function createLandscape(root, planet) {
   const earth = planet.id === 'earth';
-  root.add(makeGround(planet), makeOutcrops(planet));
+  const ground = makeGround(planet);
+  const rocks = makeOutcrops(planet);
+  if (earth) {
+    // Fade into the photographed meadow, not the blue sky used for aerial fog.
+    // Draw the ground first so buried rocks still fail the depth test.
+    ground.renderOrder = -2;
+    rocks.renderOrder = -1;
+    for (const { material } of [ground, rocks]) {
+      material.fog = false;
+      material.transparent = true;
+      material.onBeforeCompile = shader => {
+        shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+          diffuseColor.a *= 1.0 - smoothstep(1.05, 4.2, length(vViewPosition));
+          #include <opaque_fragment>
+        `);
+      };
+    }
+  }
+  root.add(ground, rocks);
   if (!earth && planet.id !== 'mars') return null;
   const panorama = loader.load(new URL(earth ? './textures/alps.webp' : './textures/jezero.webp', import.meta.url).href);
   panorama.colorSpace = THREE.SRGBColorSpace;
