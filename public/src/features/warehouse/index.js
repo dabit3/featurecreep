@@ -131,7 +131,7 @@ export function mountWarehouse({ renderer, onExit, getAudio, toggleSound }) {
       const target = i === shift.target;
       button.classList.toggle('selected', target);
       button.classList.toggle('loaded', shift.holding);
-      button.disabled = !(shift.idle || phase === 'carry' || phase === 'align');
+      button.disabled = !(shift.idle || phase === 'carry' || (phase === 'align' && partner !== 'relay'));
       button.setAttribute('aria-label', 'Bay ' + (i + 1));
     });
     if (!sensors.hidden) readSensors();
@@ -147,6 +147,7 @@ export function mountWarehouse({ renderer, onExit, getAudio, toggleSound }) {
     renderHud();
   }
   function chooseBay(i) {
+    if (pins[i].disabled) return;
     if (shift.phase === 'align' && i === shift.target) issue('release');
     else if (shift.phase === 'carry' && !shift.scanned && i === shift.job.from) issue('inspect');
     else issue('move', i);

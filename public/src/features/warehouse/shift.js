@@ -82,6 +82,7 @@ export class Shift {
     }
     if (name === 'release') {
       if (this.phase !== 'align') return 'Move over the outbound bay first';
+      if (this.partner === 'relay' && !this.locked) return 'Relay is timing the release';
       this.precise = this.locked;
       this.transition('lower', .38);
       return null;

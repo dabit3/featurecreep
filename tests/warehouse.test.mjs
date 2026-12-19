@@ -82,6 +82,20 @@ test('telemetry is a snapshot; in-process MCP rejects unavailable or unsafe tool
   assert.ok(send('invalid').error);
 });
 
+test('repeating the destination before relay alignment cannot lose the bonus', () => {
+  const s = new Shift();
+  s.command('partner', 'relay');
+  s.command('move', 0);
+  run(s, 2);
+  s.command('move', 2);
+  s.step(1.2);
+  assert.equal(s.phase, 'align');
+  assert.ok(s.command('release'));
+  assert.equal(s.phase, 'align');
+  run(s, 3);
+  assert.equal(s.tasks, 3);
+});
+
 test('relay inspects and releases autonomously, even with slow updates', () => {
   for (const fps of [6, 30, 60]) {
     const s = new Shift();
