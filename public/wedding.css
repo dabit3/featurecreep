@@ -173,8 +173,16 @@ body:has(#wedding:not([hidden])) {
 #wedding-fallback { background: #fff8e3; padding: 14px; margin: 0; }
 #wedding-fallback a { color: var(--ruby); }
 
-.w-guests, .w-watch { position: absolute; top: var(--top); font-weight: 650; }
-.w-guests { left: var(--edge); padding: 8px 26px 11px; border-radius: 26px 26px 36px 36px; }
+.w-readout {
+  position: absolute;
+  top: var(--top);
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 650;
+}
+.w-guests { min-width: 8.6em; padding: 8px 20px 11px; border-radius: 26px 26px 36px 36px; }
 .w-guests div { display: flex; align-items: center; gap: 5px; }
 .w-guests strong, #w-seconds { font: 400 clamp(30px, 5.2vh, 48px)/1 var(--display); }
 .w-guests span { line-height: 1; font-size: clamp(13px, 1.8vh, 17px); }
@@ -196,9 +204,7 @@ body:has(#wedding:not([hidden])) {
   display: grid;
   justify-items: center;
   align-content: center;
-  left: 50%;
-  transform: translateX(-50%);
-  width: clamp(76px, 11vh, 100px);
+  width: clamp(74px, 9.5vh, 92px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: linear-gradient(#fff9ea,#ffe2a6) padding-box, var(--gold) border-box;
@@ -306,9 +312,10 @@ body:has(#wedding:not([hidden])) .status-dot { display: none; }
   .w-brand::before, .w-brand::after { display: none; }
   #wedding .w-top .games-button { padding-inline: 12px 8px; font-size: 14px; gap: 2px; }
   .w-options { gap: 5px; }
+  .w-readout { gap: 8px; }
   .w-watch { width: 65px; }
   .w-watch small { font-size: 10px; }
-  .w-guests { padding: 6px 16px 9px; }
+  .w-guests { padding: 6px 14px 9px; min-width: 106px; }
   .w-guests span { font-size: 12px; }
   #wedding #w-sails { padding: 8px 12px; gap: 4px; font-size: 15px; bottom: calc(var(--bottom) + 52px); }
   #wedding #w-sails svg { width: 28px; }
@@ -318,6 +325,14 @@ body:has(#wedding:not([hidden])) .status-dot { display: none; }
   body:has(#wedding:not([hidden])) .site-footer { bottom: max(1px, env(safe-area-inset-bottom)); }
   body:has(#wedding:not([hidden])) .site-footer :is(.feature-count,.version,a,button) { font-size: 12px; gap: 5px; }
   body:has(#wedding:not([hidden])) .site-footer .version { padding-right: 7px; margin: 0; }
+}
+@media (max-width: 325px) {
+  .w-readout { gap: 4px; }
+  .w-watch { width: 55px; }
+  .w-guests { padding-inline: 7px; min-width: 88px; }
+  .w-options { gap: 2px; }
+  #wedding .w-top .games-button { padding-inline: 6px; }
+  .w-brand { left: 54%; }
 }
 @media (max-width: 400px) {
   body:has(#wedding:not([hidden])) .site-footer .devin-credit { font-size: 0; }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DANCE, TOSS, Wedding, danceCenter, landing } from '../public/src/features/wedding/routine.js';
-import { projection } from '../public/src/features/wedding/scene.js';
+import { hullPosition, projection } from '../public/src/features/wedding/scene.js';
 
 function follow(game, hz, useSails = true) {
   let leastShaded = 40;
@@ -110,4 +110,27 @@ test('touch targets and keyboard directions match the visible dance in either or
       assert.ok(Math.hypot(target.x - aim.x, target.y - aim.y) < 1e-9);
     }
   }
+});
+
+test('the open sails clear the dancers and stay on screen during the big spin', () => {
+  for (const [w, h] of [[1280, 841], [390, 740], [740, 390], [768, 1024]]) {
+    const view = projection(w, h);
+    for (let time = 21.5; time <= 23.2; time += .05) {
+      const center = danceCenter(time);
+      const hull = hullPosition(view, { ...center, vx: 0, vy: 0 }, 1, time);
+      const halfWidth = hull.width * Math.sqrt(3) / 2;
+      const halfHeight = halfWidth * .43;
+      assert.ok(hull.x >= halfWidth && hull.x + halfWidth <= w);
+      assert.ok(hull.y > halfHeight);
+      assert.ok(hull.y + halfHeight < view.point(center).y - 1.16 * view.r);
+    }
+  }
+});
+
+test('the portrait catch keeps the ship up the beach from the wedding party', () => {
+  const view = projection(390, 740);
+  const hull = hullPosition(view, { ...landing, vx: 0, vy: 0 }, 0, DANCE + TOSS);
+  const party = view.point(danceCenter(DANCE));
+  assert.ok(hull.y + hull.width / 3 < party.y - view.r);
+  assert.ok(view.point(landing).y < party.y - 1.4 * view.r);
 });

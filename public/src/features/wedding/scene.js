@@ -8,18 +8,31 @@ const noise = i => ((Math.sin(i * 745.4 + 58) * 7901.9) % 1 + 1) % 1;
 // projection onto the sand changes; the keyboard and pointer invert it.
 export function projection(w, h) {
   const portrait = h > w;
-  const r = portrait ? Math.min(w / 3.78, h / 7.35) : Math.min(w / 6.45, h / 4.52);
+  const r = portrait ? Math.min(w / 3.78, h / 7.75) : Math.min(w / 6.45, h / 4.98);
   const cx = w / 2;
-  const cy = h * (portrait ? .532 : .613);
-  const axes = (x, y) => portrait ? { x: y, y: x } : { x, y };
+  const cy = h * (portrait ? .54 : .615);
+  // In portrait the toss goes up the beach, so the ship flies away
+  // from the guests rather than parking on top of them at the catch.
+  const axes = (x, y) => portrait ? { x: -y, y: x } : { x, y };
   return {
     w, h, r, portrait, axes,
     point({ x, y }) {
-      const p = axes(x, y);
-      return { x: cx + p.x * r, y: cy + p.y * DEPTH * r };
+      return { x: cx + (portrait ? y : x) * r, y: cy + (portrait ? -x : y) * DEPTH * r };
     },
     inverse(x, y) { return axes((x - cx) / r, (y - cy) / (DEPTH * r)); },
   };
+}
+
+export function hullPosition(view, game, deployment, t) {
+  const { point, r, w, portrait } = view;
+  const shadow = point(game);
+  const width = 1.92 * r;
+  const side = width * .51 * mix(1, Math.sqrt(3), deployment);
+  const x = clamp(shadow.x, side, w - side);
+  const lift = 1.43 + deployment * .57 + .019 * Math.sin(t * 4);
+  const y = Math.max(shadow.y - lift * r, r * (.69 + .11 * deployment));
+  const vx = portrait ? game.vy : game.vx;
+  return { x, y, width, bank: clamp(vx * .029, -.1, .1) };
 }
 
 async function artwork(name) {
@@ -34,6 +47,13 @@ function layer(w, h) {
   surface.width = Math.ceil(w);
   surface.height = Math.ceil(h);
   return surface.getContext('2d');
+}
+
+function scaled(source, width) {
+  const ctx = layer(width, source.height * width / source.width);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(source, 0, 0, ctx.canvas.width, ctx.canvas.height);
+  return ctx.canvas;
 }
 
 function tinted(source, color) {
@@ -88,12 +108,12 @@ function surf(plate, portrait) {
 function shoreline(c, art, { w, h, portrait }, t) {
   const beach = portrait ? art.strand : art.beach;
   const water = portrait ? art.tide : art.breakers;
-  c.drawImage(beach, 0, 0, w, h);
+  c.drawImage(art.sand, 0, 0, w, h);
   const depth = h * water.height / beach.height;
-  const slices = portrait ? 48 : 96;
+  const slices = portrait ? 20 : 32;
   for (let i = 0; i < slices; i++) {
     const x = i / slices;
-    const swell = .048 * Math.sin(t * 1.64 + x * 6) + .019 * Math.sin(t * 2.3 - x * 16);
+    const swell = .039 * Math.sin(t * 1.64 + x * 4.5) + .014 * Math.sin(t * 2.3 - x * 10);
     c.drawImage(water, x * water.width, 0, water.width / slices, water.height,
       x * w, 0, w / slices + .4, depth * (1 + swell));
   }
@@ -104,6 +124,32 @@ function shoreline(c, art, { w, h, portrait }, t) {
     const y = depth * (.63 * noise(i + 93) + .018 * Math.sin(i + t));
     glint(c, x, y, (2 + 6 * noise(i)) * k, '#fffeedec');
   }
+}
+
+// Stamp a different section of the chorus on each half-beat. The light
+// lip of the displaced sand faces the same direction as the palm shadows.
+function footprints(c, view, game, tracks) {
+  const beat = Math.floor(game.time * 4);
+  if (!game.tossing && tracks.at(-1)?.beat !== beat) {
+    const feet = game.guests.filter(g => g.id % 4 === beat % 4).map(view.point);
+    tracks.push({ beat, feet });
+  }
+  while (tracks.length && beat - tracks[0].beat > 7) tracks.shift();
+  const size = view.r * .036;
+  for (const stamp of tracks) {
+    c.beginPath();
+    for (const { x, y } of stamp.feet) {
+      c.moveTo(x + size, y);
+      c.ellipse(x, y, size, size * .46, -.25, 0, TAU);
+    }
+    c.globalAlpha = .25 * (1 - (game.time - stamp.beat / 4) / 2);
+    c.fillStyle = '#874827';
+    c.fill();
+    c.lineWidth = size * .26;
+    c.strokeStyle = '#fffce1';
+    c.stroke();
+  }
+  c.globalAlpha = 1;
 }
 
 function petals(c, w, h, t, count, burst = false) {
@@ -133,7 +179,7 @@ function saucer(c, art, x, y, width, bank, deployment, t) {
   c.save();
   c.translate(x, y);
   c.rotate(bank);
-  c.scale(width, width * .84);
+  c.scale(width, width * mix(.84, .64, deployment));
   if (deployment > 0) {
     const reach = mix(.96, Math.sqrt(3), deployment);
     c.drawImage(art.sails, -reach / 2, -reach * 5 / 12, reach, reach * 5 / 6);
@@ -169,8 +215,29 @@ function shadow(c, x, y, radius, sails) {
   c.restore();
 }
 
-function dance(c, art, view, game, t) {
+// The dance ends with two rows of guests opening into a wedding portrait.
+function pose(view, game, g) {
   const { r, point } = view;
+  const feet = point(g);
+  const couple = g.id < 2;
+  const size = r * (couple ? .352 : .272);
+  if (!game.tossing) return { ...feet, size };
+  const center = point(game.center);
+  const u = ease((game.time - DANCE) / .56);
+  const inner = g.id < 18;
+  const angle = (inner ? (g.id - 2) / 15 : (g.id - 18) / 21) * Math.PI;
+  const row = inner ? 1.04 : 1.44;
+  const x = couple ? (g.id === 0 ? .29 : -.29) : row * Math.cos(angle);
+  const y = couple ? .42 : .27 - row * DEPTH * Math.sin(angle);
+  return {
+    x: mix(feet.x, center.x + r * x, u),
+    y: mix(feet.y, center.y + r * y, u),
+    size: couple ? mix(size, r * .72, u) : size,
+  };
+}
+
+function dance(c, art, view, game, t) {
+  const { r } = view;
   const dancers = game.guests.map(g => {
     const couple = g.id < 2;
     const sheet = couple ? art.couple : art.guests;
@@ -179,8 +246,7 @@ function dance(c, art, view, game, t) {
     const sw = sheet.width / 16;
     const sh = sheet.height / (couple ? 2 : 6);
     const src = [frame * sw, row * sh, sw, sh];
-    const size = r * (couple ? .352 : .272);
-    const { x, y } = point(g);
+    const { x, y, size } = pose(view, game, g);
     const lit = !g.shaded && !game.tossing;
     if (lit) {
       const intensity = g.heat / SUN_LIMIT;
@@ -210,15 +276,17 @@ function dance(c, art, view, game, t) {
 }
 
 function bouquet(c, art, view, game) {
-  const { point, r, h } = view;
-  const source = point(game.guests[0]);
+  const { point, r, h, portrait } = view;
+  const source = pose(view, game, game.guests[0]);
   const end = point(landing);
   const age = game.time - DANCE;
   const u = clamp((age - .7) / (TOSS - .7), 0, 1);
-  const size = r * (.36 + .34 * Math.sin(u * Math.PI));
-  const x = mix(source.x, end.x, u);
+  const arc = 4 * u * (1 - u);
+  const size = r * (.44 + .32 * arc);
+  const x = mix(source.x + source.size * .28, end.x, u) - (portrait ? arc * r * 1.24 : 0);
   const ground = mix(source.y, end.y, u);
-  const y = ground - (1 - u) * r * .35 - h * .31 * 4 * u * (1 - u);
+  const y = ground - (1 - u) * source.size * (.48 + .29 * ease((age - .5) / .2))
+    - arc * Math.min(h * .30, r * (portrait ? 1.93 : 1.55));
   const gold = game.covers(landing) ? '#fefce0' : '#ffd03c';
   c.save();
   c.translate(end.x, end.y);
@@ -241,6 +309,16 @@ function bouquet(c, art, view, game) {
   ellipse(c, x, ground, size * .38, size * .16, '#551b334d');
   c.save();
   c.translate(x, y);
+  const sunlight = c.createRadialGradient(0, 0, size * .2, 0, 0, size * .76);
+  sunlight.addColorStop(0, '#ffffdb');
+  sunlight.addColorStop(.45, '#ffdd6daa');
+  sunlight.addColorStop(1, '#ffc43200');
+  c.fillStyle = sunlight;
+  c.fillRect(-size, -size, size * 2, size * 2);
+  for (let i = 0; i < 6; i++) {
+    const angle = i * TAU / 6 + u * Math.PI;
+    glint(c, Math.cos(angle) * size * .5, Math.sin(angle) * size * .5, size * .11, '#fffbe8');
+  }
   c.rotate(u * TAU * 1.8 - .5);
   c.drawImage(art.flowers, -size * .4, -size * .51, size * .8, size * 1.02);
   c.restore();
@@ -253,28 +331,39 @@ export async function scene(canvas, reduced) {
   await Promise.all(['beach', 'strand', 'flowers', 'couple', 'guests', 'ship', 'sails'].map(async name => {
     art[name] = await artwork(name);
   }));
+  // A small atlas avoids sampling multi-megapixel sheets for every footstep.
+  art.guests = scaled(art.guests, 16 * 96);
+  art.couple = scaled(art.couple, 16 * 192);
+  art.ship = scaled(art.ship, 720);
+  art.sails = scaled(art.sails, 1056);
   art.tide = surf(art.strand, true);
   art.breakers = surf(art.beach, false);
   art.pairSilhouette = tinted(art.couple, '#290e2b');
   art.silhouette = tinted(art.guests, '#290e2b');
   art.pairGlow = tinted(art.couple, '#ff9a25');
   art.glow = tinted(art.guests, '#ff9a25');
-  let view;
+  let view, ship;
+  const tracks = [];
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas;
-    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(2400000 / (w * h)));
+    if (!w || !h) return;
+    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(1350000 / (w * h)));
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
-    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    c.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
     view = projection(w, h);
+    const sand = layer(canvas.width, canvas.height);
+    sand.drawImage(view.portrait ? art.strand : art.beach, 0, 0, canvas.width, canvas.height);
+    art.sand = sand.canvas;
+    tracks.length = 0;
   }
   resize();
 
   function draw(game, clock, celebration) {
-    const { w, h, r, point, axes } = view;
+    const { w, h, r, point } = view;
     const t = reduced.matches ? 0 : clock;
-    c.clearRect(0, 0, w, h);
     if (!game) {
+      c.clearRect(0, 0, w, h);
       if (w > h * 1.2) {
         const size = Math.min(w * .132, h * .215);
         saucer(c, art, w * .5 + size * .15 * Math.sin(t * .8),
@@ -284,10 +373,11 @@ export async function scene(canvas, reduced) {
       return;
     }
     shoreline(c, art, view, t);
-    const ship = point(game);
-    const velocity = axes(game.vx, game.vy);
+    if (!game.time || reduced.matches) tracks.length = 0;
+    if (!reduced.matches) footprints(c, view, game, tracks);
+    const floor = point(game);
     const sails = game.sailsLeft > 0;
-    shadow(c, ship.x, ship.y, r * game.radius, sails);
+    shadow(c, floor.x, floor.y, r * game.radius, sails);
     if (!game.tossing) {
       for (let i = 1; i <= 8; i++) {
         const p = point(danceCenter(game.time + i * .14));
@@ -296,11 +386,16 @@ export async function scene(canvas, reduced) {
     }
     const lift = !sails ? 0 : reduced.matches ? 1 :
       ease((game.time - game.sailsAt) * 5) * ease(game.sailsLeft * 5);
-    saucer(c, art, ship.x, ship.y - r * (1.43 + lift * .34 + .023 * Math.sin(t * 4)),
-      r * 2.02, reduced.matches ? 0 : velocity.x * .033, lift, t);
+    ship = hullPosition(view, game, lift, t);
     dance(c, art, view, game, t);
+    const group = point(game.center);
+    const overlap = ease((floor.y - group.y - .08 * r) / (.6 * r)) *
+      ease(2.4 + lift - Math.abs(ship.x - group.x) / r);
+    c.globalAlpha = 1 - overlap * .78;
+    saucer(c, art, ship.x, ship.y, ship.width, reduced.matches ? 0 : ship.bank, lift, t);
+    c.globalAlpha = 1;
     if (game.tossing) bouquet(c, art, view, game);
     if (celebration > 0 && !reduced.matches) petals(c, w, h, celebration, 96, true);
   }
-  return { resize, draw, get view() { return view; } };
+  return { resize, draw, get view() { return view; }, get ship() { return ship; } };
 }

@@ -1,4 +1,4 @@
-import { DANCE, GUESTS, TOSS, Wedding } from './routine.js';
+import { DANCE, GUESTS, TOSS, Wedding, landing } from './routine.js';
 import { scene } from './scene.js';
 import { band } from './music.js';
 
@@ -114,17 +114,20 @@ export async function mountWedding(root) {
     if (node.textContent !== text) node.textContent = text;
   }
   function hud() {
-    setText('count', String(game.shaded));
-    get('sun').value = game.heat;
-    get('count').closest('.w-guests').classList.toggle('hot', game.shaded < GUESTS);
+    setText('count', String(game.tossing ? GUESTS : game.shaded));
+    setText('status', game.tossing ? 'saved' : 'shaded');
+    if (get('sun').hidden !== game.tossing) get('sun').hidden = game.tossing;
+    if (!game.tossing && get('sun').value !== game.heat) get('sun').value = game.heat;
+    get('count').closest('.w-guests').classList.toggle('hot', !game.tossing && game.shaded < GUESTS);
     setText('seconds', String(Math.ceil(DANCE + (game.tossing ? TOSS : 0) - game.time)));
     setText('phase', game.tossing ? 'Toss' : 'Dance');
     setText('cue', cue());
     const used = game.sailsAt !== null;
-    sails.disabled = used;
+    if (sails.disabled !== used) sails.disabled = used;
     sails.classList.toggle('spent', used && !game.sailsLeft);
     sails.classList.toggle('ready', !used && game.time >= 20.8 && game.time < 23.2);
-    setText('boost', !used ? '3× shade · 3s' : game.sailsLeft ? game.sailsLeft.toFixed(1) + 's left' : 'Used');
+    const left = Math.ceil(game.sailsLeft * 10) / 10;
+    setText('boost', !used ? '3× shade · 3s' : left ? left.toFixed(1) + 's left' : 'Used');
   }
 
   const renderer = await scene(canvas, reduced);
@@ -161,7 +164,12 @@ export async function mountWedding(root) {
   window.addEventListener('keydown', event => {
     if (history.open || games.open || panel || event.ctrlKey || event.metaKey || event.altKey) return;
     const key = event.key.toLowerCase();
-    if (key === 'escape') pause();
+    if (key === 'escape' && game) {
+      // Don't let the same keypress immediately cancel the new native dialog.
+      event.preventDefault();
+      pause();
+      return;
+    }
     if (key === 'r' && game && !event.repeat) play(true);
     if (!game || game.result) return;
     if (key === ' ' && !event.target.closest('button,a')) {
@@ -184,12 +192,17 @@ export async function mountWedding(root) {
     if (!game || panel || pointer || event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
     canvas.focus({ preventScroll: true });
-    const { r, point } = renderer.view;
-    const ship = point(game);
-    const dx = ship.x - event.clientX;
-    const dy = ship.y - event.clientY;
-    const onShip = Math.hypot(dx, (dy - r * 1.43) * 1.8) < r;
-    pointer = { id: event.pointerId, x: onShip ? dx : 0, y: onShip ? dy : 0 };
+    const { r, point, inverse } = renderer.view;
+    const shadow = point(game);
+    const ship = renderer.ship;
+    const tap = inverse(event.clientX, event.clientY);
+    const onRing = game.tossing && Math.hypot(tap.x - landing.x, tap.y - landing.y) <= .65;
+    const onShip = !onRing && Math.hypot(ship.x - event.clientX, (ship.y - event.clientY) * 1.65) < r;
+    pointer = {
+      id: event.pointerId,
+      x: onShip ? shadow.x - event.clientX : 0,
+      y: onShip ? shadow.y - event.clientY : 0,
+    };
     steer(event);
   };
   canvas.onpointermove = steer;

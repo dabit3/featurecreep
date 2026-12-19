@@ -61,11 +61,13 @@
         </div>
       </section>
       <section id="w-hud" aria-label="Wedding flight" hidden>
-        <div class="w-guests">
-          <div><strong id="w-count">40</strong><span>/40<br>shaded</span></div>
-          <meter id="w-sun" min="0" max="3" value="0" aria-label="Longest sun exposure in seconds"></meter>
+        <div class="w-readout">
+          <div class="w-guests">
+            <div><strong id="w-count">40</strong><span>/40<br><span id="w-status">shaded</span></span></div>
+            <meter id="w-sun" min="0" max="3" value="0" aria-label="Longest sun exposure in seconds"></meter>
+          </div>
+          <div class="w-watch"><span id="w-seconds">32</span><small id="w-phase">Dance</small></div>
         </div>
-        <div class="w-watch"><span id="w-seconds">32</span><small id="w-phase">Dance</small></div>
         <div id="w-cue" role="status"></div>
         <button id="w-sails">
           <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 30 4 22 2 8l12 4ZM4 13l12 11m4 6 16-8 2-14-12 4Zm16-17L24 24M20 24V4m-5 5 5-5 5 5"/></svg>
