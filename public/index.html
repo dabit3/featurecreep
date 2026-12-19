@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Run the orbital warehouse on the night shift. Fit your robots and automate as many handoffs as you can before dawn." />
-    <title>FeatureCreep</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="description" content="Fly through floating lakes, pickups and cows. Gravity clocks out at five. How much loot can you grab before nine?" />
+    <title>Gravity Day Job · FeatureCreep</title>
+    <link rel="icon" href="/src/features/gravity/art/bell.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
+    <link rel="stylesheet" href="/gravity.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -18,11 +18,117 @@
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
+    <dialog id="games-menu" aria-label="Games">
+      <nav>
+        <a href="/?game=gravity-day-job" data-game="gravity-day-job">Gravity Day Job</a>
+        <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
+      </nav>
+    </dialog>
+    <main id="gravity-game" hidden>
+      <canvas id="pasture" aria-label="Gravity Day Job. Fly with the arrow keys or drag to steer. Space collects nearby gems."></canvas>
+      <header class="gravity-header">
+        <div class="game-brand">
+          <a class="farm-mark" href="/" aria-label="FeatureCreep home"><img src="/src/features/gravity/art/bell.svg" alt="" width="33" height="33"/>FeatureCreep</a>
+          <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+        </div>
+        <div class="gravity-tools">
+          <button id="gravity-sound" aria-pressed="false" aria-label="Enable sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="off" d="m17 9 5 6m0-6-5 6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          </button>
+          <button id="gravity-help" aria-haspopup="dialog" aria-label="How to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3v-.3"/></svg>
+            <span>How to play</span>
+          </button>
+          <button id="gravity-pause" aria-haspopup="dialog" aria-label="Pause" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+          </button>
+        </div>
+      </header>
+      <section id="gravity-intro" aria-labelledby="gravity-title">
+        <h1 id="gravity-title"><img src="/src/features/gravity/art/title.webp" width="1100" height="704" alt="Gravity Day Job" /></h1>
+        <div class="gravity-invite">
+          <p>Gravity clocks out at five.<br />Fly for loot. Duck before nine.</p>
+          <div class="gravity-actions">
+            <button id="gravity-start" class="sun-button" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 2 13 8-13 8Z" fill="currentColor" stroke="none"/></svg>
+              <span>Loading…</span>
+            </button>
+            <button id="gravity-world" aria-haspopup="dialog" title="Choose a planet" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M5 13c-8 8 0 7 9 2S26 3 18 6"/></svg>
+              <span>Vesper</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="gravity-hud" hidden aria-label="Flight">
+        <div class="gravity-status">
+          <div class="gravity-time">
+            <div class="farm-clock" aria-hidden="true"><i id="gravity-hour"></i><i id="gravity-minute"></i></div>
+            <span id="gravity-phase"></span><strong id="gravity-clock"></strong>
+          </div>
+          <div class="gravity-earnings">
+            <strong><i class="gem"></i><span id="gravity-score">0</span><small id="gravity-target"></small></strong>
+            <progress id="gravity-meter" value="0" aria-label="Loot target"></progress>
+          </div>
+        </div>
+        <div id="gravity-streak" hidden></div>
+        <div class="gravity-bottom">
+          <div id="gravity-hint" role="status"></div>
+          <button id="gravity-pulse">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>
+            <span>Pulse</span><kbd>Space</kbd>
+          </button>
+        </div>
+        <div class="gravity-stick" hidden><i></i></div>
+      </section>
+      <section id="gravity-results" hidden aria-labelledby="gravity-verdict">
+        <div class="gravity-slip">
+          <div class="pay-stub">Pay stub</div>
+          <span id="gravity-report"></span>
+          <h2 id="gravity-verdict"></h2>
+          <p id="gravity-tally"></p>
+          <dl>
+            <div><dt>Loot kept</dt><dd id="gravity-total"></dd></div>
+            <div><dt>Top streak</dt><dd id="gravity-chain"></dd></div>
+            <div><dt>Best haul</dt><dd id="gravity-best"></dd></div>
+          </dl>
+          <div class="gravity-actions">
+            <button class="sun-button" id="gravity-replay">Play again</button>
+            <button id="gravity-home">Main menu</button>
+          </div>
+        </div>
+      </section>
+      <p id="gravity-fallback" role="alert" hidden>The pasture didn’t load. <a href="/">Try again</a> or choose another game.</p>
+      <dialog class="gravity-dialog" id="gravity-map" aria-labelledby="map-title">
+        <button class="gravity-close" aria-label="Close planet list">×</button>
+        <h2 id="map-title">Choose a planet</h2>
+        <p>Different skies. Stronger currents as you go. Same office hours.</p>
+        <div id="gravity-planets"></div>
+      </dialog>
+      <dialog class="gravity-dialog" id="gravity-guide" aria-labelledby="guide-title">
+        <button class="gravity-close" aria-label="Close instructions">×</button>
+        <h2 id="guide-title">How to play</h2>
+        <p>One minute, from the end of the workday to the next morning. Hit your loot target and land clear.</p>
+        <ol>
+          <li><b>5 PM</b><span>Gravity clocks out. Fly with <strong>WASD</strong>, the <strong>arrow keys</strong> or <strong>drag</strong> anywhere. Tap a spot to fly there.</span></li>
+          <li><b>Night</b><span>Chase gold gems or climb for the blue ones, worth four times as much. Press <strong>Space</strong> or tap <strong>Pulse</strong> to pull in a cluster. Keep collecting for a streak.</span></li>
+          <li><b>9 AM</b><span>Gravity returns. Avoid the red lanes or lose half your haul. Land on clear ground before the bell for a <strong>250</strong> bonus.</span></li>
+        </ol>
+        <div class="gravity-actions">
+          <button class="sun-button" id="gravity-resume">Got it</button>
+          <button id="gravity-quit" hidden>End run</button>
+        </div>
+      </dialog>
+    </main>
     <main id="night-game" hidden>
       <div id="workcell" aria-hidden="true"></div>
       <section id="warehouse" hidden aria-label="Night shift warehouse simulator">
         <header class="shift-header">
-          <a class="wordmark" href="/" aria-label="FeatureCreep home"><span class="insignia" aria-hidden="true"></span>FeatureCreep</a>
+          <div class="game-brand">
+            <a class="wordmark" href="/" aria-label="FeatureCreep home"><span class="insignia" aria-hidden="true"></span>FeatureCreep</a>
+            <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+          </div>
           <span class="shift-location">Earth orbit &nbsp; / &nbsp; Freight 03</span>
           <div>
             <button id="shift-sound" aria-pressed="false" aria-label="Enable sound">
@@ -87,6 +193,7 @@
       <section id="shift-fallback" hidden>
         <h1>Night shift</h1>
         <p>Night shift needs WebGL. Enable hardware acceleration or use a current browser. You can still browse feature history.</p>
+        <a href="/?game=gravity-day-job">Play Gravity Day Job without WebGL</a>
       </section>
     </main>
     <dialog id="shift-config" aria-labelledby="rig-title">

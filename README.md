@@ -1,7 +1,24 @@
 # FeatureCreep
 
-A community-driven game, starting with nothing and growing one unreasonable idea
-at a time. The first mission is a playable 3D galaxy and spacecraft expedition.
+A community-driven collection of games, starting with nothing and growing one
+unreasonable idea at a time.
+
+## Gravity Day Job (v0.4.0)
+
+Open `/` or `/?game=gravity-day-job`. Pick Vesper, Ember or Tide and press
+**Play**. At 5 PM gravity clocks out. Fly with **WASD**, the arrows, or by
+dragging anywhere in the scene. Tap a gem to steer toward it. **Space** or
+**Pulse** pulls in nearby gems, with a four-second recharge. String pickups
+together to raise the multiplier. The blue gems up high are worth four gold
+ones. At dawn, pink gems appear under cows. Get out from under falling objects
+by 9 AM or lose half your loot; land on clear ground early for a bonus.
+
+One shift takes about a minute. **Escape**, the pause button and feature
+history pause the clock. Sound is opt-in. Best hauls are saved per planet
+on this device. The renderer uses Canvas 2D, not WebGL. The original landscapes,
+lettering and sprites were made with Astra and Nano Banana 2, then composited
+and animated locally. No external art service is used at runtime. Fraunces
+and Nunito are served locally under the licenses in `public/fonts/`.
 
 ## Run locally
 
@@ -192,7 +209,7 @@ walk in. There is no upload server or shared world state. The code lives in
 
 ## Night shift (v0.3.0)
 
-The home page launches **Night shift** as a standalone warehouse game.
+Choose **Games → Night Shift** or open `/?game=night-shift` to run the warehouse.
 The first valid pickup starts a 90-second shift. Tap bays
 **1–3** or use the number keys to lift and route each case. **Space** performs
 the displayed action. Release as the needle crosses the mint zone: a clean

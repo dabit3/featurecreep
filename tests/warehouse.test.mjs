@@ -6,10 +6,13 @@ import { createArm } from '../public/src/features/warehouse/arm.js';
 import { createPartner } from '../public/src/features/warehouse/partner.js';
 import { gameForUrl } from '../public/src/features/games.js';
 
-test('standalone warehouse opens first without intercepting older games or shared scans', () => {
+test('the new default keeps the warehouse, older games and shared scans routable', () => {
   const game = path => gameForUrl(new URL(path, 'https://www.featurecreep.fun/'));
-  assert.equal(game('/'), 'night-shift');
-  assert.equal(game('/?game=unknown'), 'night-shift');
+  assert.equal(game('/'), 'gravity-day-job');
+  assert.equal(game('/?game=unknown'), 'gravity-day-job');
+  assert.equal(game('/?game=gravity-day-job'), 'gravity-day-job');
+  assert.equal(game('/?game=night-shift'), 'night-shift');
+  assert.equal(game('/?game=gravity-day-job#space=X_b-9'), 'irl-spaces');
   assert.equal(game('/?game=marsbound'), 'marsbound');
   assert.equal(game('/?game=irl-spaces'), 'irl-spaces');
   assert.equal(game('/#space=X_b-9'), 'irl-spaces');

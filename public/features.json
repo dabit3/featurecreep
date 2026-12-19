@@ -101,15 +101,16 @@
   },
   {
     "id": "gravity-day-job",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Gravity gets a day job.",
     "description": "On every planet, gravity clocks out at 5 PM. Chase the best loot among floating cows, cars, and lakes before it all comes crashing down at 9 AM.",
     "prompt": "Give gravity a day job. On every planet it works 9 to 5. At 5:00 PM it clocks out and anything not nailed down floats off: cows, cars, whole lakes. The best loot is up there at night. At 9:00 AM sharp it clocks back in. Do not be standing under a cow at 8:59.",
     "author": "@Aryan_Ali_Pro",
     "sourceUrl": "https://x.com/Aryan_Ali_Pro/status/2134337692401873106",
-    "plannedVersion": "v0.4.0",
     "queuedAt": "2026-12-19T17:27:00Z",
-    "startedAt": "2026-12-19T18:29:00Z"
+    "startedAt": "2026-12-19T18:29:00Z",
+    "shippedAt": "2026-12-19T19:02:00Z",
+    "version": "v0.4.0"
   },
   {
     "id": "room-rewind",
