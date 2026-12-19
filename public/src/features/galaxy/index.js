@@ -3,6 +3,7 @@ import { createUniverse } from './universe.js';
 import { planets, safeAltitude, sectorBand, surfaceClearance } from './data.js';
 import { createSectorLink } from './sectors.js';
 import { guidedPosition } from './navigation.js';
+import { mountIrlSpaces } from '../irl-spaces/index.js';
 
 export function mountGalaxy() {
   const $=(selector)=>document.querySelector(selector);
@@ -32,6 +33,16 @@ export function mountGalaxy() {
     $('#sector-dot').style.background=state==='offline'?'#d4ad78':state==='connecting'?'#93b2cc':'#c5f5d2';
     $('#handoff-note').textContent=state==='online'?'Sector routed. Flight state preserved.':state==='offline'?'Offline exploration. Router retries automatically.':'Routing your next sector. Keep flying.';
   });
+
+  const irl=mountIrlSpaces({renderer:universe.renderer,keys,toast,onExit:()=>toggleIrl()});
+  function toggleIrl(spaceId) {
+    if(warp)return;
+    if(irl.active){irl.exit();resetOrbit();updatePlanetUi();toast('Back in Earth orbit. The Commons keeps your spaces.');return;}
+    startFlight(true);keys.clear();approach=null;
+    if(planet.id!=='earth'){planet=planets[2];radius=universe.setPlanet(planet);visited.add(planet.id);}
+    resetOrbit();irl.enter(spaceId);markObjective('irl');handoff(planet,'surface');
+    toast(spaceId?'You are standing in a shared space. Look around, then explore the Commons.':'Welcome to the IRL Commons. Walk into a space, or scan your own.');
+  }
 
   function markObjective(name){const element=$(`#objective-${name}`);element.classList.add('complete');element.querySelector('b').textContent='✓';}
   function startFlight(silent=false) {
@@ -120,7 +131,7 @@ export function mountGalaxy() {
   $('#launch-button').addEventListener('click',()=>startFlight());
   $('#chart-button').addEventListener('click',toggleChart);$('#chart-close').addEventListener('click',()=>chart.close());
   $('#help-toggle').addEventListener('click',toggleHelp);$('#controls-close').addEventListener('click',()=>controls.close());
-  $('#approach-button').addEventListener('click',beginApproach);$('#warp-button').addEventListener('click',()=>beginWarp());
+  $('#approach-button').addEventListener('click',beginApproach);$('#irl-button').addEventListener('click',()=>toggleIrl());$('#warp-button').addEventListener('click',()=>beginWarp());
   $('#sound-toggle').addEventListener('click',toggleSound);
   for(const dialog of [chart,controls])dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
   for(const dialog of [chart,controls,history]){dialog.addEventListener('close',()=>{keys.clear();});new MutationObserver(()=>{if(dialog.open)keys.clear();}).observe(dialog,{attributes:true,attributeFilter:['open']});}
@@ -134,6 +145,8 @@ export function mountGalaxy() {
     if(modalOpen())return;
     if(flightKeys.has(event.code)){event.preventDefault();if(warp)return;startFlight(true);manualInput();keys.add(event.code);}
     if(event.repeat)return;
+    if(event.code==='KeyK'){toggleIrl();return;}
+    if(irl.active){if(event.code==='KeyV')irl.toggleFly();return;}
     if(event.code==='KeyM')toggleChart();if(event.code==='KeyJ')beginWarp();if(event.code==='KeyL')beginApproach();
     if(event.code==='KeyR')resetOrbit();if(event.code==='KeyC'){firstPerson=!firstPerson;toast(firstPerson?'Cockpit view. C to return to chase view.':'Chase camera engaged.');}
     if(event.code==='KeyH'||event.code==='Slash')toggleHelp();
@@ -144,7 +157,9 @@ export function mountGalaxy() {
   const canvas=universe.renderer.domElement;
   canvas.addEventListener('pointerdown',event=>{if(!flying||warp||modalOpen())return;pointer={id:event.pointerId,x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);});
   canvas.addEventListener('pointermove',event=>{
-    if(!pointer||pointer.id!==event.pointerId)return;manualInput();
+    if(!pointer||pointer.id!==event.pointerId)return;
+    if(irl.active){irl.look(event.clientX-pointer.x,event.clientY-pointer.y);pointer.x=event.clientX;pointer.y=event.clientY;return;}
+    manualInput();
     const x=(event.clientX-pointer.x)*.003,y=(event.clientY-pointer.y)*.003;
     quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-y,-x,0,'YXZ'))).normalize();
     pointer.x=event.clientX;pointer.y=event.clientY;
@@ -173,6 +188,7 @@ export function mountGalaxy() {
     if(document.hidden)return;
     clock+=frameDt;
     const paused=modalOpen();
+    if(irl.active){irl.update(paused?0:dt);return;}
     if(warp&&!paused) {
       warp.time+=frameDt;
       if(warp.time>2.5&&!warp.switched){
@@ -187,7 +203,7 @@ export function mountGalaxy() {
       approach.targetRotation.copy(rotationToward(universe.center.clone().sub(position).normalize()));
       quaternion.slerpQuaternions(approach.startRotation,approach.targetRotation,Math.min(1,t*3));
       if(t>.94){surface=true;quaternion.slerpQuaternions(approach.targetRotation,approach.surfaceRotation,(t-.94)/.06);}
-      if(t>=1){surface=true;approach=null;speed=0;markObjective('land');$('#approach-button').disabled=false;updatePlanetUi();handoff(planet,planet.gas?'atmosphere':'surface');toast(planet.gas?'Cloud deck reached. L to return to orbit.':`${planet.name} landing complete. L to lift off.`);}
+      if(t>=1){surface=true;approach=null;speed=0;markObjective('land');$('#approach-button').disabled=false;updatePlanetUi();handoff(planet,planet.gas?'atmosphere':'surface');toast(planet.gas?'Cloud deck reached. L to return to orbit.':planet.id==='earth'?'Earth landing complete. K to walk into the IRL Commons, L to lift off.':`${planet.name} landing complete. L to lift off.`);}
     } else if(flying&&!paused&&!warp) {
       const turn=dt*.85;
       const yaw=(keys.has('ArrowLeft')||keys.has('KeyA')?1:0)-(keys.has('ArrowRight')||keys.has('KeyD')?1:0);
@@ -218,6 +234,8 @@ export function mountGalaxy() {
   }
 
   updatePlanetUi();handoff(planet,'orbit');
+  irl.openSharedLink().then(id=>{if(id){$('#intro-panel').hidden=true;toggleIrl(id);}});
+  window.addEventListener('hashchange',()=>irl.openSharedLink().then(id=>{if(id){if(irl.active)irl.exit();toggleIrl(id);}}));
   $('#launch-button').disabled=false;$('#launch-label').textContent='Take flight';
   requestAnimationFrame(frame);
 }

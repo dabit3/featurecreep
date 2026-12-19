@@ -166,6 +166,26 @@ ffmpeg -v error -i "$clip" -vf "fps=12/$seconds,scale=320:-2,tile=4x3" \
 [game feel]: https://x.com/ziwenxu_/status/2129076297951322265
 [graphics techniques]: https://x.com/Dimillian/status/2123333836268294258
 
+||||||| parent of dd6f563 (Ship v0.2.0: IRL Commons camera-scan spaces)
+
+## IRL Commons (v0.2.0)
+
+From Earth orbit, press **K** (or the **IRL** dock button) to land in the IRL
+Commons: a field of walkable splat plots around a light beacon on Earth. Five
+illustrative community spaces are seeded procedurally; they are not captures of
+real places. **Scan with camera** or **Upload** turns a photo, a short pan
+video, a panorama, a `.ply` point cloud or Gaussian splat, or a `.splat` file
+into a point-cloud plot. Photos and video frames are depth-projected with a
+lightweight on-device heuristic, not a trained depth model, so expect a
+diorama-like relief rather than a full reconstruction.
+
+Walk with W/S, turn with A/D, strafe with Q/E, run with Shift, drag to look, and
+press **V** for a free camera. Scans never leave the browser: your spaces are kept
+in `localStorage`, can be exported as `.splat`, and **Share link** packs a
+compressed, downsampled copy into the URL fragment so anyone who opens it can
+walk in. There is no upload server or shared world state. The code lives in
+`public/src/features/irl-spaces/`; run its checks with the Node tests above.
+
 ## Add a community feature
 
 1. Moderate suggestions before selection. Reject racism, sexism, violence,

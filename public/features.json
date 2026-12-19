@@ -24,15 +24,27 @@
   },
   {
     "id": "scanned-irl-open-world",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Walk around each other's real spaces.",
     "description": "An open 3D world where players upload camera scans of their surroundings, turned into Gaussian splats or other 3D captures, so everyone can explore each other's real-life spaces.",
     "prompt": "Build an open world where users can upload a camera scan of their environment, which gets turned into a Gaussian splat or through other means is embedded within this 3D world so that everyone can walk around and navigate each other's IRL spaces",
     "author": "@Britannioj",
     "sourceUrl": "https://x.com/Britannioj/status/2134328128163958843",
-    "plannedVersion": "v0.2.0",
     "queuedAt": "2026-12-19T17:08:00Z",
-    "startedAt": "2026-12-19T17:26:00Z"
+    "startedAt": "2026-12-19T17:26:00Z",
+    "shippedAt": "2026-12-19T17:50:00Z",
+    "version": "v0.2.0",
+    "screenshots": [
+      { "src": "/media/v0.2.0/commons-overview.webp", "alt": "The IRL Commons on Earth: scanned spaces sit on glowing plots around a light beacon under the stars." },
+      { "src": "/media/v0.2.0/walking-backyard.webp", "alt": "Walking toward a community splat scan of a backyard with trees, a fence and string lights." },
+      { "src": "/media/v0.2.0/photo-scan.webp", "alt": "A photo turned into a walkable point cloud room with a window, plant and desk, plus share and download controls." },
+      { "src": "/media/v0.2.0/mobile-commons.webp", "alt": "The IRL Commons on a phone, with the scan and upload panel and touch controls." }
+    ],
+    "video": {
+      "src": "/media/v0.2.0/irl-commons.mp4",
+      "poster": "/media/v0.2.0/commons-overview.webp",
+      "caption": "Enter the IRL Commons from Earth orbit, walk into a community scan, then turn a photo into a walkable space. Captured in the browser."
+    }
   },
   {
     "id": "after-hours-warehouse-robots",
