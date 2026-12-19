@@ -195,9 +195,9 @@ the displayed action. Release as the needle crosses the mint zone: a clean
 handoff automates lifting, routing and alignment. Otherwise the day crew
 finishes alignment. Use **T** to change tools, **R** to customize the rig,
 **I** for telemetry and **P** to pause. Only the best score is saved locally.
-Open **Games** (Escape) to switch to Marsbound (`/?game=marsbound`) or IRL
-Spaces (`/?game=irl-spaces`). Shared `#space=` links still open the scan directly.
-Use the FeatureCreep mark to return home. Switching games ends the shift.
+Previous games remain accessible by direct URL: `/?game=marsbound` and
+`/?game=irl-spaces`. Shared `#space=` links still open the scan directly.
+Use the FeatureCreep mark to return home.
 
 The clamp handles framed cases (up to 120 kg); the vacuum head handles flat
 loads (up to 32 kg). Couple the arm to a humanoid scanner for automatic

@@ -32,9 +32,9 @@ function cue(shift) {
 
 export function mountWarehouse() {
   const $ = selector => document.querySelector(selector);
-  const panel = $('#warehouse'), rig = $('#shift-config'), games = $('#game-picker');
+  const panel = $('#warehouse'), rig = $('#shift-config');
   const history = $('#history-dialog');
-  const inDialog = () => rig.open || games.open || history.open;
+  const inDialog = () => rig.open || history.open;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const cell = createWorkcell($('#workcell'));
   const pins = [...panel.querySelectorAll('[data-bay]')];
@@ -183,7 +183,7 @@ export function mountWarehouse() {
     const { code } = event;
     if (code === 'Space' && event.target.matches('button:focus-visible') && event.target !== action) return;
     const controls = {
-      Escape: () => games.showModal(), KeyT: swap, KeyR: configure,
+      KeyT: swap, KeyR: configure,
       KeyI: telemetry, KeyP: () => issue('stop'), Space: primary,
       Digit1: () => chooseBay(0), Digit2: () => chooseBay(1), Digit3: () => chooseBay(2),
     };
@@ -193,7 +193,6 @@ export function mountWarehouse() {
     }
   }
 
-  $('#shift-games').addEventListener('click', () => games.showModal());
   $('#shift-sound').addEventListener('click', toggleSound);
   $('#shift-pause').addEventListener('click', () => issue('stop'));
   $('#shift-resume').addEventListener('click', () => issue('stop'));
@@ -235,14 +234,6 @@ export function mountWarehouse() {
     requestAnimationFrame(frame);
   }
   window.addEventListener('keydown', onKey);
-  window.addEventListener('pageshow', event => {
-    if (!event.persisted || !games.open) return;
-    games.close();
-    shift.reset();
-    warning = '';
-    if (!sensors.hidden) telemetry();
-    renderHud();
-  });
   document.addEventListener('visibilitychange', () => {
     lastTime = performance.now();
     if (soundOn) document.hidden ? context.suspend() : context.resume();

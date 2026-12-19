@@ -22,10 +22,7 @@
       <div id="workcell" aria-hidden="true"></div>
       <section id="warehouse" hidden aria-label="Night shift warehouse simulator">
         <header class="shift-header">
-          <div>
-            <a class="wordmark" href="/" aria-label="FeatureCreep home"><span class="insignia" aria-hidden="true"></span>FeatureCreep</a>
-            <button id="shift-games" aria-haspopup="dialog">Games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
-          </div>
+          <a class="wordmark" href="/" aria-label="FeatureCreep home"><span class="insignia" aria-hidden="true"></span>FeatureCreep</a>
           <span class="shift-location">Earth orbit &nbsp; / &nbsp; Freight 03</span>
           <div>
             <button id="shift-sound" aria-pressed="false" aria-label="Enable sound">
@@ -92,13 +89,6 @@
         <p>Night shift needs WebGL. Enable hardware acceleration or use a current browser. You can still browse feature history.</p>
       </section>
     </main>
-    <dialog id="game-picker" aria-labelledby="game-picker-title">
-      <form method="dialog"><button class="close-button" aria-label="Back to Night shift"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></form>
-      <h2 id="game-picker-title">Games</h2>
-      <p>Switching games ends the current shift.</p>
-      <a href="/?game=marsbound"><strong>Marsbound</strong><span>Fly through the gates above Earth.</span></a>
-      <a href="/?game=irl-spaces"><strong>IRL Spaces</strong><span>Walk through community scans.</span></a>
-    </dialog>
     <dialog id="shift-config" aria-labelledby="rig-title">
       <button id="rig-close" aria-label="Close customization">×</button>
       <p>Freight 03 &nbsp; / &nbsp; Robotics</p>

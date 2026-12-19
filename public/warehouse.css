@@ -6,12 +6,6 @@
 }
 #workcell canvas { display: block; }
 #shift-fallback { position: absolute; inset: 20% var(--edge) auto; max-width: 42ch; }
-#game-picker { width: min(430px, 94vw); padding: 25px; color: var(--ink); background: var(--night); border: 1px solid var(--line); }
-#game-picker::backdrop { background: #02070cb8; backdrop-filter: blur(6px); }
-#game-picker a { display: grid; gap: 5px; border-top: 1px solid var(--line); padding: 17px 0; color: var(--ink); text-decoration: none; }
-#game-picker strong { font-size: 20px; }
-#game-picker a:hover strong { color: var(--amber); }
-#game-picker span, #game-picker p { color: var(--muted); }
 #warehouse, #shift-config {
   --metal: #111820e8;
   --readout: #c2cbd1;
@@ -58,7 +52,6 @@
 .shift-header { inset: max(12px,env(safe-area-inset-top)) var(--margin) auto; }
 .shift-header, .shift-header > div { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
 .shift-header > div { gap: 5px; }
-#warehouse #shift-games { gap: 3px; margin-left: 8px; }
 #warehouse [aria-pressed="true"] :is(.muted,.pause), #warehouse [aria-pressed="false"] :is(.audible,.resume) { display: none; }
 #warehouse #shift-pause .pause { stroke-width: 3; }
 #warehouse [aria-expanded="true"] { color: var(--good); background: #91ebca12; }
@@ -176,7 +169,7 @@
   max-height: 93dvh;
   border: var(--rule);
 }
-#shift-config::backdrop { background: #01050ac4; backdrop-filter: blur(5px); }
+#shift-config::backdrop { background: #01050ad9; }
 #shift-config #rig-close { float: right; font-size: 25px; margin: -9px; }
 #shift-config h2 { font-size: 34px; }
 #shift-config fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; padding: 0; border: 0; }
@@ -194,8 +187,6 @@
   #warehouse [data-bay] { width: 50px; }
 }
 @media (max-width: 700px) {
-  #warehouse .wordmark { font-size: 0; gap: 0; }
-  #warehouse #shift-games { margin-left: 2px; }
   #shift-sensors:not([hidden]) ~ #shift-break { padding: 0 12px 72px; align-content: end; gap: 8px; }
   #warehouse { --margin: max(15px,env(safe-area-inset-left)); }
   #warehouse #shift-telemetry span { display: none; }
@@ -226,6 +217,7 @@
   #shift-config fieldset button { min-width: 100%; }
 }
 @media (max-height: 590px) and (orientation: landscape) {
+  #warehouse .wordmark { font-size: 0; gap: 0; }
   #shift-sensors:not([hidden]) ~ #shift-break { padding: 24px 55% 0 0; align-content: center; }
   #warehouse.interrupted #shift-sensors { top: 46px; width: min(49%, 310px); }
   .shift-location, .shift-order > span, .shift-results span, .shift-order p, #warehouse kbd { display: none; }
