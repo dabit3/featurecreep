@@ -4,13 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Fly through floating lakes, pickups and cows. Gravity clocks out at five. How much loot can you grab before nine?" />
-    <title>Gravity Day Job · FeatureCreep</title>
-    <link rel="icon" href="/src/features/gravity/art/bell.svg" type="image/svg+xml" />
+    <meta name="description" content="Unbuild the wall. Keep the bridge. Walk through six versions of a sunlit archive in Rewind the Room, a community puzzle by FeatureCreep." />
+    <title>Rewind the Room · FeatureCreep</title>
+    <link rel="icon" href="/src/features/rewind/art/arch.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
     <link rel="stylesheet" href="/gravity.css" />
+    <link rel="stylesheet" href="/rewind.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -20,10 +21,80 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=rewind-the-room" data-game="rewind-the-room">Rewind the Room</a>
         <a href="/?game=gravity-day-job" data-game="gravity-day-job">Gravity Day Job</a>
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="rewind-game" hidden>
+      <canvas id="rr-scene" tabindex="-1" aria-label="Rewind the Room. Tap a destination or move with the arrow keys. Space rewinds. Z undoes a move."></canvas>
+      <header class="rr-mast">
+        <a href="/" class="rr-home" aria-label="FeatureCreep home"></a>
+        <nav aria-label="Game options">
+          <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+            Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+          <button id="rr-guide" aria-label="How to play" aria-haspopup="dialog" title="How to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg>
+            <span>How to play</span>
+          </button>
+          <button id="rr-sound" aria-label="Sound" aria-pressed="false" title="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z"/><path class="rr-off" d="m16 9 6 6m0-6-6 6"/><path class="rr-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          </button>
+        </nav>
+      </header>
+      <section id="rr-cover">
+        <h1 aria-label="Rewind the Room"></h1>
+        <p>Unbuild the wall. Keep the bridge.</p>
+        <button id="rr-begin" class="rr-action" disabled><span>Loading…</span><svg viewBox="0 0 42 14" aria-hidden="true"><path d="M0 7h40m-8-6 8 6-8 6"/></svg></button>
+        <button id="rr-select" hidden>Choose room</button>
+        <div id="rewind-fallback" hidden>Couldn’t load the room. <a href="/?game=rewind-the-room">Try again</a></div>
+      </section>
+      <section id="rr-play" hidden aria-label="The archive">
+        <div class="rr-heading">
+          <button id="rr-index" aria-label="Choose room" aria-haspopup="dialog"></button>
+          <h2 id="rr-name"></h2>
+          <div id="rr-tip" role="status"></div>
+          <div id="rr-keys" hidden></div>
+        </div>
+        <div class="rr-bench">
+          <button id="rr-undo" title="Undo (Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10a6 6 0 0 1 0 12h-4M10 3 4 9l6 6"/></svg>Undo</button>
+          <button id="rr-cast" title="Rewind one version (Space)" aria-label="Rewind">
+            <span class="rr-dial"></span><span>Rewind<strong id="rr-version"></strong></span>
+          </button>
+          <button id="rr-reset" title="Reset room (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 3v7h7"/></svg>Reset</button>
+          <button id="rr-hint" title="Show next move (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM9 21h6"/></svg>Hint</button>
+        </div>
+        <div id="rr-void" hidden>
+          <span>v0.0.0</span>
+          <p>add floor later</p>
+          <button class="rr-action" id="rr-undo-void">Undo rewind</button>
+          <button id="rr-restore">Restore room</button>
+        </div>
+      </section>
+      <dialog id="rr-book" aria-labelledby="rr-page-title">
+        <button id="rr-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+        <div id="rr-folio"></div>
+        <h2 id="rr-page-title"></h2>
+        <div id="rr-help">
+          <p>Reach the glowing arch. The room rewinds, but you stay put.</p>
+          <dl>
+            <dt>Walk</dt><dd>Tap stone or wood, or step with WASD or the arrow keys.</dd>
+            <dt>Rewind</dt><dd>Tap the dial or press Space. Bridges marked with red dials vanish on the next rewind. Cast from stone.</dd>
+            <dt>Sun keys</dt><dd>Walk over every sun to open the arch. Keys travel with you.</dd>
+            <dt>Try again</dt><dd>Undo with Z, reset with R, or get a hint with H. There’s no clock to beat.</dd>
+          </dl>
+          <a href="https://x.com/SophiaThomistic/status/2134343391936918014" target="_blank" rel="noopener noreferrer">An idea by @SophiaThomistic ↗</a>
+        </div>
+        <div id="rr-rooms" hidden></div>
+        <div id="rr-result" hidden>
+          <p id="rr-score"></p>
+          <button class="rr-action" id="rr-next"></button>
+          <button id="rr-retry">Play again</button>
+        </div>
+        <button id="rr-title">Back to title</button>
+      </dialog>
+    </main>
     <main id="gravity-game" hidden>
       <canvas id="pasture" tabindex="-1" aria-label="Gravity Day Job. Fly with the arrow keys or drag to steer. Space collects nearby gems."></canvas>
       <header class="gravity-header">

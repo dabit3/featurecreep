@@ -1,0 +1,384 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./fonts/cormorantgaramond.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('./fonts/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+body:has(#rewind-game:not([hidden])) {
+  color-scheme: light;
+  --ink: #103637;
+  --muted: #435b59;
+  --paper: #fff8eb;
+  --night: #fff8eb;
+  --signal: #b53521;
+  --amber: #a23520;
+  --accent: #dd8014;
+  --line: #84663741;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --sans: Manrope, sans-serif;
+  --edge: clamp(24px, 3.4vw, 72px);
+  background: var(--paper);
+  font: 550 16px/1.45 var(--sans);
+  color: var(--ink);
+}
+#rewind-game {
+  height: 100dvh;
+  isolation: isolate;
+  overflow: hidden;
+  user-select: none;
+  --oxblood: #a12c17;
+  --gold: #c39047;
+}
+#rewind-game button { border: none; padding: 0; background: none; min-height: 44px; touch-action: manipulation; }
+#rewind-game button:disabled { cursor: default; }
+#rewind-game button svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+#rewind-game::before, #rewind-game::after, #rr-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#rewind-game::before {
+  content: '';
+  z-index: -2;
+  background: url('./src/features/rewind/art/cover.webp') 30% center / cover;
+  animation: rr-breathe 23s alternate ease-in-out infinite;
+}
+#rewind-game::after {
+  content: '';
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(90deg, #fff7eae8, #fff7ea8f 25%, transparent 49%),
+    linear-gradient(0deg, #001e24ab, transparent 13%);
+}
+#rr-scene { display: block; touch-action: none; outline: none; }
+.rr-mast {
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  top: max(22px, env(safe-area-inset-top));
+  inset-inline: var(--edge);
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.rr-home {
+  width: clamp(165px, 14vw, 235px);
+  height: 46px;
+  background: url('./src/features/rewind/art/imprint.svg') center / contain no-repeat;
+  pointer-events: auto;
+}
+.rr-mast nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.2vw, 42px);
+  color: #fff8ea;
+  text-shadow: 0 1px 6px #301b04;
+}
+.rr-mast button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 700 15px/1 var(--sans);
+  color: inherit;
+  text-shadow: inherit;
+}
+.rr-mast button:hover { text-decoration: underline; text-underline-offset: 6px; }
+.rr-mast .games-button::before, #rr-sound[aria-pressed=false] .rr-on, #rr-sound[aria-pressed=true] .rr-off { display: none; }
+#rewind-game .games-button svg { width: 15px; }
+#rr-sound { width: 44px; justify-content: center; margin-inline: -10px; }
+#rr-cover {
+  position: absolute;
+  left: 5.25vw;
+  top: 50%;
+  transform: translateY(-46%);
+  width: min(33vw, 76vh, 730px);
+}
+#rr-cover h1 {
+  margin: 0 0 0 -.5vw;
+  width: 100%;
+  aspect-ratio: 590/302;
+  background: url('./src/features/rewind/art/title.svg') 0 0 / contain no-repeat;
+}
+#rr-cover p { font: 600 clamp(15px, 1.32vw, 26px)/1.5 var(--sans); margin: 2.6vh 0 4.2vh; letter-spacing: -.015em; }
+#rewind-game .rr-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 0 32px;
+  min-height: clamp(56px, 4.55vw, 78px);
+  color: #fff5de;
+  font-size: clamp(16px, 1.24vw, 21px);
+  font-weight: 700;
+  background: linear-gradient(130deg, #b5351b, #8c2211);
+  border: 1px solid #7b2417;
+  outline: 1px solid #f5be7ba1;
+  outline-offset: -5px;
+  box-shadow: 0 4px 0 #691f12, 0 14px 25px -10px #4930027a;
+  transition: transform .2s, filter .2s;
+}
+#rewind-game .rr-action:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+#rewind-game .rr-action:enabled:hover { transform: translateY(-2px); filter: brightness(1.13); }
+#rewind-game .rr-action:active { transform: translateY(2px); }
+#rewind-game .rr-action svg { width: 39px; stroke-width: 1.4; }
+#rewind-game #rr-select, #rewind-game #rr-retry { display: block; margin-top: 16px; font-weight: 750; border-bottom: 1px solid; }
+#rewind-fallback { margin-top: 20px; }
+#rewind-fallback a { color: inherit; }
+
+/* The play surface is open water. The dark lower edge holds the mechanism. */
+#rewind-game.rr-playing::before { background: url('./src/features/rewind/art/lagoon.webp') center / 100% 100% no-repeat; animation: none; }
+#rewind-game.rr-playing::after { background: linear-gradient(#fff9ebf5, #fff9eb70 12%, transparent 30%, transparent 72%, #032d33a1 90%, #001e28e0); }
+.rr-playing .rr-mast nav { color: var(--ink); text-shadow: 0 1px 6px #fff; }
+#rr-play { pointer-events: none; }
+#rr-play button { pointer-events: auto; }
+.rr-heading {
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  width: min(94%, 620px);
+  transform: translateX(-50%);
+  text-align: center;
+  text-shadow: 0 1px 9px #fff, 0 1px 4px #fffae9;
+}
+#rewind-game #rr-index {
+  font: 800 12px/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  padding: 0 12px;
+  color: #912a18;
+}
+#rr-index::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+#rr-name { margin-top: -5px; text-transform: none; font: 650 clamp(31px, 3.15vw, 54px)/1 var(--display); letter-spacing: -.03em; }
+#rr-tip { display: inline-block; margin: 8px 0 0; font-size: clamp(14px, 1.15vw, 19px); font-weight: 650; text-wrap: balance; }
+#rr-keys { margin: 5px auto 0; font: 800 13px/1.4 var(--sans); color: #8c2b14; }
+.rr-bench {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff7df;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.3vw, 38px);
+  text-shadow: 0 2px 7px #041f20;
+}
+.rr-bench button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 46px;
+  text-shadow: inherit;
+}
+.rr-bench button:disabled { opacity: .52; }
+.rr-bench button:hover:not(:disabled) { color: #ffe1a0; }
+#rr-cast { display: flex; gap: 9px; align-items: center; text-align: left; font: 650 33px/1 var(--display); }
+.rr-dial {
+  width: clamp(92px, 8vw, 136px);
+  aspect-ratio: 1;
+  background: url('./src/features/rewind/art/dial.webp') center / contain no-repeat;
+  filter: drop-shadow(0 4px 5px #051a20ad);
+  transition: transform .32s;
+}
+#rr-cast:hover .rr-dial { transform: rotate(-12deg) scale(1.06); }
+#rr-version { display: block; font: 750 13px/1.5 var(--sans); letter-spacing: .13em; }
+#rr-void {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: min(72vw, 340px);
+  padding: 28px 16px 12px;
+  color: #352012;
+  background: linear-gradient(135deg, #ffecac, #ffe192);
+  transform: translate(-50%, -50%) rotate(-4deg);
+  text-align: center;
+  box-shadow: 1px 12px 40px #07152375;
+}
+#rr-void p { font: 600 40px/1 var(--display); margin: 14px auto 24px; transform: skew(-11deg); }
+#rr-void span { font: 650 14px/1 var(--mono); }
+#rr-restore { display: block; margin: 10px auto 0; font-size: 14px; font-weight: 750; text-decoration: underline; }
+#rewind-game.rr-empty::before { background: radial-gradient(ellipse at 50% 40%, #175356, #071b23); }
+#rewind-game.rr-empty::after { background: linear-gradient(#fff9eb, transparent 21%); }
+.rr-empty :is(.rr-heading, .rr-bench) { visibility: hidden; }
+
+/* A gilt frontispiece and a page of instructions share one binding. */
+#rr-book {
+  width: min(724px, 94vw);
+  max-height: 92dvh;
+  padding: 44px 44px 36px min(294px, 38vw);
+  --line: #d2ba8347;
+  color: #fff6df;
+  background: radial-gradient(ellipse at 15% 40%, #175750, #093b39 46%, #062d31);
+  border: 1px solid #d6b476;
+  outline: 1px solid #d2ba8399;
+  outline-offset: -10px;
+  box-shadow: 0 24px 100px #18302d59;
+  text-align: left;
+}
+#rr-book::before {
+  content: '';
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30%;
+  height: 70%;
+  max-height: 320px;
+  border-radius: 180px 180px 0 0;
+  border: 1px solid #d2ba838a;
+  outline: 1px solid #d2ba8347;
+  outline-offset: 6px;
+  background: url('./src/features/rewind/art/folio.webp') center 55% / contain no-repeat,
+    radial-gradient(ellipse at 55% 40%, #45908580, #03242bab 86%);
+}
+body:has(#rewind-game:not([hidden])) dialog::backdrop { background: #082a2eb5; }
+#rr-book[open] { animation: rr-open .25s ease-out; }
+#rr-close { position: absolute; top: 12px; right: 12px; display: grid; width: 44px; place-items: center; }
+#rr-folio { text-transform: uppercase; color: #efc57d; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+#rr-page-title { font: 650 43px/1 var(--display); margin: 12px 0 24px; text-transform: none; }
+#rr-book p { font-size: 17px; text-wrap: balance; margin: 0 0 22px; }
+#rr-book :is(a, dt) { color: #ffcf83; font-weight: 750; }
+#rr-help { font-size: 14px; }
+#rr-help dl { display: grid; grid-template-columns: auto 1fr; gap: 16px; margin: 24px 0; }
+#rr-help dd { margin: 0; }
+#rewind-game #rr-title { margin-top: 12px; font-weight: 700; }
+#rewind-game #rr-retry { margin-top: 14px; }
+#rr-rooms button { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 700; }
+#rr-rooms button + button { border-top: 1px solid var(--line); }
+#rr-rooms small { font-size: 12px; }
+#rr-rooms button:disabled { opacity: .48; }
+#rr-book button:enabled:hover:not(.rr-action) { color: #ffcf83; }
+body:has(#rewind-game:not([hidden])) #games-menu {
+  --line: #d2ba8347;
+  padding: 10px 16px;
+  border: 1px solid #d6b476;
+  border-radius: 0;
+  background: #083838;
+  width: 255px;
+  counter-reset: volume;
+}
+body:has(#rewind-game:not([hidden])) #games-menu a {
+  border-radius: 0;
+  padding: 0 5px;
+  font: 650 21px/1 var(--display);
+  color: var(--paper);
+  justify-content: start;
+}
+body:has(#rewind-game:not([hidden])) #games-menu a::before {
+  counter-increment: volume;
+  content: counter(volume, upper-roman);
+  width: 32px;
+  font-size: 14px;
+  color: #efc57d;
+}
+body:has(#rewind-game:not([hidden])) #games-menu a + a { border-top: 1px solid var(--line); }
+body:has(#rewind-game:not([hidden])) #games-menu a:is(:hover,:focus-visible,[aria-current]) { color: #ffcf83; }
+body:has(#rewind-game:not([hidden])) #games-menu a[aria-current]::after { margin-left: auto; border-radius: 0; transform: rotate(45deg); }
+body:has(#rewind-game:not([hidden])) #history-title { text-transform: none; font-family: var(--display); }
+body:has(#rewind-game:not([hidden])) .feature-entry h3 { font: 700 27px/1.05 var(--display); }
+body:has(#rewind-game:not([hidden])) .site-footer { color: #fffae8; text-shadow: 0 1px 5px #102427; }
+body:has(#rewind-game:not([hidden])) .site-footer :is(button,a,.feature-count) { color: inherit; font: 650 13px/1 var(--sans); }
+body:has(#rewind-game:not([hidden])) .version { border-color: #fff7; font: 700 13px/1 var(--sans); }
+body:has(#rewind-game:not([hidden])) .status-dot { display: none; }
+
+@media (max-width: 1040px) {
+  #rr-guide span { display: none; }
+  #rr-guide { width: 44px; justify-content: center; }
+  .rr-mast nav { gap: 13px; }
+  #rr-cover { width: min(42vw, 70vh); }
+  #rewind-game::before { background-position-x: 39%; }
+  #rewind-game::after { background: linear-gradient(90deg, #fff7eaf5, #fff7eaae 35%, transparent 64%), linear-gradient(0deg, #001e24ab, transparent 16%); }
+  .rr-bench { bottom: 40px; }
+  #rewind-game.rr-playing::before { background-size: cover; }
+}
+@media (max-aspect-ratio: 4/5) {
+  #rewind-game:not(.rr-playing) { background: #01282d; }
+  #rewind-game:not(.rr-playing)::before {
+    height: calc(100% - 100px - env(safe-area-inset-bottom));
+    background: url('./src/features/rewind/art/portrait.webp') center / 100% 100%;
+    mask-image: linear-gradient(#000 83%, transparent 100%);
+    transform-origin: 50% 84%;
+  }
+  #rewind-game:not(.rr-playing)::after { background: linear-gradient(#fff5e8ed, #fff5e888 30%, transparent 45%); }
+  #rr-cover { inset: 12% 0 calc(56px + env(safe-area-inset-bottom)); width: 100%; transform: none; text-align: center; }
+  #rr-cover h1 { width: min(68vw, 34vh); margin: auto; }
+  #rr-cover p { margin-top: 2vh; font-size: clamp(14px, 3.95vw, 20px); text-shadow: 0 1px 4px #fff9e8; }
+  #rr-begin { position: absolute; bottom: 0; left: 50%; translate: -50%; white-space: nowrap; }
+  #rewind-game #rr-select { position: absolute; bottom: -47px; left: 50%; translate: -50%; white-space: nowrap; color: var(--paper); border: 0; }
+  #rr-cover:has(#rr-select:not([hidden])) { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  #rewind-game:has(#rr-select:not([hidden])):not(.rr-playing)::before { height: calc(100% - 145px - env(safe-area-inset-bottom)); }
+  .rr-mast nav { color: var(--ink); text-shadow: none; }
+}
+@media (max-width: 745px) {
+  body:has(#rewind-game:not([hidden])) { --edge: 16px; }
+  .rr-mast { top: max(10px, env(safe-area-inset-top)); }
+  .rr-home { width: clamp(128px, 40vw, 166px); }
+  .rr-mast nav { gap: 5px; }
+  .rr-mast button { font-size: 13px; gap: 3px; }
+  #rr-sound { margin-left: -6px; }
+  .rr-heading { top: max(54px, calc(44px + env(safe-area-inset-top))); width: 94%; }
+  #rr-name { font-size: 33px; }
+  #rr-tip { max-width: 340px; margin-top: 6px; font-size: 14px; }
+  .rr-bench { bottom: max(54px, calc(env(safe-area-inset-bottom) + 44px)); width: min(96%, 430px); gap: 2px; justify-content: space-evenly; }
+  .rr-bench button { font-size: 12px; }
+  #rr-cast { font-size: 25px; gap: 0; }
+  .rr-dial { width: clamp(68px, 20vw, 94px); }
+  #rr-version { font-size: 11px; }
+  #rr-book { padding: 40px 27px 25px; }
+  #rr-book::before { left: 20px; top: 20px; width: 74px; height: 88px; transform: none; outline: none; }
+  #rr-folio, #rr-page-title { margin-left: 80px; }
+  #rr-folio { font-size: 10px; margin-right: 22px; }
+  #rr-page-title { font-size: 32px; margin-block: 8px 35px; }
+  #rr-help dl { gap: 12px; }
+  body:has(#rewind-game:not([hidden])) .site-footer { bottom: max(1px, env(safe-area-inset-bottom)); }
+  body:has(#rewind-game:not([hidden])) .site-footer :is(.version,button,a,.feature-count) { font-size: 11px; }
+  body:has(#rewind-game:not([hidden])) .footer-meta { gap: 4px; }
+  body:has(#rewind-game:not([hidden])) .version { padding-right: 8px; margin-right: 4px; }
+}
+@media (max-width: 395px) {
+  body:has(#rewind-game:not([hidden])) .devin-credit { display: none; }
+  body:has(#rewind-game:not([hidden])) .version { border: 0; }
+  .rr-mast nav { gap: 0; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .rr-mast { top: 3px; }
+  .rr-home { width: 139px; }
+  #rr-cover { width: min(36vw, 64vh); }
+  #rr-cover p { margin: 12px 0 16px; font-size: 14px; }
+  #rewind-game #rr-select { display: inline-block; margin: 0 0 0 8px; font-size: 12px; }
+  #rewind-game .rr-action { padding: 0 18px; font-size: 14px; min-height: 45px; gap: 12px; }
+  #rewind-game .rr-action svg { width: 24px; }
+  #rr-book { padding-block: 32px 20px; }
+  #rr-void { top: 50%; padding-block: 14px 4px; }
+  #rr-void p { margin: 6px auto 14px; }
+  .rr-heading { top: 0; width: 43%; }
+  #rr-name { display: none; }
+  #rr-tip { display: block; margin: -5px auto 0; font-size: 12px; }
+  #rr-keys { margin: 0; font-size: 11px; }
+  .rr-bench { width: 315px; bottom: 2px; gap: 12px; }
+  .rr-dial { width: 62px; }
+  #rr-cast { font-size: 21px; gap: 0; }
+  #rr-version { font-size: 10px; }
+  .rr-bench button { font-size: 11px; gap: 2px; }
+  #rewind-game .rr-bench button svg { width: 18px; height: 18px; }
+  body:has(#rewind-game:not([hidden])) .site-footer { bottom: 0; }
+  body:has(#rewind-game:not([hidden])) .devin-credit { display: none; }
+  body:has(#rewind-game:not([hidden])) .version { border: 0; }
+}
+@media (max-width: 600px) and (orientation: landscape) {
+  body:has(#rewind-game.rr-playing) #history-trigger { min-width: 44px; justify-content: center; }
+  body:has(#rewind-game.rr-playing) #history-trigger svg { display: block; width: 20px; height: 20px; }
+  body:has(#rewind-game.rr-playing) #history-trigger span { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@keyframes rr-breathe { to { transform: scale(1.035); } }
+@keyframes rr-open { from { opacity: 0; transform: translateY(12px) rotate(-1deg); } }
