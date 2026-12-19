@@ -91,13 +91,13 @@ h2 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; lett
 .rules-main, .rules-footer { width: min(100%, 728px); margin-inline: auto; padding-inline: 28px; }
 .rules-logo { color: var(--ink); font-family: 'Syncopate', sans-serif; font-size: clamp(17px, 4.5vw, 23px); letter-spacing: -.055em; text-transform: uppercase; line-height: 1.1; margin-bottom: 36px; }
 .rules-logo .kern-re { letter-spacing: -.12em; }
-.rules-main { display: block; min-height: auto; padding-block: 64px 48px; }
+.rules-main { display: block; min-height: auto; margin-block: auto; padding-block: 48px; }
 .rules-list { margin: 0; padding-left: 19px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .rules-list li { padding-left: 9px; margin-bottom: 20px; }
 .rules-list li::marker { color: var(--accent); font-size: 10px; }
 .rules-list strong { color: var(--ink); font-weight: 500; }
 .rules-formula { color: var(--ink); white-space: nowrap; }
-.rules-footer { margin-top: auto; padding-bottom: 28px; }
+.rules-footer { padding-bottom: 28px; }
 @keyframes breathe { 50% { opacity: .35; } }
 @keyframes arrive { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(-12px); } }
 @keyframes slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
@@ -106,7 +106,7 @@ h2 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; lett
   .site-footer { bottom: 22px; }
   h1 { font-size: clamp(18px, 6.8vw, 40px); }
   .history-content { padding: 28px; }
-  .rules-main { padding-block: 44px 32px; }
+  .rules-main { padding-block: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
