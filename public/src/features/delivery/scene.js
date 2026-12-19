@@ -227,9 +227,9 @@ export async function createScene(canvas) {
     light(amber, x - .64 * r, y - .5 * r, r * 2.97, r * 2.82, .63);
     light(blue, x + .76 * r, y - .43 * r, r * 2.93, r * 3.2, .8);
     parcel(x, y, r, Math.sin(clock * .84) * .021, 0, 0);
-    const angle = -.61 + Math.sin(clock * 1.6) * .018;
+    const angle = (portrait ? -.61 : -.74) + Math.sin(clock * 1.6) * .018;
     pilot(x - Math.cos(angle) * r * .97, y - Math.sin(angle) * r * .97,
-      r * .83, angle + .17 + .045 * Math.sin(clock * 1.58), .61);
+      r * .83, angle + .115 + .033 * Math.sin(clock * 1.58), .27);
     spark(x + r * .739, y - r * .67, r * .15);
   }
 

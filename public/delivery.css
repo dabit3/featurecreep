@@ -146,7 +146,7 @@ body:has(#delivery-game:not([hidden])) {
 .dm-launch svg { width: 1.17em; height: 1.17em; }
 .dm-launch:hover:not(:disabled) { transform: translateY(-3px); }
 .dm-launch:active:not(:disabled) { transform: translateY(3px); }
-.dm-link { gap: 8px; font-size: clamp(15px, 1.18vw, 22px); white-space: nowrap; }
+.dm-link { gap: 8px; font-size: clamp(15px, 1.18vw, 22px); white-space: nowrap; text-shadow: 0 1px 6px #030719; }
 #delivery-fallback { font-size: 15px; margin-top: 18px; }
 #delivery-fallback a { color: var(--amber); }
 body:has(#delivery-game:not([hidden])) :is(.site-footer, .site-footer button, .site-footer a) {
