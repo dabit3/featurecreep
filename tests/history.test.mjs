@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { validateFeatures, loadFeatures } from '../public/src/features/registry.js';
 import { orderHistory } from '../public/src/history.js';
 import { getFeatureMedia } from '../public/src/history-media.js';
+import { startingState } from '../public/src/starting-state.js';
 
 const pending = {
   id: 'a', title: 'An idea', description: 'A public description',
@@ -17,13 +19,14 @@ const baseline = {
   screenshots: [{ src: '/media/v0.0.0/starting-state.webp', alt: 'The original canvas' }],
 };
 
-test('the starting state is a real screenshot, not a shipped feature', () => {
-  assert.deepEqual(validateFeatures([baseline]), [baseline]);
-  assert.deepEqual(getFeatureMedia(baseline).screenshots, baseline.screenshots);
-  assert.equal([baseline].filter((feature) => feature.status === 'shipped').length, 0);
-  assert.throws(() => validateFeatures([{ ...baseline, version: 'v0.1.0' }]));
-  assert.throws(() => validateFeatures([{ ...baseline, capturedAt: undefined }]));
-  assert.throws(() => validateFeatures([baseline, { ...baseline, id: 'second-baseline' }]));
+test('the starting screenshot does not break the live feed for older open tabs', async () => {
+  assert.equal(startingState.status, 'baseline');
+  assert.equal(startingState.version, 'v0.0.0');
+  assert.equal(getFeatureMedia(startingState).screenshots.length, 1);
+  const feed = JSON.parse(await readFile(new URL('../public/features.json', import.meta.url), 'utf8'));
+  assert.deepEqual(validateFeatures(feed), feed);
+  assert.equal(feed.some((feature) => feature.status === 'baseline'), false);
+  assert.throws(() => validateFeatures([startingState]));
 });
 
 test('the starting state always stays below pending work and shipped releases', () => {

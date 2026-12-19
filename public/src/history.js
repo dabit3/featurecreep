@@ -1,4 +1,5 @@
 import { renderFeatureMedia } from './history-media.js';
+import { startingState } from './starting-state.js';
 
 /** Active builds come first; only shipped features count toward the version. */
 export function orderHistory(features) {
@@ -11,7 +12,7 @@ export function orderHistory(features) {
 }
 
 export function renderHistory(features, container, count, progress, version) {
-  const ordered = orderHistory(features);
+  const ordered = orderHistory([startingState, ...features]);
   const shipped = ordered.filter((feature) => feature.status === 'shipped');
   count.textContent = String(shipped.length).padStart(2, '0');
   progress.hidden = !features.some((feature) => feature.status === 'in_progress');
@@ -19,20 +20,6 @@ export function renderHistory(features, container, count, progress, version) {
   const expanded = new Set([...container.querySelectorAll('details[open]')]
     .map((details) => `${details.dataset.featureId}:${details.dataset.section}`));
   container.querySelectorAll('video').forEach((video) => video.pause());
-  if (!features.length) {
-    const empty = document.createElement('div');
-    empty.className = 'empty-history';
-    const cross = document.createElement('span');
-    cross.className = 'empty-cross';
-    cross.setAttribute('aria-hidden', 'true');
-    cross.textContent = '+';
-    const message = document.createElement('span');
-    message.textContent = 'No features have been added yet.';
-    empty.append(cross, message);
-    container.replaceChildren(empty);
-    return;
-  }
-
   const entries = ordered.map((feature) => {
     const pending = feature.status === 'in_progress';
     const baseline = feature.status === 'baseline';

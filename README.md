@@ -39,7 +39,8 @@ Run history data checks with `node --test tests/history.test.mjs` (Node 22+).
 - `public/styles.css` — responsive visual design and reduced-motion support.
 - `public/src/main.js` — the small entry point for wiring future modules.
 - `public/src/history.js` — feature-history rendering and dialog behavior.
-- `public/features.json` — public history, starting with the captured v0.0.0 baseline.
+- `public/features.json` — live community-feature history, empty until an idea is selected.
+- `public/src/starting-state.js` — immutable v0.0.0 screenshot record, composed into history locally.
 - `public/src/features/registry.js` — validates and fetches fresh history data.
 
 The footer uses the official [Devin symbol](https://devin.ai/brand), served locally
@@ -92,11 +93,13 @@ marked temporary CSS block, and this README section.** See `AGENTS.md`.
 
 ### Gameplay captures in history
 
-The `baseline` entry records the actual v0.0.0 app at the start of the contest,
+The `baseline` entry in `public/src/starting-state.js` records the actual v0.0.0 app at the start of the contest,
 using `capturedAt` and a screenshot linked to the announcement post. It stays
 below active builds and shipped releases, does not count as a community feature,
 and does not disable the blank-canvas effect or change the version badge. Keep
 that historical screenshot when the first game feature replaces the canvas.
+It stays outside `features.json` so already-open tabs with older validators can
+continue receiving community-feature updates without a reload.
 
 Shipped entries may include `screenshots` and a single `video`. Entries without
 media keep their current appearance; attachments appear under a collapsed
