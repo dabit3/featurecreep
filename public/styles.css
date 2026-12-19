@@ -30,7 +30,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; position: absolute; z-index: 1; left: 48px; right: 48px; }
-.eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .19em; color: var(--muted); }
 main { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 130px 24px; }
 .title-block { text-align: center; transform: translateY(-12px); animation: arrive 1s ease both; }
 h1 { font-family: 'Syncopate', sans-serif; font-weight: 400; font-size: clamp(18px, 6.1vw, 88px); letter-spacing: -.055em; text-transform: uppercase; line-height: 1.1; margin: 0; }
@@ -49,7 +48,7 @@ h1 { font-family: 'Syncopate', sans-serif; font-weight: 400; font-size: clamp(18
 .history-dialog[open] { animation: slide-in .3s ease; }
 .history-dialog::backdrop { background: #00000070; backdrop-filter: blur(3px); }
 .history-content { display: flex; flex-direction: column; min-height: 100%; padding: 36px; }
-.history-header { display: flex; align-items: center; justify-content: space-between; }
+.history-header { display: flex; align-items: center; justify-content: flex-end; }
 .close-button { border: 1px solid var(--line); background: transparent; border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; }
 .close-button:hover { background: #242424; }
 h2 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; letter-spacing: -.055em; margin: 38px 0 28px; }
