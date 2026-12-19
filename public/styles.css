@@ -33,6 +33,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 main { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 130px 24px; }
 .title-block { text-align: center; transform: translateY(-12px); animation: arrive 1s ease both; }
 h1 { font-family: 'Syncopate', sans-serif; font-weight: 400; font-size: clamp(18px, 6.1vw, 88px); letter-spacing: -.055em; text-transform: uppercase; line-height: 1.1; margin: 0; }
+h1 .kern-re { letter-spacing: -.12em; }
 .period { color: var(--accent); }
 .site-footer { bottom: 34px; flex-wrap: wrap; gap: 8px 24px; }
 .footer-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; }

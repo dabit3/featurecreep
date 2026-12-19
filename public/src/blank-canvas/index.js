@@ -32,7 +32,7 @@ export async function mountBlankCanvas(content) {
     context.fillStyle = getComputedStyle(document.body).backgroundColor;
     context.fillRect(0, 0, bounds.width, bounds.height);
 
-    // Measure the actual heading to retain font, spacing, and period styling.
+    // Measure the actual heading to retain font, pair-specific kerning, and period styling.
     const nodes = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
     for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
@@ -41,14 +41,17 @@ export async function mountBlankCanvas(content) {
       context.fillStyle = style.color;
       context.textBaseline = 'alphabetic';
       for (let index = 0; index < node.length; index++) {
+        // Canvas does not inherit the heading's CSS text transform.
+        const glyph = style.textTransform === 'uppercase'
+          ? node.data[index].toUpperCase() : node.data[index];
         range.setStart(node, index);
         range.setEnd(node, index + 1);
         const rect = range.getBoundingClientRect();
-        const metrics = context.measureText(node.data[index]);
+        const metrics = context.measureText(glyph);
         if (!Number.isFinite(metrics.fontBoundingBoxAscent)) {
           throw new Error('Font metrics unavailable');
         }
-        context.fillText(node.data[index], rect.left - bounds.left,
+        context.fillText(glyph, rect.left - bounds.left,
           rect.top - bounds.top + metrics.fontBoundingBoxAscent);
       }
     }
