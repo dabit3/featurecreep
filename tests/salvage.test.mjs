@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
-  Flight, sites, laws, parts, inventions, trace, boostWindows, step, floor, launchX, ringY, drumY,
+  Flight, sites, laws, parts, inventions, trace, boostWindows, advanceFrame, step, floor, launchX, ringY, drumY,
 } from '../public/src/features/salvage/flight.js';
 import { Logbook, countPlans } from '../public/src/features/salvage/logbook.js';
 import { Scene, artUrl, layout } from '../public/src/features/salvage/scene.js';
@@ -105,6 +105,23 @@ test('every green meter interval matches the live action tick for tick, includin
       assert.equal(green, f.canDeliverNow(), site.title + ' at ' + f.time);
       f.tick();
     }
+  }
+});
+
+test('a one-tick boost window is playable even between slow frames', () => {
+  for (const fps of [17, 30, 60, 120]) {
+    const f = new Flight(sites[0], 'toaster', 'float', 25);
+    let bank = 0;
+    for (let n = 1; !f.result; n++) {
+      const frame = advanceFrame(f, false, bank + .8 / fps, () => f.tick());
+      bank = frame.bank;
+      assert.ok(Math.abs(f.time + bank - n * .8 / fps) < 1e-10);
+      if (frame.hot) {
+        assert.equal(Math.round(f.time / step), 139);
+        assert.ok(f.fire());
+      }
+    }
+    assert.equal(f.result, 'lit', fps + ' fps');
   }
 });
 

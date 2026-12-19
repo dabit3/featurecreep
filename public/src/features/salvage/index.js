@@ -1,4 +1,4 @@
-import { Flight, parts, laws, inventions, sites, minAngle, maxAngle, step, boostWindows, trace } from './flight.js';
+import { Flight, parts, laws, inventions, sites, minAngle, maxAngle, advanceFrame, boostWindows, trace } from './flight.js';
 import { Logbook, countPlans } from './logbook.js';
 import { Scene, preview, loadArt, artUrl } from './scene.js';
 import { soundboard } from './sound.js';
@@ -359,14 +359,11 @@ export async function mountSalvage(root) {
 
   const needle = el('time').querySelector('i');
   function fly(dt) {
-    bank += dt * .8;
-    while (phase === 'fly' && bank >= step) {
-      tick();
-      bank -= step;
-    }
+    const frame = advanceFrame(flight, path.coast, bank + dt * .8, tick);
+    bank = frame.bank;
     needle.style.left = Math.min(100, 100 * flight.time / path.duration) + '%';
     if (flight.fired !== null || flight.result) return;
-    const hot = !path.coast && flight.canDeliverNow();
+    const hot = frame.hot;
     action.classList.toggle('hot', hot);
     const call = hot ? part.action + ' now!' : path.coast ? 'Coast' : 'In flight';
     if (el('call').textContent !== call) el('call').textContent = call;

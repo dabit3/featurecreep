@@ -165,6 +165,17 @@ export class Flight {
   }
 }
 
+// Yield to input at each signal change, even if a whole window fits between frames.
+export function advanceFrame(flight, coast, bank, tick) {
+  const hot = !coast && flight.canDeliverNow();
+  while (bank >= step && !flight.result) {
+    tick();
+    bank -= step;
+    if (!coast && flight.canDeliverNow() !== hot) return { bank, hot: !hot };
+  }
+  return { bank, hot };
+}
+
 // Forecast with the same clock, moving obstacles and collisions as the real shot.
 // Each bright segment is a window where firing would deliver a plan.
 export function trace(site, part, law, angle) {
