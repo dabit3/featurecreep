@@ -274,6 +274,11 @@ export async function mountGravity() {
   el('replay').addEventListener('click', start);
   el('home').addEventListener('click', home);
   $('#history-trigger').addEventListener('click', controlsState.reset);
+  for (const dialog of [history, guide]) {
+    dialog.addEventListener('close', () => {
+      if (active()) canvas.focus({ preventScroll: true });
+    });
+  }
   window.addEventListener('keydown', event => {
     if (event.code === 'Escape' && active()) {
       event.preventDefault();
