@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f2ec" />
+    <meta name="description" content="FeatureCreep. Nothing built. Yet." />
+    <title>FeatureCreep</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="mark" href="/" aria-label="FeatureCreep home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z" fill="currentColor" />
+          <path d="M13.5 13.5h6v6h-6z" stroke="currentColor" />
+        </svg>
+      </a>
+      <span class="edition">THE BEGINNING</span>
+    </header>
+
+    <main id="main">
+      <div class="title-block">
+        <div class="seed" aria-hidden="true"><span></span></div>
+        <h1>FeatureCreep<span class="period">.</span></h1>
+        <p class="subtitle">Nothing built. <em>Yet.</em></p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span class="version"><span class="status-dot" aria-hidden="true"></span>v0.0.0</span>
+      <button class="history-trigger" id="history-trigger" type="button" aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 8a7 7 0 1 1 .8 5.4M3 3v5h5M10 6v4l2.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Feature history</span>
+        <span class="feature-count" id="feature-count">00</span>
+      </button>
+    </footer>
+
+    <dialog class="history-dialog" id="history-dialog" aria-labelledby="history-title">
+      <div class="history-content">
+        <header class="history-header">
+          <span class="eyebrow">THE STORY SO FAR</span>
+          <button type="button" class="close-button" id="history-close" aria-label="Close feature history" autofocus>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg>
+          </button>
+        </header>
+        <h2 id="history-title">Feature history<span class="period">.</span></h2>
+        <div id="history-entries" class="history-entries">
+          <div class="empty-history">
+            <span class="empty-cross" aria-hidden="true">+</span>
+            <p>A clean slate.</p>
+            <span>No features have been added yet.</span>
+          </div>
+        </div>
+        <p class="history-footnote">Every addition will find its place here.</p>
+      </div>
+    </dialog>
+  </body>
+</html>
