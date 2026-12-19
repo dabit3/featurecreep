@@ -4,6 +4,17 @@ import { Shift, bays, deck, height, travel } from '../public/src/features/wareho
 import { createCopilot, createRobotServer } from '../public/src/features/warehouse/copilot.js';
 import { createArm } from '../public/src/features/warehouse/arm.js';
 import { createPartner } from '../public/src/features/warehouse/partner.js';
+import { gameForUrl } from '../public/src/features/games.js';
+
+test('standalone warehouse opens first without intercepting older games or shared scans', () => {
+  const game = path => gameForUrl(new URL(path, 'https://www.featurecreep.fun/'));
+  assert.equal(game('/'), 'night-shift');
+  assert.equal(game('/?game=unknown'), 'night-shift');
+  assert.equal(game('/?game=marsbound'), 'marsbound');
+  assert.equal(game('/?game=irl-spaces'), 'irl-spaces');
+  assert.equal(game('/#space=X_b-9'), 'irl-spaces');
+  assert.equal(game('/?game=marsbound#space=X_b-9'), 'irl-spaces');
+});
 
 function run(shift, seconds, fps = 60) {
   const partner = createCopilot(shift);

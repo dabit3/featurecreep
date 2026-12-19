@@ -30,17 +30,21 @@ function cue(shift) {
   return [motion[phase], phase === 'lift' && partner !== 'off' ? 'Devin is scanning the case.' : '', true];
 }
 
-export function mountWarehouse({ renderer, earth, onExit, getAudio, toggleSound }) {
+export function mountWarehouse() {
   const $ = selector => document.querySelector(selector);
-  const main = $('#main'), panel = $('#warehouse'), rig = $('#shift-config');
+  const panel = $('#warehouse'), rig = $('#shift-config'), games = $('#game-picker');
+  const history = $('#history-dialog');
+  const inDialog = () => rig.open || games.open || history.open;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const cell = createWorkcell($('#workcell'));
   const pins = [...panel.querySelectorAll('[data-bay]')];
   const action = $('#shift-action'), sync = $('#shift-sync'), sensors = $('#shift-sensors');
   const shift = new Shift(), copilot = createCopilot(shift);
-  let cell, active = false, status = '', warningTime = 0, warning = '', lastRead = 0;
+  let status = '', warningTime = 0, warning = '', lastRead = 0;
+  let context, soundOn = false;
 
   function sound(hz, end, length, volume = .04) {
-    const context = getAudio();
-    if (!context) return;
+    if (!soundOn) return;
     const source = context.createOscillator(), gain = context.createGain(), t = context.currentTime;
     source.type = 'triangle';
     source.frequency.setValueAtTime(hz, t);
@@ -75,10 +79,16 @@ export function mountWarehouse({ renderer, earth, onExit, getAudio, toggleSound 
       ? shift.job.name + ' needs the ' + shift.job.tool + '.' : 'Refit between transfers with the line running.';
   }
 
-  function updateSound() {
+  function toggleSound() {
     const button = $('#shift-sound');
-    button.setAttribute('aria-pressed', String(!!getAudio()));
-    button.setAttribute('aria-label', getAudio() ? 'Mute sound' : 'Enable sound');
+    context ??= new AudioContext();
+    soundOn = !soundOn;
+    if (soundOn) {
+      context.resume();
+      sound(310, 620, .14);
+    } else context.suspend();
+    button.setAttribute('aria-pressed', String(soundOn));
+    button.setAttribute('aria-label', soundOn ? 'Mute sound' : 'Enable sound');
   }
 
   function renderHud() {
@@ -169,11 +179,11 @@ export function mountWarehouse({ renderer, earth, onExit, getAudio, toggleSound 
     readSensors();
   }
   function onKey(event) {
-    if (rig.open) return;
+    if (inDialog() || event.ctrlKey || event.metaKey || event.altKey) return;
     const { code } = event;
     if (code === 'Space' && event.target.matches('button:focus-visible') && event.target !== action) return;
     const controls = {
-      KeyB: onExit, Escape: onExit, KeyT: swap, KeyR: configure,
+      Escape: () => games.showModal(), KeyT: swap, KeyR: configure,
       KeyI: telemetry, KeyP: () => issue('stop'), Space: primary,
       Digit1: () => chooseBay(0), Digit2: () => chooseBay(1), Digit3: () => chooseBay(2),
     };
@@ -183,8 +193,8 @@ export function mountWarehouse({ renderer, earth, onExit, getAudio, toggleSound 
     }
   }
 
-  $('#shift-exit').addEventListener('click', onExit);
-  $('#shift-sound').addEventListener('click', () => { toggleSound(); updateSound(); });
+  $('#shift-games').addEventListener('click', () => games.showModal());
+  $('#shift-sound').addEventListener('click', toggleSound);
   $('#shift-pause').addEventListener('click', () => issue('stop'));
   $('#shift-resume').addEventListener('click', () => issue('stop'));
   $('#shift-replay').addEventListener('click', primary);
@@ -203,27 +213,11 @@ export function mountWarehouse({ renderer, earth, onExit, getAudio, toggleSound 
     });
   }
 
-  function enter() {
-    cell ??= createWorkcell(renderer, earth);
-    cell.enter();
-    active = true;
-    main.classList.add('warehouse-mode');
-    panel.hidden = false;
-    updateSound();
-    renderHud();
-    action.focus({ preventScroll: true });
-  }
-  function exit() {
-    if (rig.open) rig.close();
-    cell.exit();
-    active = false;
-    main.classList.remove('warehouse-mode');
-    panel.hidden = true;
-    renderer.domElement.tabIndex = -1;
-    renderer.domElement.focus({ preventScroll: true });
-  }
-  function update(dt, reduced) {
-    if (rig.open || shift.stopped || shift.complete) dt = 0;
+  let lastTime = performance.now();
+  function frame(now) {
+    const elapsed = Math.min(.25, (now - lastTime) / 1000);
+    lastTime = now;
+    const dt = inDialog() || shift.stopped || shift.complete || document.hidden ? 0 : elapsed;
     const previous = shift.phase;
     if (dt) {
       shift.step(dt);
@@ -234,10 +228,18 @@ export function mountWarehouse({ renderer, earth, onExit, getAudio, toggleSound 
         if (shift.phase === 'dispatch') sound(shift.precise ? 520 : 290, shift.precise ? 980 : 230, .42);
       }
     }
-    cell.render(shift, dt, reduced, pins);
+    cell.render(shift, dt, reduced.matches, pins);
     renderHud();
     lastRead += dt;
     if (!sensors.hidden && lastRead > .1) { readSensors(); lastRead = 0; }
+    requestAnimationFrame(frame);
   }
-  return { get active() { return active; }, enter, exit, onKey, update };
+  window.addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', () => {
+    lastTime = performance.now();
+    if (soundOn) document.hidden ? context.suspend() : context.resume();
+  });
+  panel.hidden = false;
+  renderHud();
+  requestAnimationFrame(frame);
 }

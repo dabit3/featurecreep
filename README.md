@@ -188,14 +188,16 @@ walk in. There is no upload server or shared world state. The code lives in
 
 ## Night shift (v0.3.0)
 
-Choose **Night shift** or press **B** to pilot the orbital warehouse without
-losing your flight. The first valid pickup starts a 90-second shift. Tap bays
+The home page launches **Night shift** as a standalone warehouse game.
+The first valid pickup starts a 90-second shift. Tap bays
 **1–3** or use the number keys to lift and route each case. **Space** performs
 the displayed action. Release as the needle crosses the mint zone: a clean
 handoff automates lifting, routing and alignment. Otherwise the day crew
 finishes alignment. Use **T** to change tools, **R** to customize the rig,
-**I** for telemetry, **P** to pause and **B** to return to flight. Exiting
-suspends the shift until you come back. Only the best score is saved locally.
+**I** for telemetry and **P** to pause. Only the best score is saved locally.
+Open **Games** (Escape) to switch to Marsbound (`/?game=marsbound`) or IRL
+Spaces (`/?game=irl-spaces`). Shared `#space=` links still open the scan directly.
+Use the FeatureCreep mark to return home. Switching games ends the shift.
 
 The clamp handles framed cases (up to 120 kg); the vacuum head handles flat
 loads (up to 32 kg). Couple the arm to a humanoid scanner for automatic

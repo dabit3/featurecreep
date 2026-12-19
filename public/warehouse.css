@@ -1,5 +1,17 @@
-/* The workcell uses the flight renderer, not a canvas over the game. */
-.galaxy-app.warehouse-mode > :not(#universe, #warehouse) { display: none; }
+#night-game {
+  --rail: max(56px, calc(46px + env(safe-area-inset-bottom)));
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+#workcell canvas { display: block; }
+#shift-fallback { position: absolute; inset: 20% var(--edge) auto; max-width: 42ch; }
+#game-picker { width: min(430px, 94vw); padding: 25px; color: var(--ink); background: var(--night); border: 1px solid var(--line); }
+#game-picker::backdrop { background: #02070cb8; backdrop-filter: blur(6px); }
+#game-picker a { display: grid; gap: 5px; border-top: 1px solid var(--line); padding: 17px 0; color: var(--ink); text-decoration: none; }
+#game-picker strong { font-size: 20px; }
+#game-picker a:hover strong { color: var(--amber); }
+#game-picker span, #game-picker p { color: var(--muted); }
 #warehouse, #shift-config {
   --metal: #111820e8;
   --readout: #c2cbd1;
@@ -40,13 +52,13 @@
 #warehouse button:disabled, #shift-config button:disabled { cursor: default; opacity: 1; -webkit-text-fill-color: currentColor; }
 #warehouse svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; flex: none; }
 #warehouse kbd { font: 11px/1 var(--instrument); border: 1px solid #ffffff50; padding: 5px 6px; border-radius: 3px; color: #ced3d6; }
-#warehouse :is(h2, p), #shift-config h2 { margin: 0; }
-#warehouse h2, #shift-config h2 { font: 700 clamp(36px, 4vw, 70px)/1 var(--type); text-transform: uppercase; letter-spacing: -.02em; }
+#warehouse :is(h1, h2, p), #shift-config h2 { margin: 0; }
+#warehouse :is(h1, h2), #shift-config h2 { font: 700 clamp(36px, 4vw, 70px)/1 var(--type); text-transform: uppercase; letter-spacing: -.02em; }
 .shift-header, .shift-order, .shift-results, .shift-console, #shift-sensors { position: absolute; }
 .shift-header { inset: max(12px,env(safe-area-inset-top)) var(--margin) auto; }
 .shift-header, .shift-header > div { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
 .shift-header > div { gap: 5px; }
-#warehouse #shift-exit { margin-left: -10px; }
+#warehouse #shift-games { gap: 3px; margin-left: 8px; }
 #warehouse [aria-pressed="true"] :is(.muted,.pause), #warehouse [aria-pressed="false"] :is(.audible,.resume) { display: none; }
 #warehouse #shift-pause .pause { stroke-width: 3; }
 #warehouse [aria-expanded="true"] { color: var(--good); background: #91ebca12; }
@@ -59,7 +71,7 @@
 .shift-order, .shift-results { top: clamp(74px, 12vh, 136px); pointer-events: none; }
 .shift-order { left: var(--margin); }
 .shift-order > span, #shift-end > span, #shift-config > p:first-of-type { color: var(--key); }
-#warehouse .shift-order h2 { margin: 7px 0; }
+#warehouse .shift-order h1 { margin: 7px 0; }
 .shift-order p { font-size: clamp(15px, 1.18vw, 20px); max-width: 29ch; text-wrap: balance; color: #e0e5e9; line-height: 1.38; }
 .shift-results { right: var(--margin); display: flex; text-align: right; gap: 28px; font-variant-numeric: tabular-nums; }
 .shift-results span { color: var(--readout); }
@@ -84,6 +96,7 @@
 #shift-sensors small { display: block; border-top: var(--rule); padding-top: 10px; font: 13px/1.35 var(--sans, sans-serif); }
 #warehouse [data-bay] {
   position: absolute;
+  top: min(var(--pin-y), calc(100% - var(--rail) - 156px));
   transform: translate(-50%,-50%);
   background: #101820eb;
   border: 1px solid #c5d6e56e;
@@ -181,13 +194,15 @@
   #warehouse [data-bay] { width: 50px; }
 }
 @media (max-width: 700px) {
+  #warehouse .wordmark { font-size: 0; gap: 0; }
+  #warehouse #shift-games { margin-left: 2px; }
   #shift-sensors:not([hidden]) ~ #shift-break { padding: 0 12px 72px; align-content: end; gap: 8px; }
   #warehouse { --margin: max(15px,env(safe-area-inset-left)); }
   #warehouse #shift-telemetry span { display: none; }
   .shift-header > div { gap: 0; }
   .shift-order, .shift-results { top: max(73px, calc(env(safe-area-inset-top) + 47px)); }
   .shift-order { max-width: 61%; }
-  #warehouse .shift-order h2 { font-size: clamp(26px, 8vw, 37px); }
+  #warehouse .shift-order h1 { font-size: clamp(26px, 8vw, 37px); }
   .shift-order p { font-size: 14px; }
   .shift-order > span, .shift-results span { font-size: 10px; letter-spacing: .07em; }
   .shift-results { gap: 13px; }
@@ -216,7 +231,7 @@
   .shift-location, .shift-order > span, .shift-results span, .shift-order p, #warehouse kbd { display: none; }
   .shift-header { top: 0; }
   .shift-order, .shift-results { top: 43px; }
-  #warehouse .shift-order h2, .shift-results strong { margin: 0; font-size: 24px; }
+  #warehouse .shift-order h1, .shift-results strong { margin: 0; font-size: 24px; }
   .shift-console { bottom: 4px; }
   .shift-actions { justify-content: center; gap: 4px; }
   #warehouse :is(#shift-tool, #shift-rig) { min-width: 109px; height: 44px; padding: 0 5px; }
@@ -225,9 +240,9 @@
   #warehouse #shift-action { min-height: 44px; justify-content: center; font-size: 16px; }
   #warehouse #shift-hint { font-size: 12px; margin-bottom: 3px; }
   #shift-sync { height: 8px; margin-bottom: 6px; }
-  #warehouse [data-bay] { width: 44px; margin-top: -20px; }
+  #warehouse [data-bay] { width: 44px; top: min(var(--pin-y), calc(100% - 110px)); }
   #shift-sensors { top: 50px; padding: 7px 10px; }
-  body:has(.warehouse-mode) .site-footer { display: none; }
+  body:has(#warehouse:not([hidden])) .site-footer { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   #warehouse button, #shift-config button { transition: none; }

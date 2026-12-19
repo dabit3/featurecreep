@@ -1,4 +1,5 @@
 import * as THREE from '../galaxy/vendor/three.module.js';
+import { createEarthMaps } from '../galaxy/earth.js';
 import { createArm } from './arm.js';
 import { createPartner } from './partner.js';
 import { buildHangar } from './hangar.js';
@@ -43,7 +44,19 @@ function makeCase() {
   return { root, label };
 }
 
-export function createWorkcell(renderer, earth) {
+export function createWorkcell(container) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  const resize = () => renderer.setSize(innerWidth, innerHeight);
+  resize();
+  window.addEventListener('resize', resize);
+  container.append(renderer.domElement);
+  const clouds = new THREE.TextureLoader().load(new URL('../galaxy/textures/clouds.png', import.meta.url).href);
+  const earth = createEarthMaps(renderer, clouds, new THREE.Vector3(-.82, .56, -.33).normalize());
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(41, 1, .06, 95);
   const { shadow, dust, flare } = buildHangar(scene, earth);
@@ -68,23 +81,6 @@ export function createWorkcell(renderer, earth) {
   scene.add(scan);
   const pin = new THREE.Vector3();
   let aspect = 0, job, time = 0, aim = 0, push = 0, qualityTime = 0, frames = 0;
-  let previous;
-  function enter() {
-    previous = {
-      shadow: renderer.shadowMap.enabled, type: renderer.shadowMap.type,
-      ratio: renderer.getPixelRatio(), exposure: renderer.toneMappingExposure,
-    };
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMappingExposure = 1.12;
-    qualityTime = frames = 0;
-  }
-  function exit() {
-    renderer.shadowMap.enabled = previous.shadow;
-    renderer.shadowMap.type = previous.type;
-    renderer.toneMappingExposure = previous.exposure;
-    renderer.setPixelRatio(previous.ratio);
-  }
   function render(shift, dt, reduced, pins) {
     if (dt > 0 && qualityTime < 3) {
       qualityTime += dt;
@@ -93,7 +89,7 @@ export function createWorkcell(renderer, earth) {
         renderer.setPixelRatio(Math.max(.78, renderer.getPixelRatio() * .74));
       }
     }
-    if (!reduced) time += dt;
+    if (!reduced) { time += dt; earth.advance(dt); }
     const { x, y, grip, phase, progress } = shift;
     if (job !== shift.job) { job = shift.job; box.label(job); }
     shift.joints = arm.pose(x + 1.45, y, laneZ + .85, grip, shift.tool);
@@ -139,9 +135,9 @@ export function createWorkcell(renderer, earth) {
       glow.material.opacity = .25 + Math.sin(time * 5) * .08;
       pin.set(bays[index], deck, 1.97).project(camera);
       pins[index].style.left = (pin.x + 1) * 50 + '%';
-      pins[index].style.top = (1 - pin.y) * 50 + '%';
+      pins[index].style.setProperty('--pin-y', (1 - pin.y) * 50 + '%');
     });
     renderer.render(scene, camera);
   }
-  return { enter, exit, render };
+  return { render };
 }

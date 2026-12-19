@@ -269,5 +269,5 @@ export function createUniverse(container) {
     }
     renderer.render(scene,camera);
   }
-  return {renderer,scene,camera,center,setPlanet,animate,ship,portal,earth};
+  return {renderer,scene,camera,center,setPlanet,animate,ship,portal};
 }
