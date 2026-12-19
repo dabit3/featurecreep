@@ -43,6 +43,9 @@ export async function mountBlankCanvas(content) {
         range.setEnd(node, index + 1);
         const rect = range.getBoundingClientRect();
         const metrics = context.measureText(node.data[index]);
+        if (!Number.isFinite(metrics.fontBoundingBoxAscent)) {
+          throw new Error('Font metrics unavailable');
+        }
         context.fillText(node.data[index], rect.left - bounds.left,
           rect.top - bounds.top + metrics.fontBoundingBoxAscent);
       }
