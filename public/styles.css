@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&family=Syncopate:wght@400&display=swap');
 
 :root {
   color-scheme: dark;
@@ -38,7 +38,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .19em; color: var(--muted); }
 main { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 130px 24px; }
 .title-block { text-align: center; transform: translateY(-12px); animation: arrive 1s ease both; }
-h1 { font-family: 'Manrope', sans-serif; font-weight: 400; font-size: clamp(40px, 8.3vw, 116px); letter-spacing: -.075em; line-height: 1.1; margin: 0; }
+h1 { font-family: 'Syncopate', sans-serif; font-weight: 400; font-size: clamp(18px, 6.1vw, 88px); letter-spacing: -.055em; text-transform: uppercase; line-height: 1.1; margin: 0; }
 .period { color: var(--accent); }
 .site-footer { bottom: 34px; flex-wrap: wrap; gap: 8px 24px; }
 .footer-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; }
@@ -86,7 +86,7 @@ h2 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; lett
 @media (max-width: 600px) {
   .site-footer { left: 24px; right: 24px; }
   .site-footer { bottom: 22px; }
-  h1 { font-size: clamp(34px, 10.4vw, 62px); }
+  h1 { font-size: clamp(18px, 6.8vw, 40px); }
   .history-content { padding: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
