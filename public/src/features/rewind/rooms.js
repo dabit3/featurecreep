@@ -45,6 +45,14 @@ export const rooms = [
 
 export const version = rev => 'v0.0.' + rev;
 export const start = room => ({ at: 'S', rev: room.revision, keys: '', moves: 0 });
+export function mergeScores(current, saved) {
+  return rooms.map((_, i) => {
+    const best = saved?.[i];
+    if (!Number.isSafeInteger(best) || best <= 0) return current[i] ?? null;
+    return Math.min(current[i] ?? Infinity, best);
+  });
+}
+
 export function surface(node, rev) {
   if (!rev || rev < node.built) return 'water';
   if (rev >= node.wall) return 'wall';

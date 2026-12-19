@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advance, neighbors, outcome, rooms, route, start, surface, version } from '../public/src/features/rewind/rooms.js';
+import { advance, mergeScores, neighbors, outcome, rooms, route, start, surface, version } from '../public/src/features/rewind/rooms.js';
+
+test('saving from an older tab retains new unlocks and the best score from either tab', () => {
+  assert.deepEqual(mergeScores([7, 8], [5, 10, 12, 0, -1, '23']), [5, 8, 12, null, null, null]);
+  assert.deepEqual(mergeScores([5], null), [5, null, null, null, null, null]);
+});
 
 test('the same crossing changes from a wall to a bridge to open water', () => {
   const room = rooms[0];

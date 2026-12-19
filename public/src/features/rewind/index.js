@@ -1,4 +1,4 @@
-import { advance, outcome, rooms, route, start, surface, version } from './rooms.js';
+import { advance, mergeScores, outcome, rooms, route, start, surface, version } from './rooms.js';
 import { createScene, loadArt } from './scene.js';
 import { chimes } from './audio.js';
 
@@ -8,12 +8,11 @@ const directions = {
   d: [1, 0], a: [-1, 0], w: [0, 1], s: [0, -1],
 };
 const saveName = 'featurecreep.rewind.best';
-function readScores() {
+function readScores(current = []) {
   try {
-    const data = JSON.parse(localStorage.getItem(saveName));
-    return rooms.map((_, i) => Number.isSafeInteger(data?.[i]) && data[i] > 0 ? data[i] : null);
+    return mergeScores(current, JSON.parse(localStorage.getItem(saveName)));
   } catch {
-    return [];
+    return current;
   }
 }
 
@@ -23,7 +22,7 @@ export async function mountRewind(root) {
   const book = $('book');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const sound = chimes();
-  const scores = readScores();
+  let scores = readScores();
   const par = rooms.map(room => route(room, start(room)).length);
   const unlocked = () => rooms.findIndex((_, i) => !scores[i]);
   let room, index, state, scene, motion, hover, hint, message;
@@ -100,6 +99,7 @@ export async function mountRewind(root) {
   }
   function win() {
     sound.play('clear');
+    scores = readScores(scores);
     scores[index] = Math.min(scores[index] ?? Infinity, state.moves);
     try { localStorage.setItem(saveName, JSON.stringify(scores)); } catch { /* Private browsing. */ }
     const end = index === rooms.length - 1;
