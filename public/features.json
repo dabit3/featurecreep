@@ -321,5 +321,16 @@
     "sourceUrl": "https://x.com/diogoratomas/status/2134384261104824667",
     "plannedVersion": "v0.17.0",
     "queuedAt": "2026-12-19T20:47:47Z"
+  },
+  {
+    "id": "ufo-driving-test",
+    "status": "queued",
+    "title": "UFO Driving Test",
+    "description": "Lift a garden gnome with your tractor beam. Move just as the shutter clicks to blur your UFO but keep the gnome’s thumbs-up in focus for your license photo.",
+    "prompt": "Maybe every UFO photo is blurred on purpose. Part of getting your driver's license to operate a flying saucer is to use a person's phone to take a picture of you removing a garden gnome with your tractor beam. You have to move at the precise instant the person takes the picture. If anyone gets an unblurred photo of you, you don't pass. In the meantime, the garden gnome is in sharp focus giving a thumbs up, and that's the photo that goes on your license.",
+    "author": "@zermx07",
+    "sourceUrl": "https://x.com/zermx07/status/2134378696706281525",
+    "plannedVersion": "v0.18.0",
+    "queuedAt": "2026-12-19T21:02:48Z"
   }
 ]
