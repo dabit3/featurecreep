@@ -30,7 +30,6 @@ export async function mountWedding(root) {
   let elapsed = 0;
   let celebration = 0;
   let record = 0;
-  try { record = Number(localStorage.getItem(recordKey)) || 0; } catch { /* private storage */ }
 
   function clearInput() {
     keys.clear();
@@ -64,8 +63,12 @@ export async function mountWedding(root) {
       get('score').textContent = game.score.toLocaleString();
       get('streak').textContent = game.longest.toFixed(1) + 's';
       record = Math.max(record, game.score);
+      try {
+        const saved = Number(localStorage.getItem(recordKey)) || 0;
+        if (record > saved) localStorage.setItem(recordKey, String(record));
+        else record = saved;
+      } catch { /* session best */ }
       get('record').textContent = record.toLocaleString();
-      try { localStorage.setItem(recordKey, String(record)); } catch { /* session best */ }
     } else {
       get('heading').textContent = help ? 'You’re the eclipse' : 'Dance break';
       get('message').textContent = help ? 'Two vampires booked a beach wedding at noon. They hired your spaceship.' : 'The party can wait.';
