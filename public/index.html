@@ -4,12 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Fly through three gates in Earth orbit, then take a wormhole to Mars in FeatureCreep, a game built from community ideas." />
+    <meta name="description" content="Run the orbital warehouse on the night shift. Fit your robots and automate as many handoffs as you can before dawn." />
     <title>FeatureCreep</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
+    <link rel="stylesheet" href="/warehouse.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -17,7 +18,96 @@
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
-    <main id="main" class="galaxy-app">
+    <main id="night-game" hidden>
+      <div id="workcell" aria-hidden="true"></div>
+      <section id="warehouse" hidden aria-label="Night shift warehouse simulator">
+        <header class="shift-header">
+          <a class="wordmark" href="/" aria-label="FeatureCreep home"><span class="insignia" aria-hidden="true"></span>FeatureCreep</a>
+          <span class="shift-location">Earth orbit &nbsp; / &nbsp; Freight 03</span>
+          <div>
+            <button id="shift-sound" aria-pressed="false" aria-label="Enable sound">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h3l5-4v14l-5-4H2Z"/><path class="muted" d="m13 8 5 5m0-5-5 5"/><path class="audible" d="M13 7q3 3 0 6m2-9q6 6 0 12"/></svg>
+            </button>
+            <button id="shift-telemetry" aria-expanded="false" aria-controls="shift-sensors" aria-label="Telemetry">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h4l3-7 4 14 3-7h4"/></svg><span>Telemetry</span>
+            </button>
+            <button id="shift-pause" aria-pressed="false" aria-label="Pause shift">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M6 3v14m8-14v14"/><path class="resume" d="m5 3 11 7-11 7Z"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="shift-order">
+          <span id="shift-order-id"></span>
+          <h1 id="shift-title">Night shift</h1>
+          <p id="shift-brief"></p>
+        </div>
+        <div class="shift-results">
+          <div><span>Tasks</span><strong id="shift-score">00</strong></div>
+          <div><span>Time left</span><strong id="shift-clock">1:30</strong></div>
+        </div>
+        <aside id="shift-sensors" hidden aria-label="Simulated robot telemetry">
+          <div>Arm 03 / simulation</div>
+          <dl>
+            <dt>State</dt><dd id="sensor-mode"></dd>
+            <dt>Tool XYZ · m</dt><dd id="sensor-point"></dd>
+            <dt>Joints · °</dt><dd id="sensor-joints"></dd>
+            <dt>Velocity</dt><dd id="sensor-speed"></dd>
+            <dt>Payload</dt><dd id="sensor-payload"></dd>
+            <dt>Grip</dt><dd id="sensor-grip"></dd>
+            <dt>MCP tool</dt><dd id="sensor-call"></dd>
+          </dl>
+          <small>Local simulation. No hardware or live Devin connection.</small>
+        </aside>
+        <div id="shift-bays" role="group" aria-label="Conveyor bays">
+          <button data-bay="0">1</button><button data-bay="1">2</button><button data-bay="2">3</button>
+        </div>
+        <div class="shift-console">
+          <div class="shift-actions">
+            <button id="shift-tool" aria-label="Switch tool">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v5M3 9l7-3 7 3v7h-4m-6 0H3V9"/></svg>
+              <span><small>Tool</small><b id="shift-tool-name"></b></span><kbd>T</kbd>
+            </button>
+            <div class="shift-cue">
+              <p id="shift-hint" role="status"></p>
+              <div id="shift-sync" hidden><i></i><b></b></div>
+              <button id="shift-action"><span></span><kbd>Space</kbd></button>
+            </div>
+            <button id="shift-rig" aria-haspopup="dialog">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+              <span><small id="shift-link"></small><b>Customize</b></span><kbd>R</kbd>
+            </button>
+          </div>
+        </div>
+        <div id="shift-break" hidden><h2>Line paused</h2><button id="shift-resume">Resume</button></div>
+        <div id="shift-end" hidden>
+          <span>06:00 &nbsp; / &nbsp; Day crew online</span><h2 id="shift-total"></h2>
+          <p id="shift-summary"></p><button id="shift-replay">Another shift</button>
+        </div>
+      </section>
+      <section id="shift-fallback" hidden>
+        <h1>Night shift</h1>
+        <p>Night shift needs WebGL. Enable hardware acceleration or use a current browser. You can still browse feature history.</p>
+      </section>
+    </main>
+    <dialog id="shift-config" aria-labelledby="rig-title">
+      <button id="rig-close" aria-label="Close customization">×</button>
+      <p>Freight 03 &nbsp; / &nbsp; Robotics</p>
+      <h2 id="rig-title">Customize your rig</h2>
+      <fieldset><legend>Heavy arm</legend>
+        <button data-tool="clamp">Clamp<small>Framed cargo · up to 120 kg</small></button>
+        <button data-tool="vacuum">Vacuum<small>Flat cargo · up to 32 kg</small></button>
+      </fieldset>
+      <fieldset><legend>Humanoid partner</legend>
+        <button data-partner="scanner">Scanner<small>Devin inspects loads and widens the release window.</small></button>
+        <button data-partner="relay">Relay<small>Devin inspects and releases on the first clean pass.</small></button>
+        <button data-partner="off">Solo<small>Inspect and release by hand.</small></button>
+      </fieldset>
+      <div id="rig-note"></div>
+      <p class="rig-help">Select the source and destination bays with 1–3 or tap them. Release on the mint mark to automate all three tasks: lift, route and align. Miss it and the day crew handles alignment.</p>
+      <small>Devin is a simulated teammate using local MCP tools. No physical robots or external agents are connected.</small>
+      <button id="rig-done">Back to the line</button>
+    </dialog>
+    <main id="main" class="galaxy-app" hidden>
       <div id="universe" aria-label="Interactive 3D galaxy and spacecraft flight"></div>
       <div class="space-vignette" aria-hidden="true"></div>
       <div class="irl-lens" aria-hidden="true"></div>

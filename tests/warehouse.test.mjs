@@ -1,0 +1,163 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Shift, bays, deck, height, travel } from '../public/src/features/warehouse/shift.js';
+import { createCopilot, createRobotServer } from '../public/src/features/warehouse/copilot.js';
+import { createArm } from '../public/src/features/warehouse/arm.js';
+import { createPartner } from '../public/src/features/warehouse/partner.js';
+import { gameForUrl } from '../public/src/features/games.js';
+
+test('standalone warehouse opens first without intercepting older games or shared scans', () => {
+  const game = path => gameForUrl(new URL(path, 'https://www.featurecreep.fun/'));
+  assert.equal(game('/'), 'night-shift');
+  assert.equal(game('/?game=unknown'), 'night-shift');
+  assert.equal(game('/?game=marsbound'), 'marsbound');
+  assert.equal(game('/?game=irl-spaces'), 'irl-spaces');
+  assert.equal(game('/#space=X_b-9'), 'irl-spaces');
+  assert.equal(game('/?game=marsbound#space=X_b-9'), 'irl-spaces');
+});
+
+function run(shift, seconds, fps = 60) {
+  const partner = createCopilot(shift);
+  for (let i = 0; i < seconds * fps; i++) {
+    shift.step(1 / fps);
+    partner();
+  }
+}
+
+test('the clock starts on a valid pickup; tool, load and route interlocks hold', () => {
+  const shift = new Shift();
+  shift.step(12);
+  assert.equal(shift.seconds, 90);
+  assert.ok(shift.command('move', 1));
+  assert.ok(shift.command('move', -1));
+  assert.ok(shift.command('tool', 'laser'));
+  assert.equal(shift.command('tool', 'vacuum'), null);
+  assert.match(shift.command('move', 0), /clamp/);
+  assert.equal(shift.started, false);
+  shift.command('tool', 'clamp');
+  assert.equal(shift.command('move', 0), null);
+  assert.ok(shift.command('tool', 'vacuum'));
+  assert.ok(shift.command('release'));
+  run(shift, 2);
+  assert.equal(shift.phase, 'carry');
+  assert.equal(shift.lastTool, 'inspect_cargo');
+  assert.equal(shift.telemetry().payload_kg, 84);
+  assert.equal(shift.grip, 1);
+  assert.equal(shift.y, travel);
+  assert.match(shift.command('move', 1), /Wrong route/);
+  assert.equal(shift.command('move', 2), null);
+  run(shift, 1.85);
+  assert.equal(shift.locked, true);
+  assert.equal(shift.command('release'), null);
+  assert.ok(shift.command('release'));
+  run(shift, 3);
+  assert.equal(shift.tasks, 3);
+  assert.equal(shift.shipped, 1);
+  assert.equal(shift.mass, 84);
+  assert.equal(shift.job.tool, 'vacuum');
+  assert.equal(shift.idle, true);
+});
+
+test('manual inspection is required solo; an early release leaves alignment to the crew', () => {
+  const s = new Shift();
+  s.command('partner', 'off');
+  s.command('move', 0);
+  run(s, 2);
+  assert.equal(s.scanned, false);
+  assert.ok(s.command('move', 2));
+  assert.equal(s.command('inspect'), null);
+  s.command('move', 2);
+  s.step(1.2);
+  assert.equal(s.locked, false);
+  assert.equal(s.command('release'), null);
+  s.step(3);
+  assert.equal(s.tasks, 2);
+  assert.equal(s.perfect, 0);
+});
+
+test('telemetry is a snapshot; in-process MCP rejects unavailable or unsafe tools', () => {
+  const s = new Shift();
+  const server = createRobotServer(s);
+  const send = (method, params) => server({ jsonrpc: '2.0', id: 7, method, params });
+  assert.ok(send('tools/list').error);
+  assert.equal(send('initialize').result.serverInfo.name, 'orbital-freight-sim');
+  send('notifications/initialized');
+  assert.equal(send('tools/list').result.tools.length, 3);
+  const state = send('tools/call', { name: 'read_telemetry' }).result.structuredContent;
+  assert.equal(state.mode, 'ready');
+  state.tcp_m[0] = 999;
+  assert.notEqual(state.tcp_m[0], s.x);
+  assert.equal(send('tools/call', { name: 'release_load' }).result.isError, true);
+  assert.ok(send('tools/call', { name: 'unknown' }).error);
+  assert.ok(send('tools/call', { name: 'inspect_cargo', arguments: { speed: 25 } }).error);
+  assert.ok(send('invalid').error);
+});
+
+test('repeating the destination before relay alignment cannot lose the bonus', () => {
+  const s = new Shift();
+  s.command('partner', 'relay');
+  s.command('move', 0);
+  run(s, 2);
+  s.command('move', 2);
+  s.step(1.2);
+  assert.equal(s.phase, 'align');
+  assert.ok(s.command('release'));
+  assert.equal(s.phase, 'align');
+  run(s, 3);
+  assert.equal(s.tasks, 3);
+});
+
+test('relay inspects and releases autonomously, even with slow updates', () => {
+  for (const fps of [6, 30, 60]) {
+    const s = new Shift();
+    s.command('partner', 'relay');
+    for (let i = 0; i < 7; i++) {
+      assert.notEqual(s.job.from, s.job.to);
+      assert.equal(s.command('tool', s.job.tool), null);
+      s.command('move', s.job.from);
+      run(s, 2.2, fps);
+      assert.equal(s.scanned, true);
+      s.command('move', s.job.to);
+      run(s, 4.4, fps);
+      assert.equal(s.tasks, (i + 1) * 3);
+      assert.equal(s.lastTool, 'release_load');
+      assert.equal(s.idle, true);
+    }
+  }
+});
+
+test('stopping holds the TCP and countdown; expiry cannot add tasks or leak into replay', () => {
+  const s = new Shift();
+  s.command('move', 0);
+  s.step(.2);
+  s.command('stop');
+  const before = s.telemetry();
+  assert.equal(before.velocity_m_s, 0);
+  assert.equal(before.mode, 'stopped');
+  s.step(100);
+  assert.deepEqual(s.telemetry(), before);
+  assert.ok(s.command('move', 0));
+  s.command('stop');
+  s.step(100);
+  assert.equal(s.complete, true);
+  assert.equal(s.tasks, 0);
+  assert.ok(s.command('release'));
+  s.reset();
+  assert.equal(s.phase, 'ready');
+  assert.equal(s.seconds, 90);
+  assert.equal(s.started, false);
+});
+
+test('both attachments reach all bays without drifting from the case or producing invalid poses', () => {
+  const arm = createArm(), partner = createPartner();
+  for (const x of bays) for (const y of [deck + height, travel]) for (const tool of ['vacuum', 'clamp']) {
+    const angles = arm.pose(x + 1.45, y, 1.85, 1, tool);
+    assert.ok(Object.values(angles).every(Number.isFinite));
+    const point = arm.root.getObjectByName('Tool center').position;
+    assert.ok(Math.hypot(point.x - x - 1.45, point.y - y, point.z - 1.85) < 1e-6);
+    assert.equal(arm.root.getObjectByName('Clamp').visible, tool === 'clamp');
+    partner.pose(x - 1.55, y, 1.85, 1, 1, 'relay');
+    partner.root.updateMatrixWorld();
+    partner.root.traverse(node => assert.ok(node.matrixWorld.elements.every(Number.isFinite)));
+  }
+});

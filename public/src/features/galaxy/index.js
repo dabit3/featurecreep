@@ -7,7 +7,7 @@ import { orbitStart } from './camera.js';
 import { createCourse } from './course.js';
 import { mountIrlSpaces } from '../irl-spaces/index.js';
 
-export function mountGalaxy() {
+export function mountGalaxy(startInSpaces = false) {
   const $=(selector)=>document.querySelector(selector);
   const universe=createUniverse($('#universe'));
   const reducedQuery=matchMedia('(prefers-reduced-motion: reduce)');
@@ -307,7 +307,7 @@ export function mountGalaxy() {
   }
 
   updatePlanetUi();handoff(planet,'orbit');
-  irl.openSharedLink().then(id=>{if(id){$('#intro-panel').hidden=true;toggleIrl(id);}});
+  irl.openSharedLink().then(id=>{if(id||startInSpaces)toggleIrl(id);});
   window.addEventListener('hashchange',()=>irl.openSharedLink().then(id=>{if(id){if(irl.active)irl.exit();toggleIrl(id);}}));
   $('#launch-button').disabled=false;$('#launch-label').textContent='Take flight';
   requestAnimationFrame(frame);

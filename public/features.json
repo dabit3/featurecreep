@@ -77,15 +77,16 @@
   },
   {
     "id": "after-hours-warehouse-robots",
-    "status": "in_progress",
-    "title": "Robots on the night shift.",
-    "description": "Customize warehouse robots, pairing a large-payload cobot arm with the top half of a humanoid, then team up with Devin over MCP as an after-hours AI replacing as many human-handled tasks as possible.",
+    "status": "shipped",
+    "title": "Night shift",
+    "description": "Run the orbital warehouse for 90 seconds. Fit a heavy arm with a clamp or vacuum, pair it with a humanoid running a local Devin simulation over MCP, and time each handoff to save the day crew work.",
     "prompt": "Warehouse robots, customize say large payload cobot arm and pair it with top-half of a humanoid. Parity with existing robot SDKs/Telemetry, play with Devin through MCP and you are tasked with replacing as many human-handled tasks.\n\nPremise is you're an AI that works after-hours.",
     "author": "@noor_tekk",
     "sourceUrl": "https://x.com/noor_tekk/status/2134326253381415383",
-    "plannedVersion": "v0.3.0",
+    "version": "v0.3.0",
     "queuedAt": "2026-12-19T17:12:00Z",
-    "startedAt": "2026-12-19T17:44:00Z"
+    "startedAt": "2026-12-19T17:44:00Z",
+    "shippedAt": "2026-12-19T18:20:00Z"
   },
   {
     "id": "gravity-day-job",

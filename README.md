@@ -190,6 +190,32 @@ compressed, downsampled copy into the URL fragment so anyone who opens it can
 walk in. There is no upload server or shared world state. The code lives in
 `public/src/features/irl-spaces/`; run its checks with the Node tests above.
 
+## Night shift (v0.3.0)
+
+The home page launches **Night shift** as a standalone warehouse game.
+The first valid pickup starts a 90-second shift. Tap bays
+**1–3** or use the number keys to lift and route each case. **Space** performs
+the displayed action. Release as the needle crosses the mint zone: a clean
+handoff automates lifting, routing and alignment. Otherwise the day crew
+finishes alignment. Use **T** to change tools, **R** to customize the rig,
+**I** for telemetry and **P** to pause. Only the best score is saved locally.
+Previous games remain accessible by direct URL: `/?game=marsbound` and
+`/?game=irl-spaces`. Shared `#space=` links still open the scan directly.
+Use the FeatureCreep mark to return home.
+
+The clamp handles framed cases (up to 120 kg); the vacuum head handles flat
+loads (up to 32 kg). Couple the arm to a humanoid scanner for automatic
+inspection and a wider release window, or a relay that also times releases.
+Solo leaves inspection and release to the player.
+
+This is a game, not a hardware controller. The robot SDK-style command and
+telemetry interface in `public/src/features/warehouse/shift.js` runs locally.
+Tool coordinates, joint angles, payload and grip come from the animated rig.
+The Devin partner is a deterministic simulation using an in-memory subset of
+MCP (JSON-RPC initialization, tool listing, telemetry, inspection and release).
+No remote MCP server, live Devin session, robot vendor SDK or physical device
+is connected. There is no warehouse API or credential requirement.
+
 ## Add a community feature
 
 1. Moderate suggestions before selection. Reject racism, sexism, violence,
