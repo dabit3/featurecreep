@@ -371,7 +371,11 @@ body:has(#rewind-game:not([hidden])) .status-dot { display: none; }
   body:has(#rewind-game:not([hidden])) .site-footer { bottom: 0; }
   body:has(#rewind-game:not([hidden])) .devin-credit { display: none; }
   body:has(#rewind-game:not([hidden])) .version { border: 0; }
-  body:has(#rewind-game.rr-playing) #history-trigger span { display: none; }
+}
+@media (max-width: 600px) and (orientation: landscape) {
+  body:has(#rewind-game.rr-playing) #history-trigger { min-width: 44px; justify-content: center; }
+  body:has(#rewind-game.rr-playing) #history-trigger svg { display: block; width: 20px; height: 20px; }
+  body:has(#rewind-game.rr-playing) #history-trigger span { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @keyframes rr-breathe { to { transform: scale(1.035); } }
 @keyframes rr-open { from { opacity: 0; transform: translateY(12px) rotate(-1deg); } }
