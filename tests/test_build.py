@@ -13,7 +13,9 @@ class BuildTests(unittest.TestCase):
             source, output = root / "public", root / "dist"
             source.mkdir()
             (source / "guide").mkdir()
-            (source / "index.html").write_text('<a href="/rules">Rules</a>')
+            (source / "index.html").write_text(
+                '<a href="/rules">Rules</a><a href="/rules.html">Local rules</a>'
+            )
             page = '<link href="/styles.css" rel="stylesheet"><a href="/">Home</a>'
             (source / "rules.html").write_text(page)
             (source / "guide" / "index.html").write_text(page)
@@ -27,6 +29,7 @@ class BuildTests(unittest.TestCase):
                     self.assertIn('<a href="/">Home</a>', html)
                     self.assertEqual((source / relative).read_text(), page)
             self.assertIn('href="/rules"', (output / "index.html").read_text())
+            self.assertIn('href="/rules.html"', (output / "index.html").read_text())
 
     def test_versions_full_module_graph_and_invalidates_on_nested_changes(self):
         with tempfile.TemporaryDirectory() as directory:

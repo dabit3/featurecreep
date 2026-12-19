@@ -30,7 +30,8 @@ def build(source=ROOT / "public", output=ROOT / "dist"):
     def version_asset(match):
         attribute, quote, url = match.groups()
         pathname = re.split(r"[?#]", url, maxsplit=1)[0]
-        if pathname.startswith("/") and (source / pathname.lstrip("/")).is_file():
+        if (pathname.startswith("/") and not pathname.endswith(".html")
+                and (source / pathname.lstrip("/")).is_file()):
             return f"{attribute}={quote}{prefix}{url}{quote}"
         return match.group(0)
 
