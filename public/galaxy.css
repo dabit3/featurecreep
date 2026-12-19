@@ -173,3 +173,80 @@ body:not(.rules-page) { overflow: hidden; background: #03070d; font-family: 'Spa
   .galaxy-app:not(.flying) .telemetry { display: none; }.mission-panel { display: none; }.planet-tag { display: none; }
   .destination-dock { bottom: 47px; }.control-hint { display: none; }.site-footer { bottom: 5px; }
 }
+.community-credit a + a { margin-left: 16px; }
+.galaxy-app.irl-mode .telemetry,.galaxy-app.irl-mode .destination-dock,.galaxy-app.irl-mode #control-hint,.galaxy-app.irl-mode .planet-tag,.galaxy-app.irl-mode .mission-panel,.galaxy-app.irl-mode .reticle { display: none; }
+.galaxy-app.irl-mode .space-vignette { background: linear-gradient(90deg,#03070dcc 0%,#03070d55 26%,transparent 45%),linear-gradient(0deg,#03070de6 0%,transparent 22%); }
+.irl-panel { position: absolute; z-index: 4; left: 40px; top: 96px; bottom: 70px; width: 300px; display: flex; flex-direction: column; color: var(--space-ink); }
+.irl-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.irl-panel .eyebrow { font-size: 8px; margin-bottom: 12px; }
+.irl-panel h2 { font: 27px 'Space Grotesk',sans-serif; letter-spacing: -1.2px; line-height: 1.1; margin: 0 0 12px; }
+.irl-panel-toggle { display: none; background: #0b17218a; border: 1px solid #b3dae53b; color: #c9dadc; border-radius: 5px; padding: 8px 10px; font: 8px ui-monospace,monospace; letter-spacing: 1px; white-space: nowrap; }
+.irl-panel-toggle b { color: var(--mint); font-weight: 400; margin-left: 5px; }
+.irl-panel-body { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.irl-copy { font-size: 11px; line-height: 1.7; color: #9fb0b7; margin: 0 0 14px; }
+.irl-scan { display: grid; gap: 7px; padding-bottom: 14px; border-bottom: 1px solid var(--space-line); }
+.irl-action { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid #b3dae53b; background: #0b17218a; color: #c9dadc; border-radius: 5px; padding: 10px 13px; font-size: 11px; cursor: pointer; text-align: left; }
+.irl-action:hover,.irl-action:focus-within { border-color: #c5f5d288; }
+.irl-action input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.irl-action.primary { background: var(--mint); color: #11231b; border-color: var(--mint); font-weight: 600; }
+.irl-action.primary span:last-child { font-size: 17px; font-weight: 400; }
+.irl-action.ghost { background: none; flex: 1; }
+.irl-row { display: flex; gap: 7px; align-items: stretch; }
+.irl-sweep { display: flex; align-items: center; gap: 6px; font: 8px ui-monospace,monospace; color: #8aa1a8; letter-spacing: .6px; }
+.irl-sweep select { background: #0b1721; color: #c9dadc; border: 1px solid #b3dae53b; border-radius: 4px; font: 10px 'Space Grotesk',sans-serif; padding: 6px; }
+.irl-progress { font: 8px ui-monospace,monospace; color: #a9c9c4; letter-spacing: .6px; }
+.irl-progress > div { height: 2px; background: #7ea4b41c; margin-top: 6px; }
+.irl-progress > div > span { display: block; height: 100%; width: 0; background: var(--mint); transition: width .2s; }
+.irl-label { font: 8px ui-monospace,monospace; letter-spacing: 1.6px; color: #7e9aa3; margin: 14px 0 8px; }
+.irl-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 60px; flex: 1; display: grid; gap: 5px; align-content: start; scrollbar-width: thin; }
+.irl-space { width: 100%; display: grid; grid-template-columns: 1fr auto; text-align: left; background: #b3dae505; border: 1px solid #b3dae51c; border-radius: 6px; padding: 9px 11px; color: var(--space-ink); }
+.irl-space:hover { background: #b3dae511; border-color: #b3dae54a; }
+.irl-space.current { border-color: #c5f5d288; }
+.irl-space.own { border-left: 2px solid #ffd58a; }
+.irl-space strong { font-size: 12px; font-weight: 500; }
+.irl-space small { grid-column: 1; font: 8px ui-monospace,monospace; color: #6f8c96; margin-top: 4px; letter-spacing: .4px; }
+.irl-space > span { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: 9px; color: var(--mint); }
+.irl-note { font-size: 9px; line-height: 1.6; color: #637c86; margin: 12px 0 10px; }
+.irl-exit { align-self: flex-start; border: 1px solid #b3dae53b; background: none; color: #b6c8cf; border-radius: 5px; padding: 8px 12px; font-size: 10px; display: flex; gap: 10px; align-items: center; }
+.irl-exit kbd,.irl-hint kbd { font: 8px ui-monospace,monospace; color: #6d8793; }
+.irl-here { position: absolute; z-index: 4; right: 40px; bottom: 80px; width: 260px; background: #0c151ebd; border: 1px solid #b3dae521; border-radius: 9px; backdrop-filter: blur(18px); padding: 14px 15px; }
+.irl-here-tag { font: 7px ui-monospace,monospace; letter-spacing: 1.5px; color: var(--mint); }
+.irl-here strong { display: block; font-size: 20px; font-weight: 400; letter-spacing: -.5px; margin-top: 6px; overflow-wrap: anywhere; }
+.irl-here small { display: block; font-size: 10px; color: #849ca5; margin-top: 4px; }
+.irl-here input { width: 100%; margin-top: 9px; background: #0b1721; color: var(--space-ink); border: 1px solid #b3dae53b; border-radius: 4px; padding: 7px 8px; font: 11px 'Space Grotesk',sans-serif; }
+.irl-here-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.irl-here-actions button { border: 1px solid #b3dae53b; background: #b3dae50a; color: #c9dadc; border-radius: 4px; padding: 7px 9px; font-size: 10px; }
+.irl-here-actions button:first-child { color: #11231b; background: var(--mint); border-color: var(--mint); }
+.irl-here .irl-share-link { font: 9px ui-monospace,monospace; color: #9fb7bd; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.irl-hint { bottom: 52px; left: 0; }
+@media (max-width: 1000px) { .irl-panel { left: 25px; width: 270px; } .irl-here { right: 25px; } }
+@media (max-width: 700px) {
+  .destination-dock button { padding: 10px 6px; }
+  .irl-panel { top: 84px; left: 12px; right: 12px; bottom: auto; width: auto; max-height: calc(100svh - 300px); background: #0c151ee6; border: 1px solid #b3dae521; border-radius: 9px; padding: 11px 12px; backdrop-filter: blur(18px); }
+  .irl-panel .eyebrow { font-size: 6px; margin-bottom: 6px; }
+  .irl-panel h2 { font-size: 16px; margin: 0; letter-spacing: -.5px; }
+  .irl-panel-toggle { display: block; }
+  .irl-panel:not(.open) .irl-panel-body { display: none; }
+  .irl-panel-body { margin-top: 10px; overflow-y: auto; }
+  .irl-copy { font-size: 10px; margin-bottom: 10px; }
+  .irl-list { overflow: visible; flex: none; }
+  .irl-here { left: 12px; right: 12px; width: auto; bottom: auto; top: 160px; padding: 10px 12px; }
+  .irl-panel.open ~ .irl-here { display: none; }
+  .irl-here strong { font-size: 15px; margin-top: 3px; }
+  .irl-here small,.irl-here input:not(.irl-share-link) { display: none; }
+  .irl-here-actions { margin-top: 8px; }
+  .galaxy-app.irl-mode .flight-toast { top: auto; bottom: 200px; }
+  .irl-hint { display: none; }
+  .galaxy-app.irl-mode .mobile-controls { bottom: 62px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .irl-panel { top: 48px; bottom: 40px; width: 240px; }.irl-panel h2 { font-size: 18px; }.irl-copy { display: none; }
+  .irl-here { bottom: auto; top: 48px; }.galaxy-app.irl-mode .mobile-controls { bottom: 45px; left: 280px; }
+}
+
+.irl-lens { display: none; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(2,4,10,.32) 78%, rgba(1,2,6,.72) 100%); }
+.irl-lens::after { content: ""; position: absolute; inset: -20%; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: irl-grain .9s steps(4) infinite; }
+.galaxy-app.irl-mode .irl-lens { display: block; }
+@keyframes irl-grain { 0% { transform: translate(0,0); } 25% { transform: translate(-4%,3%); } 50% { transform: translate(3%,-5%); } 75% { transform: translate(-2%,-3%); } 100% { transform: translate(0,0); } }
+@media (prefers-reduced-motion: reduce) { .irl-lens::after { animation: none; } }
