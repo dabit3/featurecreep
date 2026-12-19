@@ -275,6 +275,18 @@ body:not(.rules-page) { overflow: hidden; background: #03070d; }
   .flying .destination-dock button > span { white-space: nowrap; }
   .mobile-controls { bottom: 51px; }
   .galaxy-app:not(.irl-mode) .flight-toast { top: 5px; max-width: 40%; bottom: auto; font-size: 12px; }
+  .chart-dialog[open] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px 16px;
+    padding-block: 12px;
+    max-height: calc(100dvh - 20px);
+  }
+  .chart-dialog .close-button { grid-area: 1 / 3; }
+  .chart-dialog h2 { font-size: 30px; }
+  .chart-intro { margin: 0; font-size: 14px; }
+  .planet-grid, .chart-footer { grid-column: 1 / -1; margin-top: 0; }
   .planet-grid { grid-template-columns: repeat(4,1fr); }
   .planet-card { padding: 8px; }
   .planet-icon { width: 28px; margin: 0 auto 7px; }
