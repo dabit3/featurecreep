@@ -223,18 +223,20 @@ body:has(#salvage:not([hidden])) #history-title { font-weight: 800; }
 #salvage button:disabled { opacity: .62; filter: saturate(.2); cursor: default; }
 #salvage button:focus-visible { outline-color: #fff6cd; }
 
+#salvage[data-screen=shop] {
+  background: linear-gradient(#071515ed 0%, #071515ad 20%, transparent 41%, transparent 57%, #081517ce 81%, #071515f2),
+              url('./src/features/salvage/art/workshop.webp') center / cover;
+}
 #sp-shop {
-  height: 100svh;
+  position: absolute;
+  inset: var(--head) 0 var(--foot);
   overflow-y: auto;
-  scroll-padding-block: var(--head) var(--foot);
-  padding: var(--head) var(--edge) calc(var(--foot) + 12px);
+  padding: 0 var(--edge) 12px;
   display: flex;
   flex-direction: column;
   justify-content: safe center;
   align-items: center;
   gap: clamp(15px, 3svh, 46px);
-  background: linear-gradient(#071515ed 0%, #071515ad 20%, transparent 41%, transparent 57%, #081517ce 81%, #071515f2),
-              url('./src/features/salvage/art/workshop.webp') center / cover;
 }
 .sp-destination, .sp-join, .sp-assembly { position: relative; text-align: center; }
 #salvage .sp-destination h2 { font-size: clamp(36px, 5.9svh, 68px); margin: 6px 0; }
@@ -274,7 +276,7 @@ body:has(#salvage:not([hidden])) #history-title { font-weight: 800; }
 .sp-item img { width: clamp(48px, 8svh, 100px); height: clamp(48px, 8svh, 100px); object-fit: contain; filter: drop-shadow(0 3px 3px #0009); }
 .sp-item strong { display: block; font-size: clamp(20px, min(1.9vw, 3.2svh), 32px); }
 .sp-item small { display: block; margin-top: 5px; font-size: clamp(12px, 1vw, 16px); line-height: 1.2; color: #c8d4ce; }
-#sp-model { width: 100%; display: block; margin: -4% auto; }
+#sp-model { width: min(100%, 52svh); display: block; margin: -4% auto; }
 #sp-name { display: inline-block; font-size: clamp(20px, 3.6svh, 48px); background: #122123e8; padding: 8px 18px; transform: rotate(-2deg); box-shadow: 0 3px 0 #081517; }
 .sp-join { display: grid; gap: 12px; justify-items: center; }
 .sp-join .sp-primary { min-width: min(246px, 70vw); }
@@ -394,7 +396,7 @@ body:has(#salvage:not([hidden])) #history-title { font-weight: 800; }
   #salvage .sp-title p { font-size: 15px; }
   .sp-key { min-width: 40px; height: 40px; }
   .sp-actions button { min-height: 49px; font-size: 20px; padding: 0 13px; }
-  #sp-shop { gap: clamp(8px, 1.6svh, 26px); padding-bottom: calc(var(--foot) + 8px); }
+  #sp-shop { gap: clamp(8px, 1.6svh, 26px); padding-bottom: 8px; }
   #salvage .sp-destination h2 { font-size: 32px; margin: 3px 0; }
   #salvage .sp-destination p, #salvage .sp-join p { font-size: 14px; line-height: 1.25; }
   .sp-label { font-size: 11px; }
@@ -450,7 +452,7 @@ body:has(#salvage:not([hidden])) #history-title { font-weight: 800; }
   #salvage .sp-title p { margin: 10px 0; font-size: 14px; }
   .sp-actions button { min-height: 42px; font-size: 18px; padding: 0 12px; }
   .sp-key { height: 38px; min-width: 38px; }
-  #sp-shop { gap: 6px; padding-bottom: calc(var(--foot) + 6px); }
+  #sp-shop { gap: 6px; padding-bottom: 6px; }
   .sp-destination { display: flex; gap: 10px; align-items: center; }
   #salvage .sp-destination h2 { font-size: 24px; margin: 0; }
   #salvage .sp-destination p { display: none; }
@@ -485,7 +487,7 @@ body:has(#salvage:not([hidden])) #history-title { font-weight: 800; }
   #salvage { --head: 44px; --foot: 38px; }
   #salvage .sp-title p { display: none; }
   .sp-title .sp-actions { margin-top: 8px; }
-  #sp-shop { padding-bottom: calc(var(--foot) + 4px); gap: 4px; }
+  #sp-shop { gap: 4px; }
   .sp-racks { width: min(100%, 800px); }
   .sp-rack { gap: 4px; }
   .sp-item { min-height: 40px; padding-block: 1px; }
