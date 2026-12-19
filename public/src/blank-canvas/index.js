@@ -1,61 +1,119 @@
-import { createLaser } from './vendor/laser.js';
+import { createDecryptReveal } from './vendor/decrypt-reveal.js';
 
-/** Temporary decoration only; the page always stays in the regular DOM. */
-export function mountBlankCanvas(content) {
-  const layer = document.createElement('div');
-  layer.className = 'blank-canvas';
-  layer.setAttribute('aria-hidden', 'true');
-  const output = document.createElement('canvas');
-  output.className = 'blank-canvas-output';
-  layer.append(output);
-  document.body.prepend(layer);
+/** Temporary decoration only; never capture or move the live page into canvas. */
+export async function mountBlankCanvas(content) {
+  const title = content.querySelector('h1');
+  if (!title) return;
+  await document.fonts.ready;
+  // Let the one-time title entrance finish before taking its layout snapshot.
+  await Promise.all(content.getAnimations({ subtree: true }).map((animation) =>
+    animation.finished.catch(() => {})));
 
-  const offset = () => Math.min(window.innerHeight * 0.18, 160);
-  let laser;
-  try {
-    // Deliberately detached: use Canvas UI's overlay renderer, not experimental
-    // HTML capture. The title, footer and history work across browsers unchanged.
-    laser = createLaser({ source: document.createElement('canvas'), content, output }, {
-      color: [0.7, 0.7, 0.7],
-      speed: 0.2,
-      offset: offset(),
-      thickness: 2.5,
-      core: 0.8,
-      radius: 18,
-      glow: 0.9,
-      wave: 5,
-      width: 0.95,
-      flicker: 0.08,
-      reveal: 180,
-      heat: 0.5,
-      shimmer: 0,
-      sparkle: 0.1,
-      reactivity: 0,
-    });
-  } catch {
-    // Static CSS light is the fallback for unavailable WebGL/shader support.
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const source = document.createElement('canvas');
+  const context = source.getContext('2d');
+  if (!context) return;
+
+  let effect;
+  let output;
+  let failed = false;
+  let frame = 0;
+
+  function paintTitle() {
+    const bounds = content.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2,
+      8192 / Math.max(bounds.width, bounds.height),
+      Math.sqrt(16777216 / (bounds.width * bounds.height)));
+    source.width = Math.max(1, Math.round(bounds.width * ratio));
+    source.height = Math.max(1, Math.round(bounds.height * ratio));
+    context.scale(ratio, ratio);
+    context.fillStyle = getComputedStyle(document.body).backgroundColor;
+    context.fillRect(0, 0, bounds.width, bounds.height);
+
+    // Measure the actual heading to retain font, spacing, and period styling.
+    const nodes = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
+      const style = getComputedStyle(node.parentElement);
+      context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      context.fillStyle = style.color;
+      context.textBaseline = 'alphabetic';
+      for (let index = 0; index < node.length; index++) {
+        range.setStart(node, index);
+        range.setEnd(node, index + 1);
+        const rect = range.getBoundingClientRect();
+        const metrics = context.measureText(node.data[index]);
+        context.fillText(node.data[index], rect.left - bounds.left,
+          rect.top - bounds.top + metrics.fontBoundingBoxAscent);
+      }
+    }
   }
 
-  if (!laser) {
-    output.remove();
-    return;
+  function stop() {
+    content.classList.remove('blank-canvas-active');
+    effect?.destroy();
+    effect = undefined;
+    output?.remove();
+    output = undefined;
   }
-  layer.dataset.renderer = 'webgl';
 
-  const resize = () => laser.setOptions({ offset: offset() });
-  const dispose = () => {
-    laser.destroy();
-    window.removeEventListener('resize', resize);
-    window.removeEventListener('pagehide', onPageHide);
-    output.removeEventListener('webglcontextlost', onContextLost);
-    delete layer.dataset.renderer;
-    output.remove();
-  };
-  const onContextLost = () => dispose();
-  const onPageHide = (event) => {
-    if (!event.persisted) dispose();
-  };
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('pagehide', onPageHide);
-  output.addEventListener('webglcontextlost', onContextLost);
+  function sync() {
+    if (motion.matches || failed) {
+      stop();
+      return;
+    }
+    try {
+      paintTitle();
+      if (effect) {
+        effect.setOptions({ radius: Math.min(250, window.innerWidth * 0.4) });
+        effect.resize();
+        return;
+      }
+      output = document.createElement('canvas');
+      output.className = 'blank-canvas';
+      output.setAttribute('aria-hidden', 'true');
+      content.append(output);
+      effect = createDecryptReveal({ source, content, output, snapshot: true }, {
+        color: '#dedede',
+        colored: 0,
+        background: getComputedStyle(document.body).backgroundColor,
+        radius: Math.min(250, window.innerWidth * 0.4),
+        cell: 7,
+        passthrough: 0.15,
+        aberration: 0,
+        scramble: 0.1,
+        edgeGlow: 1,
+      });
+      if (!effect) throw new Error('Renderer unavailable');
+      output.addEventListener('webglcontextlost', () => {
+        failed = true;
+        stop();
+      }, { once: true });
+      content.classList.add('blank-canvas-active');
+    } catch {
+      failed = true;
+      stop(); // Plain, accessible HTML is the no-WebGL/error fallback.
+    }
+  }
+
+  function schedule() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(sync);
+  }
+  const observer = new ResizeObserver(schedule);
+  observer.observe(content);
+  observer.observe(title);
+  document.fonts.addEventListener('loadingdone', schedule);
+  motion.addEventListener('change', schedule);
+  window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('pagehide', (event) => {
+    if (event.persisted) return;
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    document.fonts.removeEventListener('loadingdone', schedule);
+    motion.removeEventListener('change', schedule);
+    window.removeEventListener('resize', schedule);
+    stop();
+  });
+  sync();
 }
