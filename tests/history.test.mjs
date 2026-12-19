@@ -1,14 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { validateFeatures, loadFeatures } from '../public/src/features/registry.js';
 import { orderHistory } from '../public/src/history.js';
 import { getFeatureMedia } from '../public/src/history-media.js';
+import { startingState } from '../public/src/starting-state.js';
 
 const pending = {
   id: 'a', title: 'An idea', description: 'A public description',
   prompt: 'The original request', sourceUrl: 'https://x.com/author/status/123',
   status: 'in_progress', startedAt: '2026-12-19T04:00:00Z',
 };
+
+const baseline = {
+  id: 'starting-state', status: 'baseline', title: 'The beginning',
+  description: 'The original blank canvas', version: 'v0.0.0',
+  capturedAt: '2026-12-19T16:28:49.173Z',
+  screenshots: [{ src: '/media/v0.0.0/starting-state.webp', alt: 'The original canvas' }],
+};
+
+test('the starting screenshot does not break the live feed for older open tabs', async () => {
+  assert.equal(startingState.status, 'baseline');
+  assert.equal(startingState.version, 'v0.0.0');
+  assert.equal(getFeatureMedia(startingState).screenshots.length, 1);
+  const feed = JSON.parse(await readFile(new URL('../public/features.json', import.meta.url), 'utf8'));
+  assert.deepEqual(validateFeatures(feed), feed);
+  assert.equal(feed.some((feature) => feature.status === 'baseline'), false);
+  assert.throws(() => validateFeatures([startingState]));
+});
+
+test('the starting state always stays below pending work and shipped releases', () => {
+  const shipped = { ...pending, id: 'shipped', status: 'shipped', shippedAt: '2026-12-20', version: 'v0.1.0' };
+  for (const features of [[baseline, pending, shipped], [pending, shipped, baseline], [shipped, baseline, pending]]) {
+    assert.deepEqual(orderHistory(features).map(({ id }) => id), ['a', 'shipped', 'starting-state']);
+  }
+});
 
 test('empty canvas and pending entries do not need a shipped version or date', () => {
   assert.deepEqual(validateFeatures([]), []);

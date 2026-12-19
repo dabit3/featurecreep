@@ -8,8 +8,12 @@ In the PR that ships the first approved feature in `public/features.json`:
 3. Remove the temporary `.blank-canvas` CSS block from `public/styles.css`.
 4. Remove the temporary-effect section from `README.md`.
 
-Do not add a registry/history entry for the effect. Keep the title/history usable
-without WebGL and preserve reduced-motion support.
+The `baseline` history entry in `public/src/starting-state.js` preserves a real screenshot of the starting canvas;
+it is not a shipped community feature. Keep it at v0.0.0 and at the bottom of the
+history, excluded from feature counts and the current shipped version. Retain
+its screenshot after removing the temporary effect. Keep the title/history
+usable without WebGL and preserve reduced-motion support. Keep the baseline out
+of `public/features.json` so older open tabs can still parse the live feature feed.
 
 When a community feature is selected, first publish an `in_progress` entry in
 `public/features.json` with its description, full public prompt, original tweet

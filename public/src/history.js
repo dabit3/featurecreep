@@ -1,16 +1,18 @@
 import { renderFeatureMedia } from './history-media.js';
+import { startingState } from './starting-state.js';
 
 /** Active builds come first; only shipped features count toward the version. */
 export function orderHistory(features) {
+  const rank = { in_progress: 0, shipped: 1, baseline: 2 };
   return [...features].reverse().sort((a, b) => {
-    if (a.status !== b.status) return a.status === 'in_progress' ? -1 : 1;
+    if (a.status !== b.status) return rank[a.status] - rank[b.status];
     if (a.status === 'in_progress') return Date.parse(b.startedAt) - Date.parse(a.startedAt);
     return b.version.localeCompare(a.version, 'en', { numeric: true });
   });
 }
 
 export function renderHistory(features, container, count, progress, version) {
-  const ordered = orderHistory(features);
+  const ordered = orderHistory([startingState, ...features]);
   const shipped = ordered.filter((feature) => feature.status === 'shipped');
   count.textContent = String(shipped.length).padStart(2, '0');
   progress.hidden = !features.some((feature) => feature.status === 'in_progress');
@@ -18,31 +20,18 @@ export function renderHistory(features, container, count, progress, version) {
   const expanded = new Set([...container.querySelectorAll('details[open]')]
     .map((details) => `${details.dataset.featureId}:${details.dataset.section}`));
   container.querySelectorAll('video').forEach((video) => video.pause());
-  if (!features.length) {
-    const empty = document.createElement('div');
-    empty.className = 'empty-history';
-    const cross = document.createElement('span');
-    cross.className = 'empty-cross';
-    cross.setAttribute('aria-hidden', 'true');
-    cross.textContent = '+';
-    const message = document.createElement('span');
-    message.textContent = 'No features have been added yet.';
-    empty.append(cross, message);
-    container.replaceChildren(empty);
-    return;
-  }
-
   const entries = ordered.map((feature) => {
     const pending = feature.status === 'in_progress';
+    const baseline = feature.status === 'baseline';
     const entry = document.createElement('article');
     entry.className = `feature-entry${pending ? ' feature-entry-pending' : ''}`;
     const meta = document.createElement('div');
     meta.className = 'feature-meta';
     const status = document.createElement('span');
     status.className = pending ? 'feature-status' : 'feature-version';
-    status.textContent = pending ? 'In progress' : feature.version;
+    status.textContent = pending ? 'In progress' : `${feature.version}${baseline ? ' · Starting state' : ''}`;
     const time = document.createElement('time');
-    time.dateTime = pending ? feature.startedAt : feature.shippedAt;
+    time.dateTime = baseline ? feature.capturedAt : pending ? feature.startedAt : feature.shippedAt;
     time.textContent = `${pending ? 'Started ' : ''}${new Intl.DateTimeFormat('en', {
       month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
     }).format(new Date(time.dateTime))}`;
@@ -78,7 +67,7 @@ export function renderHistory(features, container, count, progress, version) {
           const link = document.createElement('a');
           link.className = 'feature-source';
           link.href = url.href;
-          link.textContent = 'View original tweet ↗';
+          link.textContent = baseline ? 'View announcement ↗' : 'View original tweet ↗';
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
           entry.append(link);
