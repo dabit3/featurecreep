@@ -5,7 +5,7 @@ import {
   HZ, approaches, glideHeight, logLanding, newFlight, pavement, percentage,
   room, step, stoppingDistance,
 } from '../public/src/features/runway/flight.js';
-import { guidance } from '../public/src/features/runway/instruments.js';
+import { guidance, logbook } from '../public/src/features/runway/instruments.js';
 import { artUrl, framing } from '../public/src/features/runway/scene.js';
 
 function flight(strip, control) {
@@ -105,6 +105,26 @@ test('on each strip the 99%, soft landing and edge marks can all be flown and ba
     assert.equal(record.best, Math.max(soft.load, close.load));
     assert.deepEqual(logLanding(flight(strip, () => [true, false]), record), record);
   }
+});
+
+test('a stale pilot keeps the higher score and marks banked by another tab', t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const data = new Map();
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: key => data.get(key) ?? null,
+    setItem: (key, value) => data.set(key, value),
+  } });
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete globalThis.localStorage;
+  });
+  const empty = { best: 0, marks: [] };
+  const stale = logbook(calm, empty);
+  logbook(calm, { best: 99.81, marks: [true, true, false] }, true);
+  const slower = logbook(calm, { ...stale, best: 98, marks: [false, false, true] }, true);
+  assert.deepEqual(slower, { best: 99.81, marks: [true, true, true] });
+  assert.deepEqual(logbook(calm, empty), slower);
+  assert.deepEqual(logbook(approaches[1], empty), empty);
 });
 
 test('following the flight director can land in each weather', () => {
