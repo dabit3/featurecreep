@@ -1680,5 +1680,16 @@
     "sourceUrl": "https://x.com/wazukimusashi/status/2134697197849678073",
     "plannedVersion": "v0.100.0",
     "queuedAt": "2026-12-20T17:27:00Z"
+  },
+  {
+    "id": "wayang-be-the-shadow",
+    "status": "queued",
+    "title": "Wayang: Be the Shadow",
+    "description": "Slide the lamp to the beat of the gamelan as the dalang moves the puppet. Stretch, shrink and flip your shadow through gates to steal the moon before sunrise.",
+    "prompt": "Add WAYANG: BE THE SHADOW. You're not the puppet, you're its shadow on the screen. The dalang moves the puppet; you move the lamp. Slide the flame to stretch, shrink and flip your shadow through gates, steal the moon, and finish before sunrise erases you. Gamelan sets the tempo.",
+    "author": "@cekingzZ",
+    "sourceUrl": "https://x.com/cekingzZ/status/2134479032406409274",
+    "plannedVersion": "v0.101.0",
+    "queuedAt": "2026-12-20T17:42:00Z"
   }
 ]
