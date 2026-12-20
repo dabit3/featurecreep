@@ -199,13 +199,14 @@ export async function mountMarket(root) {
     return button;
   });
 
-  function choose(i) {
+  function choose(i, focusMine) {
     if (game.phase === 'signed') return visit(i);
     if (game.phase !== 'trade' || !game.select(i)) return;
     sound.arm();
     sound.note([165, 220, 294][i], .46, .072, 'triangle');
     el('yield').hidden = true;
     desk();
+    if (focusMine && game.canMine) mine.focus({ preventScroll: true });
   }
 
   function cashOut() {
@@ -305,7 +306,7 @@ export async function mountMarket(root) {
   el('restart').addEventListener('click', askRestart);
   el('again').addEventListener('click', restart);
   el('launch').addEventListener('click', () => { scene.launch(); sound.sign(); });
-  rows.forEach((row, i) => row.addEventListener('click', () => choose(i)));
+  rows.forEach((row, i) => row.addEventListener('click', event => choose(i, event.detail > 0)));
   sell.addEventListener('click', cashOut);
   for (const control of [sky, mine]) {
     control.addEventListener('pointerdown', event => {
@@ -341,12 +342,12 @@ export async function mountMarket(root) {
   window.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey || paused) return;
     if (event.code === 'Space' && (game.phase !== 'trade' ||
-        (event.target.matches('button:focus-visible') && !event.target.closest('#pm-trade')))) return;
+        (event.target instanceof HTMLButtonElement && event.target !== mine))) return;
     if (event.code === 'Space') event.preventDefault();
     if (event.repeat) return;
     if (event.code === 'Space') begin('space');
     else if (event.key === 'Escape') finish(true);
-    else if (/^[123]$/.test(event.key)) choose(Number(event.key) - 1);
+    else if (/^[123]$/.test(event.key)) choose(Number(event.key) - 1, true);
     else if (event.code === 'KeyS') cashOut();
     else if (event.code === 'KeyM') toggleSound();
     else if (event.code === 'KeyR') askRestart();
