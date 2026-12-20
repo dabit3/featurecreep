@@ -1158,5 +1158,16 @@
     "sourceUrl": "https://x.com/pipipepe229222/status/2134571162554241175",
     "plannedVersion": "v0.66.0",
     "queuedAt": "2026-12-20T09:04:54Z"
+  },
+  {
+    "id": "the-goat-is-mayor",
+    "status": "queued",
+    "title": "The Goat Is Mayor",
+    "description": "The town crier reads only the last word on each line. Slide the newspaper’s right margin between breaths to turn the forecast into THE GOAT IS MAYOR without changing a word.",
+    "prompt": "The town crier reads only the last word of each line. Drag the newspaper's right margin between breaths until his weather report announces THE GOAT IS MAYOR. You can't change a word.",
+    "author": "@angelr_co",
+    "sourceUrl": "https://x.com/angelr_co/status/2134574535600943510",
+    "plannedVersion": "v0.67.0",
+    "queuedAt": "2026-12-20T09:20:42Z"
   }
 ]
