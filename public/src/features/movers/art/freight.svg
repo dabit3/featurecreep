@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 286" role="img" aria-label="Intergalactic Movers">
+  <defs>
+    <linearGradient id="paint" x2="0" y2="1">
+      <stop stop-color="#ffe891"/>
+      <stop offset=".45" stop-color="#ffbf2e"/>
+      <stop offset="1" stop-color="#ff8c22"/>
+    </linearGradient>
+    <g id="upper" fill-rule="evenodd">
+      <path d="M0 0h22v74H0zM28 74V0h22l20 36V0h20v74H69L48 37v37zM94 0h59v19h-18v55h-23V19H94zM157 0h54v18h-32v10h28v17h-28v11h32v18h-54z"/>
+      <path d="M217 0h37q23 0 23 24 0 17-13 21l16 29h-25l-12-25h-4v25h-22zm22 17v16h8q8 0 8-8t-8-8zM342 31v40q-13 4-31 4-30 0-30-30V30q0-31 33-31 16 0 26 4v19q-11-5-24-5t-13 14v13q0 14 11 14h7V47h-9V31z"/>
+      <path id="a" d="M343 74 365 0h30l22 74h-24l-3-13h-21l-3 13zm30-30h13l-6-27z"/>
+      <path d="M420 0h23v55h26l-6 19h-43z"/>
+      <use xlink:href="#a" x="125"/>
+      <path id="c" d="M596 23q-8-5-18-5-13 0-13 14v10q0 14 13 14 11 0 18-5v20q-8 4-21 4-33 0-33-31V30q0-31 33-31 13 0 21 4z"/>
+      <path d="M600 0h59v19h-18v55h-23V19h-18zM663 0h22v74h-22z"/>
+      <use xlink:href="#c" x="148"/>
+    </g>
+    <g id="lower" fill-rule="evenodd" transform="scale(1.75 1.8)">
+      <path d="M0 80V0h34l10 39L54 0h33v80H65V31L52 80H35L22 31v49z"/>
+      <path d="M92 34Q92-1 126-1t34 35v12q0 35-34 35T92 46zm34-20c-2 19-4 23-17 26 13 3 15 7 17 26 2-19 4-23 17-26-13-3-15-7-17-26z"/>
+      <path d="M157 0h26l12 54 12-54h25l-21 80h-33zM235 0h58v19h-34v11h30v19h-30v12h34v19h-58z"/>
+      <path d="M299 80V0h39q25 0 25 26 0 17-13 23l17 31h-27l-13-27h-4v27zm24-61v16h8q9 0 9-8t-9-8z"/>
+      <path d="M422 23q-12-5-24-5-8 0-8 5 0 4 15 8 20 5 20 24 0 26-32 26-15 0-26-5V55q15 7 26 7 9 0 9-5 0-4-13-7-22-5-22-25 0-26 31-26 13 0 24 4z"/>
+    </g>
+  </defs>
+  <g transform="translate(62 37) rotate(-2.5) skewX(-11)">
+    <use xlink:href="#upper" y="6" fill="#34606a"/>
+    <use xlink:href="#upper" fill="#fff5da"/>
+    <use xlink:href="#lower" y="95" fill="#8b3224"/>
+    <use xlink:href="#lower" y="90" fill="#d9531f"/>
+    <use xlink:href="#lower" y="85" fill="url(#paint)"/>
+  </g>
+</svg>

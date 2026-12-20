@@ -3,9 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Intergalactic Movers (v0.12.0)
+
+Open `/` or `/?game=intergalactic-movers`. **Start move** flies through a
+wormhole to a furnished apartment. Choose **Apartments** for all three scans,
+or try **Use my door width** to refit the studio with a measured 93–170 cm opening.
+You drive the gold robot and Devin holds the other end of the couch. Drag,
+use the thumb stick, or press **WASD** or the arrow keys to move together.
+**Q / E** or the curved arrows swing the couch a quarter turn around the
+ringed robot. **Space** or **Swap brake** changes which end holds still.
+Turn lengthwise, line up with the mat, and drive up until both robots are
+inside the ship. Devin helps center the couch in the doorway.
+
+The clock starts on the first drive or pivot. **Esc** pauses, **R** restarts,
+and **M** toggles sound. Earn a star for loading, one for avoiding bumps and
+one for finishing with at least half the time left. Best ratings stay local.
+The layouts are authored floor plans, not scans of visitors' homes. The
+120 Hz simulation checks all three bodies throughout a turn. Original Cycles
+renders, Canvas 2D, Web Audio and the locally served Anybody and Azeret Mono
+fonts keep play independent of WebGL, external services and real robots.
+
 ## Five Seconds Behind (v0.11.0)
 
-Open `/` or `/?game=five-seconds-behind`. Steer the white cat with **WASD**
+Open `/?game=five-seconds-behind`. Steer the white cat with **WASD**
 or the arrow keys, tap or click a destination, or drag to lead it around
 the courtyard. Each gold coin moves the hunt to a new spot. Red rings
 warn of falling Daruma dolls. The violet paw prints are the next steps

@@ -193,7 +193,7 @@ test('the usable field fits between touch controls on narrow and wide screens', 
 test('Games lists only Astra builds and preserves legacy direct-only routes', async () => {
   const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
   const games = [...html.matchAll(/data-game="([^"]+)"/g)].map(match => match[1]);
-  for (const id of ['five-seconds-behind', 'outrun-the-light', 'dont-wake-the-moon', 'salvage-planet', 'vampire-beach-wedding', 'fragile-mars-delivery',
+  for (const id of ['intergalactic-movers', 'five-seconds-behind', 'outrun-the-light', 'dont-wake-the-moon', 'salvage-planet', 'vampire-beach-wedding', 'fragile-mars-delivery',
     'rewind-the-room', 'gravity-day-job', 'night-shift']) assert.ok(games.includes(id));
   assert.ok(!games.includes('marsbound') && !games.includes('irl-spaces'));
 });
