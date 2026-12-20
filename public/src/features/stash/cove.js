@@ -44,8 +44,10 @@ export function framing(w, h) {
 export function courseAt(f, x, y) {
   for (const [team, ship] of berths.entries()) {
     const p = f.berth(ship);
+    // Only rivals have a score plaque above the mast. The home plaque is below.
+    const above = team ? 1.08 : .71;
     if (Math.abs(p.x - x) < f.size * .57 &&
-        y > p.y - f.size * 1.08 && y < p.y + f.size * .27) {
+        y > p.y - f.size * above && y < p.y + f.size * .27) {
       return { team, offset: (x - p.x) * 140 / f.size };
     }
   }

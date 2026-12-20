@@ -32,6 +32,17 @@ test('all layouts resolve painted targets and open water back to the same simula
   }
 });
 
+test('portrait taps above the red mast steer into open water instead of docking', () => {
+  const f = framing(390, 844);
+  assert.deepEqual(courseAt(f, 195, 475), f.unproject(195, 475));
+  const [home, pip] = new Round().ships;
+  const p = f.berth(home);
+  assert.equal(courseAt(f, p.x, p.y - f.size * .25).team, home.id);
+  assert.equal(courseAt(f, p.x, p.y + f.unit * 1.6).team, home.id);
+  const q = f.berth(pip);
+  assert.equal(courseAt(f, q.x, q.y - f.size * .777).team, pip.id);
+});
+
 test('portrait lights and bell use their painted reach, and both edges of a raid land in range', () => {
   const f = framing(390, 844);
   const g = new Round();
