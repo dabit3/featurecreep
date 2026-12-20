@@ -702,8 +702,21 @@
     "sourceUrl": "https://x.com/Jmcoroo/status/2134342983101317582",
     "queuedAt": "2026-12-19T21:17:11Z",
     "startedAt": "2026-12-20T10:46:30Z",
-    "shippedAt": "2026-12-20T11:16:53Z",
-    "version": "v0.19.0"
+    "shippedAt": "2026-12-20T11:39:03Z",
+    "version": "v0.19.0",
+    "screenshots": [
+      { "src": "/media/v0.19.0/pump.webp", "alt": "The pump splits the sea evenly as Pip’s lifeboat reaches the glowing hook." },
+      { "src": "/media/v0.19.0/hoist.webp", "alt": "The rescue skimmer lifts Pip from the yellow raft beside the ice pump." },
+      { "src": "/media/v0.19.0/portrait.webp", "alt": "On a portrait phone, the dotted course turns mint as the skimmer gains enough speed to clear the ice." },
+      { "src": "/media/v0.19.0/slingshot.webp", "alt": "The skimmer launches off the water toward the landing deck under a ringed planet." },
+      { "src": "/media/v0.19.0/landscape.webp", "alt": "In landscape touch play, the ship arcs over the ice with 45 metres left to fly." },
+      { "src": "/media/v0.19.0/deck.webp", "alt": "Pip waves from the landing deck after the Tern Basin rescue." }
+    ],
+    "video": {
+      "src": "/media/v0.19.0/tern-basin.mp4",
+      "poster": "/media/v0.19.0/slingshot.webp",
+      "caption": "Pump the sea to reach Pip, hoist the robot and skim the run to slingshot home."
+    }
   },
   {
     "id": "bureaucracy-boss",
