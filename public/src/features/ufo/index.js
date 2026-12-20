@@ -219,7 +219,7 @@ export async function mountUfo(root) {
     } else if (steering.includes(code)) {
       event.preventDefault();
       keys.add(code);
-    } else if (code === 'Space' && !event.target.closest('button, a')) {
+    } else if (code === 'Space' && (event.target === swerve || !event.target.closest('button, a'))) {
       event.preventDefault();
       if (!event.repeat) run.swerve();
     }
