@@ -1308,5 +1308,16 @@
     "sourceUrl": "https://x.com/SivaramPg/status/2134601496495055168",
     "plannedVersion": "v0.74.0",
     "queuedAt": "2026-12-20T10:57:00Z"
+  },
+  {
+    "id": "the-pin-that-holds-tuesday",
+    "status": "queued",
+    "title": "The Pin That Holds Tuesday",
+    "description": "Unpin days from a wall calendar to build a path to the Sunday train. Pull Tuesday too soon and Wednesday’s bridge vanishes under your feet.",
+    "prompt": "Add The Pin That Holds Tuesday. Pull pins out of a wall calendar to drop entire days onto the floor as platforms. Walk across the week to catch the Sunday train. Pull Tuesday too early and the bridge you built on Wednesday never happened.",
+    "author": "@jhahimanshu653",
+    "sourceUrl": "https://x.com/jhahimanshu653/status/2134552594269831346",
+    "plannedVersion": "v0.75.0",
+    "queuedAt": "2026-12-20T11:12:00Z"
   }
 ]
