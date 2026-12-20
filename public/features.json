@@ -1865,5 +1865,16 @@
     "sourceUrl": "https://x.com/imlmhq/status/2134646200720933159",
     "plannedVersion": "v0.114.0",
     "queuedAt": "2026-12-20T20:57:00Z"
+  },
+  {
+    "id": "static-cling",
+    "status": "queued",
+    "title": "Static Cling",
+    "description": "Climb the dryer wall with static and find your matching sock before the cycle ends. Laundry weighs you down and buries your match. Shake it off and you’ll fall, too.",
+    "prompt": "You’re a single sock in a dryer. Static lets you stick to the walls and climb, but every piece of clothing that sticks to you makes you heavier. Shake them off and you lose your grip and fall. You need to collect your matching pair before the cycle ends, but the matching sock keeps getting buried under other clothes that stick to you.",
+    "author": "@imlmhq",
+    "sourceUrl": "https://x.com/imlmhq/status/2134646458301436121",
+    "plannedVersion": "v0.115.0",
+    "queuedAt": "2026-12-20T21:12:00Z"
   }
 ]
