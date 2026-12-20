@@ -3,9 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Physics Market (v0.27.0)
+
+Open `/` or `/?game=physics-market`. Take physical laws from three planets
+and sell them on the black market. Bank $1,000 in eight pulls to rewrite
+one law for the entire system.
+
+- Select **Gravity**, **Time** or **Friction** with the ledger or **1–3**.
+  Hold the planet, the mining key or **Space**. Release in green for four
+  units. Red vents the load, but the planet still loses that resource.
+  **How to play** has a two-tap alternative.
+- Each pull moves every **Next** price into **Bid**. **Sell** (**S**) trades
+  all the selected stock at its bid. You can wait for better prices, but
+  the last pull sells everything automatically.
+- **Esc** cancels a pull, **M** toggles audio, **R** opens restart.
+  Once you sign a new law, visit each planet to see its effect.
+
+The planets use original equirectangular cloud maps projected and lit in
+Canvas 2D. Extraction changes the pump curve as well as the moon orbits,
+local clock and atmospheric drag. Newsreader, Inconsolata and IBM Plex Sans
+are served locally under the OFL.
+
 ## Tow a Sunrise (v0.26.0)
 
-Open `/` or `/?game=tow-a-sunrise`. A city is passing through the dark
+Open `/?game=tow-a-sunrise`. A city is passing through the dark
 side of a planet. Your tug carries the only mirror big enough to light it.
 
 - Hold anywhere or hold **Space** to tow the mirror into sunlight.

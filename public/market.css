@@ -1,0 +1,606 @@
+@font-face {
+  font-family: Newsreader;
+  src: url('./fonts/newsreader.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('./fonts/newsreader-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inconsolata;
+  src: url('./fonts/inconsolata.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plex Sans';
+  src: url('./fonts/plex-sans.woff2') format('woff2');
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+body:has(#physics-market:not([hidden])) {
+  --display: Newsreader, Georgia, serif;
+  --mono: Inconsolata, monospace;
+  --sans: 'Plex Sans', sans-serif;
+  --night: #0c2124;
+  --ink: #fff5dd;
+  --muted: #dbdfd8;
+  --amber: #ffb47b;
+  --signal: #9de6c6;
+  --edge: clamp(20px, 3.5vw, 78px);
+  --slip: clamp(384px, 36vw, 552px);
+  --print: #172e2b;
+  --seal: #af381d;
+  --stock: #f5edd6;
+  --hairline: #2134275c;
+  --paper-grain: linear-gradient(96deg, #f6efd5e6, #fcf5e4e8 63%, #f2e8cde6),
+    url('./src/features/market/art/stock.webp');
+  font-family: var(--sans);
+  background: #091619;
+}
+
+#physics-market:not([hidden]) {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 490px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--slip);
+  padding-right: max(var(--edge), env(safe-area-inset-right));
+  background: linear-gradient(0deg, #030c12c9, transparent 26%, transparent 85%, #040b12a3),
+    url('./src/features/market/art/deep-field.webp') center / cover, #07131a;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#physics-market [hidden] { display: none; }
+#physics-market button { touch-action: manipulation; }
+#physics-market svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex: none;
+}
+#physics-market h2 { font-family: var(--display); font-weight: 500; text-transform: none; letter-spacing: -.035em; }
+#pm-view { position: relative; min-width: 0; container-type: size; }
+#physics-market #pm-sky {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+#pm-mast, #pm-survey {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  left: max(var(--edge), env(safe-area-inset-left));
+  right: var(--edge);
+}
+#pm-mast {
+  top: max(2.5cqh, env(safe-area-inset-top));
+  gap: clamp(8px, 2.5cqw, 30px);
+  font-size: clamp(14px, 2.2cqw, 17px);
+}
+#pm-mast button, #pm-brand, #pm-restart {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  padding: 0;
+  background: transparent;
+  gap: 7px;
+  height: 44px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+  text-shadow: 0 1px 5px #000;
+}
+#pm-mast .games-button { font-size: inherit; gap: 4px; }
+#pm-mast .games-button::before { display: none; }
+#pm-mast .games-button svg { width: 15px; }
+#pm-brand { font: 600 clamp(19px, 3.7cqw, 27px)/1 var(--display); letter-spacing: -.045em; padding-top: 4px; }
+#pm-brand::before {
+  content: '';
+  margin-top: -5px;
+  width: clamp(30px, 5cqw, 40px);
+  aspect-ratio: 1;
+  background: url('./src/features/market/art/mint.svg') center / contain no-repeat;
+}
+#pm-mast #pm-guide { margin-left: auto; }
+#pm-mast #pm-sound { width: 44px; margin-right: -9px; }
+#pm-sound[aria-pressed="true"] .pm-off, #pm-sound[aria-pressed="false"] .pm-on { display: none; }
+#pm-survey {
+  bottom: max(8cqh, 60px);
+  justify-content: space-between;
+  align-items: end;
+  text-shadow: 0 2px 8px #000;
+  pointer-events: none;
+}
+#pm-planet { font-size: clamp(40px, min(9cqw, 8cqh), 88px); }
+#pm-condition { font-size: clamp(14px, 2cqw, 19px); color: #eadccb; }
+#pm-time { font: 600 clamp(14px, 2cqw, 19px)/1 var(--mono); color: #ffcf89; white-space: nowrap; }
+#pm-reserve { width: clamp(136px, 29cqw, 224px); padding-bottom: 3px; }
+#pm-reserve > div:first-child { display: flex; align-items: baseline; justify-content: space-between; }
+#pm-law { font: 600 clamp(13px, 1.9cqw, 17px)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+#pm-percent { font: 500 clamp(21px, 3.9cqw, 36px)/1 var(--mono); }
+#pm-deposit {
+  margin-top: 9px;
+  height: 10px;
+  background: #fcdfc547;
+  mask: repeating-linear-gradient(to right, black 0 calc(100% / 12 - 3px), transparent 0 calc(100% / 12));
+}
+#pm-deposit i { display: block; height: 100%; background: #ffc683; transition: width .4s; }
+#pm-yield, #pm-error {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  font: 600 clamp(16px, 3.8cqw, 34px)/1 var(--mono);
+  text-shadow: 0 2px 6px #020404;
+  background: #07181ae0;
+  padding: .38em .64em;
+  text-align: center;
+  white-space: nowrap;
+}
+#pm-yield { animation: pm-lift 1.4s ease-out forwards; }
+@keyframes pm-lift {
+  from { opacity: 0; translate: 0 20px; }
+  10%, 70% { opacity: 1; }
+  to { translate: 0 -35px; opacity: 0; }
+}
+#pm-error { pointer-events: auto; white-space: normal; width: 90%; font: 16px/1.5 var(--sans); }
+#pm-error a { color: var(--amber); }
+
+/* The order slip is one piece of punched stock, sized to the trading desk. */
+#pm-ticket {
+  container-type: size;
+  position: relative;
+  align-self: center;
+  width: 100%;
+  height: min(82dvh, 830px);
+  min-height: min(550px, calc(100% - 75px));
+  color: var(--print);
+  --accent: #9c260e;
+  isolation: isolate;
+}
+#pm-ticket::before {
+  content: '';
+  position: absolute;
+  inset: 6px 0;
+  z-index: -2;
+  box-shadow: 0 15px 44px #0008;
+}
+#pm-slip {
+  --gutter: 6cqw;
+  --action: clamp(44px, 9cqh, 72px);
+  --body-size: clamp(13px, 3.65cqw, 18px);
+  --small: clamp(12px, 3.15cqw, 16px);
+  height: 100%;
+  overflow-x: clip;
+  padding: 4cqh var(--gutter) 4.6cqh;
+  display: grid;
+  grid-template-rows: 24% 14% 1fr;
+  font-size: var(--body-size);
+}
+#pm-slip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper-grain);
+  mask: radial-gradient(5px at 50% 0, transparent 86%, black 100%) top left / 17px 55% repeat-x,
+    radial-gradient(5px at 50% 100%, transparent 86%, black 100%) bottom left / 17px 55% repeat-x;
+  box-shadow: inset 0 0 30px #9c692115, inset 0 2px 0 #fffbe5a6;
+}
+#pm-name {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 4px double;
+  padding-bottom: 1.6cqh;
+}
+#pm-print, #pm-vault span, .pm-heading, #pm-record {
+  font: 700 var(--small)/1.1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+#pm-print {
+  color: var(--seal);
+  letter-spacing: .12em;
+  display: flex;
+  align-items: center;
+  gap: 2.7cqw;
+  width: 100%;
+}
+#pm-print::before, #pm-print::after { content: ''; flex: 1; height: 5px; border-block: 1px solid; }
+#pm-name h1 {
+  font: 560 min(13.1cqw, 10.3cqh)/.98 var(--display);
+  letter-spacing: -.062em;
+  margin: 1.72cqh 0 .4cqh;
+  white-space: nowrap;
+}
+#pm-name em { color: var(--seal); font: italic 500 1em/.98 var(--display); }
+#pm-goal { font-size: min(3.6cqw, 2.65cqh); letter-spacing: -.018em; }
+#pm-goal b { font-weight: 700; }
+#pm-vault {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  align-items: center;
+  border-bottom: 1px solid;
+}
+#pm-vault > div { display: flex; position: relative; flex-direction: column; }
+#pm-vault > div + div { border-left: 1px solid var(--hairline); padding-left: 5cqw; }
+#pm-vault strong { font: 700 min(9.1cqw, 6.5cqh)/.94 var(--mono); letter-spacing: -.045em; margin-top: .5cqh; }
+#pm-cash { color: #07604f; }
+#pm-stubs {
+  position: absolute;
+  right: 0;
+  bottom: 7%;
+  width: 60%;
+  height: 46%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  transform: skewX(-10deg);
+}
+#pm-stubs i { background: var(--seal); }
+#pm-stubs .spent { background: transparent; border: 1px solid #ac604875; }
+#pm-trade { display: grid; grid-template-rows: 58% 42%; min-height: 0; }
+#pm-board { display: grid; grid-template-rows: 22% 78%; }
+#pm-quotes { display: grid; grid-template-rows: repeat(3, 1fr); }
+.pm-row {
+  display: grid;
+  grid-template-columns: 44% 20% 21% 15%;
+  justify-items: end;
+  align-items: center;
+  padding: 0 3cqw;
+}
+.pm-row > :first-child { justify-self: start; }
+.pm-heading { letter-spacing: .055em; color: #475345; }
+#pm-quotes button {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  background: transparent;
+  position: relative;
+  font: 600 min(5.15cqw, 3.85cqh)/1 var(--mono);
+}
+#pm-quotes button[aria-pressed="true"] {
+  color: #fff7e5;
+  background: linear-gradient(112deg, #173b39f7, #17322df7);
+  border-color: #0c3832;
+  box-shadow: inset 0 0 4px #09251b4d, 0 1px 0 #fbf9ec;
+}
+#pm-quotes button[aria-pressed="true"]::before {
+  position: absolute;
+  left: -.5px;
+  width: 5px;
+  height: 100%;
+  background: #ed6737;
+  content: '';
+}
+.pm-asset { display: flex; align-items: center; gap: 2cqw; text-align: left; }
+.pm-asset b { font: 600 min(4.2cqw, 3.2cqh)/1.1 var(--sans); }
+.pm-asset small { display: block; font: 400 min(3.2cqw, 2.36cqh)/1.25 var(--sans); opacity: .84; }
+#pm-quotes svg { width: min(6.7cqw, 4.8cqh); height: auto; stroke-width: 1.55; }
+.pm-rise { color: #006450; }
+.pm-fall { color: var(--seal); }
+[aria-pressed="true"] .pm-rise { color: #9bf0c7; }
+[aria-pressed="true"] .pm-fall { color: #ffab85; }
+.pm-rise::before, .pm-fall::before, .pm-flat::before { font-size: .72em; vertical-align: 1px; margin-right: .13em; }
+.pm-rise::before { content: '↗'; }
+.pm-fall::before { content: '↘'; }
+.pm-flat::before { content: '→'; }
+.pm-held { min-width: 1.8em; text-align: center; margin-right: -.55em; }
+.pm-held:not(.empty) { font-weight: 800; }
+.pm-held.empty { opacity: .68; }
+#pm-controls {
+  display: grid;
+  grid-template-rows: 1fr min(4.5cqh, 32px) auto;
+  border-top: 1px dashed var(--hairline);
+  margin-top: 1.8cqh;
+}
+#pm-readout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: min(3.62cqw, 2.67cqh);
+  font-weight: 550;
+  letter-spacing: -.014em;
+  text-align: center;
+}
+#pm-readout[data-tone="warn"] { color: var(--seal); }
+#pm-readout[data-tone="full"] { color: #086250; font-weight: 700; }
+#pm-pressure {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 27% 9%;
+  background: #c4bda8;
+  border: 1px solid #374637;
+  isolation: isolate;
+}
+#pm-pressure span {
+  display: grid;
+  place-items: center;
+  font: 800 var(--small)/1 var(--mono);
+  background: linear-gradient(#958e7e66, transparent 30%, #ebebdc85);
+}
+#pm-pressure span + span { border-left: 1px solid #474b41ad; }
+#pm-pressure span.full { background: #287a50; color: white; }
+#pm-pressure span:nth-child(5) {
+  background: repeating-linear-gradient(115deg,#a73419 0 5px,#c94a27 5px 10px);
+  color: white;
+}
+#pm-fill, #pm-needle { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+#pm-pressure:not(.engaged) :is(#pm-needle,#pm-fill) { transition: transform .38s cubic-bezier(.26,.91,.3,1.09); }
+#pm-fill { background: #ffb32678; transform: scaleX(var(--position, 0)); transform-origin: left; }
+#pm-needle { transform: translateX(calc(100% * var(--position, 0))); }
+#pm-needle::before {
+  content: '';
+  position: absolute;
+  background: #fff9e5;
+  width: 3px;
+  inset-block: -5px;
+  left: -2px;
+  border: 1px solid var(--print);
+  box-shadow: 1px 1px 3px #0006;
+}
+#pm-keys { display: grid; grid-template-columns: 1.22fr 1fr; gap: 3cqw; margin-top: 2.25cqh; }
+.pm-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--action, 48px);
+  background: linear-gradient(#28645c, #17453f 68%, #173f3a);
+  border: 1px solid #103530;
+  color: #fffbe8;
+  font-weight: 600;
+  font-size: min(1.14em, 4.4cqw);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 0 #ffffff40, 0 4px #0c2924, 0 6px 6px #20201245;
+  text-shadow: 0 -1px 1px #0006;
+}
+#physics-market #pm-mine:enabled {
+  background: linear-gradient(#e25b2e, #ca411c 64%, #ba3818);
+  border-color: #9b3117;
+  box-shadow: inset 0 2px 0 #ffffff50, 0 4px #802b16, 0 6px 6px #6e3b1e52;
+  touch-action: none;
+}
+#physics-market .pm-action:active:not(:disabled), #physics-market #pm-mine.engaged {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 5px #3515066e, 0 1px #3b3024;
+}
+#physics-market .pm-action:disabled {
+  border-color: #949886;
+  background: #d3d3c0;
+  color: #5b6455;
+  text-shadow: 0 1px #ffffff59;
+  box-shadow: inset 0 1px #f8f9e7, 0 4px #a7a99a;
+  cursor: default;
+}
+#pm-restart {
+  position: absolute;
+  bottom: -44px;
+  right: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+#pm-restart svg { width: 17px; }
+#pm-outcome {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 2cqh;
+}
+#pm-end-title { font-size: min(8.7cqw, 6cqh); outline: none; }
+#pm-summary, #pm-record { margin: 0; }
+#pm-record { color: var(--seal); }
+#pm-decrees { display: grid; gap: 1cqh; }
+#pm-decrees button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  min-height: 10cqh;
+  padding: 2px 4cqw;
+  background: #fff9e7a8;
+  border: 1px solid currentColor;
+}
+#pm-decrees small { font-size: .87em; }
+#pm-visits { display: grid; grid-template-columns: repeat(3, 1fr); }
+#pm-visits button { font-weight: 600; background: none; border: 1px solid; min-height: 44px; }
+#pm-visits [aria-pressed="true"] { background: var(--print); color: var(--stock); border-color: var(--print); }
+#pm-again { width: 100%; }
+#pm-launch { background: none; border-color: currentColor; color: var(--print); box-shadow: none; text-shadow: none; }
+
+#physics-market dialog, body:has(#physics-market:not([hidden])) #games-menu {
+  background: var(--paper-grain);
+  color: var(--print);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 10px 48px #0007;
+  --accent: var(--seal);
+}
+#physics-market dialog {
+  --pad: clamp(18px, 4vmin, 34px);
+  max-height: 94dvh;
+  padding: var(--pad);
+  width: min(93vw, 492px);
+  font-size: clamp(15px, 3.6vw, 17px);
+}
+#physics-market dialog h2 { border-bottom: 4px double; font-size: 2.4em; padding-bottom: .2em; }
+#pm-manual form { display: flex; flex-direction: column; max-height: calc(94dvh - 2 * var(--pad)); }
+#pm-manual form > :not(ol) { flex: none; }
+#pm-guide-title { outline: none; }
+#physics-market dialog ol { padding: 0 4px 0 1.5em; overflow: auto; margin: .35em 0; }
+#physics-market dialog li { margin: .7em 0; }
+#physics-market dialog li:first-child { margin-top: .3em; }
+#physics-market dialog li:last-child { margin-bottom: .3em; }
+#physics-market dialog li::marker { color: var(--seal); font-weight: 700; }
+#physics-market dialog button { width: 100%; margin-top: 12px; }
+#physics-market dialog label { display: flex; align-items: center; min-height: 44px; gap: .5em; }
+#pm-tap { accent-color: var(--print); width: 20px; height: 20px; }
+#pm-shortcuts { font: 600 .9em/1.35 var(--mono); margin: 0 0 6px; }
+#pm-confirm button + button { box-shadow: none; background: none; color: var(--seal); text-shadow: none; border-color: var(--seal); }
+body:has(#physics-market:not([hidden])) #games-menu { padding: 6px 18px; width: 262px; max-height: calc(100dvh - 100px); }
+body:has(#physics-market:not([hidden])) #games-menu a {
+  color: var(--print);
+  font-weight: 500;
+  border-bottom: 1px solid var(--hairline);
+  padding: 0 5px;
+  border-radius: 0;
+}
+body:has(#physics-market:not([hidden])) #games-menu a[aria-current] { color: var(--seal); font-weight: 700; }
+body:has(#physics-market:not([hidden])) #games-menu a[aria-current]::after { border-radius: 0; transform: rotate(45deg); }
+body:has(#physics-market:not([hidden])) #history-title { text-transform: none; font-weight: 500; }
+#physics-market:not([hidden]) ~ .site-footer {
+  position: absolute;
+  bottom: max(1cqh, env(safe-area-inset-bottom));
+  right: calc(var(--slip) + 2 * var(--edge));
+  left: max(var(--edge), env(safe-area-inset-left));
+}
+#physics-market:not([hidden]) ~ .site-footer :is(.history-trigger, .devin-credit) { font-weight: 500; font-size: 14px; }
+#physics-market:not([hidden]) ~ .site-footer :is(.version, .feature-count) { font-weight: 600; font-size: 14px; }
+@media (hover: hover) {
+  #pm-mast :is(a,button):hover, #pm-restart:hover { color: var(--amber); }
+  #pm-quotes button[aria-pressed="false"]:hover, #pm-decrees button:hover,
+  body:has(#physics-market:not([hidden])) #games-menu a:hover { background: #e5daca; }
+  .pm-action:not(:disabled):hover { filter: brightness(1.085); }
+}
+@container (max-width: 550px) {
+  #pm-mast #pm-guide { width: 44px; }
+  #pm-guide span { display: none; }
+  #pm-survey { bottom: 54px; }
+  #pm-planet { font-size: 38px; }
+  #pm-condition { font-size: 13px; }
+}
+@media (max-width: 985px), (max-height: 630px) {
+  body:has(#physics-market:not([hidden])) { --edge: 20px; --slip: clamp(328px, 42vw, 410px); }
+  #physics-market:not([hidden]) ~ .site-footer :is(.history-trigger, .devin-credit, .version, .feature-count) { font-size: 12px; }
+  #physics-market:not([hidden]) ~ .site-footer :is(.footer-meta, .version, .history-trigger, .devin-credit) { gap: 5px; }
+  #physics-market:not([hidden]) ~ .site-footer .version { margin-right: 0; padding-right: 6px; }
+}
+@media (max-height: 640px) and (orientation: landscape) {
+  body:has(#physics-market:not([hidden])) { --edge: 14px; --slip: clamp(294px, 44vw, 435px); }
+  #physics-market:not([hidden]) { min-height: 320px; }
+  #pm-ticket { height: calc(100% - 20px); }
+  #pm-mast { top: max(0px, env(safe-area-inset-top)); }
+  #pm-restart { left: calc(-1 * (100vw - var(--slip) - 2 * var(--edge))); right: auto; top: 40px; font-size: 12px; }
+  #pm-survey { bottom: 42px; }
+  #pm-planet { font-size: clamp(26px, 7.8cqh, 40px); }
+  #pm-condition { font-size: 12px; }
+  #pm-reserve { width: 118px; }
+  #pm-deposit { height: 7px; margin-top: 5px; }
+  #physics-market:not([hidden]) ~ .site-footer { bottom: 0; }
+  #physics-market:not([hidden]) ~ .site-footer .version { display: none; }
+}
+@media (max-width: 1024px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  body:has(#physics-market:not([hidden])) { --edge: clamp(13px, 4.5vw, 30px); }
+  #physics-market:not([hidden]) {
+    --footer: max(44px, calc(38px + env(safe-area-inset-bottom)));
+    min-height: calc(512px + var(--footer));
+    grid-template-columns: 100%;
+    grid-template-rows: 1fr clamp(310px, 46dvh, 615px);
+    padding: 0 0 var(--footer);
+  }
+  #pm-ticket { justify-self: center; width: min(96%, 540px); height: 100%; min-height: 0; }
+  #pm-mast { top: max(4px, env(safe-area-inset-top)); }
+  #pm-survey { bottom: 15px; }
+  #pm-planet { font-size: clamp(32px, 9cqh, 48px); }
+  #pm-restart { bottom: auto; top: 100%; left: 50%; right: auto; transform: translateX(-50%); }
+  #physics-market:not([hidden]) ~ .site-footer { right: var(--edge); bottom: env(safe-area-inset-bottom); }
+  #physics-market:not([hidden]) ~ .site-footer .version { display: none; }
+}
+@container (max-height: 530px) {
+  #pm-slip {
+    --action: max(41px, 11.2cqh);
+    --gutter: 4.5cqw;
+    --body-size: clamp(13px, 4cqh, 16px);
+    --small: max(11px, 3.05cqh);
+    padding-block: 3.4cqh 4.6cqh;
+    grid-template-rows: 22% 12% 1fr;
+  }
+  #pm-print { display: none; }
+  #pm-name { padding-bottom: 1.3cqh; }
+  #pm-name h1 { font-size: min(11cqh, 11.1cqw); margin: 0; }
+  #pm-goal { font-size: min(3.85cqw, max(12px, 3.4cqh)); }
+  #pm-vault > div { flex-direction: row; justify-content: space-between; align-items: center; padding-right: 4.5cqw; }
+  #pm-vault > div + div { padding: 0 0 0 4.5cqw; }
+  #pm-stubs { display: none; }
+  #pm-vault strong { margin-top: 0; font-size: min(7.3cqw, 6.4cqh); }
+  #pm-trade { grid-template-rows: 55% 45%; }
+  #pm-board { grid-template-rows: 19% 81%; }
+  #pm-quotes button { font-size: min(5.25cqw, max(16px, 4.45cqh)); }
+  #pm-quotes svg { width: 5.5cqw; }
+  .pm-asset b { font-size: min(4.1cqw, max(14px, 3.9cqh)); }
+  .pm-asset small { font-size: max(10px, 2.85cqh); }
+  #pm-controls { margin-top: 1cqh; grid-template-rows: 1fr 5.4cqh auto; }
+  #pm-readout { font-size: min(3.78cqw, max(12px, 3.5cqh)); }
+  #pm-keys { margin-top: 2.2cqh; }
+  #pm-outcome { gap: 1.55cqh; }
+  #pm-end-title { font-size: min(7.6cqw, 7cqh); }
+  #pm-decrees button { min-height: max(42px, 11.5cqh); }
+}
+@container (max-height: 365px) {
+  #pm-slip { grid-template-rows: 19% 11% 1fr; }
+  #pm-name h1 { font-size: 9.2cqh; }
+  #pm-name { padding-bottom: 1cqh; }
+  #pm-controls { margin-top: 0; }
+  #pm-trade { grid-template-rows: 55% 45%; }
+  #pm-decrees button { min-height: 37px; }
+  #pm-summary { font-size: 12px; }
+  #pm-visits button { min-height: 34px; }
+}
+@container (max-width: 360px) {
+  #pm-mast { gap: 5px; }
+  #pm-brand { font-size: 18px; }
+  #pm-mast #pm-guide { width: 34px; }
+  #pm-mast #pm-sound { width: 36px; margin-right: -5px; }
+  #pm-reserve { width: 112px; }
+  #pm-law { font-size: 12px; }
+  #pm-condition { font-size: 12px; }
+  #pm-time { font-size: 12px; }
+  #pm-mine svg { width: 15px; }
+  .pm-heading { letter-spacing: .015em; }
+}
+@container (max-height: 290px) {
+  #pm-planet { font-size: 27px; }
+  #pm-survey { bottom: 9px; }
+}
+@container (max-width: 310px) {
+  #pm-brand span { display: none; }
+  #pm-mast #pm-guide, #pm-mast #pm-sound { width: 40px; }
+  #pm-reserve { width: 100px; }
+  #pm-planet { font-size: 25px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #physics-market #pm-manual { --pad: 12px; width: min(96vw, 780px); font-size: 14px; }
+  #pm-manual form { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  #pm-manual :is(h2,ol,p) { grid-column: 1 / -1; }
+  #physics-market #pm-manual h2 { font-size: 26px; }
+  #physics-market #pm-manual ol { display: grid; grid-template-columns: 1fr 1fr; gap: .55em 2em; margin-block: .8em; }
+  #physics-market #pm-manual li { margin: 0; }
+  #physics-market #pm-manual button { height: 42px; margin: 0; }
+}
+@media (max-width: 370px), (max-width: 625px) and (orientation: landscape) {
+  #physics-market:not([hidden]) ~ .site-footer :is(.devin-logo, .feature-count, .history-trigger svg) { display: none; }
+  #pm-restart { font-size: 12px; }
+  #pm-restart svg { display: none; }
+}
+@media (pointer: coarse) { #pm-shortcuts { display: none; } }
