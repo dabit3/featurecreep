@@ -161,6 +161,7 @@ body:has(#bottled:not([hidden])) {
 }
 .bs-source b { color: var(--tone); font: 780 .86em var(--sans); }
 .bs-source:disabled span { background: #241b19db; color: #f3d6af; border-color: #f9ebc560; }
+.bs-crowded .bs-source:disabled span { visibility: hidden; }
 #bottled[data-state=intro] .bs-source span { display: none; }
 
 #bs-pack {
@@ -360,7 +361,6 @@ body:has(#bottled:not([hidden])) .history-header h2 { font: 400 32px var(--displ
   #bottled #bs-start { font-size: 16px; min-height: 44px; }
   #bs-cue { font-size: 15px; }
   .bs-bottle span, .bs-source span { font-size: 12px; padding-top: 1px; }
-  .bs-source:disabled span { visibility: hidden; }
   #bottled .bs-bottle { min-width: 44px; }
   #bs-walk, #bottled #bs-jump { --key: 48px; bottom: 46px; }
   #bs-walk span, #bs-jump span { display: none; }

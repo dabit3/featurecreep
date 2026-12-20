@@ -159,6 +159,7 @@ export async function mountBottled(section) {
     c.setTransform(c.canvas.width / w, 0, 0, c.canvas.height / h, 0, 0);
     c.imageSmoothingQuality = 'medium';
     frame = framing(w, h, game);
+    find('sources').classList.toggle('bs-crowded', frame.tight || (!frame.tall && frame.sources.length === 3));
     for (const [i, el] of sources.entries()) {
       const point = frame.sources[i];
       el.hidden = !point;
