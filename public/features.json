@@ -1611,5 +1611,16 @@
     "sourceUrl": "https://x.com/Christo88442957/status/2134677107913716077",
     "plannedVersion": "v0.95.0",
     "queuedAt": "2026-12-20T16:12:00Z"
+  },
+  {
+    "id": "growing-cursor",
+    "status": "queued",
+    "title": "Growing Cursor",
+    "description": "Collect seven stars with the tip of a cursor that grows with each star. Click to shed a piece, but leave it clear of the mines’ circular paths. Even a piece you left behind can set one off.",
+    "prompt": "Collect seven stars with the tip of the world’s smallest cursor. Each star fattens the arrow. One pixel brushes a mine and it’s all over. Click to shed a chunk. It stays exactly where you left it and it can still set off a mine. Check those circular tracks before you park. The mi",
+    "author": "@Christo88442957",
+    "sourceUrl": "https://x.com/Christo88442957/status/2134677427221880976",
+    "plannedVersion": "v0.96.0",
+    "queuedAt": "2026-12-20T16:27:00Z"
   }
 ]
