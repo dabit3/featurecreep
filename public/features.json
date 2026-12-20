@@ -1287,5 +1287,38 @@
     "sourceUrl": "https://x.com/SivaramPg/status/2134596078758723939",
     "plannedVersion": "v0.72.0",
     "queuedAt": "2026-12-20T10:27:00Z"
+  },
+  {
+    "id": "one-musical-rest",
+    "status": "queued",
+    "title": "One Musical Rest",
+    "description": "Slide the band’s only rest between lines of music to give each player a breath. Time their missed steps to turn the corner without sending the tuba through a shop window.",
+    "prompt": "The whole marching band has one musical rest to share. Slide it from one line of music to another so each player gets a breath. Whoever gets the rest also misses a step. Use that to turn the corner without putting the tuba through a shop window.",
+    "author": "@pipipepe229222",
+    "sourceUrl": "https://x.com/pipipepe229222/status/2134585818509709609",
+    "plannedVersion": "v0.73.0",
+    "queuedAt": "2026-12-20T10:42:00Z"
+  },
+  {
+    "id": "ghost-for-sale",
+    "status": "queued",
+    "title": "Ghost for Sale",
+    "description": "Scare off buyers until midnight and stay out of the listing photos. Each scare makes you more visible. Hide in the furniture to fade, but if it sells, you go with it.",
+    "prompt": "You're a ghost haunting a house that's up for sale. Scare off a buyer and you become easier to see. Hide inside the furniture to fade again, but the furniture is for sale too, and you leave with whatever you're in. Keep the house empty until midnight, with no trace of you in the listing photos.",
+    "author": "@SivaramPg",
+    "sourceUrl": "https://x.com/SivaramPg/status/2134601496495055168",
+    "plannedVersion": "v0.74.0",
+    "queuedAt": "2026-12-20T10:57:00Z"
+  },
+  {
+    "id": "the-pin-that-holds-tuesday",
+    "status": "queued",
+    "title": "The Pin That Holds Tuesday",
+    "description": "Unpin days from a wall calendar to build a path to the Sunday train. Pull Tuesday too soon and Wednesday’s bridge vanishes under your feet.",
+    "prompt": "Add The Pin That Holds Tuesday. Pull pins out of a wall calendar to drop entire days onto the floor as platforms. Walk across the week to catch the Sunday train. Pull Tuesday too early and the bridge you built on Wednesday never happened.",
+    "author": "@jhahimanshu653",
+    "sourceUrl": "https://x.com/jhahimanshu653/status/2134552594269831346",
+    "plannedVersion": "v0.75.0",
+    "queuedAt": "2026-12-20T11:12:00Z"
   }
 ]
