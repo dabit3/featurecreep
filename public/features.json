@@ -1843,5 +1843,16 @@
     "sourceUrl": "https://x.com/cekingzZ/status/2134483095202275563",
     "plannedVersion": "v0.112.0",
     "queuedAt": "2026-12-20T20:27:00Z"
+  },
+  {
+    "id": "snow-globe-mayor",
+    "status": "queued",
+    "title": "Snow Globe Mayor",
+    "description": "Shake the snow globe to deliver exactly as much snow as each house ordered for Christmas. Shake too hard and the houses tip over. Too softly and the snowman files a complaint.",
+    "prompt": "Snow Globe Mayor: you run a tiny town inside a snow globe. Every house orders an exact amount of snow for Christmas. Shake the globe with your mouse to make it snow, but shake too hard and the houses tip over. Too gentle and the snowman files a complaint.",
+    "author": "@GGGODLIN",
+    "sourceUrl": "https://x.com/GGGODLIN/status/2134492849148506517",
+    "plannedVersion": "v0.113.0",
+    "queuedAt": "2026-12-20T20:42:00Z"
   }
 ]
