@@ -1470,5 +1470,16 @@
     "sourceUrl": "https://x.com/RumKevin75010/status/2134547939775394128",
     "plannedVersion": "v0.86.0",
     "queuedAt": "2026-12-20T13:57:00Z"
+  },
+  {
+    "id": "four-lanterns",
+    "status": "queued",
+    "title": "Four Lanterns",
+    "description": "Light four paper lanterns with one match before it burns down to your fingers. The breeze reverses every five seconds and grows stronger with each lantern you light.",
+    "prompt": "One match, four paper lanterns, and a breeze that flips direction every five seconds. Light all four before the flame reaches your fingers — each lantern you light makes the breeze stronger.",
+    "author": "@caiojanguas",
+    "sourceUrl": "https://x.com/caiojanguas/status/2134646727403614684",
+    "plannedVersion": "v0.87.0",
+    "queuedAt": "2026-12-20T14:12:00Z"
   }
 ]
