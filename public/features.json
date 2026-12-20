@@ -712,5 +712,16 @@
     "sourceUrl": "https://x.com/taiyo_ai_gakuse/status/2134431850991067320",
     "plannedVersion": "v0.39.0",
     "queuedAt": "2026-12-20T02:21:23Z"
+  },
+  {
+    "id": "unzip-the-moon",
+    "status": "queued",
+    "title": "Unzip the Moon",
+    "description": "Hook the moon’s zipper pull with your ship and fly a lap. Open the seam just wide enough to sail a boat out of the upside-down ocean without spilling too much water into orbit.",
+    "prompt": "Put a zipper around a moon. Let me catch the zipper pull with my ship and fly a lap to open it. Inside is an upside-down ocean. The wider I unzip it, the more water spills into orbit, so I have to open just enough to sail a boat out.",
+    "author": "@jhahimanshu653",
+    "sourceUrl": "https://x.com/jhahimanshu653/status/2134368429394235410",
+    "plannedVersion": "v0.40.0",
+    "queuedAt": "2026-12-20T02:34:59Z"
   }
 ]
