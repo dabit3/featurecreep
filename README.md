@@ -3,9 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Five Seconds Behind (v0.11.0)
+
+Open `/` or `/?game=five-seconds-behind`. Steer the white cat with **WASD**
+or the arrow keys, tap or click a destination, or drag to lead it around
+the courtyard. Each gold coin moves the hunt to a new spot. Red rings
+warn of falling Daruma dolls. The violet paw prints are the next steps
+of your shadow. You can cross the prints, but touching the shadow ends
+your run, even if you're standing still.
+
+The first move starts a 120 Hz simulation. The shadow plays back the
+cat's resolved position, heading and stride exactly 600 ticks later.
+**Esc** pauses both cats, **R** restarts, and **M** toggles sound. Your best
+score stays on this device. The original artwork, animation sheets and
+OFL-licensed Knewave and DM Sans fonts are served locally. The game uses
+Canvas 2D and Web Audio, with no WebGL or runtime asset service required.
+
 ## Outrun the Light (v0.10.0)
 
-Open `/` or `/?game=outrun-the-light`. Light takes a minute to cross a
+Open `/?game=outrun-the-light`. Light takes a minute to cross a
 light-minute. Jump far enough from the wreck to catch the launch, then
 subtract the pod’s travel time and jump closer to see its landing.
 Match the surface, not the orbit, when you return to the present.

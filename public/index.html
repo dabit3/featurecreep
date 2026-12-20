@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Outrun the Light. Jump through wormholes to see a lost station’s last moments. Follow an escape pod and fly to its moon to rescue the pilot." />
-    <title>Outrun the Light · FeatureCreep</title>
-    <link rel="icon" href="/src/features/outrun/art/flare.svg" type="image/svg+xml" />
+    <meta name="description" content="Five Seconds Behind. Dash through a lantern-lit courtyard as a white cat. Grab gold coins and dodge the shadow that copies your every move five seconds later." />
+    <title>Five Seconds Behind · FeatureCreep</title>
+    <link rel="icon" href="/src/features/behind/art/seal.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="/salvage.css" />
     <link rel="stylesheet" href="/moon.css" />
     <link rel="stylesheet" href="/outrun.css" />
+    <link rel="stylesheet" href="/behind.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -26,6 +27,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=five-seconds-behind" data-game="five-seconds-behind">Five Seconds Behind</a>
         <a href="/?game=outrun-the-light" data-game="outrun-the-light">Outrun the Light</a>
         <a href="/?game=dont-wake-the-moon" data-game="dont-wake-the-moon">Don’t Wake the Moon</a>
         <a href="/?game=salvage-planet" data-game="salvage-planet">Salvage Planet</a>
@@ -36,6 +38,74 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="behind" data-scene="cover" hidden>
+      <section id="fs-cover" aria-label="Five Seconds Behind">
+        <div class="fs-weather" aria-hidden="true"></div>
+        <h1 aria-label="Five Seconds Behind"><span>Five Seconds</span> <span>Behind</span></h1>
+        <div class="fs-call">
+          <p>Grab the coins. Dodge your shadow.</p>
+          <button class="fs-paint" id="fs-start" disabled>Loading…</button>
+          <p id="behind-fallback" role="alert" hidden>The courtyard couldn’t load. <a href="/?game=five-seconds-behind">Try again</a></p>
+        </div>
+      </section>
+      <section id="fs-arena" aria-label="Lantern courtyard" hidden>
+        <canvas id="fs-floor" tabindex="-1" aria-label="Steer the white cat with the arrow keys, WASD or a pointer. Collect coins without touching the black cat."></canvas>
+        <div class="fs-score">
+          <i class="fs-coin" aria-hidden="true"></i>
+          <strong id="fs-count" aria-label="Coins" aria-live="polite">0</strong>
+          <span>Best <b id="fs-best">0</b></span>
+        </div>
+        <div id="fs-time"><i></i><span id="fs-clock"></span></div>
+        <div id="fs-instruction" role="status">
+          <b>Move to start</b>
+          <span class="fs-keys">WASD, arrows or click to run</span>
+          <span class="fs-touch">Tap a spot or drag to steer</span>
+        </div>
+      </section>
+      <header class="fs-tools">
+        <a href="/" class="fs-signature" aria-label="FeatureCreep home"><span>FeatureCreep</span></a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <button id="fs-help" aria-label="How to play" aria-haspopup="dialog" title="How to play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 4.6 2.53Q12 12.25 12 13.4m0 3v.1"/></svg>
+        </button>
+        <button id="fs-sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.5 9h4l5-4.5v15l-5-4.5h-4Z" fill="currentColor"/>
+            <path class="fs-muted" d="m16 9.5 5 5m0-5-5 5"/>
+            <path class="fs-loud" d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/>
+          </svg>
+        </button>
+        <button id="fs-pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (Esc)" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+        </button>
+      </header>
+      <dialog id="fs-sheet" aria-labelledby="fs-heading">
+        <button id="fs-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+        </button>
+        <div class="fs-stamp" aria-hidden="true"></div>
+        <h2 id="fs-heading"></h2>
+        <div class="fs-guide">
+          <p><i class="fs-coin"></i><span><b>Grab the gold.</b> The next coin appears somewhere new.</span></p>
+          <p><i class="fs-doll"></i><span><b>Dodge the dolls.</b> Red rings mark where they’ll land.</span></p>
+          <p><i class="fs-ink"></i><span><b>Watch the purple prints.</b> Your shadow follows five seconds behind. Touch it and you lose.</span></p>
+          <p class="fs-keys">WASD / arrows to steer · Click or drag to run<br>Esc to pause · R to retry · M for sound</p>
+          <p class="fs-touch">Tap to run to a spot, or drag to keep steering.</p>
+        </div>
+        <div class="fs-tally">
+          <p id="fs-reason"></p>
+          <p><i class="fs-coin"></i><strong id="fs-total"></strong><span id="fs-record"></span></p>
+        </div>
+        <button id="fs-primary" class="fs-paint"></button>
+        <div class="fs-links">
+          <button id="fs-again" class="fs-link">Restart</button>
+          <button id="fs-tips" class="fs-link">How to play</button>
+          <button id="fs-home" class="fs-link">Back to title</button>
+        </div>
+      </dialog>
+    </main>
     <main id="outrun" data-stage="title" hidden>
       <canvas id="ot-space" aria-hidden="true"></canvas>
       <header class="ot-mast">
