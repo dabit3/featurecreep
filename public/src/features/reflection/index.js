@@ -36,7 +36,8 @@ export async function mountReflection(root) {
   }
   el('guide').onclick = showBook;
   el('pause').onclick = showBook;
-  el('back').onclick = el('close').onclick = () => book.close();
+  el('close').onclick = () => book.close();
+  el('back').onclick = () => game.phase === 'result' ? restart() : book.close();
   book.onclick = event => {
     if (event.target !== book) return;
     const rect = book.getBoundingClientRect();
