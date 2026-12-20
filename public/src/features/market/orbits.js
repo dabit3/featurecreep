@@ -21,7 +21,12 @@ export class World {
     this.moons = [moon(2.81, 1.48, .115), moon(.44, 1.32, .067), moon(4, 1.66, .056)];
   }
 
-  launch() {
+  launch(reduced = false) {
+    // Show the before and after of a repulsive launch without animating the flight.
+    if (reduced && this.moons.length) {
+      this.moons = [];
+      return;
+    }
     this.moons = [moon(2.52, 1.35, .095), moon(.52, 1.24, .077), moon(3.4, 1.45, .06)];
   }
 

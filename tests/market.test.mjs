@@ -115,6 +115,23 @@ test('reduced motion keeps the local clock and planet state without moving the g
   assert.deepEqual(saturn.moons, start);
 });
 
+test('reduced-motion gravity tests show escape and reset as distinct still states', () => {
+  const world = new World(1);
+  world.launch();
+  const ready = structuredClone(world.moons);
+  world.launch(true);
+  world.step(1, 0, 0, true);
+  assert.deepEqual(world.moons, []);
+  world.launch(true);
+  world.step(1, 0, 0, true);
+  assert.deepEqual(world.moons, ready);
+  world.launch(true);
+  world.launch();
+  assert.deepEqual(world.moons, ready);
+  world.step(.05, 0, 0);
+  assert.notDeepEqual(world.moons, ready);
+});
+
 test('prices move once per pull, held stock can appreciate and sales cannot double-spend', () => {
   const game = new Exchange(() => 0);
   game.select(1);

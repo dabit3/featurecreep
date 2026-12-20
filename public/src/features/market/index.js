@@ -173,14 +173,18 @@ export async function mountMarket(root) {
     if (!game.select(i)) return;
     survey();
     visits.forEach((button, j) => button.setAttribute('aria-pressed', j === i));
-    if (game.amendment === 0) scene.worlds[i].launch();
+    if (game.amendment === 0) {
+      scene.worlds[i].launch();
+      el('launch').textContent = 'Launch test moons';
+      el('yield').hidden = true;
+    }
   }
 
   function sign(i) {
     if (!game.rewrite(i)) return;
     visit(i);
     scene.index = i;
-    scene.launch();
+    scene.launch(i);
     sound.sign();
     desk();
   }
@@ -305,7 +309,13 @@ export async function mountMarket(root) {
   el('sound').addEventListener('click', toggleSound);
   el('restart').addEventListener('click', askRestart);
   el('again').addEventListener('click', restart);
-  el('launch').addEventListener('click', () => { scene.launch(); sound.sign(); });
+  el('launch').addEventListener('click', () => {
+    scene.launch(game.index, motion.matches);
+    const ready = scene.worlds[game.index].moons.length > 0;
+    el('launch').textContent = ready ? 'Launch test moons' : 'Reset test moons';
+    if (motion.matches) announce(ready ? 'Test moons ready' : 'Test moons repelled');
+    sound.sign();
+  });
   rows.forEach((row, i) => row.addEventListener('click', event => choose(i, event.detail > 0)));
   sell.addEventListener('click', cashOut);
   for (const control of [sky, mine]) {

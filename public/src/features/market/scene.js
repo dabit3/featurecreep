@@ -235,9 +235,9 @@ export class Scene {
     this.size = size;
   }
 
-  launch() {
-    this.worlds[this.index].launch();
-    this.wave = 1;
+  launch(index, reduced = false) {
+    this.worlds[index].launch(reduced);
+    this.wave = reduced ? 0 : 1;
   }
 
   draw(game, level, dt, reduced) {
