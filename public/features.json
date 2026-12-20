@@ -1702,5 +1702,16 @@
     "sourceUrl": "https://x.com/elok_lam/status/2134592238433009735",
     "plannedVersion": "v0.102.0",
     "queuedAt": "2026-12-20T17:57:00Z"
+  },
+  {
+    "id": "windshield-ferry",
+    "status": "queued",
+    "title": "Windshield Ferry",
+    "description": "Ferry five ladybugs to the side mirror in 45 seconds. Hold the wiper still to give them a dry bridge, but move it before the rain pooling behind the blade washes them away.",
+    "prompt": "Let me play as a windshield wiper ferrying five ladybugs across the glass in a storm. Hold the blade still to make a dry bridge, but rain pools behind it until the flood washes them down. Land all five on the side mirror in 45 seconds, or they commute to the suburbs.",
+    "author": "@debugbin1024",
+    "sourceUrl": "https://x.com/debugbin1024/status/2134592687521042453",
+    "plannedVersion": "v0.103.0",
+    "queuedAt": "2026-12-20T18:12:00Z"
   }
 ]
