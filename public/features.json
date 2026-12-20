@@ -1059,5 +1059,16 @@
     "sourceUrl": "https://x.com/Pipc2025/status/2134544369520722290",
     "plannedVersion": "v0.60.0",
     "queuedAt": "2026-12-20T07:37:47Z"
+  },
+  {
+    "id": "shared-tuesday",
+    "status": "queued",
+    "title": "Shared Tuesday",
+    "description": "Slide the 12 o’clock mark to divide Tuesday between a baker and a florist. The oven wilts the flowers, and the spray cools the oven. Get all 12 flowers to open just as the cake stops rising.",
+    "prompt": "Both a wedding baker and a flower arranger must use the same Tuesday. Slide the 12 o’clock symbol to add extra time for one and reduce it for the other. The oven causes flowers to droop and spraying water on flowers lowers the oven temperature. You succeed if all 12 flowers open at precisely the time that the cake stops rising.",
+    "author": "@Pipc2025",
+    "sourceUrl": "https://x.com/Pipc2025/status/2134532147994144817",
+    "plannedVersion": "v0.61.0",
+    "queuedAt": "2026-12-20T07:51:45Z"
   }
 ]
