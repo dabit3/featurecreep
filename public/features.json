@@ -772,14 +772,15 @@
   },
   {
     "id": "sinking-stash",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Sinking Stash",
     "description": "Coins weigh your boat down. Sneak them onto rival ships and guard your own. Stay afloat with the fewest coins when the 60 seconds are up.",
     "prompt": "Sinking Stash Reverse-scoring pirate game! Coins make your boat sink Secretly plant your coins in other pirates' boats without being seen guard your own boat from saboteurs and win with the FEWEST coins before the ship goes down Family-friendly 60-second rounds, chaotic stealth!",
     "author": "@eternaanarquia",
     "sourceUrl": "https://x.com/eternaanarquia/status/2134401216868413891",
     "plannedVersion": "v0.22.0",
-    "queuedAt": "2026-12-19T22:01:35Z"
+    "queuedAt": "2026-12-19T22:01:35Z",
+    "startedAt": "2026-12-20T14:30:39Z"
   },
   {
     "id": "the-universe-has-one-outlet",
