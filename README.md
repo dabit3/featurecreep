@@ -3,9 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## The Universe Has One Outlet (v0.23.0)
+
+Open `/` or `/?game=the-universe-has-one-outlet`. One cord runs from
+Earth through every planet. Find a route short enough for the reel in
+each of five circuits. The first move sets the moons and clock in motion.
+
+- Drag the loose gold plug, tap a planet to glide to it, or steer with
+  **WASD / arrows**. Each connection locks that span of cord in place.
+- If a moon catches the loose end, reel it back with **Reel in / Space**
+  before tension peaks. At a socket, the same control undoes your last hop.
+- A hard yank, an overstretched cord or pulling out Earth's plug cuts
+  power everywhere. **R** retries, **P / Esc** pauses, **M** toggles sound.
+  Your best times stay on this device.
+
+The cord uses a 120 Hz particle simulation with moving moon contacts and
+a speed-limited reel. Canvas 2D composites the moving hardware over a
+cached planet layer. Reduced motion skips sparks, vibration and idle effects.
+The original offline renders use public-domain Natural Earth coastline data
+for Earth. Russo One and Exo 2 are served locally under the OFL.
+
 ## Sinking Stash (v0.22.0)
 
-Open `/` or `/?game=sinking-stash`. Each pirate starts with six coins.
+Open `/?game=sinking-stash`. Each pirate starts with six coins.
 Gold is ballast: a ship sinks at twelve coins. Keep the red ship
 afloat with the **fewest coins** when the 60 seconds run out.
 
