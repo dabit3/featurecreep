@@ -325,6 +325,7 @@ export async function mountOcean(root) {
       if (key === 'Space' || key === 'Enter') afterFlight(true);
       if (key === 'Escape') change(null);
     } else if (key === 'Escape') showGuide();
+    else if (key === 'Space' && (focused === left || focused === right)) press(key, focused === left ? 1 : -1);
     else if (Object.hasOwn(keys, key)) press(key, keys[key]);
   });
   document.addEventListener('keyup', event => {
