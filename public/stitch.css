@@ -366,6 +366,41 @@ body:has(#stitch:not([hidden])) #history-title { text-transform: none; font-weig
   #stitch[data-view="end"] #sew-frame { top: 40%; width: min(62vw, 32dvh); }
   #sew-ending .sew-launch { top: 61%; }
 }
+@media (max-height: 540px) and (max-aspect-ratio: 11/10) {
+  #sew-cover h1, #sew-epilogue { top: max(68px, 17%); }
+  #sew-fate { font-size: clamp(18px, 6vw, 27px); }
+  #stitch:is([data-view="cover"], [data-view="end"]) #sew-frame {
+    left: 21%; top: 50%; width: min(29vw, 32dvh);
+  }
+  #sew-cover .sew-launch, #sew-ending .sew-launch {
+    inset: max(90px, 24%) 0 calc(38px + env(safe-area-inset-bottom));
+    padding-bottom: 8px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: 1fr 44px;
+    justify-items: center;
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+  #sew-ending .sew-launch { grid-template-rows: 1fr 1fr 44px; }
+  #sew-verse, #sew-story, #sew-score { grid-column: 1 / -1; width: 59%; justify-self: end; }
+  #sew-story { align-self: end; }
+  #sew-score { align-self: start; }
+  #sew-score dt { font-size: 11px; }
+  #stitch .sew-launch .sew-gilt { min-width: min(46vw, 186px); margin: 0; }
+  #stitch .sew-launch .sew-link { font-size: 14px; }
+}
+@media (max-height: 440px) and (max-aspect-ratio: 11/10) {
+  #stitch[data-view="play"] #sew-frame { left: 27%; top: 50%; width: min(34vw, 42dvh); }
+  #sew-gauge, #sew-control { left: 77%; width: 42%; }
+  #sew-gauge { top: 27%; }
+  #sew-round, #sew-seal { display: block; padding: 0; }
+  #sew-selvedge { position: static; width: 75%; margin: 7px auto; }
+  #sew-control { top: 56%; }
+  #sew-shuttle { width: 100%; height: 58px; }
+  #sew-action { font-size: 18px; }
+  #sew-guide { font-size: 13px; }
+}
 @media (max-height: 600px) and (aspect-ratio > 11/10) {
   #sew-ending { width: min(43vw, 78dvh); }
   #sew-cover h1 { top: max(15.6%, 46px + 5dvh); width: min(78vw, 91dvh); }
