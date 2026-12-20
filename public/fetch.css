@@ -426,6 +426,13 @@ body:has(#fetch:not([hidden])) #history-dialog :is(.close-button, video, .featur
 @media (max-height: 300px) and (orientation: landscape) {
   #af-poster { width: min(44vw, 60dvh); }
   #af-poster p:first-of-type { display: none; }
+  #af-card { padding: 9px 18px 16px; font-size: 13px; }
+  #af-card h2 { font-size: 22px; }
+  #fetch #af-close { top: 0; right: 4px; }
+  #af-card p { line-height: 1.25; }
+  #af-rules > div, #af-card p, #af-score dl, #af-card .af-actions { margin-top: 6px; }
+  #af-score dl { padding: 5px 0; }
+  #af-score dd { font-size: 21px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #af-cover { animation: af-float 16s ease-in-out infinite alternate; }
