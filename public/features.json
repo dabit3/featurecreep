@@ -1773,5 +1773,16 @@
     "sourceUrl": "https://x.com/jakcytn/status/2134712725045674020",
     "plannedVersion": "v0.107.0",
     "queuedAt": "2026-12-20T19:12:00Z"
+  },
+  {
+    "id": "fridge-magnet-shuffle",
+    "status": "queued",
+    "title": "Fridge Magnet Shuffle",
+    "description": "Slide fridge magnets to spell five shopping list items before the cat knocks the list off. Each push shoves nearby letters, and the cat pounces on the one that wobbles most.",
+    "prompt": "Fridge Magnet Shuffle: Slide fridge magnets to spell a shopping list of five items while a curious cat bats at them. Pushing one magnet shoves its neighbors, and the cat pounces on whichever one wobbles most. Spell all five words before the cat knocks the list off.",
+    "author": "@jakcytn",
+    "sourceUrl": "https://x.com/jakcytn/status/2134711000779964567",
+    "plannedVersion": "v0.108.0",
+    "queuedAt": "2026-12-20T19:27:00Z"
   }
 ]
