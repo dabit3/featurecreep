@@ -32,7 +32,6 @@ export async function mountBehind(section) {
   let idleTime = 0;
   let started = false;
   let personalBest = false;
-  try { best = Number(localStorage.getItem(recordKey)) || 0; } catch { /* Private browsing. */ }
 
   function clearInput() {
     held.clear();
@@ -90,9 +89,14 @@ export async function mountBehind(section) {
   }
 
   function score() {
-    if (run.score > best) {
+    // Another tab can set a record between pickups.
+    try {
+      const saved = Number(localStorage.getItem(recordKey));
+      if (Number.isSafeInteger(saved)) best = Math.max(best, saved);
+    } catch { /* Storage is optional. */ }
+    personalBest = run.score > best;
+    if (personalBest) {
       best = run.score;
-      personalBest = true;
       try { localStorage.setItem(recordKey, String(best)); } catch { /* Keep the in-memory record. */ }
     }
     get('count').textContent = run.score;
@@ -112,7 +116,7 @@ export async function mountBehind(section) {
     cancelAnimationFrame(frame);
     clearTimeout(ending);
     clearInput();
-    personalBest = started = false;
+    started = false;
     idleTime = remainder = 0;
     run = newRun();
     score();
