@@ -1541,5 +1541,16 @@
     "sourceUrl": "https://x.com/caiojanguas/status/2134615644695875749",
     "plannedVersion": "v0.90.0",
     "queuedAt": "2026-12-20T14:57:00Z"
+  },
+  {
+    "id": "teaspoon-regatta",
+    "status": "queued",
+    "title": "Teaspoon Regatta",
+    "description": "Keep a toy boat afloat for five laps around the bathtub. Each lap opens a new leak. Plug one with your thumb and you can only bail half as fast with your teaspoon.",
+    "prompt": "Bail a toy boat with one teaspoon. It springs 5 leaks, one per lap around the bathtub — plug a leak with your thumb and you can only bail half as fast.",
+    "author": "@caiojanguas",
+    "sourceUrl": "https://x.com/caiojanguas/status/2134630794505449943",
+    "plannedVersion": "v0.91.0",
+    "queuedAt": "2026-12-20T15:12:00Z"
   }
 ]
