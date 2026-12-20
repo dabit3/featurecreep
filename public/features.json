@@ -950,15 +950,27 @@
   },
   {
     "id": "the-604",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "The 6:04",
     "description": "Fold the city to line up the tracks and get everyone home in under 60 seconds. Use a crease to brake, but fold too fast and birthday cake will ice the rails.",
     "prompt": "The 6:04.  Your station is on the reverse side of the map. Fold the city itself so that the train tracks line up. Fold too quickly and you'll ice over the tracks with someone's birthday cake. You will want at least one good crease to act as a brake. All passengers safely home in under 60 seconds. Different stations each night.  Check your ticket for details of the ludicrous route you have taken.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134433406658199690",
-    "plannedVersion": "v0.29.0",
     "queuedAt": "2026-12-19T23:45:44Z",
-    "startedAt": "2026-12-20T22:55:06Z"
+    "startedAt": "2026-12-20T22:55:06Z",
+    "shippedAt": "2026-12-20T23:40:23Z",
+    "version": "v0.29.0",
+    "screenshots": [
+      { "src": "/media/v0.29.0/lantern-pier.webp", "alt": "A red night train waits on a city map as the player pulls a strip of blue paper toward a brass ring." },
+      { "src": "/media/v0.29.0/icing.webp", "alt": "Pink birthday cake and icing spill over the tracks on the way to Milk Street." },
+      { "src": "/media/v0.29.0/crease.webp", "alt": "A crease rises under the train as it brakes for the glass station at Supper Quay." },
+      { "src": "/media/v0.29.0/night-ticket.webp", "alt": "Three punches on a paper ticket list the six passengers, cake spill and detours via the upside-down post office, Tuesday and a tiny viaduct." }
+    ],
+    "video": {
+      "src": "/media/v0.29.0/the-604.mp4",
+      "poster": "/media/v0.29.0/lantern-pier.webp",
+      "caption": "Fold both sides of the city together, brake early on the iced rails and bring six passengers home. The first night, from boarding to the punched ticket."
+    }
   },
   {
     "id": "last-pixel",

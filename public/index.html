@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#08152b" />
-    <meta name="description" content="Jump into a moonlit pool and land on the Moon. Tilt it until the whole Earth fits in a single tear, or close your eyes and open them again." />
-    <title>Moon Reflection · FeatureCreep</title>
-    <link rel="icon" href="/src/features/reflection/art/crane.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#122629" />
+    <meta name="description" content="Catch The 6:04. Fold a paper city to join the rails, mind the birthday cake and get six passengers home in under 60 seconds." />
+    <title>The 6:04 · FeatureCreep</title>
+    <link rel="icon" href="/src/features/rail/art/express.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="/sunrise.css" />
     <link rel="stylesheet" href="/market.css" />
     <link rel="stylesheet" href="/reflection.css" />
+    <link rel="stylesheet" href="/rail.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -44,6 +45,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=the-604" data-game="the-604">The 6:04</a>
         <a href="/?game=moon-reflection" data-game="moon-reflection">Moon Reflection</a>
         <a href="/?game=physics-market" data-game="physics-market">Physics Market</a>
         <a href="/?game=tow-a-sunrise" data-game="tow-a-sunrise">Tow a Sunrise</a>
@@ -72,6 +74,71 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="rail" aria-label="The 6:04" data-phase="cover" hidden>
+      <header id="rail-nav">
+        <a href="/" id="rail-brand" aria-label="FeatureCreep"><span>FeatureCreep</span></a>
+        <button type="button" class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <button type="button" id="rail-guide" aria-label="How to play" aria-haspopup="dialog" aria-controls="rail-book">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2Zm7-2v16m6-14v16"/></svg>
+          <span>How to play</span>
+        </button>
+        <button type="button" id="rail-audio" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="rail-mute" d="m16 9 6 6m0-6-6 6"/><path class="rail-waves" d="M16 9q3 3 0 6m3-10q6 7 0 14"/></svg>
+        </button>
+        <button type="button" id="rail-pause" aria-label="Pause" title="Pause (Esc)" aria-haspopup="dialog" aria-controls="rail-book" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg>
+        </button>
+      </header>
+      <section id="rail-cover">
+        <h1>The 6:04</h1>
+        <div id="rail-depart">
+          <p>Fold the city. Get everyone home in 60 seconds.</p>
+          <button id="rail-board" type="button" class="rail-red" disabled><span>Printing tickets…</span></button>
+        </div>
+      </section>
+      <section id="rail-run" hidden aria-label="Night service">
+        <div id="rail-panel">
+          <div><small id="rail-number">Stop 1 / 3</small><b id="rail-name"></b></div>
+          <div><small>Home</small><b id="rail-seats"></b></div>
+          <div><small>Time left</small><b id="rail-time" role="timer"></b></div>
+        </div>
+        <canvas id="rail-map" tabindex="0" aria-label="Fold the city. Drag the red tab to the brass ring or hold Space. When the signal turns green, hold the map or Space to brake." aria-describedby="rail-orders"></canvas>
+        <div id="rail-desk">
+          <div id="rail-orders" role="status"><strong></strong><span></span></div>
+          <div id="rail-gauge" aria-label="Brake timing" hidden><span></span><i></i></div>
+          <button id="rail-hold" type="button"><span></span><kbd>Space</kbd></button>
+        </div>
+      </section>
+      <section id="rail-ticket" aria-labelledby="rail-result" hidden>
+        <div class="rail-stock">
+          <div class="rail-stub"><span>The 6:04</span><span id="rail-night"></span></div>
+          <h2 id="rail-result" tabindex="-1"></h2>
+          <p id="rail-stats"></p>
+          <ol id="rail-stops"></ol>
+          <div class="rail-actions">
+            <button type="button" class="rail-red" id="rail-next">Next night</button>
+            <button type="button" id="rail-retry">Retry route</button>
+          </div>
+        </div>
+      </section>
+      <dialog id="rail-book" class="rail-stock" aria-labelledby="rail-how">
+        <div class="rail-stub">The 6:04 <span>Passenger guide</span></div>
+        <h2 id="rail-how">How to play</h2>
+        <ol>
+          <li><strong>Fold the city.</strong> Your stop is on the back. Drag the red tab onto the ring, use the arrow keys or hold Space. Your first fold starts the 60-second clock.</li>
+          <li><strong>Mind the cake.</strong> A quick flick or Shift + Space spills icing. Slippery rails need a longer stop.</li>
+          <li><strong>Brake on green.</strong> Press and hold the map or Space to crease the paper. Hold until the train stops. Short? Release to roll again. Overshoot and you’ll back up.</li>
+        </ol>
+        <p>Get all six passengers home in three stops. Keep your ticket.</p>
+        <div class="rail-actions">
+          <button type="button" class="rail-red" id="rail-return" autofocus>Got it</button>
+          <button type="button" id="rail-reset" hidden>Restart</button>
+        </div>
+      </dialog>
+      <p id="rail-error" role="alert" hidden>The map didn’t load. Please refresh or choose another game.</p>
+    </main>
     <main id="reflection" aria-label="Moon Reflection" data-phase="pool" hidden>
       <canvas id="mr-world" aria-label="The Moon in the water. Jump in, then roll a tear through three stars and over Earth, or blink."></canvas>
       <header id="mr-mast">
