@@ -515,3 +515,21 @@ body:has(#returns:not([hidden])) .feature-entry h3 { font-weight: 850; }
   #rt-rail { width: 20vw; }
   body:has(#returns:not([hidden])) .devin-logo { display: none; }
 }
+@media (max-height: 550px) and (aspect-ratio < 6/5) {
+  #rt-store {
+    --key: clamp(36px, 12dvh, 46px);
+    --wing: calc(3 * var(--key) + 16px);
+    --stage-top: 113px;
+    --stage-bottom: calc(var(--foot) + 38px);
+  }
+  #rt-stage { left: var(--wing); width: calc(100% - var(--wing)); }
+  #rt-pad {
+    left: 8px;
+    top: calc((100% + var(--stage-top) - var(--stage-bottom)) / 2);
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  #rt-hint { bottom: var(--foot); width: 96%; font-size: 13px; }
+  #rt-rail { width: min(94%, 440px); }
+  #rt-sign { top: 57%; }
+}

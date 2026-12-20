@@ -88,8 +88,10 @@ export class Atrium {
   }
 
   resize() {
-    const { clientWidth: w, clientHeight: h } = this.canvas;
-    if (!w || !h || !this.run) return;
+    if (!this.run) return;
+    // Keep a valid projection until ResizeObserver reports the visible size.
+    const w = Math.max(1, this.canvas.clientWidth);
+    const h = Math.max(1, this.canvas.clientHeight);
     const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3_000_000 / (w * h)));
     this.canvas.width = Math.round(w * ratio);
     this.canvas.height = Math.round(h * ratio);
