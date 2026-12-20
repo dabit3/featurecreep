@@ -1297,5 +1297,16 @@
     "sourceUrl": "https://x.com/pipipepe229222/status/2134585818509709609",
     "plannedVersion": "v0.73.0",
     "queuedAt": "2026-12-20T10:42:00Z"
+  },
+  {
+    "id": "ghost-for-sale",
+    "status": "queued",
+    "title": "Ghost for Sale",
+    "description": "Scare off buyers until midnight and stay out of the listing photos. Each scare makes you more visible. Hide in the furniture to fade, but if it sells, you go with it.",
+    "prompt": "You're a ghost haunting a house that's up for sale. Scare off a buyer and you become easier to see. Hide inside the furniture to fade again, but the furniture is for sale too, and you leave with whatever you're in. Keep the house empty until midnight, with no trace of you in the listing photos.",
+    "author": "@SivaramPg",
+    "sourceUrl": "https://x.com/SivaramPg/status/2134601496495055168",
+    "plannedVersion": "v0.74.0",
+    "queuedAt": "2026-12-20T10:57:00Z"
   }
 ]
