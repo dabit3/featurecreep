@@ -60,6 +60,19 @@ test('all circuits can be wired with real orbits, without exhausting the spool',
   }
 });
 
+test('keyboard steering can back out of a socket while a moon holds the lead', () => {
+  const game = new Circuit(1);
+  const socket = game.worlds[2];
+  game.aim(socket);
+  run(game, .75);
+  assert.ok(game.snag);
+  close(distance(game.plug, socket), 0);
+  run(game, .2, { x: -1, y: 0 });
+  assert.ok(game.plug.x < socket.x - socket.r * .55);
+  assert.equal(game.connected, 0);
+  assert.equal(game.phase, 'live');
+});
+
 test('the cord bends around a moon, blocks the socket and can be reeled clear', () => {
   const game = new Circuit();
   const moon = game.moons[0];

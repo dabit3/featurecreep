@@ -173,10 +173,14 @@ export class Circuit {
   }
 
   aim(point, fast = false) {
+    const socket = this.worlds.find(w => !this.route.includes(w) && distance(w, point) <= w.r);
+    this.steer(point, fast, socket);
+  }
+
+  steer(point, fast = false, socket = null) {
     if (this.phase !== 'live' || this.returning) return;
     this.started = true;
     this.parked = false;
-    const socket = this.worlds.find(w => !this.route.includes(w) && distance(w, point) <= w.r);
     this.target = socket || { x: clamp(point.x, 15, width - 15), y: clamp(point.y, 15, height - 15) };
     this.fast = fast;
   }
@@ -222,7 +226,7 @@ export class Circuit {
     const a = this.anchor, b = this.plug;
     if (keys && (keys.x || keys.y) && !this.returning) {
       const rate = 360 * tick / Math.hypot(keys.x, keys.y);
-      this.aim({ x: b.x + keys.x * rate, y: b.y + keys.y * rate });
+      this.steer({ x: b.x + keys.x * rate, y: b.y + keys.y * rate });
     }
     if (this.parked) {
       this.lead.update(a, b, [], 22);
