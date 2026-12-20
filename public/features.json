@@ -774,5 +774,16 @@
     "sourceUrl": "https://x.com/Pipc2025/status/2134480411149378021",
     "plannedVersion": "v0.42.0",
     "queuedAt": "2026-12-20T03:05:02Z"
+  },
+  {
+    "id": "three-shushes",
+    "status": "queued",
+    "title": "Three Shushes",
+    "description": "Tug at a bag of chips during the loud scenes in a packed cinema. Let the second shush cover the final rip. A third shush gets you kicked out.",
+    "prompt": "You're in a packed cinema trying to open a bag of chips. Hold to pull during the loud bits of the movie. Three shushes and you're out.\n\nThe trick is to annoy the person behind you just enough that his second SHHHHH covers the final rip.\n\nLevel 2 is eating one.",
+    "author": "@CtrlAltDwayne",
+    "sourceUrl": "https://x.com/CtrlAltDwayne/status/2134478933219541457",
+    "plannedVersion": "v0.43.0",
+    "queuedAt": "2026-12-20T03:20:14Z"
   }
 ]
