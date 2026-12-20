@@ -880,5 +880,16 @@
     "sourceUrl": "https://x.com/Pipc2025/status/2134508910555828733",
     "plannedVersion": "v0.49.0",
     "queuedAt": "2026-12-20T04:49:40Z"
+  },
+  {
+    "id": "fox-on-the-keys",
+    "status": "queued",
+    "title": "Fox on the Keys",
+    "description": "Guide a fox across a piano without waking the dog. Each pawstep raises the matching key an octave higher. Use the fox’s tail to play the notes its paws miss.",
+    "prompt": "Get the fox across the piano, with the sleeping dog next to it. As each paw depresses a key, its corresponding key an octave above will rise. If you hit an incorrect sequence of keys, the dog will wake up. You can use the fox's tail to hit keys that aren't stepped on by his paws.",
+    "author": "@pipipepe229222",
+    "sourceUrl": "https://x.com/pipipepe229222/status/2134513189068947491",
+    "plannedVersion": "v0.50.0",
+    "queuedAt": "2026-12-20T05:05:02Z"
   }
 ]
