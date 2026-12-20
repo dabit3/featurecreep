@@ -366,14 +366,15 @@
   },
   {
     "id": "five-seconds-behind",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Five Seconds Behind",
     "description": "Dodge obstacles and collect coins as your shadow retraces your route five seconds later. Double back too soon and you’ll run straight into it.",
     "prompt": "Your shadow follows you, copying every move you do with a five-second delay. Collect the coins in an enclosed arena where obstacles appear randomly. Each time you collect a coin, a new one appears at a random position. Never let your shadow catch you, and never touch it while moving.",
     "author": "@TheTinyMaker",
     "sourceUrl": "https://x.com/TheTinyMaker/status/2134363458934100264",
     "plannedVersion": "v0.11.0",
-    "queuedAt": "2026-12-19T19:16:00Z"
+    "queuedAt": "2026-12-19T19:16:00Z",
+    "startedAt": "2026-12-20T00:47:15Z"
   },
   {
     "id": "intergalactic-movers",
