@@ -1136,5 +1136,16 @@
     "sourceUrl": "https://x.com/rimjhim35852/status/2134541971049873476",
     "plannedVersion": "v0.64.0",
     "queuedAt": "2026-12-20T08:36:55Z"
+  },
+  {
+    "id": "exit-signs",
+    "status": "queued",
+    "title": "Exit Signs",
+    "description": "Build a ladder from exit arrows to rescue a stranded visitor. Each arrow you take sends the crowd left. Push the first rung to redirect everyone, then get yourself out too.",
+    "prompt": "I’ll be the ‘little man’ at the exit and take arrows off the walls to create a ladder which will help a stuck visitor. For every arrow that is removed people move to the left. Push the first step of my ladder to re-direct them. Everyone must leave – including me.",
+    "author": "@rimjhim35852",
+    "sourceUrl": "https://x.com/rimjhim35852/status/2134542094119395733",
+    "plannedVersion": "v0.65.0",
+    "queuedAt": "2026-12-20T08:51:18Z"
   }
 ]
