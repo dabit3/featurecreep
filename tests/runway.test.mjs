@@ -5,7 +5,7 @@ import {
   HZ, approaches, glideHeight, logLanding, newFlight, pavement, percentage,
   room, runwayDistance, step, stoppingDistance,
 } from '../public/src/features/runway/flight.js';
-import { guidance, logbook } from '../public/src/features/runway/instruments.js';
+import { brakingMargin, guidance, logbook } from '../public/src/features/runway/instruments.js';
 import { artUrl, framing } from '../public/src/features/runway/scene.js';
 
 function flight(strip, control) {
@@ -39,6 +39,20 @@ test('canvas and accessible runway telemetry use the same edge and near-stop pre
   assert.equal(runwayDistance(0), '0.0 m');
   assert.equal(runwayDistance(4.68), '4.7 m');
   assert.equal(runwayDistance(31.9), '31 m');
+});
+
+test('braking clearance is only announced once the wheels are on the strip', () => {
+  const high = newFlight(calm);
+  while (room(high) < stoppingDistance(high)) step(high, true, false);
+  assert.ok(high.height > 50);
+  assert.equal(brakingMargin(high), '');
+  while (!high.result) step(high, false, true);
+  assert.equal(high.result, 'short');
+  const low = newFlight(calm);
+  while (!low.contact) step(low, low.time < 3.1, false);
+  assert.equal(brakingMargin(low), 'Enough runway to stop.');
+  while (room(low) >= stoppingDistance(low)) step(low, false, false);
+  assert.equal(brakingMargin(low), 'Not enough runway to stop.');
 });
 
 test('the brake pins the real edge but the plane keeps travelling, even with Lift held', () => {

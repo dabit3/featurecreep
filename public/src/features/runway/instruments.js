@@ -27,6 +27,13 @@ function text(el, label) {
   if (el.textContent !== label) el.textContent = label;
 }
 
+export function brakingMargin(s) {
+  // Only the wheels can use this stopping distance. In flight the Skiff
+  // will still travel forward before the tyres grip.
+  if (!s.contact || s.result) return '';
+  return room(s) >= stoppingDistance(s) ? 'Enough runway to stop.' : 'Not enough runway to stop.';
+}
+
 export function instruments(root) {
   const el = id => root.querySelector('#rw-' + id);
   const status = el('state'), display = el('cockpit'), percent = el('percent');
@@ -38,11 +45,9 @@ export function instruments(root) {
     text(alt, String(Math.ceil(s.height)));
     text(speed, String(Math.ceil(s.speed)));
     text(sink, s.contact ? 'On deck' : (s.vertical > 0 ? '↑ ' : '↓ ') + Math.abs(s.vertical).toFixed(1) + ' m/s');
-    const distance = room(s), stop = stoppingDistance(s);
-    text(roll, 'Stop ' + Math.ceil(stop) + ' m');
-    text(remaining, 'Runway remaining: ' + runwayDistance(distance));
-    // Announce threshold crossings, not every passing metre.
-    text(margin, s.result ? '' : distance >= stop ? 'Enough runway to stop.' : 'Not enough runway to stop.');
+    text(roll, 'Stop ' + Math.ceil(stoppingDistance(s)) + ' m');
+    text(remaining, 'Runway remaining: ' + runwayDistance(room(s)));
+    text(margin, brakingMargin(s));
     text(percent, percentage(s.load));
     const pinned = s.contact || s.locked;
     text(status, s.load === 100 ? 'Mars loaded' : s.contact ? 'Load at touchdown'
