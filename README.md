@@ -3,9 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Bottled Sounds (v0.21.0)
+
+Open `/` or `/?game=bottled-sounds`. Turn five canyon echoes into temporary
+roads and reach each red pennant. Jump for a gold note on each crossing.
+
+- Tap a sound in the sky or use **1 / 2 / 3** to catch it. Tap the
+  matching bottle or press its key again to pour. Each new road
+  continues the last one. Catch all the sounds before starting the timers.
+- Pour a whale song for a rolling bridge or a door slam for a solid slab.
+  Birdsong builds steps, a bell boosts your jump and jazz makes a fast
+  downhill slide. The order you pour changes where you can jump.
+- Hold **A / D**, **← / →** or the arrow controls to run. Jump with
+  **Space**, **W**, **↑** or the gold arrow. **R** refills spent bottles
+  at the rim, **Esc** opens the guide and **M** toggles sound.
+
+Finish all five crossings to try Encore with shorter road lifetimes.
+Best note counts and times stay on the device. The 120 Hz simulation
+shares road profiles with the Canvas 2D scene. Web Audio synthesizes
+the instruments and canyon reflections. Art and OFL fonts Bree Serif
+and Bricolage Grotesque are local; WebGL isn't required. Reduced motion
+turns off camera drift, idle animation, particles and vibration.
+
 ## Bureaucracy Boss (v0.20.0)
 
-Open `/` or `/?game=bureaucracy-boss`. The clerk at DMV window 04 is
+Open `/?game=bureaucracy-boss`. The clerk at DMV window 04 is
 immune to weapons. He does, however, have to accept a complete Form 4B.
 Your first move starts the 20-second clock.
 
