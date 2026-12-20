@@ -59,8 +59,8 @@ body:has(#reel:not([hidden])) {
   touch-action: manipulation;
   transition: filter .17s, color .17s, transform .17s;
 }
-#reel button:disabled { cursor: wait; }
-#reel button:active:not(:disabled) { transform: translateY(2px); }
+#reel button:is(:disabled, [aria-disabled="true"]) { cursor: wait; }
+#reel button:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(2px); }
 #reel button:focus-visible { outline: 3px solid #ffc146; outline-offset: 3px; }
 #rd-ocean, #rd-world, #rd-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
 #rd-world { outline: none; touch-action: none; }
@@ -154,7 +154,7 @@ body:has(#reel:not([hidden])) {
   text-shadow: 0 2px 0 #912209, 0 2px 5px #701708a8;
   filter: drop-shadow(0 5px 1px #032139b0) drop-shadow(0 9px 8px #06132191);
 }
-#reel .rd-lure:disabled { filter: saturate(.6); }
+#reel .rd-lure:is(:disabled, [aria-disabled="true"]) { filter: saturate(.6); }
 #rd-tides, #rd-tides > span, #rd-tides button {
   display: flex;
   align-items: center;
@@ -376,9 +376,9 @@ body:has(#reel:not([hidden])) .site-footer { color: var(--ink); font-weight: 600
 body:has(#reel:not([hidden])) .site-footer :is(.version, .feature-count) { font: inherit; font-size: 13px; }
 body:has(#reel:not([hidden]):not([data-phase="shore"])) .site-footer { display: none; }
 @media (hover: hover) {
-  #reel button:hover:not(:disabled) { filter: brightness(1.15); }
-  #reel .rd-lure:hover:not(:disabled) { transform: rotate(-2.3deg) scale(1.044); filter: brightness(1.1) drop-shadow(0 5px 6px #001625aa); }
-  #rd-nav button:hover, .rd-links button:hover, #rd-tides button:hover { color: var(--amber); }
+  #reel button:hover:not(:disabled, [aria-disabled="true"]) { filter: brightness(1.15); }
+  #reel .rd-lure:hover:not(:disabled, [aria-disabled="true"]) { transform: rotate(-2.3deg) scale(1.044); filter: brightness(1.1) drop-shadow(0 5px 6px #001625aa); }
+  #rd-nav button:hover, .rd-links button:hover, #rd-tides button:hover:not([aria-disabled="true"]) { color: var(--amber); }
 }
 @media (max-aspect-ratio: 97/100) {
   #rd-title h1 { top: max(9.4dvh, 67px); left: 50%; width: min(79vw, 36dvh); transform: translateX(-50%); }

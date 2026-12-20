@@ -43,7 +43,12 @@ export class Hud {
 
   load(busy) {
     this.offline.hidden = true;
-    for (const button of [this.cast, this.next, this.retry, this.home, ...this.arrows]) button.disabled = busy;
+    for (const button of [this.next, this.retry, this.home]) button.disabled = busy;
+    // Native disabling drops keyboard focus. The loading guard blocks these pier actions.
+    for (const button of [this.cast, ...this.arrows]) {
+      button.disabled = false;
+      button.setAttribute('aria-disabled', String(busy));
+    }
     if (busy) this.next.textContent = 'Loading…';
     this.cast.textContent = busy ? 'Loading…' : 'Cast up';
   }

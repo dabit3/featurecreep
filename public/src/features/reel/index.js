@@ -24,11 +24,12 @@ export async function mountReel(root) {
   }
 
   function reset(tide, cast) {
+    const stayOnPier = !cast && game.phase === 'shore';
     clearInput();
     game = new Catch(tide);
     if (cast) game.cast();
     hud.start(game);
-    hud.world.focus({ preventScroll: true });
+    if (!stayOnPier) hud.world.focus({ preventScroll: true });
   }
 
   async function changeTide(direction, cast) {
@@ -87,7 +88,10 @@ export async function mountReel(root) {
   hud.shutter.addEventListener('click', takePhoto);
   hud.retry.addEventListener('click', () => reset(game.tide, true));
   hud.home.addEventListener('click', () => reset(game.tide, false));
-  hud.arrows.forEach((button, i) => button.addEventListener('click', () => changeTide(i ? 1 : -1, false)));
+  hud.arrows.forEach((button, i) => button.addEventListener('click', event => {
+    if (event.detail > 0) hud.world.focus({ preventScroll: true });
+    changeTide(i ? 1 : -1, false);
+  }));
 
   function guide() {
     if (blocked()) return;
@@ -112,10 +116,10 @@ export async function mountReel(root) {
     audio.pause(document.hidden);
   });
 
-  function sound() {
+  function sound(event) {
     audio.toggle();
     hud.sound.setAttribute('aria-pressed', String(audio.enabled));
-    hud.world.focus({ preventScroll: true });
+    if (event?.detail > 0) hud.world.focus({ preventScroll: true });
   }
   hud.sound.addEventListener('click', sound);
 

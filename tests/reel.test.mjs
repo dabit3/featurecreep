@@ -5,6 +5,7 @@ import { Catch, biteAt, castTime, danger, flipAt, splashAt, throwTime, tides } f
 import { frame, perspective } from '../public/src/features/reel/camera.js';
 import { artUrl, plates, shared, subjects } from '../public/src/features/reel/art.js';
 import { Water } from '../public/src/features/reel/water.js';
+import { Hud } from '../public/src/features/reel/hud.js';
 
 function cast(tide) {
   const game = new Catch(tide);
@@ -24,6 +25,18 @@ function land(tide, fps = 60) {
   assert.equal(game.phase, 'focus');
   return game;
 }
+
+test('loading another tide keeps the pier controls focusable but unavailable', () => {
+  const button = () => ({ disabled: true, setAttribute(name, value) { this[name] = value; } });
+  const hud = { cast: button(), arrows: [button(), button()], offline: {}, next: {}, retry: {}, home: {} };
+  for (const busy of [false, true, false]) {
+    Hud.prototype.load.call(hud, busy);
+    for (const control of [hud.cast, ...hud.arrows]) {
+      assert.equal(control.disabled, false);
+      assert.equal(control['aria-disabled'], String(busy));
+    }
+  }
+});
 
 test('cast travels up, gets a bite and rolls the view before the fish can pull', () => {
   const game = new Catch();
