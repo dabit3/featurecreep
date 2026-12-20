@@ -3,9 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## The Cat Outside the Universe (v0.24.0)
+
+Open `/` or `/?game=the-cat-outside-the-universe`. Keep Earth out of
+Nova’s paws for 90 seconds. Watch the tail: a wiggle means she’s about to pounce.
+
+- Move the pointer, drag, or use **WASD / arrows** to steer.
+- Hold in empty space or hold **Space** to lure Nova for 100 points.
+  Release to recharge. Keep the red dot off Earth.
+- Drag a loose planet to its blue orbit for 250 points. On the keyboard,
+  hold **Shift** to grab the nearest stray and steer it home.
+- **P / Esc** pauses, **R** restarts and **M** toggles sound. Sound is
+  opt-in and the high score stays on this device.
+
+The 120 Hz simulation handles spring towing, collisions and laser sweeps
+between frames. Canvas 2D layers animated artwork over a painted nebula.
+Reduced motion removes idle motion, screen shake and particle bursts.
+Caprasimo and Fredoka are served locally under the OFL.
+
 ## The Universe Has One Outlet (v0.23.0)
 
-Open `/` or `/?game=the-universe-has-one-outlet`. One cord runs from
+Open `/?game=the-universe-has-one-outlet`. One cord runs from
 Earth through every planet. Find a route short enough for the reel in
 each of five circuits. The first move sets the moons and clock in motion.
 

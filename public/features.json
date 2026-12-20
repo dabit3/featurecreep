@@ -821,15 +821,28 @@
   },
   {
     "id": "the-cat-outside-the-universe",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "The Cat Outside the Universe",
     "description": "Keep Earth safe for 90 seconds. Lure a giant cat away from the planets with your ship’s laser pointer, then tow stray planets back into orbit while the laser recharges.",
     "prompt": "Build a mini-game called \"The Cat Outside the Universe.\"\n\nA gigantic, mischievous cosmic cat discovers that the solar system is essentially a collection of floating balls. Naturally, it starts knocking planets out of their orbits.\n\nThe player pilots a tiny spaceship tasked with protecting humanity from this adorable cosmic catastrophe. Your spaceship can project a giant red laser dot into space, distracting the cat and redirecting its attention away from vulnerable planets.\n\nCore gameplay:\n- The cat observes orbiting planets, wiggles its backside before pouncing, and occasionally reaches into the solar system to swat them.\n- Planets knocked out of orbit drift across space, potentially colliding with Earth or other planets.\n- Activate your spaceship's laser pointer to lure the cat away. However, the laser has limited energy and must recharge.\n- Be careful where you lead the cat. Accidentally dragging the laser across Earth could cause the very disaster you're trying to prevent.\n- Rescue displaced planets by guiding them back toward their highlighted orbital paths using your spaceship's tractor beam.\n- As the game progresses, the cat becomes increasingly playful, impatient and unpredictable.\n\nWinning condition: Keep Earth alive for 90 seconds. Earn bonus points for every planet returned safely to its orbit.\n\nVisual direction: Create a beautiful, playful cosmic environment featuring glowing orbital trails, colorful planets, a tiny spaceship and an absurdly enormous, expressive, fluffy cat whose paws occasionally enter the solar system.\n\nAdd humorous details such as the cat getting distracted by Saturn's rings, attempting to fit into a black hole like a cardboard box, and falling asleep after successfully being entertained.\n\nMake it playable on both desktop and mobile, with simple controls, satisfying physics, expressive animations, playful sound effects and a hilarious game-over screen:\n\n\"Humanity survived 4.6 billion years, only to become a cat toy.\"",
     "author": "@kernelKain",
     "sourceUrl": "https://x.com/kernelKain/status/2134413095128981654",
-    "plannedVersion": "v0.24.0",
     "queuedAt": "2026-12-19T22:33:00Z",
-    "startedAt": "2026-12-20T16:29:16Z"
+    "startedAt": "2026-12-20T16:29:16Z",
+    "shippedAt": "2026-12-20T17:32:49Z",
+    "version": "v0.24.0",
+    "screenshots": [
+      { "src": "/media/v0.24.0/swat.webp", "alt": "Nova reaches across the solar system to swat Jupiter off its orbit." },
+      { "src": "/media/v0.24.0/tractor.webp", "alt": "The rocket catches Jupiter in a blue tractor beam and guides it toward the glowing track." },
+      { "src": "/media/v0.24.0/diversion.webp", "alt": "Nova pounces on the laser dot instead of Earth, earning the pilot 100 points." },
+      { "src": "/media/v0.24.0/portrait.webp", "alt": "On a portrait phone, a star on the blue orbit marks the way home for Jupiter." },
+      { "src": "/media/v0.24.0/landscape.webp", "alt": "On a landscape phone, the rocket projects its red dot away from Earth as the warning counts down." }
+    ],
+    "video": {
+      "src": "/media/v0.24.0/rescue.mp4",
+      "poster": "/media/v0.24.0/cover.webp",
+      "caption": "Tow Jupiter home after a swat, then lure Nova away from Earth with a red laser dot."
+    }
   },
   {
     "id": "stitch-the-planet",
