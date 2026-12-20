@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { EXIT, Flight, HZ, START, TICKS, VENT, minimumCrew, yards } from '../public/src/features/junkyard/yard.js';
 import { destination, steer, viewBox } from '../public/src/features/junkyard/pilot.js';
-import { receipt } from '../public/src/features/junkyard/dispatch.js';
+import { receipt, syncGrades } from '../public/src/features/junkyard/dispatch.js';
 import { artNames, artUrl } from '../public/src/features/junkyard/paint.js';
 
 function aim(flight, target) {
@@ -132,4 +132,28 @@ test('all the wrecks and tug renders resolve beside the lazy game module', async
     const file = new URL(artUrl(name));
     assert.equal((await readFile(file)).toString('ascii', 8, 12), 'WEBP', name);
   }
+});
+
+test('a stale tab cannot downgrade one yard or erase the best on another', t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const data = new Map();
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: key => data.get(key) ?? null,
+    setItem: (key, value) => data.set(key, value),
+  } });
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete globalThis.localStorage;
+  });
+  const first = [], stale = [];
+  syncGrades(stale);
+  syncGrades(first, 0, 'A');
+  syncGrades(first, 1, 'B');
+  syncGrades(stale, 0, 'C');
+  syncGrades(stale, 2, 'A');
+  const reopened = [];
+  syncGrades(reopened);
+  assert.deepEqual(reopened, ['A', 'B', 'A']);
+  syncGrades(first);
+  assert.deepEqual(first, reopened);
 });

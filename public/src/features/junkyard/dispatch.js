@@ -1,6 +1,22 @@
-import { HZ, minimumCrew } from './yard.js';
+import { HZ, minimumCrew, yards } from './yard.js';
 
 export const pad = n => String(n).padStart(2, '0');
+
+export function syncGrades(grades, yard, grade) {
+  const key = 'featurecreep.junkyard.grades';
+  // Other tabs may have cleared this or another yard since launch.
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    for (const i of yards.keys()) {
+      const best = saved?.[i];
+      if (['A', 'B', 'C'].includes(best) && (!grades[i] || best < grades[i])) grades[i] = best;
+    }
+  } catch { /* Private windows can disable storage. */ }
+  if (grade && (!grades[yard] || grade < grades[yard])) {
+    grades[yard] = grade;
+    try { localStorage.setItem(key, JSON.stringify(grades)); } catch { /* Keep grades in memory. */ }
+  }
+}
 
 export function guidance(flight, touch) {
   const { ship, obstacle, tick, yard } = flight;

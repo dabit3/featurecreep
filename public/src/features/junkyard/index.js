@@ -1,11 +1,9 @@
 import { Flight, HZ, TICKS, minimumCrew, yards } from './yard.js';
-import { guidance, pad, receipt } from './dispatch.js';
+import { guidance, pad, receipt, syncGrades } from './dispatch.js';
 import { Pilot } from './pilot.js';
 import { loadArt } from './paint.js';
 import { Scene } from './scene.js';
 import { Sound } from './sound.js';
-
-const storage = 'featurecreep.junkyard.grades';
 
 export async function mountJunkyard(root) {
   const el = id => root.querySelector('#jy-' + id);
@@ -22,10 +20,6 @@ export async function mountJunkyard(root) {
   const loop = el('loop');
   const flash = el('splice');
   const grades = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(storage));
-    for (const i of yards.keys()) if (['A', 'B', 'C'].includes(saved?.[i])) grades[i] = saved[i];
-  } catch { /* Private windows can disable storage. */ }
 
   let yard = 0, flight, tapes = [], page;
   let last = 0, budget = 0, lastPaint = -Infinity;
@@ -145,6 +139,7 @@ export async function mountJunkyard(root) {
   }
 
   function list() {
+    syncGrades(grades);
     const choices = el('list');
     choices.replaceChildren();
     yards.forEach((level, i) => {
@@ -160,10 +155,7 @@ export async function mountJunkyard(root) {
 
   function finish() {
     const { grade, report } = receipt(flight);
-    if (!grades[yard] || grade < grades[yard]) {
-      grades[yard] = grade;
-      try { localStorage.setItem(storage, JSON.stringify(grades)); } catch { /* Scores remain in memory. */ }
-    }
+    syncGrades(grades, yard, grade);
     set(el('grade'), grade);
     set(el('results'), report);
     sound.play('won');
