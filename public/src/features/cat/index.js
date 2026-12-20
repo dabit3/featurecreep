@@ -127,7 +127,6 @@ export async function mountCat(root) {
         paw: 'Nova caught Earth. When she wiggles, hold in empty space to lure her away.',
         collision: game.collider + ' hit Earth! Drag strays back to the blue orbit.',
       }[game.reason];
-      el('record').textContent = scorecard(game);
     }
     book.showModal();
     book.scrollTop = 0;
@@ -182,7 +181,10 @@ export async function mountCat(root) {
       }
       elapsed = game.phase === 'live' ? game.time : elapsed + dt;
       if (game.events.length) {
-        for (const event of game.events) sound.effect(event.type);
+        for (const { type } of game.events) {
+          if (type === 'won' || type === 'lost') el('record').textContent = scorecard(game);
+          sound.effect(type);
+        }
         sky.receive(game.events, elapsed);
         game.events.length = 0;
       }
