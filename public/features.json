@@ -1286,5 +1286,16 @@
     "sourceUrl": "https://x.com/SivaramPg/status/2134596078758723939",
     "plannedVersion": "v0.72.0",
     "queuedAt": "2026-12-20T10:27:00Z"
+  },
+  {
+    "id": "one-musical-rest",
+    "status": "queued",
+    "title": "One Musical Rest",
+    "description": "Slide the band’s only rest between lines of music to give each player a breath. Time their missed steps to turn the corner without sending the tuba through a shop window.",
+    "prompt": "The whole marching band has one musical rest to share. Slide it from one line of music to another so each player gets a breath. Whoever gets the rest also misses a step. Use that to turn the corner without putting the tuba through a shop window.",
+    "author": "@pipipepe229222",
+    "sourceUrl": "https://x.com/pipipepe229222/status/2134585818509709609",
+    "plannedVersion": "v0.73.0",
+    "queuedAt": "2026-12-20T10:42:00Z"
   }
 ]
