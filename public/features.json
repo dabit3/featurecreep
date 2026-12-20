@@ -1934,5 +1934,16 @@
     "sourceUrl": "https://x.com/KovaAIlabs/status/2134641514605126054",
     "plannedVersion": "v0.119.0",
     "queuedAt": "2026-12-20T22:12:00Z"
+  },
+  {
+    "id": "subak-one-river-forty-farms",
+    "status": "queued",
+    "title": "Subak: One River, Forty Farms",
+    "description": "Open and close bamboo gates to water forty rice terraces from one river. Work around ducks perched on the gates and give every terrace enough water without flooding it. Beat the dry season to turn the whole hillside gold.",
+    "prompt": "Add SUBAK: ONE RIVER, FORTY FARMS. Open and close bamboo gates to split one river across glowing rice terraces. Every terrace must drink, none may flood, and the ducks keep sitting on your gates. Finish before the dry season and the whole hillside turns gold at once.",
+    "author": "@cekingzZ",
+    "sourceUrl": "https://x.com/cekingzZ/status/2134483261309227023",
+    "plannedVersion": "v0.120.0",
+    "queuedAt": "2026-12-20T22:27:06Z"
   }
 ]
