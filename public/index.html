@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Asteroid Fetch. You saved the dinosaurs. A giant golden retriever brought the asteroid back. Keep it away from Earth for 60 seconds with one fake throw." />
-    <title>Asteroid Fetch · FeatureCreep</title>
-    <link rel="icon" href="/src/features/fetch/art/paw.svg" type="image/svg+xml" />
+    <meta name="description" content="Cast up into an ocean in the sky. When the camera flips, you’re the fish. Reel in Devin, take his picture and throw him back." />
+    <title>Reel in Devin · FeatureCreep</title>
+    <link rel="icon" href="/src/features/reel/art/bobber.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="/runway.css" />
     <link rel="stylesheet" href="/junkyard.css" />
     <link rel="stylesheet" href="/fetch.css" />
+    <link rel="stylesheet" href="/reel.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -31,6 +32,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=reel-in-devin" data-game="reel-in-devin">Reel in Devin</a>
         <a href="/?game=asteroid-fetch" data-game="asteroid-fetch">Asteroid Fetch</a>
         <a href="/?game=time-loop-junkyard" data-game="time-loop-junkyard">Time-loop Junkyard</a>
         <a href="/?game=99-percent-runway" data-game="99-percent-runway">99% Runway</a>
@@ -46,6 +48,83 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="reel" hidden data-phase="shore">
+      <canvas id="rd-ocean" aria-hidden="true"></canvas>
+      <canvas id="rd-world" tabindex="-1" aria-label="Sky fishing. Hold Space or press anywhere to reel. Let go before red and when Devin kicks. Escape pauses."></canvas>
+      <div id="rd-shade"></div>
+      <header id="rd-nav">
+        <a href="/" aria-label="FeatureCreep home"></a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <button id="rd-help" aria-haspopup="dialog" aria-label="How to play">
+          <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 6q-4-4-11-2v15q7-2 11 2 4-4 11-2V4q-7-2-11 2v15"/></svg>
+          <span>How to play</span>
+        </button>
+      </header>
+      <div id="rd-switches">
+        <button id="rd-sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/>
+            <path class="rd-on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="rd-off" d="m16 10 5 5m-5 0 5-5"/>
+          </svg>
+        </button>
+        <button id="rd-pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (Esc)" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg>
+        </button>
+      </div>
+      <section id="rd-title">
+        <h1>Reel in Devin</h1>
+        <div id="rd-tackle">
+          <button class="rd-lure" id="rd-cast" disabled title="Cast up (Space)">Loading…</button>
+          <div id="rd-tides" role="group" aria-label="Choose a tide">
+            <button aria-label="Previous tide" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button>
+            <span aria-live="polite"><b>Dawn</b><span>18 m</span></span>
+            <button aria-label="Next tide" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          </div>
+          <span id="rd-offline" role="alert" hidden>Tide unavailable. You can still fish here.</span>
+        </div>
+        <p id="reel-fallback" role="alert" hidden>The tide is out. <a href="/?game=reel-in-devin">Try loading again</a></p>
+      </section>
+      <div id="rd-readout" hidden>
+        <span id="rd-line" aria-label="Line remaining"></span>
+        <div id="rd-runs" aria-label="Kicks"></div>
+      </div>
+      <div id="rd-call" role="status"><strong></strong><span></span></div>
+      <button id="rd-hold" hidden>Hold to reel</button>
+      <div id="rd-view" hidden><i></i><i></i><i></i><i></i></div>
+      <button id="rd-shutter" aria-label="Take photo" title="Take photo (Space)" hidden>
+        <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M4 6h6l3-4h6l3 4h6q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="16" cy="16" r="6"/></svg>
+      </button>
+      <section id="rd-result" aria-labelledby="rd-verdict" hidden>
+        <canvas id="rd-print" width="784" height="896" role="img" aria-label="Your catch photo"></canvas>
+        <div>
+          <h2 id="rd-verdict" aria-live="polite"></h2>
+          <p id="rd-summary"></p>
+          <button class="rd-lure" id="rd-next"></button>
+          <div class="rd-links">
+            <button id="rd-save">Save photo</button>
+            <button id="rd-retry">Cast again</button>
+            <button id="rd-home">Back to pier</button>
+          </div>
+        </div>
+      </section>
+      <dialog id="rd-book" aria-labelledby="rd-heading">
+        <button id="rd-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        <h2 id="rd-heading">How to play</h2>
+        <ol>
+          <li><b>Cast straight up.</b> The ocean is overhead. Once you get a bite, you’re the fish.</li>
+          <li><b>Reel in Devin.</b> Hold <span id="rd-input">Space or the mouse</span> to pull. Let go before the needle hits red or the line will snap.</li>
+          <li><b>Watch his boots.</b> Let go until the kick ring empties. You’ll gain 1.5 m. Wait too long and he’ll drift away.</li>
+          <li><b>Take a photo.</b> Snap when the frame turns green. Then toss him back.</li>
+        </ol>
+        <div class="rd-pages">
+          <button id="rd-continue" autofocus>Got it</button>
+          <button id="rd-restart">Restart</button>
+          <button id="rd-leave">Back to pier</button>
+        </div>
+      </dialog>
+    </main>
     <main id="fetch" hidden>
       <div id="af-cover" aria-hidden="true"></div>
       <header id="af-head">
