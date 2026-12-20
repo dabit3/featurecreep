@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Approach, lightAt, missions, newSignal, Rescue } from '../public/src/features/outrun/rescue.js';
 import { aimIn, projection } from '../public/src/features/outrun/flight.js';
-import { echoText } from '../public/src/features/outrun/display.js';
+import { echoText, screen } from '../public/src/features/outrun/display.js';
 import { orbitMap } from '../public/src/features/outrun/scene.js';
 
 function seeded(seed) {
@@ -117,6 +117,19 @@ test('the approach, lock and lift work on all six courses at different frame rat
       assert.equal(game.score, 3);
     }
   }
+});
+
+test('the debrief skips rescued pilots and finishes after the last rescue in any order', () => {
+  const game = reachChart(newSignal(1, seeded(7)));
+  game.choose(game.signal.target);
+  fly(game, 60);
+  assert.equal(game.stage, 'rescued');
+  assert.match(screen(game, [0, 3, 1, 0, 2, 0]), /data-mission="3">Next mission/);
+  assert.match(screen(game, [0, 3, 1, 2, 2, 3]), /data-mission="0">Next mission/);
+  const finished = screen(game, [1, 3, 1, 2, 2, 3]);
+  assert.match(finished, /All pilots home/);
+  assert.match(finished, /data-command="home">Finish/);
+  assert.doesNotMatch(finished, /Next mission/);
 });
 
 test('misses repeat the beacon without rewinding the camera; retry keeps the same signal', () => {

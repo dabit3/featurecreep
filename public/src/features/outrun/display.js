@@ -98,9 +98,9 @@ function flight(rescue) {
 function report(rescue, scores) {
   const { stage, signal, flight, score } = rescue;
   const rescued = stage === 'rescued';
-  const complete = scores.every(Boolean);
-  const last = signal.index === missions.length - 1;
-  const next = last ? scores.findIndex(s => !s) : signal.index + 1;
+  const following = scores.findIndex((score, i) => i > signal.index && !score);
+  const next = following < 0 ? scores.findIndex(score => !score) : following;
+  const complete = next < 0;
   return `${field}<div class="ot-end">
     <div class="ot-report">
       <span class="ot-overline">${rescued ? 'Rescue complete' : 'Approach interrupted'} / ${moons[signal.target].name}</span>
@@ -111,7 +111,7 @@ function report(rescue, scores) {
       : `<p>${flight.final ? 'Stay over the pilot until the lift reaches 100%.' :
         'Three missed beacons. Keep the ship inside the ring until the countdown ends.'}</p>`}
       <div class="ot-actions">
-        ${rescued ? (next < 0 ? '<button class="ot-primary" data-command="home">Finish</button>'
+        ${rescued ? (complete ? '<button class="ot-primary" data-command="home">Finish</button>'
             : `<button class="ot-primary" data-mission="${next}">Next mission</button>`)
           : '<button class="ot-primary" data-command="retry">Retry flight</button>'}
         <button class="ot-secondary" data-command="restart">Replay mission</button>
