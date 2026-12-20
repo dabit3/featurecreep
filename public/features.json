@@ -720,14 +720,15 @@
   },
   {
     "id": "bureaucracy-boss",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Bureaucracy Boss",
     "description": "Dodge red-tape lasers, catch falling stamps and sign waivers mid-jump. You have 20 seconds to file Form 4B before the DMV window slams shut.",
     "prompt": "Add a \"Bureaucracy Boss\" you can't hurt with weapons—you defeat it by filing paperwork in real time while dodging red-tape lasers. Catch falling stamps, sign waivers with your mouse mid-jump, and submit Form 4B before the 20-second DMV window slams shut",
     "author": "@vornicx",
     "sourceUrl": "https://x.com/vornicx/status/2134337056486674900",
     "plannedVersion": "v0.20.0",
-    "queuedAt": "2026-12-19T21:33:51Z"
+    "queuedAt": "2026-12-19T21:33:51Z",
+    "startedAt": "2026-12-20T12:02:36Z"
   },
   {
     "id": "bottled-sounds",
