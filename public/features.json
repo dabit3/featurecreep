@@ -1081,5 +1081,16 @@
     "sourceUrl": "https://x.com/rimjhim35852/status/2134543184789229953",
     "plannedVersion": "v0.62.0",
     "queuedAt": "2026-12-20T08:04:29Z"
+  },
+  {
+    "id": "pelican-lost-and-found",
+    "status": "queued",
+    "title": "Pelican Lost and Found",
+    "description": "Feel inside a ticklish pelican’s pouch for the three items in the beachgoers’ photos. Let go when his bill quivers, then nudge each item to the tip.",
+    "prompt": "The beach lost and found is a ticklish pelican. Feel around his pouch with your rubber glove. Hold a lump to bring out the details. Hear a jingle? Those could be the car keys. Let go when his bill quivers or he’ll laugh everything back into the sea. Nudge the three items in the beachgoers’ photos to the tip of his bill.",
+    "author": "@rimjhim35852",
+    "sourceUrl": "https://x.com/rimjhim35852/status/2134545048876286157",
+    "plannedVersion": "v0.63.0",
+    "queuedAt": "2026-12-20T08:23:27Z"
   }
 ]
