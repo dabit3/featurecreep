@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 220" fill="none">
+  <defs>
+    <linearGradient id="cast" x2="0" y2="1">
+      <stop stop-color="#fffde7"/><stop offset=".44" stop-color="#ffedb9"/><stop offset=".58" stop-color="#ffd989"/><stop offset=".95" stop-color="#ffefd0"/><stop offset="1" stop-color="#ffce72"/>
+    </linearGradient>
+    <path id="numbers" fill-rule="evenodd" d="M149 82h-27v-7q0-13-13-13t-13 15v33q8-13 24-13 31 0 31 37v30q0 40-42 40-43 0-43-40V81q0-43 43-43 40 0 40 38ZM96 134v33q0 13 13 13t13-13v-33q0-14-13-14t-13 14Zm179-96q42 0 42 43v80q0 43-42 43t-42-43V81q0-43 42-43Zm0 24q-13 0-13 15v88q0 15 13 15t13-15V77q0-15-13-15Zm117-21h35v101h15v23h-15v36h-29v-36h-54v-22Zm6 35-28 66h28ZM191 79l16 16-16 16-16-16Zm0 58 16 16-16 16-16-16Z"/>
+    <path id="wing" d="m0 108 54-4v8Zm10 14 44-3v7Zm11 13 33-2v6Z"/>
+    <path id="top" d="M64 19 199 17v3Zm107 6h28v1h-28Zm37-6 4-4 4 4-4 4Z"/>
+  </defs>
+  <g fill="#ffda8a">
+    <use href="#wing"/><use href="#wing" transform="translate(508) scale(-1 1)"/>
+    <use href="#top"/><use href="#top" transform="translate(508) scale(-1 1)"/>
+    <path d="M222 10h15v4h-5v14h-5V14h-5Zm24 0h5v7h6v-7h5v18h-5v-7h-6v7h-5Zm25 0h14v4h-9v3h7v4h-7v3h9v4h-14Z"/>
+  </g>
+  <use href="#numbers" fill="#5e2318" stroke="#32170e" stroke-width="3" y="6"/>
+  <use href="#numbers" fill="#b55e2f" stroke="#faac51" stroke-width="1.5" y="4"/>
+  <use href="#numbers" fill="url(#cast)" stroke="#fff1cc" stroke-width="1.5"/>
+</svg>

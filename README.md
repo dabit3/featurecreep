@@ -3,9 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## The 6:04 (v0.29.0)
+
+Open `/` or `/?game=the-604`. Six commuters, three stations, one minute.
+
+- Choose **All aboard** or press **Space**. The first movement starts the clock.
+  Drag the red tab onto the ring to line up both sides of the paper. The
+  arrow keys steer the tab; hold **Space** or **Hold to fold** to guide it in.
+- A flick or **Shift + Space** spills birthday cake, so you'll need more
+  braking distance. When the signal turns green, **hold the map or Space**
+  until the train stops. Release to roll if you stopped short. If you go
+  too far, the train backs up and the clock keeps ticking.
+- The ticket records stops, detours, spills and creases. Retry that route
+  or board the next night's service. **Esc** pauses, **R** restarts the
+  route and **M** toggles sound.
+
+Canvas 2D projects both faces of the map across a curved spine. Rail motion
+and braking run at 120 Hz; the signal predicts stopping distance with the
+same friction model. Original miniature train and station models are baked
+into sprites. The carriage, maps, pop-ups, cake and paper use original
+fal.ai art composited locally. Jost and League Gothic are served under the OFL.
+
 ## Moon Reflection (v0.28.0)
 
-Open `/` or `/?game=moon-reflection`. Jump into the Moon’s reflection.
+Open `/?game=moon-reflection`. Jump into the Moon’s reflection.
 Devin falls straight onto the Moon. One tear slips down his cheek.
 
 - Choose **Jump into the pool** or press **Space**. Hold the left or right
