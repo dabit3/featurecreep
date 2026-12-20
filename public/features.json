@@ -366,15 +366,43 @@
   },
   {
     "id": "five-seconds-behind",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Five Seconds Behind",
     "description": "Dodge obstacles and collect coins as your shadow retraces your route five seconds later. Double back too soon and you’ll run straight into it.",
     "prompt": "Your shadow follows you, copying every move you do with a five-second delay. Collect the coins in an enclosed arena where obstacles appear randomly. Each time you collect a coin, a new one appears at a random position. Never let your shadow catch you, and never touch it while moving.",
     "author": "@TheTinyMaker",
     "sourceUrl": "https://x.com/TheTinyMaker/status/2134363458934100264",
-    "plannedVersion": "v0.11.0",
     "queuedAt": "2026-12-19T19:16:00Z",
-    "startedAt": "2026-12-20T00:47:15Z"
+    "startedAt": "2026-12-20T00:47:15Z",
+    "shippedAt": "2026-12-20T01:23:27Z",
+    "version": "v0.11.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.11.0/first-drop.webp",
+        "alt": "A red ring marks where the next Daruma will land as the white cat races toward the second coin."
+      },
+      {
+        "src": "/media/v0.11.0/paw-prints.webp",
+        "alt": "The shadow follows purple paw prints across the wet courtyard while the cat doubles back for gold."
+      },
+      {
+        "src": "/media/v0.11.0/close-pass.webp",
+        "alt": "The white cat collects a sixth coin just above its shadow. A new coin glows on the left."
+      },
+      {
+        "src": "/media/v0.11.0/seventh-coin.webp",
+        "alt": "The cat grabs coin seven between two dolls, one stride ahead of the shadow."
+      },
+      {
+        "src": "/media/v0.11.0/touch.webp",
+        "alt": "In portrait play, the cat and its shadow pass on opposite sides of a Daruma doll."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.11.0/seven-coins.mp4",
+      "poster": "/media/v0.11.0/paw-prints.webp",
+      "caption": "Five seconds of head start, seven coins and two close calls in the lantern courtyard."
+    }
   },
   {
     "id": "intergalactic-movers",
