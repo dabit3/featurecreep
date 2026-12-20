@@ -1553,5 +1553,16 @@
     "sourceUrl": "https://x.com/caiojanguas/status/2134630794505449943",
     "plannedVersion": "v0.91.0",
     "queuedAt": "2026-12-20T15:12:00Z"
+  },
+  {
+    "id": "butter-eight",
+    "status": "queued",
+    "title": "Butter Eight",
+    "description": "Help a mouse skate a figure eight on a pat of butter. Tight turns melt the track, so cross the first groove while it’s cold. When the toast pops, land on the plate.",
+    "prompt": "You're a mouse skating on a pat of butter. Carve a figure eight before the toast pops. Tight turns melt the track, so cross your first groove while it's still cold. When the toaster launches you, stick the landing on the breakfast plate.",
+    "author": "@zermx07",
+    "sourceUrl": "https://x.com/zermx07/status/2134665940461588943",
+    "plannedVersion": "v0.92.0",
+    "queuedAt": "2026-12-20T15:27:00Z"
   }
 ]
