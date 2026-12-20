@@ -235,14 +235,15 @@ export async function mountCat(root) {
   }
 
   window.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || menus.some(menu => menu.open)) return;
+    if (game && e.code === 'KeyR' && !e.repeat) return start();
+    if (book.open) return;
     if (e.code === 'KeyM' && !e.repeat) sound.toggle();
     if (game?.phase !== 'live') return;
     if (e.code === 'KeyP' || e.code === 'Escape') {
       if (!e.repeat) { e.preventDefault(); pause(); }
       return;
     }
-    if (e.code === 'KeyR' && !e.repeat) return start();
     if (pointer != null || e.target instanceof HTMLButtonElement) return;
     const tow = tractorKeys.includes(e.code);
     if (!motionKeys.includes(e.code) && !tow && e.code !== 'Space') return;
