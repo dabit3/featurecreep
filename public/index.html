@@ -43,7 +43,7 @@
       </nav>
     </dialog>
     <main id="runway" hidden>
-      <canvas id="rw-view" tabindex="-1" aria-label="Mars approach. Hold Space to lift, release to descend. Hold Down to freeze the runway and brake."></canvas>
+      <canvas id="rw-view" tabindex="-1" aria-label="Mars approach. Hold Space to lift, release to descend. Hold Down to freeze the runway and brake." aria-describedby="rw-remaining rw-margin"></canvas>
       <header class="rw-mast">
         <a href="/" class="rw-brand" aria-label="FeatureCreep home">Feature<span>Creep</span></a>
         <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
@@ -80,6 +80,8 @@
           <div class="rw-gauge"><small>Altitude</small><b id="rw-alt"></b> m<small id="rw-sink"></small></div>
           <div class="rw-mars"><small id="rw-state">Mars loading</small><b id="rw-percent"></b><i>%</i></div>
           <div class="rw-gauge"><small>Speed</small><b id="rw-speed"></b> m/s<small id="rw-roll"></small></div>
+          <span id="rw-remaining" class="visually-hidden"></span>
+          <span id="rw-margin" class="visually-hidden" role="status"></span>
         </div>
         <div class="rw-controls">
           <button id="rw-lift" aria-label="Lift" aria-pressed="false">

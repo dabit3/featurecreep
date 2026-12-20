@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
   HZ, approaches, glideHeight, logLanding, newFlight, pavement, percentage,
-  room, step, stoppingDistance,
+  room, runwayDistance, step, stoppingDistance,
 } from '../public/src/features/runway/flight.js';
 import { guidance, logbook } from '../public/src/features/runway/instruments.js';
 import { artUrl, framing } from '../public/src/features/runway/scene.js';
@@ -32,6 +32,13 @@ test('the portal gives the pilot time to find the controls before Mars starts lo
   assert.equal(guidance(s)[0], 'Hold Lift');
   assert.ok(room(s) < 0);
   assert.ok(glideHeight(s) < 0);
+});
+
+test('canvas and accessible runway telemetry use the same edge and near-stop precision', () => {
+  assert.equal(runwayDistance(room(newFlight(calm))), 'NO STRIP');
+  assert.equal(runwayDistance(0), '0.0 m');
+  assert.equal(runwayDistance(4.68), '4.7 m');
+  assert.equal(runwayDistance(31.9), '31 m');
 });
 
 test('the brake pins the real edge but the plane keeps travelling, even with Lift held', () => {
