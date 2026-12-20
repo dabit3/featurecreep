@@ -1147,5 +1147,16 @@
     "sourceUrl": "https://x.com/rimjhim35852/status/2134542094119395733",
     "plannedVersion": "v0.65.0",
     "queuedAt": "2026-12-20T08:51:18Z"
+  },
+  {
+    "id": "snow-globe-school-buses",
+    "status": "queued",
+    "title": "Snow Globe School Buses",
+    "description": "Flip the globe and the snow you plowed lands on the other village’s road. Get both buses home by sheltering one under a bridge and saving the snowbank that holds up the other bridge.",
+    "prompt": "Two villages share a snow globe. Plow a road for one school bus, flip the globe and your snow buries the other road. Honk to stop the first bus under a bridge. Get both buses home without clearing the snowbank that supports the second bridge.",
+    "author": "@pipipepe229222",
+    "sourceUrl": "https://x.com/pipipepe229222/status/2134571162554241175",
+    "plannedVersion": "v0.66.0",
+    "queuedAt": "2026-12-20T09:04:54Z"
   }
 ]
