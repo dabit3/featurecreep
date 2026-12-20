@@ -1750,5 +1750,16 @@
     "sourceUrl": "https://x.com/debugbin1024/status/2134671005918355598",
     "plannedVersion": "v0.105.0",
     "queuedAt": "2026-12-20T18:42:00Z"
+  },
+  {
+    "id": "highlighter-maze",
+    "status": "queued",
+    "title": "Highlighter Maze",
+    "description": "Guide a bookworm to six facts before the page turns. Brighter ink makes the trail easier to follow, but it bleeds through and hides facts on the back.",
+    "prompt": "Highlighter Maze: Draw a highlighter path through a textbook page to lead a bookworm to six facts. Drawing brighter marks the way, but bleeds through and hides facts on the back. Lead the bookworm to all six before the page is turned.",
+    "author": "@jakcytn",
+    "sourceUrl": "https://x.com/jakcytn/status/2134711952710750389",
+    "plannedVersion": "v0.106.0",
+    "queuedAt": "2026-12-20T18:57:00Z"
   }
 ]
