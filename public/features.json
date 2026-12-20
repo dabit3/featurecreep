@@ -1426,5 +1426,16 @@
     "sourceUrl": "https://x.com/SivaramPg/status/2134633158415171754",
     "plannedVersion": "v0.82.0",
     "queuedAt": "2026-12-20T12:57:00Z"
+  },
+  {
+    "id": "music-box-moon",
+    "status": "queued",
+    "title": "Music Box Moon",
+    "description": "Each note you play shifts a tiny moon's orbit inside a music box. Raise the tide just enough to float a stranded ship out of harbor, then replay the tune that freed it.",
+    "prompt": "Put a tiny moon inside a music box. Every note shifts its orbit. Let me play a melody that pulls the tides just enough to float a stuck ship out of harbor. Then let me play back the exact tune that saved it.",
+    "author": "@jhahimanshu653",
+    "sourceUrl": "https://x.com/jhahimanshu653/status/2134476251507360205",
+    "plannedVersion": "v0.83.0",
+    "queuedAt": "2026-12-20T13:12:00Z"
   }
 ]
