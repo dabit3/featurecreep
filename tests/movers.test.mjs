@@ -8,6 +8,7 @@ import {
 import { jobs, measuredStudio } from '../public/src/features/movers/plans.js';
 import { artUrl, framing } from '../public/src/features/movers/scene.js';
 import { advice } from '../public/src/features/movers/dispatch.js';
+import { createSound } from '../public/src/features/movers/audio.js';
 
 const stop = { x: 0, y: 0 };
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ≠ ${b}`);
@@ -40,6 +41,14 @@ function pivot(m, direction) {
   assert.equal(m.pivot, null);
   assert.equal(clear, !m.dings);
 }
+
+test('launch stays silent until the player enables sound', () => {
+  const sound = createSound();
+  sound.wake();
+  sound.play('flight');
+  assert.equal(sound.toggle(), true);
+  assert.equal(sound.toggle(), false);
+});
 
 test('planning is free; a blocked pivot rewinds about the same brake and costs one ding', () => {
   const m = startMove(jobs[0]);

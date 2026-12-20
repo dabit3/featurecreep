@@ -1,9 +1,9 @@
 // The motor follows the drive rather than replaying a fixed-length sample.
 export function createSound() {
   let audio, output, motor, throttle;
-  let enabled = true;
+  let enabled = false;
   function wake() {
-    if (!window.AudioContext || !enabled) return;
+    if (!enabled || !globalThis.AudioContext) return;
     if (!audio) {
       audio = new AudioContext();
       output = audio.createGain();
