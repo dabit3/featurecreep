@@ -81,11 +81,32 @@ test('following the jump cue clears the entire ribbon, even at the firing edge',
         const beam = g.beams[0];
         while (!beam.done) {
           g.advance(1 / 30, 0, target);
-          if (!g.airborne && g.shouldJump(beam)) g.jump();
+          if (!g.airborne && g.shouldJump(beam, 0, target)) g.jump();
         }
         assert.ok(g.events.some(e => e.type === 'jump'));
         assert.equal(g.hits, 0);
         assert.equal(g.shouldJump(beam), false);
+      }
+    }
+  }
+});
+
+test('a running jump cue accounts for the trailing edge and the end of the lane', () => {
+  for (const layout of layouts) {
+    for (const rush of [false, true]) {
+      for (const touch of [false, true]) {
+        const g = new Filing(layout, rush);
+        const beam = g.beams[0];
+        const direction = touch ? 0 : beam.direction;
+        const target = touch ? (rush ? .94 : .06) : null;
+        g.start();
+        g.advance(beam.start + (rush ? -.27 : .25), 0, rush ? .27 : .5);
+        while (!beam.done) {
+          g.advance(1 / 60, direction, target);
+          if (!g.airborne && g.shouldJump(beam, direction, target)) g.jump();
+        }
+        assert.equal(g.events.filter(e => e.type === 'jump').length, 1);
+        assert.equal(g.hits, 0);
       }
     }
   }

@@ -7,12 +7,24 @@ export const TAPE_LENGTH = .16;
 export const TAPE_HEIGHT = .056;
 export const STAMP_SIZE = .112;
 const TAPE_OFFSET = .065;
+const STEP = 1 / 120;
 
 const drops = [.27, .74, .39, .83, .16, .6, .32, .78, .49, .2];
 const express = [.79, .3, .84, .18, .64, .37, .76, .15, .54, .86];
 const attacks = [2.34, 5.26, 8.12, 10.93, 13.5, 16.01, 18.37];
 const rushAttacks = [1.59, 3.74, 5.92, 8, 9.85, 11.72, 13.58, 15.48, 17.31, 19.04];
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+
+function run(runner, dt, direction, target, stunned = false) {
+  if (!stunned) {
+    const move = direction || (target === null ? 0 : clamp((target - runner.x) * 20, -1, 1));
+    const desired = move * .66;
+    runner.speed += clamp(desired - runner.speed, -dt * 7, dt * 7);
+    if (move) runner.facing = Math.sign(move);
+  }
+  runner.x = clamp(runner.x + runner.speed * dt, 0, 1);
+  if (runner.x === 0 || runner.x === 1) runner.speed = 0;
+}
 
 // X spans the running lane; heights are fractions of the distance to the ceiling.
 export function stage(width, floor) {
@@ -116,7 +128,7 @@ export class Filing {
     // Never discard wall time: even a slow frame must process sweeps and the deadline.
     const end = Math.min(LIMIT, this.time + dt);
     while (this.time < end) {
-      const delta = Math.min(1 / 120, end - this.time);
+      const delta = Math.min(STEP, end - this.time);
       this.time += delta;
       this.move(delta, direction, target);
       this.collect();
@@ -130,14 +142,7 @@ export class Filing {
   }
 
   move(dt, direction, target) {
-    if (this.time >= this.stunnedUntil) {
-      const move = direction || (target === null ? 0 : clamp((target - this.x) * 20, -1, 1));
-      const desired = move * .66;
-      this.speed += clamp(desired - this.speed, -dt * 7, dt * 7);
-      if (move) this.facing = Math.sign(move);
-    }
-    this.x = clamp(this.x + this.speed * dt, 0, 1);
-    if (this.x === 0 || this.x === 1) this.speed = 0;
+    run(this, dt, direction, target, this.time < this.stunnedUntil);
     if (!this.airborne) return;
     const t = (this.time - this.jumpedAt) / LEAP;
     this.y = Math.max(0, 1.04 * t * (1 - t));
@@ -171,11 +176,23 @@ export class Filing {
     }
   }
 
-  shouldJump(beam) {
-    if (!beam.warned || beam.hit || beam.done) return false;
-    const distance = (beam.direction === 1 ? this.x : 1 - this.x) + TAPE_OFFSET;
-    const untilHit = beam.start - this.time + (distance - this.layout.hitbox) / this.tapeSpeed;
-    return untilHit > 0 && untilHit < .36;
+  shouldJump(beam, direction = 0, target = null) {
+    if (!beam.warned || beam.hit || beam.done || this.time < this.stunnedUntil) return false;
+    const { hitbox } = this.layout;
+    const runner = { x: this.x, speed: this.speed };
+    let elapsed = 0;
+    // Tape always outruns the folder. Check both edges of a leap under the current input.
+    const pastAt = seconds => {
+      while (elapsed < seconds) {
+        const dt = Math.min(STEP, seconds - elapsed);
+        run(runner, dt, direction, target);
+        elapsed += dt;
+      }
+      const x = beam.direction === 1 ? runner.x : 1 - runner.x;
+      return (this.time + seconds - beam.start) * this.tapeSpeed - TAPE_OFFSET - x;
+    };
+    return pastAt(.09) < -hitbox && pastAt(.36) >= -hitbox &&
+      pastAt(LEAP - .09) > TAPE_LENGTH + hitbox;
   }
 
   sweep() {

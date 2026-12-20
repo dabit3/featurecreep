@@ -151,14 +151,17 @@ export async function mountBureau(root) {
     for (const key of counter.querySelectorAll('.bb-held')) key.classList.remove('bb-held');
   }
 
+  function direction() {
+    let dir = 0;
+    for (const held of directions.values()) dir = held;
+    return dir;
+  }
   function advance() {
     const now = performance.now();
     const dt = (now - last) / 1000;
     last = now;
     wall += dt;
-    let dir = 0;
-    for (const direction of directions.values()) dir = direction;
-    game.advance(dt, dir, target);
+    game.advance(dt, direction(), target);
     if (ended === null && (game.phase === 'filed' || game.phase === 'closed')) {
       ended = now;
       release();
@@ -188,7 +191,7 @@ export async function mountBureau(root) {
   function prompt() {
     if (ended !== null) return ['', ''];
     if (game.phase === 'ready') return ['Move to start', 'gold'];
-    if (!game.airborne && game.beams.some(b => game.shouldJump(b))) {
+    if (!game.airborne && game.beams.some(b => game.shouldJump(b, direction(), target))) {
       return ['Jump!', 'danger'];
     }
     if (game.complete) return ['Submit Form 4B!', 'good'];
