@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Bottled Sounds: catch whale songs, door slams and birdsong in three glass bottles. Pour roads across five canyons and run before the echoes fade." />
-    <title>Bottled Sounds · FeatureCreep</title>
-    <link rel="icon" href="/src/features/bottled/art/pitch.svg" type="image/svg+xml" />
+    <meta name="description" content="Sinking Stash: sneak gold onto rival ships, dodge their lookouts and ring the bell to guard your own. Fewest coins wins in this 60-second pirate caper." />
+    <title>Sinking Stash · FeatureCreep</title>
+    <link rel="icon" href="/src/features/stash/art/flag.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="/ocean.css" />
     <link rel="stylesheet" href="/bureau.css" />
     <link rel="stylesheet" href="/bottled.css" />
+    <link rel="stylesheet" href="/stash.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -37,6 +38,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=sinking-stash" data-game="sinking-stash">Sinking Stash</a>
         <a href="/?game=bottled-sounds" data-game="bottled-sounds">Bottled Sounds</a>
         <a href="/?game=bureaucracy-boss" data-game="bureaucracy-boss">Bureaucracy Boss</a>
         <a href="/?game=ocean-moon-rescue" data-game="ocean-moon-rescue">Ocean-moon rescue</a>
@@ -58,6 +60,62 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="stash" hidden data-view="cover" aria-label="Sinking Stash">
+      <div id="ss-cover">
+        <div id="ss-paint" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div id="ss-poster">
+          <h1>Sinking Stash</h1>
+          <p>60 seconds. Fewest coins wins!</p>
+          <button id="ss-start" class="ss-ribbon" disabled><span>Loading…</span></button>
+          <button id="ss-how" aria-haspopup="dialog">
+            <svg viewBox="0 0 28 24" aria-hidden="true"><path d="m2 5 8-3 8 3 8-3v17l-8 3-8-3-8 3zM10 2v17M18 5v17M5 10l2 4m-2 0 2-4"/></svg>
+            How to play
+          </button>
+        </div>
+        <p id="ss-fallback" hidden>The cove didn’t load. Refresh to try again.</p>
+      </div>
+      <div id="ss-play" hidden>
+        <canvas id="ss-water" aria-hidden="true"></canvas>
+        <canvas id="ss-sea" tabindex="-1" aria-label="Sail to Pip or Snap to stash gold."></canvas>
+        <div id="ss-clock" role="timer" aria-label="Time left"><span>1:00</span></div>
+        <div id="ss-course" role="status"></div>
+        <button id="ss-guard" aria-label="Ring the guard bell">
+          <i aria-hidden="true"></i><span>Guard</span><kbd>Space</kbd>
+        </button>
+        <div class="ss-reader" id="ss-score" aria-live="polite"></div>
+      </div>
+      <header id="ss-nav">
+        <a id="ss-brand" href="/" aria-label="FeatureCreep home">Feature<span>Creep</span></a>
+        <button class="games-button ss-brass" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5 5 6 5-6"/></svg>
+        </button>
+        <button class="ss-brass" id="ss-sound" aria-label="Turn on sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/>
+            <path class="ss-on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="ss-off" d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button class="ss-brass" id="ss-pause" aria-label="Pause" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14m9-14v14" stroke-width="5"/></svg>
+        </button>
+      </header>
+      <dialog id="ss-log" aria-labelledby="ss-heading">
+        <h2 id="ss-heading">How to play</h2>
+        <div id="ss-rules">
+          <p>Keep the red ship lightest for the final bell. At 12 coins, it sinks!</p>
+          <ol>
+            <li><b>Pick a ship.</b> <span class="ss-keys">Click a rival or press 1 or 2. Steer with a drag, WASD or arrows.</span><span class="ss-touch">Tap a rival to sail over. Drag on the water to steer.</span></li>
+            <li><b>Dodge the beams.</b> Stay close in the clear to toss two coins. You paddle back for more automatically.</li>
+            <li><b>Guard the red ship.</b> Ring the bell<span class="ss-keys"> or press Space</span> when a pirate closes in. While it recharges, bump them away!</li>
+          </ol>
+        </div>
+        <div id="ss-haul" hidden>
+          <p></p>
+          <ol></ol>
+          <div id="ss-record"></div>
+        </div>
+        <button id="ss-continue" class="ss-ribbon"><span>Got it</span></button>
+        <button id="ss-exit" hidden>Back to title</button>
+      </dialog>
+    </main>
     <main id="bottled" hidden data-state="intro" aria-label="Bottled Sounds">
       <canvas id="bs-world" tabindex="-1" aria-label="Cross the canyon to the red pennant. Bottle the sounds above the gorge to build your road."></canvas>
       <header id="bs-nav">

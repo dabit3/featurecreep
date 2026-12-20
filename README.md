@@ -3,9 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Sinking Stash (v0.22.0)
+
+Open `/` or `/?game=sinking-stash`. Each pirate starts with six coins.
+Gold is ballast: a ship sinks at twelve coins. Keep the red ship
+afloat with the **fewest coins** when the 60 seconds run out.
+
+- Tap a rival or press **1** (Pip) or **2** (Snap). The first move
+  starts the clock. Drag, tap the water, or steer with **WASD / arrows**.
+- Stay inside the dashed arc but out of the moving lookout beam.
+  Each coin you plant lowers their hull and lifts yours. After two
+  coins or a sighting, you paddle home automatically.
+- Ring the **Guard** bell with a tap or **Space** to repel nearby
+  intruders. Bump them away while it recharges. **Esc / P** pauses
+  and **M** toggles sound. Your lightest win stays on this device.
+
+The 120 Hz simulation and Canvas 2D scene share ship positions, light
+cones and guard distances. WebGL 2 adds moving water over the seabed
+when available. Reduced motion removes the swell, bobbing, coin flights
+and hull rebound. Audio is synthesized. The art and OFL fonts Pirata
+One, Lilita One and Baloo 2 are served locally.
+
 ## Bottled Sounds (v0.21.0)
 
-Open `/` or `/?game=bottled-sounds`. Turn five canyon echoes into temporary
+Open `/?game=bottled-sounds`. Turn five canyon echoes into temporary
 roads and reach each red pennant. Jump for a gold note on each crossing.
 
 - Tap a sound in the sky or use **1 / 2 / 3** to catch it. Tap the
