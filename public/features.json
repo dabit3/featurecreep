@@ -1356,5 +1356,16 @@
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134520518518903270",
     "plannedVersion": "v0.77.0",
     "queuedAt": "2026-12-20T11:42:00Z"
+  },
+  {
+    "id": "crow-shift",
+    "status": "queued",
+    "title": "Crow Shift",
+    "description": "As a scarecrow, move only when the crows look away. Tossing your hat distracts them but leaves the corn unguarded. Get all six ears into the barn before the farmer returns.",
+    "prompt": "Add Crow Shift. You’re a scarecrow who can only walk when the crows look away. Throw your hat to distract them, but without it they’ll eat the corn. Get all six ears into the barn before the farmer comes back.",
+    "author": "@jhahimanshu653",
+    "sourceUrl": "https://x.com/jhahimanshu653/status/2134524074651164835",
+    "plannedVersion": "v0.78.0",
+    "queuedAt": "2026-12-20T11:57:00Z"
   }
 ]
