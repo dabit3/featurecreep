@@ -326,15 +326,43 @@
   },
   {
     "id": "outrun-the-light",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Outrun the Light",
     "description": "Jump ahead of the light from a vanished station to watch an escape pod launch. Jump closer to see which moon it landed on, then rescue the pilot in the present.",
     "prompt": "Build a game where you outrun the light to save a pilot. A station is gone, but its last moments are still racing through space. Jump through a wormhole to watch the escape pod launch. Jump closer to see which moon it lands on. Then fly there in the present to rescue the pilot.",
     "author": "@swappyeth",
     "sourceUrl": "https://x.com/swappyeth/status/2134347532444844190",
-    "plannedVersion": "v0.10.0",
     "queuedAt": "2026-12-19T19:01:27Z",
-    "startedAt": "2026-12-19T23:40:33Z"
+    "startedAt": "2026-12-19T23:40:33Z",
+    "shippedAt": "2026-12-20T00:33:44Z",
+    "version": "v0.10.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.10.0/kepler-launch.webp",
+        "alt": "Seen from 48 light-minutes away, Pod A leaves the ring of Kepler Station with Leila aboard."
+      },
+      {
+        "src": "/media/v0.10.0/three-traces.webp",
+        "alt": "Three escape pods streak toward four moons. Tao’s violet trail ends at a rust-red crater."
+      },
+      {
+        "src": "/media/v0.10.0/beacon.webp",
+        "alt": "The rescue skiff steers through a timed beacon on its way down to the moon."
+      },
+      {
+        "src": "/media/v0.10.0/pickup.webp",
+        "alt": "The skiff lifts Leila from beside her landed escape pod."
+      },
+      {
+        "src": "/media/v0.10.0/touch-landing.webp",
+        "alt": "On a phone, the light from 24 minutes ago reveals Pod A landing on an ice moon."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.10.0/first-light.mp4",
+      "poster": "/media/v0.10.0/kepler-launch.webp",
+      "caption": "Jump to the launch, catch the light from the landing, then fly through both beacons to bring Leila home."
+    }
   },
   {
     "id": "five-seconds-behind",
