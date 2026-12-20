@@ -3,9 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## The Floor Has a Return Policy (v0.17.0)
+
+Open `/` or `/?game=the-floor-has-a-return-policy`. Race a shopping bag
+to the brass lift. Every floor has a safe route on fresh marble, but
+you'll need a shortcut to earn the express stamp. The first step turns a
+tile teal. Step on it again and the clerk takes it back. You have 2.4
+seconds to get off the red tile. Carry one tile at a time and step into
+a gap marked **+** to lay it under your feet.
+
+Use **WASD**, the arrows, the touch pad or a swipe. Click or tap a tile
+in a straight line to run there. The clock starts on the first step.
+**Esc** or **P** pauses. **R** retries. **Floors** opens all six
+departments and shows the best times saved on this device.
+
+Canvas 2D draws the marble, clerk, runner and lift from local artwork.
+The bell and footsteps use opt-in Web Audio. Reduced motion skips the
+counter video, camera shake and particles. Yeseva One, Anton and Mulish
+are bundled under the OFL in `public/fonts/`.
+
 ## Reel in Devin (v0.16.0)
 
-Open `/` or `/?game=reel-in-devin`. **Cast up** or press **Space** to
+Open `/?game=reel-in-devin`. **Cast up** or press **Space** to
 send a bobber into the ocean overhead. After the bite the camera rolls
 and you're the fish. Hold **Space**, the mouse or a finger to pull.
 Let go before the needle hits red. Stay off the reel until a kick's ring
