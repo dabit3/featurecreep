@@ -1473,5 +1473,16 @@
     "sourceUrl": "https://x.com/RajanthaR/status/2134607411394593245",
     "plannedVersion": "v0.85.0",
     "queuedAt": "2026-12-20T13:42:00Z"
+  },
+  {
+    "id": "five-fries",
+    "status": "queued",
+    "title": "Five Fries",
+    "description": "Sneak five fries in math class. When the teacher turns, flick up to raise your hand and answer on your fingers. Five close calls earn you Student of the Month.",
+    "prompt": "Sneak 5 fries in math class. Drag to eat. If the teacher turns mid-bite, flick up to raise your hand. Answer with your fingers while you chew. Each correct answer moves you up a row. Perfect stealth? \"Needs to participate more.\" Five close calls? Student of the Month.",
+    "author": "@RumKevin75010",
+    "sourceUrl": "https://x.com/RumKevin75010/status/2134547939775394128",
+    "plannedVersion": "v0.86.0",
+    "queuedAt": "2026-12-20T13:57:00Z"
   }
 ]
