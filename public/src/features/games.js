@@ -1,4 +1,8 @@
 export const gamePages = {
+  'the-universe-has-one-outlet': {
+    title: 'The Universe Has One Outlet', section: '#outlet', fallback: '#ou-error',
+    icon: './outlet/art/orbit.svg',
+  },
   'sinking-stash': {
     title: 'Sinking Stash', section: '#stash', fallback: '#ss-fallback',
     icon: './stash/art/flag.svg',
@@ -83,5 +87,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'sinking-stash';
+  return Object.hasOwn(gamePages, game) ? game : 'the-universe-has-one-outlet';
 }

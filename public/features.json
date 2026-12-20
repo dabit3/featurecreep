@@ -796,15 +796,28 @@
   },
   {
     "id": "the-universe-has-one-outlet",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "The Universe Has One Outlet",
     "description": "Connect every planet to Earth with one extension cord. Steer clear of moons and leave enough slack to keep the plug in, or the whole universe goes dark.",
     "prompt": "The Universe Has One Outlet: What if the entire universe ran on one extension cord plugged into Earth? Your job is to connect every planet without getting the cord tangled around moons. Accidentally unplug Earth and the whole universe goes dark.",
     "author": "@AppliedLLMs",
     "sourceUrl": "https://x.com/AppliedLLMs/status/2134410773804072993",
-    "plannedVersion": "v0.23.0",
     "queuedAt": "2026-12-19T22:15:55Z",
-    "startedAt": "2026-12-20T15:27:17Z"
+    "startedAt": "2026-12-20T15:27:17Z",
+    "shippedAt": "2026-12-20T16:06:36Z",
+    "version": "v0.23.0",
+    "screenshots": [
+      { "src": "/media/v0.23.0/snag.webp", "alt": "A moon catches the loose red cord above the ringed planet while tension climbs on First light." },
+      { "src": "/media/v0.23.0/binary.webp", "alt": "The ice planet lights up as the plug passes between three orbiting moons on Binary tide." },
+      { "src": "/media/v0.23.0/last-watt.webp", "alt": "In The last watt, the cord runs from Earth to the ringed planet and down to the turquoise one." },
+      { "src": "/media/v0.23.0/portrait.webp", "alt": "On a portrait phone, a moon tugs on the cord and the tension gauge reads 13 percent." },
+      { "src": "/media/v0.23.0/landscape.webp", "alt": "On a landscape phone, the ringed planet glows with one socket still to connect." }
+    ],
+    "video": {
+      "src": "/media/v0.23.0/circuits.mp4",
+      "poster": "/media/v0.23.0/cover.webp",
+      "caption": "Reel free of a moon, light the first circuit, then pull Earth’s plug and bring the second circuit back online."
+    }
   },
   {
     "id": "the-cat-outside-the-universe",
