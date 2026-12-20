@@ -1507,5 +1507,16 @@
     "sourceUrl": "https://x.com/GeampierMe72182/status/2134655979979411653",
     "plannedVersion": "v0.88.0",
     "queuedAt": "2026-12-20T14:27:00Z"
+  },
+  {
+    "id": "the-masked-oracle",
+    "status": "queued",
+    "title": "The Masked Oracle",
+    "description": "Find the crown among five urns in three questions. Pick your next pair before you learn whether the oracle pointed to the nearer or farther urn. Seeing the last mask costs half your prize.",
+    "prompt": "Five unevenly spaced urns. One crown. Tap any two. In a white mask, the oracle points to the closer one. In black, the farther one. Trouble is, each mask stays hidden until you commit to your next pair. You get three questions. Seeing the last mask costs half your prize. Feeling",
+    "author": "@GeampierMe72182",
+    "sourceUrl": "https://x.com/GeampierMe72182/status/2134656154152407499",
+    "plannedVersion": "v0.89.0",
+    "queuedAt": "2026-12-20T14:42:00Z"
   }
 ]
