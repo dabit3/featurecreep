@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Stitch the Planet. Fly a needle through a broken world. Pull the last stitch tight a second too soon and you become its core." />
-    <title>Stitch the Planet · FeatureCreep</title>
-    <link rel="icon" href="/src/features/stitch/art/sigil.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#030d1b" />
+    <meta name="description" content="Tow a Sunrise. Haul a giant mirror into orbit and keep the sun on a city trapped in endless night." />
+    <title>Tow a Sunrise · FeatureCreep</title>
+    <link rel="icon" href="/src/features/sunrise/art/sun.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="/outlet.css" />
     <link rel="stylesheet" href="/cat.css" />
     <link rel="stylesheet" href="/stitch.css" />
+    <link rel="stylesheet" href="/sunrise.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -41,6 +42,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=tow-a-sunrise" data-game="tow-a-sunrise">Tow a Sunrise</a>
         <a href="/?game=stitch-the-planet" data-game="stitch-the-planet">Stitch the Planet</a>
         <a href="/?game=the-cat-outside-the-universe" data-game="the-cat-outside-the-universe">The Cat Outside the Universe</a>
         <a href="/?game=the-universe-has-one-outlet" data-game="the-universe-has-one-outlet">The Universe Has One Outlet</a>
@@ -66,6 +68,86 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="sunrise" hidden data-view="cover" aria-label="Tow a Sunrise">
+      <canvas id="sun-world" tabindex="-1" aria-label="Hold Space or press to tow the mirror into orbit. Drag or steer with the left and right arrows to keep the beam on the city."></canvas>
+      <header id="sun-mast">
+        <a id="sun-brand" href="/" aria-label="FeatureCreep home">FeatureCreep</a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5 5 5 5-5"/></svg>
+        </button>
+        <div id="sun-instruments" hidden>
+          <div id="sun-clock">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="9"/><path d="M12 8v5l3 2M10 1h4"/></svg>
+            <span id="sun-time"></span>
+          </div>
+          <div id="sun-meter">
+            <div>City light <b id="sun-percent"></b></div>
+            <div id="sun-bar"><i></i></div>
+          </div>
+        </div>
+        <button id="sun-sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="m16 10 5 5m0-5-5 5"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+        </button>
+        <button id="sun-pause" aria-label="Pause game" title="Pause (P)" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
+        </button>
+      </header>
+      <section id="sun-cover">
+        <h1 aria-label="Tow a Sunrise"></h1>
+        <div id="sun-brief">
+          <p>Tow a giant mirror into orbit. Bring daylight back to a city lost in endless night.</p>
+          <div class="sun-actions">
+            <button id="sun-launch" class="sun-primary" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3Q3 0 6 1.6L18 8.5q2.5 1.5 0 3L6 18.4Q3 20 3 17Z"/></svg>
+              <span>Loading…</span>
+            </button>
+            <button id="sun-help" class="sun-text" aria-haspopup="dialog">
+              <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5"/><path d="M8.3 8.2a2.7 2.5 0 1 1 4.3 2.1Q11 11.2 11 12.8m0 2.2v.3"/></svg>
+              How to play
+            </button>
+          </div>
+          <p id="sun-error" role="alert" hidden>Flight instruments unavailable. <a href="">Reload to try again</a></p>
+        </div>
+      </section>
+      <section id="sun-flight" hidden>
+        <div id="sun-lift">
+          <span id="sun-orbit"></span>
+          <button id="sun-thrust">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M4 20l8-7 8 7"/></svg>
+            Hold to tow <kbd>Space</kbd>
+          </button>
+        </div>
+        <div id="sun-aim" hidden>
+          <div id="sun-coach"><kbd>←</kbd><span role="status"></span><kbd>→</kbd></div>
+          <div id="sun-rail" aria-hidden="true"><i></i><b></b></div>
+        </div>
+      </section>
+      <section id="sun-result" hidden>
+        <div id="sun-summary" role="status">
+          <h2></h2>
+          <p></p>
+        </div>
+        <div class="sun-actions">
+          <button id="sun-next" class="sun-primary"></button>
+          <button id="sun-replay" class="sun-text">Replay</button>
+          <button id="sun-home" class="sun-text">Title</button>
+        </div>
+      </section>
+      <dialog id="sun-card" aria-labelledby="sun-heading">
+        <button id="sun-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+        <h2 id="sun-heading"></h2>
+        <ol>
+          <li><b>Climb into sunlight</b>Press and hold anywhere or hold Space to tow the mirror up to the dotted line.</li>
+          <li><b>Follow the skyline</b>Drag left or right or use the arrow keys. Keep the beam inside the brackets as the city turns.</li>
+          <li><b>Wake the city</b>Collect 8 seconds of light before sunset. Each full section stays lit if you lose the beam.</li>
+        </ol>
+        <div class="sun-actions">
+          <button id="sun-go" class="sun-primary" autofocus>Launch</button>
+          <button id="sun-restart" class="sun-text">Restart</button>
+          <button id="sun-quit" class="sun-text">Title</button>
+        </div>
+      </dialog>
+    </main>
     <main id="stitch" hidden data-view="cover" aria-label="Stitch the Planet">
       <div id="sew-frame" aria-hidden="true"></div>
       <canvas id="sew-world" tabindex="-1" aria-label="Your needle orbits clockwise. Hold Space or press and hold anywhere to aim. Release in the gold arc. Press again to pull the last stitch."></canvas>

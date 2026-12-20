@@ -3,9 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Tow a Sunrise (v0.26.0)
+
+Open `/` or `/?game=tow-a-sunrise`. A city is passing through the dark
+side of a planet. Your tug carries the only mirror big enough to light it.
+
+- Hold anywhere or hold **Space** to tow the mirror into sunlight.
+  The clock starts when the mirror reaches orbit.
+- Drag or use **← / →** or **A / D** to steer. Lead the skyline a little:
+  the mirror swings behind the ship. Keep the bright spot between the brackets.
+- Give the city eight seconds of light before sunset. Each full section
+  of the meter stays lit. Fly the return pass in reverse, then compensate
+  for solar wind on the final orbit.
+- **Esc / P** pauses, **R** restarts and **M** toggles sound.
+
+The 120 Hz model follows both ends of the tow and traces reflected sunlight
+to the rotating coast. Canvas 2D draws the faceted mirror, atmosphere and
+progressive city lights. Reduced motion skips camera travel and idle movement.
+Schibsted Grotesk is served locally under the OFL.
+
 ## Stitch the Planet (v0.25.0)
 
-Open `/` or `/?game=stitch-the-planet`. Your needle orbits clockwise.
+Open `/?game=stitch-the-planet`. Your needle orbits clockwise.
 Sew five stitches, then fly through the last loop and pull the thread.
 
 - Hold anywhere or hold **Space** to slow near the gold arc. Release in

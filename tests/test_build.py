@@ -74,7 +74,9 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#080808"', html)
+            self.assertIn('<meta name="theme-color" content="#030d1b"', html)
+            self.assertIn(f'href="{prefix}/sunrise.css"', html)
+            self.assertIn(f'href="{prefix}/src/features/sunrise/art/sun.svg"', html)
             self.assertIn(f'href="{prefix}/styles.css"', html)
             self.assertIn(f'src="{prefix}/src/main.js"', html)
             rules = (output / "rules.html").read_text()

@@ -873,15 +873,29 @@
   },
   {
     "id": "tow-a-sunrise",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Tow a Sunrise",
     "description": "Tow a giant mirror into orbit. Keep its beam on a city trapped in darkness as the planet turns, and watch the skyline light up.",
     "prompt": "Let me tow a sunrise. Give my ship a giant mirror I can drag into orbit to light up a city stuck in permanent night. I have to line up the beam and keep it on the city as the planet turns. When I get it right, the whole skyline wakes up.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134344987521466567",
-    "plannedVersion": "v0.26.0",
     "queuedAt": "2026-12-19T23:02:00Z",
-    "startedAt": "2026-12-20T19:13:15Z"
+    "startedAt": "2026-12-20T19:13:15Z",
+    "shippedAt": "2026-12-20T20:05:37Z",
+    "version": "v0.26.0",
+    "screenshots": [
+      { "src": "/media/v0.26.0/tow.webp", "alt": "The tug pulls a dark mirror toward the dotted orbit above a city in shadow." },
+      { "src": "/media/v0.26.0/beam.webp", "alt": "In landscape touch play, the mirror catches sunlight but the beam lands to the right of the city." },
+      { "src": "/media/v0.26.0/lock.webp", "alt": "The reflected beam lands between the gold brackets and lights the first towers." },
+      { "src": "/media/v0.26.0/portrait.webp", "alt": "The beam follows the turning skyline as the last district lights up on a portrait phone." },
+      { "src": "/media/v0.26.0/sunrise.webp", "alt": "Daylight breaks behind the tallest tower and the waterfront turns gold." },
+      { "src": "/media/v0.26.0/city.webp", "alt": "The whole city is awake after eight seconds of light on the first orbit." }
+    ],
+    "video": {
+      "src": "/media/v0.26.0/first-light.mp4",
+      "poster": "/media/v0.26.0/lock.webp",
+      "caption": "Tow the mirror out of shadow, swing the beam onto the moving city and hold it there until the skyline wakes up."
+    }
   },
   {
     "id": "physics-market",

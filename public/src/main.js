@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'stitch-the-planet') {
+  if (game === 'tow-a-sunrise') {
+    const { mountSunrise } = await import('./features/sunrise/index.js');
+    await mountSunrise(section);
+  } else if (game === 'stitch-the-planet') {
     const { mountStitch } = await import('./features/stitch/index.js');
     await mountStitch(section);
   } else if (game === 'the-cat-outside-the-universe') {
