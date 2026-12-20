@@ -489,7 +489,12 @@ body:has(#returns:not([hidden])) .feature-entry h3 { font-weight: 850; }
   #rt-sign h1 { margin-bottom: .6em; }
   #rt-rail { gap: 3px; }
   #rt-hint { width: 44%; bottom: 11px; }
-  #rt-paper { width: min(92vw, 580px); padding: 12px 32px; }
+}
+@media (max-height: 520px) and (min-width: 480px) {
+  #rt-directory { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+}
+@media (max-height: 520px) {
+  #rt-paper { width: min(94vw, 580px); padding: 12px min(6vw, 32px); }
   #rt-paper .rt-label { margin-bottom: 0; }
   #rt-heading { font-size: 24px; }
   #rt-heading::after { margin: 5px 0; }
@@ -499,12 +504,15 @@ body:has(#returns:not([hidden])) .feature-entry h3 { font-weight: 850; }
   #rt-manual i { width: 40px; height: 40px; }
   #rt-manual > div { margin-block: 4px; }
   #rt-move { padding-block: 3px; }
-  #rt-directory { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
   #rt-directory button { font-size: 14px; }
   #rt-note { margin-block: 5px; font-size: 13px; }
   #rt-outcome dl { padding-block: 4px; }
   #rt-outcome dd { font-size: 14px; }
   #rt-paper .rt-stamp { font-size: 19px; }
+}
+@media (max-height: 360px) {
+  #rt-paper:has(#rt-outcome:not([hidden])) #rt-department { display: none; }
+  #rt-outcome dd { line-height: 1.35; }
 }
 @media (max-height: 360px) and (orientation: landscape) {
   #rt-sign { font-size: min(7.3vw,10.1dvh); }
