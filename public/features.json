@@ -1820,5 +1820,16 @@
     "sourceUrl": "https://x.com/wazukimusashi/status/2134696358569529479",
     "plannedVersion": "v0.110.0",
     "queuedAt": "2026-12-20T19:57:00Z"
+  },
+  {
+    "id": "shifting-shards",
+    "status": "queued",
+    "title": "Shifting Shards",
+    "description": "Merge falling neon shards to grow a glowing tower. Each merge tilts gravity a little, so balance the next shard against the lean before the tower falls.",
+    "prompt": "A minimalist puzzle game where players merge falling neon shards to build unstable, glowing towers. The catch: every merge shifts gravity slightly, forcing players to constantly rebalance their structure before it collapses.",
+    "author": "@hashphalt",
+    "sourceUrl": "https://x.com/hashphalt/status/2134345357618491893",
+    "plannedVersion": "v0.111.0",
+    "queuedAt": "2026-12-20T20:12:00Z"
   }
 ]
