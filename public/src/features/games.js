@@ -1,4 +1,8 @@
 export const gamePages = {
+  'asteroid-fetch': {
+    title: 'Asteroid Fetch', section: '#fetch', fallback: '#fetch-fallback',
+    icon: './fetch/art/paw.svg',
+  },
   'time-loop-junkyard': {
     title: 'Time-loop Junkyard', section: '#junkyard', fallback: '#junkyard-fallback',
     icon: './junkyard/art/bolt.svg',
@@ -51,5 +55,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'time-loop-junkyard';
+  return Object.hasOwn(gamePages, game) ? game : 'asteroid-fetch';
 }

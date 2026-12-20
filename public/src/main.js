@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'time-loop-junkyard') {
+  if (game === 'asteroid-fetch') {
+    const { mountFetch } = await import('./features/fetch/index.js');
+    await mountFetch(section);
+  } else if (game === 'time-loop-junkyard') {
     const { mountJunkyard } = await import('./features/junkyard/index.js');
     await mountJunkyard(section);
   } else if (game === '99-percent-runway') {
