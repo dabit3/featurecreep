@@ -3,9 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Bureaucracy Boss (v0.20.0)
+
+Open `/` or `/?game=bureaucracy-boss`. The clerk at DMV window 04 is
+immune to weapons. He does, however, have to accept a complete Form 4B.
+Your first move starts the 20-second clock.
+
+- Hold **A / D** or **← / →**, use the arrow buttons or tap a spot
+  on the floor. Catch **three stamps** over the gold rings.
+- Jump with **Space**, **W**, **↑** or **Jump**. A red-tape hit costs a
+  stamp. The clerk winds up before each sweep; jump as the beam approaches.
+- **Drag while airborne** to sign one waiver per jump. On touch you can
+  swipe right off the Jump button. Sign twice.
+- Hit **Submit 4B** or **Enter** before the shutter drops. Approval
+  unlocks Rush hour, with faster beams and a different delivery schedule.
+
+**Esc / P** pauses, **R** restarts and **M** toggles sound. Only best
+times are saved, never signatures. The 120 Hz filing simulation and
+Canvas 2D scene share lane coordinates. Local sprite atlases, baked
+office lighting, Web Audio and the OFL Public Sans, Big Shoulders and
+Courier Prime fonts need no runtime service or WebGL. Reduced motion
+removes camera shake, paper and dust effects, and idle motion.
+
 ## Ocean-moon rescue (v0.19.0)
 
-Open `/` or `/?game=ocean-moon-rescue`. Hold **To raft** (← / A) to
+Open `/?game=ocean-moon-rescue`. Hold **To raft** (← / A) to
 pump water under Pip. Catch high tide to **Hoist** (Space) with less
 water. Hold **To run** (→ / D) to send some back. The split is fixed
 when you hoist, but tides keep moving the sea. Save at least 40% for

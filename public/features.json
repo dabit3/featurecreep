@@ -720,15 +720,29 @@
   },
   {
     "id": "bureaucracy-boss",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Bureaucracy Boss",
     "description": "Dodge red-tape lasers, catch falling stamps and sign waivers mid-jump. You have 20 seconds to file Form 4B before the DMV window slams shut.",
     "prompt": "Add a \"Bureaucracy Boss\" you can't hurt with weapons—you defeat it by filing paperwork in real time while dodging red-tape lasers. Catch falling stamps, sign waivers with your mouse mid-jump, and submit Form 4B before the 20-second DMV window slams shut",
     "author": "@vornicx",
     "sourceUrl": "https://x.com/vornicx/status/2134337056486674900",
-    "plannedVersion": "v0.20.0",
     "queuedAt": "2026-12-19T21:33:51Z",
-    "startedAt": "2026-12-20T12:02:36Z"
+    "startedAt": "2026-12-20T12:02:36Z",
+    "shippedAt": "2026-12-20T12:48:42Z",
+    "version": "v0.20.0",
+    "screenshots": [
+      { "src": "/media/v0.20.0/stamp.webp", "alt": "The folder waits on the gold ring under a falling brass stamp at DMV window 04." },
+      { "src": "/media/v0.20.0/waiver.webp", "alt": "The folder leaps toward a stamp while the player draws a waiver signature above a red-tape laser." },
+      { "src": "/media/v0.20.0/red-tape.webp", "alt": "The folder clears the second laser as the last signature turns Submit 4B green." },
+      { "src": "/media/v0.20.0/approved.webp", "alt": "The approved carbon copy shows both signatures, three stamps and a filing time of 6.20 seconds." },
+      { "src": "/media/v0.20.0/portrait.webp", "alt": "A swipe from Jump signs a waiver on a portrait phone as the clerk fires a laser." },
+      { "src": "/media/v0.20.0/landscape.webp", "alt": "The landscape touch controls and a signature drawn from Jump during a leap over the beam." }
+    ],
+    "video": {
+      "src": "/media/v0.20.0/window-04.mp4",
+      "poster": "/media/v0.20.0/waiver.webp",
+      "caption": "Catch three stamps, sign two waivers over the red tape and get Form 4B approved before the shutter drops."
+    }
   },
   {
     "id": "bottled-sounds",
