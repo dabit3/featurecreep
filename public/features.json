@@ -950,14 +950,15 @@
   },
   {
     "id": "the-604",
-    "status": "queued",
+    "status": "in_progress",
     "title": "The 6:04",
     "description": "Fold the city to line up the tracks and get everyone home in under 60 seconds. Use a crease to brake, but fold too fast and birthday cake will ice the rails.",
     "prompt": "The 6:04.  Your station is on the reverse side of the map. Fold the city itself so that the train tracks line up. Fold too quickly and you'll ice over the tracks with someone's birthday cake. You will want at least one good crease to act as a brake. All passengers safely home in under 60 seconds. Different stations each night.  Check your ticket for details of the ludicrous route you have taken.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134433406658199690",
     "plannedVersion": "v0.29.0",
-    "queuedAt": "2026-12-19T23:45:44Z"
+    "queuedAt": "2026-12-19T23:45:44Z",
+    "startedAt": "2026-12-20T22:55:06Z"
   },
   {
     "id": "last-pixel",
