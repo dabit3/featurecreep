@@ -60,6 +60,14 @@ test('all circuits can be wired with real orbits, without exhausting the spool',
   }
 });
 
+test('a tap on the ringed planet in Live wires skips the socket in its path', () => {
+  const game = new Circuit(3);
+  const ringed = game.worlds[4];
+  game.aim({ x: ringed.x + 25, y: ringed.y });
+  run(game, 2);
+  assert.deepEqual(game.route, [game.home, ringed]);
+});
+
 test('keyboard steering can back out of a socket while a moon holds the lead', () => {
   const game = new Circuit(1);
   const socket = game.worlds[2];

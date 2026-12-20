@@ -261,7 +261,8 @@ export class Circuit {
     // when there is enough cable on the drum for a slower approach.
     this.spool = Math.min(this.paid + 40, this.spool + 455 * tick);
     const surge = Math.max(0, this.paid - this.spool - 100);
-    const socket = this.worlds.find(w => !this.route.includes(w) && distance(b, w) < w.r * .55);
+    const socket = this.worlds.find(w => !this.route.includes(w) &&
+      distance(b, w) < w.r * .55 && distance(this.target, w) <= w.r);
     const short = socket && distance(a, socket) + this.used > this.limit;
     this.strain = (short || this.left < -1) ? 'short' : caught ? 'moon' : surge > 0 ? 'fast' : '';
     const rate = this.strain === 'short' ? .65 + Math.max(0, -this.left) * .002 :
