@@ -873,14 +873,15 @@
   },
   {
     "id": "tow-a-sunrise",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Tow a Sunrise",
     "description": "Tow a giant mirror into orbit. Keep its beam on a city trapped in darkness as the planet turns, and watch the skyline light up.",
     "prompt": "Let me tow a sunrise. Give my ship a giant mirror I can drag into orbit to light up a city stuck in permanent night. I have to line up the beam and keep it on the city as the planet turns. When I get it right, the whole skyline wakes up.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134344987521466567",
     "plannedVersion": "v0.26.0",
-    "queuedAt": "2026-12-19T23:02:00Z"
+    "queuedAt": "2026-12-19T23:02:00Z",
+    "startedAt": "2026-12-20T19:13:15Z"
   },
   {
     "id": "physics-market",
