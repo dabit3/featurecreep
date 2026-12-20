@@ -1319,5 +1319,16 @@
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134552594269831346",
     "plannedVersion": "v0.75.0",
     "queuedAt": "2026-12-20T11:12:00Z"
+  },
+  {
+    "id": "north-is-a-teaspoon",
+    "status": "queued",
+    "title": "North Is a Teaspoon",
+    "description": "Gravity pulls toward the spoon nearest your compass. Slide the cutlery to roll a blueberry back into its bowl. Move the big spoon too early and breakfast falls sideways.",
+    "prompt": "Add North Is a Teaspoon. Your compass points to the nearest spoon, and gravity follows the needle. Slide cutlery across a breakfast table to roll a blueberry back into its bowl. Move the big spoon too soon and the whole breakfast falls sideways.",
+    "author": "@jhahimanshu653",
+    "sourceUrl": "https://x.com/jhahimanshu653/status/2134599099018322340",
+    "plannedVersion": "v0.76.0",
+    "queuedAt": "2026-12-20T11:27:00Z"
   }
 ]
