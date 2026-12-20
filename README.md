@@ -3,9 +3,26 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## UFO Driving Test (v0.18.0)
+
+Open `/` or `/?game=ufo-driving-test`. Drag, tap, or use **← / →**
+or **A / D** to steer the beam. Hold it on the garden gnome until he
+floats and gives a thumbs-up. Keep him in focus and hit **Swerve** or
+**Space** in the green interval. The neighbor's phone must capture a
+blurry saucer and a sharp gnome in the same photo. Save the resulting
+license as a PNG. **How to fly** also lets you pick a test: track a
+moving gnome in Crosswind or dodge two shutter clicks in Double take.
+**Esc** or **P** pauses, **R** restarts, and **M** toggles sound.
+
+The 120 Hz simulation samples the saucer over a 150 ms exposure. Canvas
+2D composites the samples, reflective lawn, beam and witness's phone.
+Reduced motion skips idle animation, flash and vibration. All artwork
+is local; no camera access or WebGL is needed. Racing Sans One, Onest
+and Spline Sans Mono are bundled under the OFL in `public/fonts/`.
+
 ## The Floor Has a Return Policy (v0.17.0)
 
-Open `/` or `/?game=the-floor-has-a-return-policy`. Race a shopping bag
+Open `/?game=the-floor-has-a-return-policy`. Race a shopping bag
 to the brass lift. Every floor has a safe route on fresh marble, but
 you'll need a shortcut to earn the express stamp. The first step turns a
 tile teal. Step on it again and the clerk takes it back. You have 2.4

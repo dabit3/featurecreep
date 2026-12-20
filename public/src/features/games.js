@@ -1,4 +1,8 @@
 export const gamePages = {
+  'ufo-driving-test': {
+    title: 'UFO Driving Test', section: '#ufo', fallback: '#uf-fallback',
+    icon: './ufo/art/orbit.svg',
+  },
   'the-floor-has-a-return-policy': {
     title: 'The Floor Has a Return Policy', section: '#returns', fallback: '#rt-fallback',
     icon: './returns/art/fan.svg',
@@ -63,5 +67,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'the-floor-has-a-return-policy';
+  return Object.hasOwn(gamePages, game) ? game : 'ufo-driving-test';
 }

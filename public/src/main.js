@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'the-floor-has-a-return-policy') {
+  if (game === 'ufo-driving-test') {
+    const { mountUfo } = await import('./features/ufo/index.js');
+    await mountUfo(section);
+  } else if (game === 'the-floor-has-a-return-policy') {
     const { mountReturns } = await import('./features/returns/index.js');
     await mountReturns(section);
   } else if (game === 'reel-in-devin') {

@@ -650,15 +650,47 @@
   },
   {
     "id": "ufo-driving-test",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "UFO Driving Test",
     "description": "Lift a garden gnome with your tractor beam. Move just as the shutter clicks to blur your UFO but keep the gnome’s thumbs-up in focus for your license photo.",
     "prompt": "Maybe every UFO photo is blurred on purpose. Part of getting your driver's license to operate a flying saucer is to use a person's phone to take a picture of you removing a garden gnome with your tractor beam. You have to move at the precise instant the person takes the picture. If anyone gets an unblurred photo of you, you don't pass. In the meantime, the garden gnome is in sharp focus giving a thumbs up, and that's the photo that goes on your license.",
     "author": "@zermx07",
     "sourceUrl": "https://x.com/zermx07/status/2134378696706281525",
-    "plannedVersion": "v0.18.0",
+    "version": "v0.18.0",
     "queuedAt": "2026-12-19T21:02:48Z",
-    "startedAt": "2026-12-20T09:40:41Z"
+    "startedAt": "2026-12-20T09:40:41Z",
+    "shippedAt": "2026-12-20T10:24:27Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.18.0/swerve.webp",
+        "alt": "The shutter marker reaches green as the gnome gives a thumbs-up in the tractor beam."
+      },
+      {
+        "src": "/media/v0.18.0/license.webp",
+        "alt": "The Class C license shows a streak of chrome above a sharply focused garden gnome."
+      },
+      {
+        "src": "/media/v0.18.0/crosswind.webp",
+        "alt": "The beam tracks a drifting gnome across a seaside lawn at sunset in Crosswind."
+      },
+      {
+        "src": "/media/v0.18.0/double-take.webp",
+        "alt": "Rain falls on the first of two timed photos in the Class A test."
+      },
+      {
+        "src": "/media/v0.18.0/portrait.webp",
+        "alt": "In portrait play, the witness holds up a phone on the left as the gnome floats above the grass."
+      },
+      {
+        "src": "/media/v0.18.0/landscape.webp",
+        "alt": "Landscape touch controls place Swerve above the witness’s phone and the countdown on the left."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.18.0/backyard.mp4",
+      "poster": "/media/v0.18.0/swerve.webp",
+      "caption": "Lift the gnome, swerve through the flash and get the witness’s photo printed on a flying saucer license."
+    }
   },
   {
     "id": "ocean-moon-rescue",
