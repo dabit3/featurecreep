@@ -92,6 +92,12 @@ export class Crossing {
 
   get intro() { return !this.started; }
   get playing() { return this.phase === 'ready' || this.phase === 'moving'; }
+  get atLaunchPoint() {
+    const last = this.roads.at(-1);
+    return this.roads.length === this.pass.sources.length && last?.kind === 'bell' &&
+      this.player.grounded && this.player.ground === 'bell' &&
+      this.player.x >= last.x + last.sound.length / 2;
+  }
   lifetime(sound) { return sound.life * (this.encore ? .67 : 1); }
 
   // Each echo has one matching flask. Once poured, the strand grows out of

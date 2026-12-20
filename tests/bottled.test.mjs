@@ -97,6 +97,28 @@ const routes = [
   [['door', 'bird', 'record'], [6.7, 13.5]],
   [['bird', 'whale', 'bell'], [6.5, 16.4]],
 ];
+test('jumping as soon as the bell cue appears reaches both high rims', () => {
+  for (const index of [2, 4]) {
+    const g = new Crossing();
+    g.enter(index);
+    bottle(g, ...g.pass.sources);
+    bottle(g, ...routes[index][0]);
+    let approached = false;
+    let jumped = false;
+    for (let n = 0; n < 8 / tick && g.playing; n++) {
+      if (g.player.ground === 'bell' && !g.atLaunchPoint && !jumped) approached = true;
+      if (g.atLaunchPoint && !jumped) {
+        assert.ok(approached);
+        g.jump();
+        jumped = true;
+      }
+      g.step(1);
+    }
+    assert.ok(jumped);
+    assert.equal(g.phase, index === 4 ? 'won' : 'across');
+  }
+});
+
 for (const encore of [false, true]) {
   test('all five notes and flags are attainable in ' + (encore ? 'encore' : 'normal play'), () => {
     const calls = [];

@@ -16,9 +16,9 @@ function instructions(game) {
   if (game.phase === 'fall') return 'Back to the rim…';
   if (game.phase === 'across') return game.gotNote ? 'Across with a gold note!' : 'Made it across!';
   if (game.phase === 'won') return 'Five canyons crossed!';
-  const { pass, player, roads, index, slots } = game;
+  const { pass, roads, index, slots } = game;
   if (index === 0 && slots[0] === 'full') return 'Pour the whale song to make a bridge.';
-  if (player.grounded && player.ground === 'bell') return 'Jump now!';
+  if (game.atLaunchPoint) return 'Jump now!';
   if (roads.length === pass.sources.length) {
     if (index === 3) return 'Run right. Jump at the end!';
     if (index === 2 || index === 4) {
