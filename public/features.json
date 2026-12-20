@@ -1644,5 +1644,16 @@
     "sourceUrl": "https://x.com/DevinofRivia/status/2134483771789365254",
     "plannedVersion": "v0.98.0",
     "queuedAt": "2026-12-20T16:57:00Z"
+  },
+  {
+    "id": "panorama-dachshund",
+    "status": "queued",
+    "title": "Panorama Dachshund",
+    "description": "Wait for the scan line to pass your back legs, then run alongside it to stretch your belly across the panorama. Stop in time for your nose to make the photo. The longest dachshund with exactly four legs wins.",
+    "prompt": "I want a game where you’re a dachshund ruining a panoramic photo.\n\nLet the scan line pass your back legs, then match its speed so the camera keeps photographing the same bit of belly. Stop in time to get your nose in the shot.\n\nLongest dog with exactly four legs wins.",
+    "author": "@wazukimusashi",
+    "sourceUrl": "https://x.com/wazukimusashi/status/2134697091528306839",
+    "plannedVersion": "v0.99.0",
+    "queuedAt": "2026-12-20T17:12:00Z"
   }
 ]
