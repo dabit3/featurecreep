@@ -3,9 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Outrun the Light (v0.10.0)
+
+Open `/` or `/?game=outrun-the-light`. Light takes a minute to cross a
+light-minute. Jump far enough from the wreck to catch the launch, then
+subtract the pod’s travel time and jump closer to see its landing.
+Match the surface, not the orbit, when you return to the present.
+
+Pick a distance by touch, click, **1–5** or **←/→**, then **Jump** or
+press **Enter**. Select a moon by touch, click or number. Tap, drag,
+use **WASD** or the arrow keys to steer. Stay in each beacon when its
+countdown ends, then hover over the pilot until the lift locks on.
+Three misses or a timed-out pickup lose the signal. Retry just the flight
+or replay the mission for a new signal. **Esc** pauses, **R** restarts
+(retries a lost flight) and **M** toggles opt-in sound.
+
+All six missions are playable from **Missions**. Each saves a personal
+best on this device: one mark for bringing the pilot home, one for the
+right route without retries and one for a flight without misses. The
+game uses Canvas 2D with a reduced-motion mode and local Web Audio.
+Original Astra and Nano Banana Pro artwork and the OFL-licensed Chivo,
+Unbounded and IBM Plex Mono fonts are served locally. No WebGL, remote
+asset service or API key is required.
+
 ## Don’t Wake the Moon (v0.9.0)
 
-Open `/` or `/?game=dont-wake-the-moon`. Pick a heading with the
+Open `/?game=dont-wake-the-moon`. Pick a heading with the
 curved arrows, arrow keys or by dragging in the sky. Hold **Space** or
 **Hold to thrust** to build speed. When the path turns blue, let go.
 Gravity bends your silent coast around the Moon into the wormhole.

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="706" height="189" viewBox="0 0 706 189">
+  <title>Outrun the Light</title>
+  <defs>
+    <linearGradient id="sun" x1="0" x2="1" y1="0.4" y2="0.6">
+      <stop stop-color="#ff5c2a"/>
+      <stop offset=".62" stop-color="#ff8847"/>
+      <stop offset="1" stop-color="#ffb267"/>
+    </linearGradient>
+    <path id="u" d="M0 0h26v48q0 14 15 14h20q15 0 15-14V0h26v49q0 35-37 35H37Q0 84 0 49Z"/>
+    <path id="t" d="M0 0h99v22H63v62H36V22H0Z"/>
+  </defs>
+  <g transform="translate(41 1) skewX(-12)" fill="#fff6e6" fill-rule="evenodd">
+    <path d="M38 0h34q37 0 37 36v12q0 36-37 36H38Q1 84 1 48V36Q1 0 38 0Zm4 22q-14 0-14 14v12q0 14 14 14h26q14 0 14-14V36q0-14-14-14Z"/>
+    <use xlink:href="#u" x="116"/>
+    <use xlink:href="#t" x="225"/>
+    <path transform="translate(331)" d="M0 0h72q33 0 33 30 0 21-19 27l21 27H74L56 60H26v24H0Zm26 21v18h43q10 0 10-9t-10-9Z"/>
+    <use xlink:href="#u" x="444"/>
+    <path transform="translate(555)" d="M0 84V0h30l53 51V0h25v84H79L25 32v52Z"/>
+    <g transform="translate(0 102)">
+      <path d="M0 0h35v8H22v24h-9V8H0zm39 0h9v12h18V0h9v32h-9V20H48v12h-9zm42 0h34v8H90v4h22v7H90v5h25v8H81Z"/>
+      <g fill="url(#sun)">
+        <path d="M29 44h85v6H24Zm-11 14h96v9H11ZM7 75h107v9H0Z"/>
+        <path d="M128 0h33v61h83v23H128Z"/>
+        <path d="M253 0h34v84h-34Z"/>
+        <path d="M343 0h82v22h-76q-17 0-17 14v12q0 14 17 14h48V52h-40V35h71v49h-85q-45 0-45-36V36q0-36 45-36Z"/>
+        <path d="M439 0h33v30h50V0h33v84h-33V53h-50v31h-33Z"/>
+        <path d="M564 0h99v23h-33v61h-33V23h-33Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

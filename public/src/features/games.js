@@ -1,4 +1,8 @@
 export const gamePages = {
+  'outrun-the-light': {
+    title: 'Outrun the Light', section: '#outrun', fallback: '#outrun-fallback',
+    icon: './outrun/art/flare.svg',
+  },
   'dont-wake-the-moon': {
     title: 'Don’t Wake the Moon', section: '#moon', fallback: '#moon-fallback',
     icon: './moon/art/crescent.svg',
@@ -31,5 +35,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'dont-wake-the-moon';
+  return Object.hasOwn(gamePages, game) ? game : 'outrun-the-light';
 }
