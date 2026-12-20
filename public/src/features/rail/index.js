@@ -238,7 +238,11 @@ export async function mountRail(root) {
     const key = event.code;
     if (event.repeat) return;
     if (key === 'KeyM') { audio.click(); return; }
-    if (key === 'Escape' && playing()) { guide(true); return; }
+    if (key === 'Escape' && playing()) {
+      event.preventDefault();
+      guide(true);
+      return;
+    }
     if (key === 'KeyR' && service) { start(); return; }
     if (key === 'Space' && event.target !== hold && event.target.closest('button,a')) return;
     if (!playing()) {
