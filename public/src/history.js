@@ -106,6 +106,20 @@ export function renderHistory(features, container, count, progress, version) {
     }
     return entry;
   });
+  const latest = ordered.findIndex(feature => feature.status === 'shipped');
+  if (latest > 0) {
+    const target = entries[latest];
+    target.tabIndex = -1;
+    const jump = document.createElement('button');
+    jump.type = 'button';
+    jump.className = 'history-jump';
+    jump.textContent = 'Latest release: ' + ordered[latest].title + ' ↓';
+    jump.addEventListener('click', () => {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    });
+    entries.unshift(jump);
+  }
   container.replaceChildren(...entries);
 }
 

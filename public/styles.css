@@ -85,6 +85,8 @@ dialog::backdrop { background: #02070bc9; }
 .close-button:hover { color: var(--amber); background: #ffffff0a; }
 #history-title { font-size: clamp(26px, 8vw, 36px); }
 .history-dialog { scroll-padding-top: 92px; }
+.history-jump { width: 100%; padding: 13px 0; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--amber); font-size: 15px; font-weight: 600; text-align: left; }
+.history-jump:hover { text-decoration: underline; text-underline-offset: 3px; }
 .empty-history { padding-block: 40px; color: var(--muted); }
 .feature-entry { position: relative; overflow-wrap: anywhere; padding: 24px 0 24px 24px; }
 .feature-entry:not(:last-child)::before {

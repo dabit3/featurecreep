@@ -3,9 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Time-loop Junkyard (v0.14.0)
+
+Open `/` or `/?game=time-loop-junkyard`. **Start shift** puts you in
+a salvage tug with 30 seconds on the clock. Tap a wreck, drag to steer,
+or fly with **WASD** or the arrows. The tug locks on and pushes. Reverse
+to let go. At the end of the loop you start over alongside a ghost
+repeating that flight. **Loop** or **Space** skips the wait and leaves
+the ghost pushing. Put a tug on each wreck at the same time to break
+the stack, then fly to the green dock.
+
+Choose from five yards. In hot yards a grip cuts out after five seconds.
+Collect all three gold nuts across the fleet and dock in the fewest loops
+for an A. Best grades stay on this device. **Esc** pauses and lets you
+undo a ghost, **R** restarts the yard and **M** toggles opt-in sound.
+
+The simulation records resolved poses and pushes at 60 Hz. Portrait
+rotates the lane and the controls together. Canvas 2D, Web Audio, local
+tug and wreck renders, original orbital artwork and the bundled Oswald,
+Karla and Space Mono fonts need no WebGL or external services.
+
 ## 99% Runway (v0.13.0)
 
-Open `/` or `/?game=99-percent-runway`. **Start descent** sends the Skiff
+Open `/?game=99-percent-runway`. **Start descent** sends the Skiff
 through a wormhole toward an unfinished Mars. Hold **Lift** (Space or ↑)
 to stay up while the loading bar builds the runway. Let go to descend,
 then tap Lift to soften the landing. At 99%, hold **Brake** (↓) to freeze

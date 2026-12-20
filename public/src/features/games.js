@@ -1,4 +1,8 @@
 export const gamePages = {
+  'time-loop-junkyard': {
+    title: 'Time-loop Junkyard', section: '#junkyard', fallback: '#junkyard-fallback',
+    icon: './junkyard/art/bolt.svg',
+  },
   '99-percent-runway': {
     title: '99% Runway', section: '#runway', fallback: '#runway-fallback',
     icon: './runway/art/wing.svg',
@@ -47,5 +51,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : '99-percent-runway';
+  return Object.hasOwn(gamePages, game) ? game : 'time-loop-junkyard';
 }

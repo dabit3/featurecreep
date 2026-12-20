@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="99% Runway. Fly out of a wormhole over Mars, land on the loading bar and brake before you run out of runway. At 100% you're cooked." />
-    <title>99% Runway · FeatureCreep</title>
-    <link rel="icon" href="/src/features/runway/art/wing.svg" type="image/svg+xml" />
+    <meta name="description" content="Time-loop Junkyard. Pilot a salvage tug in 30-second loops. Team up with ghosts of your past flights to clear a path through an orbital scrapyard." />
+    <title>Time-loop Junkyard · FeatureCreep</title>
+    <link rel="icon" href="/src/features/junkyard/art/bolt.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/behind.css" />
     <link rel="stylesheet" href="/movers.css" />
     <link rel="stylesheet" href="/runway.css" />
+    <link rel="stylesheet" href="/junkyard.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -29,6 +30,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=time-loop-junkyard" data-game="time-loop-junkyard">Time-loop Junkyard</a>
         <a href="/?game=99-percent-runway" data-game="99-percent-runway">99% Runway</a>
         <a href="/?game=intergalactic-movers" data-game="intergalactic-movers">Intergalactic Movers</a>
         <a href="/?game=five-seconds-behind" data-game="five-seconds-behind">Five Seconds Behind</a>
@@ -42,6 +44,93 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="junkyard" hidden>
+      <canvas id="jy-scene" tabindex="-1" aria-label="Orbital junkyard. Tap a wreck or steer with WASD or the arrow keys. Space records a ghost." aria-describedby="jy-order"></canvas>
+      <header id="jy-head">
+        <a href="/" aria-label="FeatureCreep home">FeatureCreep</a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+        </button>
+        <button id="jy-guide" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a3 3 0 0 1 3-3h13v15H7a2 2 0 0 0 0 4h13M8 7h8M8 11h5"/></svg>
+          How to play
+        </button>
+      </header>
+      <button id="jy-sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M2 9h4l5-5v16l-5-5H2Z"/>
+          <path class="jy-waves" d="M15 8q4 4 0 8m3-12q8 8 0 16"/>
+          <path class="jy-mute" d="m15 9 6 6m-6 0 6-6"/>
+        </svg>
+      </button>
+      <section id="jy-poster" aria-label="Time-loop Junkyard">
+        <h1>Time-loop Junkyard</h1>
+        <p>You have <strong>30 seconds</strong> to move the wrecks. <br>Every loop, your last flight comes back to help.</p>
+        <div class="jy-dispatch">
+          <button id="jy-launch" class="jy-primary" disabled><span>Loading tug</span><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 10h22M14 1l9 9-9 9"/></svg></button>
+          <button id="jy-yards" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 4 7-2 6 3 7-2v17l-7 2-6-3-7 2ZM9 2v17M15 5v17"/></svg>
+            Choose yard
+          </button>
+        </div>
+      </section>
+      <p id="junkyard-fallback" role="alert" hidden>Couldn’t ready the tug. <a href="/?game=time-loop-junkyard">Reload the yard</a></p>
+      <section id="jy-instruments" aria-label="Salvage shift" hidden>
+        <div id="jy-top">
+          <div id="jy-counter">
+            <span>Loop <b id="jy-number">01</b></span>
+            <span id="jy-fleet">No ghosts</span>
+          </div>
+          <div id="jy-timer" role="timer" aria-label="Seconds left">
+            <b id="jy-seconds">30</b><span id="jy-decimal">.0</span>
+            <div id="jy-reel"><i></i></div>
+          </div>
+          <div id="jy-haul" aria-label="Nuts salvaged"><b id="jy-nuts">0</b> / 3</div>
+          <button id="jy-pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18"/></svg>
+          </button>
+        </div>
+        <div id="jy-bottom">
+          <div id="jy-placard"><span id="jy-id"></span><b id="jy-name"></b></div>
+          <div id="jy-order" role="status"><b></b><span></span></div>
+          <button id="jy-loop" class="jy-primary" title="End this loop and add a ghost (Space)">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13a10.5 10.5 0 1 1 3 9M4 4v9h9"/></svg>
+            Loop <kbd>Space</kbd>
+          </button>
+        </div>
+        <div id="jy-splice" aria-live="polite" hidden></div>
+      </section>
+      <dialog id="jy-sheet" aria-labelledby="jy-heading">
+        <div class="jy-paper">
+          <div class="jy-stub">
+            <span id="jy-stamp"></span>
+            <button id="jy-close" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg></button>
+          </div>
+          <h2 id="jy-heading"></h2>
+          <div id="jy-manual" hidden>
+            <ol>
+              <li><b>Push a wreck.</b> Tap it, drag to steer, or fly with WASD or the arrow keys. The tug latches on contact. Fly back to let go.</li>
+              <li><b>Make a ghost.</b> After 30 seconds you reset. Hit <b>Loop</b> or Space to skip ahead while pushing. Your ghost repeats the flight, right down to the shove.</li>
+              <li><b>Work in sync.</b> Push the other wrecks at the same time. Clear every stack, then fly into the green dock.</li>
+            </ol>
+            <p>For an A, gather all three gold nuts as a fleet and use the fewest loops. In hot yards, grips cut out after five seconds.</p>
+          </div>
+          <div id="jy-list" hidden></div>
+          <div id="jy-report" hidden>
+            <strong id="jy-grade"></strong>
+            <p id="jy-results"></p>
+          </div>
+          <div id="jy-actions">
+            <button id="jy-go" class="jy-primary"></button>
+            <button id="jy-undo">Undo last ghost</button>
+            <button id="jy-retry">Restart yard</button>
+            <button id="jy-help">How to play</button>
+            <button id="jy-speaker">Sound off</button>
+            <button id="jy-home">Main menu</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
     <main id="runway" hidden>
       <canvas id="rw-view" tabindex="-1" aria-label="Mars approach. Hold Space to lift, release to descend. Hold Down to freeze the runway and brake." aria-describedby="rw-remaining rw-margin"></canvas>
       <header class="rw-mast">
