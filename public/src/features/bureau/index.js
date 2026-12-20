@@ -317,8 +317,14 @@ export async function mountBureau(root) {
   counter.addEventListener('lostpointercapture', up);
   counter.addEventListener('contextmenu', e => e.preventDefault());
   window.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.altKey || e.metaKey || document.querySelector('dialog[open]')) return;
+    if (e.ctrlKey || e.altKey || e.metaKey || manual.open) return;
     const key = e.code;
+    if (key === 'KeyR' && (pauseSheet.open || receipt.open)) {
+      e.preventDefault();
+      if (!e.repeat) reset(game.rush);
+      return;
+    }
+    if (document.querySelector('dialog[open]')) return;
     if (key === 'KeyM' && !e.repeat && !el('sound').hidden) el('sound').click();
     if (!canPlay()) return;
     if (key === 'Escape' || key === 'KeyP') {
