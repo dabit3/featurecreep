@@ -26,7 +26,6 @@ body:has(#fetch:not([hidden])) {
   --top: max(env(safe-area-inset-top), clamp(14px, 3.3dvh, 48px));
   position: relative;
   height: 100dvh;
-  min-height: 320px;
   overflow: hidden;
   isolation: isolate;
   user-select: none;
@@ -423,6 +422,10 @@ body:has(#fetch:not([hidden])) #history-dialog :is(.close-button, video, .featur
   #af-score dl, #af-card .af-actions { margin-top: 12px; margin-bottom: 0; }
   #af-card .af-gold { font-size: 19px; min-height: 44px; }
   body:has(#fetch:not([hidden])) .site-footer { bottom: 0; }
+}
+@media (max-height: 300px) and (orientation: landscape) {
+  #af-poster { width: min(44vw, 60dvh); }
+  #af-poster p:first-of-type { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #af-cover { animation: af-float 16s ease-in-out infinite alternate; }
