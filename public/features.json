@@ -1854,5 +1854,16 @@
     "sourceUrl": "https://x.com/GGGODLIN/status/2134492849148506517",
     "plannedVersion": "v0.113.0",
     "queuedAt": "2026-12-20T20:42:00Z"
+  },
+  {
+    "id": "homework-transfer",
+    "status": "queued",
+    "title": "Homework Transfer",
+    "description": "Clear the whiteboard before the bell as the teacher keeps writing. Every word you erase lands on a student’s homework. Leave just enough residue to keep the important parts readable.",
+    "prompt": "You’re the only eraser on a whiteboard that a teacher keeps rewriting. Every time you erase a word, that word appears on the student’s homework instead. You have to erase the entire board before the bell, but if you erase too aggressively the homework becomes unreadable and the student fails. Leave exactly the right amount of residue so the student can still read the important parts.",
+    "author": "@imlmhq",
+    "sourceUrl": "https://x.com/imlmhq/status/2134646200720933159",
+    "plannedVersion": "v0.114.0",
+    "queuedAt": "2026-12-20T20:57:00Z"
   }
 ]
