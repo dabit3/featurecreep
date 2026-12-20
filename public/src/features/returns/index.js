@@ -120,6 +120,7 @@ export async function mountReturns(root) {
     run.advance(dt);
     for (const event of run.events.splice(0)) {
       scene.react(event);
+      if (scene.finish) writeReceipt();
       audio.play(event.kind);
       if (event.kind === 'missing') explain('No tile! Double back on teal to get one.');
       if (event.kind === 'edge') explain('That’s the edge of the floor.');
@@ -127,7 +128,7 @@ export async function mountReturns(root) {
     }
     scene.draw(dt);
     updateHud();
-    if (scene.finish && scene.clock - scene.finish.at > .9) return results();
+    if (scene.finish && scene.clock - scene.finish.at > .9) return showReceipt();
     frame = requestAnimationFrame(tick);
   }
 
@@ -193,7 +194,7 @@ export async function mountReturns(root) {
     showPaper('directory', 'Personal bests', 'Floor directory', ['Back', 'back']);
   }
 
-  function results() {
+  function writeReceipt() {
     const won = run.status === 'won';
     const last = level === floors.length - 1;
     if (won && !last) new Image().src = roomUrl(floors[level + 1]);
@@ -224,6 +225,11 @@ export async function mountReturns(root) {
     }
     get('verdict').textContent = verdict;
     get('note').textContent = note;
+  }
+
+  function showReceipt() {
+    const won = run.status === 'won';
+    const last = level === floors.length - 1;
     const primary = !won ? ['Try again', 'retry'] : last ? ['Floor directory', 'directory'] : ['Next floor', 'next'];
     const options = won ? [['Retry', 'retry']] : [['How to play', 'help']];
     if (!last || !won) options.push(['Floors', 'directory']);
@@ -234,7 +240,7 @@ export async function mountReturns(root) {
   function back() {
     if (sheet === 'outcome') return start(level);
     if (sheet === 'manual' || sheet === 'directory') {
-      if (returnSheet === 'outcome') return results();
+      if (returnSheet === 'outcome') return showReceipt();
       if (returnSheet === 'pause') return pause();
     }
     closePaper();
