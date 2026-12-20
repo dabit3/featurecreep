@@ -610,15 +610,43 @@
   },
   {
     "id": "the-floor-has-a-return-policy",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "The Floor Has a Return Policy",
     "description": "Step on a tile twice and a tiny clerk takes it away. Stick to the safe route or carry one tile at a time to build shortcuts across gaps.",
     "prompt": "The Floor Has a Return Policy: step on the same tile twice and a tiny clerk repossesses it. You can carry one repossessed tile and slap it down over a gap. Speedrunning becomes a choice: take the safe route, or steal the floor to build a shortcut?",
     "author": "@diogoratomas",
     "sourceUrl": "https://x.com/diogoratomas/status/2134384261104824667",
-    "plannedVersion": "v0.17.0",
     "queuedAt": "2026-12-19T20:47:47Z",
-    "startedAt": "2026-12-20T08:30:45Z"
+    "startedAt": "2026-12-20T08:30:45Z",
+    "shippedAt": "2026-12-20T09:06:29Z",
+    "version": "v0.17.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.17.0/clerk.webp",
+        "alt": "The hamster clerk claims a red tile. The shopping bag holds it overhead, one step from the gold plus sign."
+      },
+      {
+        "src": "/media/v0.17.0/shortcut.webp",
+        "alt": "On the portrait touch screen, the bag stands on its new bridge with a hole where the clerk took the old tile."
+      },
+      {
+        "src": "/media/v0.17.0/receipt.webp",
+        "alt": "The Grand Lobby receipt shows one tile taken, one laid and an Express stamp for a 1.96-second run."
+      },
+      {
+        "src": "/media/v0.17.0/silk.webp",
+        "alt": "In landscape, the directional pad sits to the left of the switchbacks in Silk & Satin."
+      },
+      {
+        "src": "/media/v0.17.0/roof-garden.webp",
+        "alt": "Tropical plants surround the last and longest course up to the Roof Garden lift."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.17.0/grand-lobby.mp4",
+      "poster": "/media/v0.17.0/clerk.webp",
+      "caption": "Double back, beat the clerk and slap down a tile to cut straight through the Grand Lobby."
+    }
   },
   {
     "id": "ufo-driving-test",

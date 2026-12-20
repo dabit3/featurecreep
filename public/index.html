@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Cast up into an ocean in the sky. When the camera flips, you’re the fish. Reel in Devin, take his picture and throw him back." />
-    <title>Reel in Devin · FeatureCreep</title>
-    <link rel="icon" href="/src/features/reel/art/bobber.svg" type="image/svg+xml" />
+    <meta name="description" content="Race a shopping bag to the lift. Step on a tile twice and the clerk takes it away. Can you steal a shortcut?" />
+    <title>The Floor Has a Return Policy · FeatureCreep</title>
+    <link rel="icon" href="/src/features/returns/art/fan.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="/junkyard.css" />
     <link rel="stylesheet" href="/fetch.css" />
     <link rel="stylesheet" href="/reel.css" />
+    <link rel="stylesheet" href="/returns.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -32,6 +33,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=the-floor-has-a-return-policy" data-game="the-floor-has-a-return-policy">The Floor Has a Return Policy</a>
         <a href="/?game=reel-in-devin" data-game="reel-in-devin">Reel in Devin</a>
         <a href="/?game=asteroid-fetch" data-game="asteroid-fetch">Asteroid Fetch</a>
         <a href="/?game=time-loop-junkyard" data-game="time-loop-junkyard">Time-loop Junkyard</a>
@@ -48,6 +50,92 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="returns" hidden data-view="desk">
+      <header id="rt-head">
+        <a href="/" id="rt-brand" aria-label="FeatureCreep home"><span>FeatureCreep</span></a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <div class="rt-tools">
+          <button class="rt-round" data-action="audio" aria-label="Sound" aria-pressed="false" title="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path class="rt-on" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/><path class="rt-off" d="m17 10 4 4m0-4-4 4"/></svg>
+          </button>
+          <button class="rt-round" data-action="retry" aria-label="Restart floor" title="Restart floor (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M5 10a7.5 7.5 0 1 1 .5 6"/></svg>
+          </button>
+          <button class="rt-round" data-action="pause" aria-label="Pause" title="Pause (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 6v12m8-12v12"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="rt-desk">
+        <video muted loop playsinline disablepictureinpicture aria-hidden="true"></video>
+        <div id="rt-sign">
+          <h1 aria-label="The Floor Has a Return Policy">
+            <span class="rt-floor">The Floor</span>
+            <span class="rt-rules">has a</span>
+            <span class="rt-stamp">Return Policy</span>
+          </h1>
+          <p>Race to the lift. Steal the floor.</p>
+          <button class="rt-gold" data-action="start" disabled>Play
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+          </button>
+          <div class="rt-links">
+            <button data-action="help">How to play</button>
+            <button data-action="directory">Floors</button>
+          </div>
+        </div>
+      </div>
+      <div id="rt-store" hidden>
+        <div id="rt-rail">
+          <button data-action="directory" aria-label="Floor directory">
+            <span class="rt-label" id="rt-number"></span>
+            <strong id="rt-name"></strong>
+          </button>
+          <div id="rt-timer">
+            <span id="rt-time">0.00</span>
+            <span class="rt-label" id="rt-goal"></span>
+          </div>
+          <div id="rt-pocket"><i></i><span class="rt-label">No tile</span></div>
+        </div>
+        <canvas id="rt-stage" tabindex="-1" aria-label="Reach the brass lift. Move with arrows or WASD, or select a tile in a straight line. Double back to take a tile. Move into a gap to lay it."></canvas>
+        <div id="rt-hint" role="status"></div>
+        <div id="rt-keys"><kbd>WASD</kbd> or <kbd>← ↑ ↓ →</kbd> to move <b>◆</b> Click a tile to run</div>
+        <div id="rt-pad" aria-label="Move">
+          <button data-dir="left" aria-label="Left"></button>
+          <button data-dir="up" aria-label="Up"></button>
+          <button data-dir="down" aria-label="Down"></button>
+          <button data-dir="right" aria-label="Right"></button>
+        </div>
+      </div>
+      <dialog id="rt-paper" aria-labelledby="rt-heading">
+        <button class="rt-close" aria-label="Close" data-action="back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
+        </button>
+        <p class="rt-label" id="rt-department"></p>
+        <h2 id="rt-heading"></h2>
+        <div id="rt-manual" hidden>
+          <div><i></i><p><b>Get to the lift.</b> Take the long way on fresh marble, or cut across a gap. The clock starts on your first step.</p></div>
+          <div><i></i><p><b>Double back.</b> The first step turns a tile teal. The second summons the clerk. Get off the red tile before it drops!</p></div>
+          <div><i></i><p><b>Steal a shortcut.</b> You can hold one tile. Move onto a gold + to slap it down and land on it.</p></div>
+          <p id="rt-move"></p>
+          <a href="https://x.com/diogoratomas/status/2134384261104824667" target="_blank" rel="noopener noreferrer">A game idea by @diogoratomas</a>
+        </div>
+        <div id="rt-directory" hidden></div>
+        <div id="rt-outcome" hidden>
+          <p id="rt-verdict" class="rt-stamp"></p>
+          <p id="rt-note"></p>
+          <dl>
+            <div><dt>Run time</dt><dd id="rt-total"></dd></div>
+            <div><dt>Personal best</dt><dd id="rt-best"></dd></div>
+            <div><dt>Tiles taken / laid</dt><dd id="rt-tally"></dd></div>
+          </dl>
+        </div>
+        <button id="rt-primary" class="rt-gold"></button>
+        <div class="rt-links" id="rt-secondary"></div>
+      </dialog>
+      <p id="rt-fallback" role="alert" hidden>The shop couldn’t open. <a href="/?game=the-floor-has-a-return-policy">Try again</a></p>
+    </main>
     <main id="reel" hidden data-phase="shore">
       <canvas id="rd-ocean" aria-hidden="true"></canvas>
       <canvas id="rd-world" tabindex="-1" aria-label="Sky fishing. Hold Space or press anywhere to reel. Let go before red and when Devin kicks. Escape pauses."></canvas>
