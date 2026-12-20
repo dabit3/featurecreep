@@ -1,6 +1,7 @@
 import { clamp, orbit, MAX_SPEED, PIVOT, REACH } from './flight.js';
 
 const TAU = Math.PI * 2;
+const TRAIL_LIFETIME = .23;
 
 export async function loadArt() {
   const images = {};
@@ -277,7 +278,7 @@ export class Scene {
     const held = f.stage === 'bring';
     const flying = !held && (f.stage !== 'fake' || f.progress < .35);
     if (flying && !this.reduced) {
-      while (trail.length && trail[0].time < f.elapsed - .23) trail.shift();
+      while (trail.length && f.elapsed - trail[0].time >= TRAIL_LIFETIME) trail.shift();
       if (!trail.length || f.elapsed - trail.at(-1).time > .008) trail.push({ x, y, time: f.elapsed });
       if (trail.length > 1) {
         const start = trail[0];
@@ -291,7 +292,7 @@ export class Scene {
         for (const point of trail) c.lineTo(point.x, point.y);
         c.stroke();
         for (const [i, point] of trail.entries()) {
-          const life = 1 - (f.elapsed - point.time) / .23;
+          const life = 1 - (f.elapsed - point.time) / TRAIL_LIFETIME;
           const dx = Math.sin(i * 13.6) * size * (.66 - .31 * life);
           oval(c, point.x + dx, point.y, 1.7 * life, 2.7 * life, '#ffbf67');
         }
