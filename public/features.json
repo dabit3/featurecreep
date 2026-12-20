@@ -746,14 +746,15 @@
   },
   {
     "id": "bottled-sounds",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Bottled Sounds",
     "description": "Fill three bottles with sounds and pour a path across a canyon before it fades. A whale song makes a rolling bridge. A door slam gives you a sturdy place to land.",
     "prompt": "Let me bottle sounds and pour them out as temporary roads. A whale song makes a long, rolling bridge; a door slam makes one short, sturdy platform. Give me a canyon, three empty bottles, and a world full of noises I can use to get across.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134349080637899044",
     "plannedVersion": "v0.21.0",
-    "queuedAt": "2026-12-19T21:47:29Z"
+    "queuedAt": "2026-12-19T21:47:29Z",
+    "startedAt": "2026-12-20T13:18:11Z"
   },
   {
     "id": "sinking-stash",
