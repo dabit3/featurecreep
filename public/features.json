@@ -526,15 +526,43 @@
   },
   {
     "id": "asteroid-fetch",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Asteroid Fetch",
     "description": "Use your spaceship to keep an asteroid away from Earth for 60 seconds. A giant golden retriever brings it back faster each time. You get one fake throw.",
     "prompt": "you just saved the dinosaurs by knocking the asteroid away from earth.\n\na giant golden retriever brings it back.\n\nuse your spaceship to keep knocking it away for 60 seconds. he gets faster every time.\n\nyou get one fake throw",
     "author": "@momonothome",
     "sourceUrl": "https://x.com/momonothome/status/2134358326154801189",
-    "plannedVersion": "v0.15.0",
     "queuedAt": "2026-12-19T20:17:31Z",
-    "startedAt": "2026-12-20T05:49:24Z"
+    "startedAt": "2026-12-20T05:49:24Z",
+    "shippedAt": "2026-12-20T06:41:26Z",
+    "version": "v0.15.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.15.0/buddy.webp",
+        "alt": "Buddy brings Chicxulub back in his jaws as the ship lines up beneath the glowing ring."
+      },
+      {
+        "src": "/media/v0.15.0/perfect.webp",
+        "alt": "A perfect hit sends the asteroid back into space in a burst of gold sparks."
+      },
+      {
+        "src": "/media/v0.15.0/decoy.webp",
+        "alt": "Buddy leaves the asteroid behind and bounds after the pilot’s one tennis ball."
+      },
+      {
+        "src": "/media/v0.15.0/portrait.webp",
+        "alt": "In portrait, the pilot drags left to meet the second return over Earth."
+      },
+      {
+        "src": "/media/v0.15.0/landscape.webp",
+        "alt": "In landscape, the shield turns green with Fake throw under the right thumb."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.15.0/one-fake-throw.mp4",
+      "poster": "/media/v0.15.0/buddy.webp",
+      "caption": "Three bounces, one fake throw and five seconds of peace. Then Buddy comes back for three more."
+    }
   },
   {
     "id": "reel-in-devin",

@@ -3,9 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Asteroid Fetch (v0.15.0)
+
+Open `/` or `/?game=asteroid-fetch`. A giant golden retriever thinks
+Chicxulub is a ball. Keep it away from the dinosaurs for 60 seconds.
+Use **← / →** or **A / D**, tap, click or drag to fly along Earth's
+limb. Get your shield under the gold ring: it turns mint when lined
+up and deflects on contact. Center hits send the asteroid farther.
+
+Buddy speeds up every return. Once per round **Space**, **F** or
+**Fake throw** sends him after a tennis ball for five seconds, even
+if the rock just slipped past the ship. **Esc** or **P** pauses;
+**M** toggles opt-in sound.
+
+The simulation steps to the exact moment of contact. Canvas 2D draws
+the banked ship, tumbling asteroid and Buddy's run and turn animations
+from local atlases. The original art includes Nano Banana 2 illustrations and Wan
+animation. Rubik and Fugaz One are bundled under the OFL in
+`public/fonts/`. No WebGL or external services are required to play.
+
 ## Time-loop Junkyard (v0.14.0)
 
-Open `/` or `/?game=time-loop-junkyard`. **Start shift** puts you in
+Open `/?game=time-loop-junkyard`. **Start shift** puts you in
 a salvage tug with 30 seconds on the clock. Tap a wreck, drag to steer,
 or fly with **WASD** or the arrows. The tug locks on and pushes. Reverse
 to let go. At the end of the loop you start over alongside a ghost

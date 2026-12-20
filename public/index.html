@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Time-loop Junkyard. Pilot a salvage tug in 30-second loops. Team up with ghosts of your past flights to clear a path through an orbital scrapyard." />
-    <title>Time-loop Junkyard · FeatureCreep</title>
-    <link rel="icon" href="/src/features/junkyard/art/bolt.svg" type="image/svg+xml" />
+    <meta name="description" content="Asteroid Fetch. You saved the dinosaurs. A giant golden retriever brought the asteroid back. Keep it away from Earth for 60 seconds with one fake throw." />
+    <title>Asteroid Fetch · FeatureCreep</title>
+    <link rel="icon" href="/src/features/fetch/art/paw.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="/movers.css" />
     <link rel="stylesheet" href="/runway.css" />
     <link rel="stylesheet" href="/junkyard.css" />
+    <link rel="stylesheet" href="/fetch.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -30,6 +31,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=asteroid-fetch" data-game="asteroid-fetch">Asteroid Fetch</a>
         <a href="/?game=time-loop-junkyard" data-game="time-loop-junkyard">Time-loop Junkyard</a>
         <a href="/?game=99-percent-runway" data-game="99-percent-runway">99% Runway</a>
         <a href="/?game=intergalactic-movers" data-game="intergalactic-movers">Intergalactic Movers</a>
@@ -44,6 +46,80 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="fetch" hidden>
+      <div id="af-cover" aria-hidden="true"></div>
+      <header id="af-head">
+        <a href="/" aria-label="FeatureCreep home">FeatureCreep</a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <button id="af-help" aria-label="How to play" aria-haspopup="dialog" title="How to play">
+          <span aria-hidden="true">?</span><span>How to play</span>
+        </button>
+      </header>
+      <button id="af-audio" class="af-round" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/>
+          <path class="af-on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="af-off" d="m16 10 5 5m-5 0 5-5"/>
+        </svg>
+      </button>
+      <section id="af-poster" aria-label="Asteroid Fetch">
+        <h1>Asteroid Fetch</h1>
+        <p>You saved the dinosaurs.<br/>Buddy brought the asteroid back.</p>
+        <button id="af-play" disabled>
+          <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 4Q4 1 7 2.5L19 10Q21 11 19 12L7 19.5Q4 21 4 18Z"/></svg>
+          <span>Loading…</span>
+        </button>
+        <p id="fetch-fallback" role="alert" hidden>Lost the ship. <a href="/?game=asteroid-fetch">Try loading again</a></p>
+      </section>
+      <section id="af-game" aria-label="Protect Earth for 60 seconds" hidden>
+        <canvas id="af-scene" tabindex="-1" aria-label="Steer your ship with the arrow keys, A and D, or drag to block the asteroid. Space fakes one throw. Escape pauses."></canvas>
+        <div id="af-readout">
+          <span id="af-count"><b>0</b> <span>Bounces</span></span>
+          <span id="af-pace" aria-label="Buddy’s speed"><b>1.0×</b></span>
+        </div>
+        <div id="af-clock" role="timer" aria-label="Seconds remaining">
+          <span>60</span><small>.0</small>
+          <svg viewBox="0 0 132 28" aria-hidden="true">
+            <path id="af-orbit" pathLength="1" d="M111 3C149 8 118 21 65 23C13 25-17 14 23 7"/>
+            <use href="#af-orbit"/>
+          </svg>
+        </div>
+        <button id="af-pause" class="af-round" aria-label="Pause" aria-haspopup="dialog" title="Pause (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="5"/></svg>
+        </button>
+        <div id="af-bottom">
+          <div id="af-hint" role="status"></div>
+          <button id="af-fake" class="af-gold" title="Fake throw (Space)">
+            <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"/><path d="M3 11A10 10 0 0 0 16 2M14 28A10 10 0 0 1 27 19"/></svg>
+            <span>Fake throw</span><kbd>Space</kbd>
+          </button>
+        </div>
+      </section>
+      <dialog id="af-card" aria-labelledby="af-heading">
+        <button id="af-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+        <div id="af-medal" aria-hidden="true"></div>
+        <h2 id="af-heading"></h2>
+        <div id="af-rules">
+          <p>Keep Chicxulub off Earth for <strong>60 seconds.</strong> Buddy fetches it faster every time.</p>
+          <div><i aria-hidden="true">1</i><p><strong>Chase the target.</strong> <span id="af-steer"></span> Line up your shield to bounce the rock automatically.</p></div>
+          <div><i aria-hidden="true">2</i><p><strong>Fake one throw.</strong> <span id="af-lure"></span> to send Buddy after a decoy for five seconds.</p></div>
+        </div>
+        <div id="af-score" hidden>
+          <p id="af-summary"></p>
+          <dl>
+            <div><dt>Survived</dt><dd id="af-time"></dd></div>
+            <div><dt>Bounces</dt><dd id="af-bounces"></dd></div>
+            <div><dt>Perfect</dt><dd id="af-perfect"></dd></div>
+          </dl>
+          <p id="af-tip"></p>
+        </div>
+        <div class="af-actions">
+          <button id="af-go" class="af-gold" autofocus></button>
+          <button id="af-back">Main menu</button>
+        </div>
+      </dialog>
+    </main>
     <main id="junkyard" hidden>
       <canvas id="jy-scene" tabindex="-1" aria-label="Orbital junkyard. Tap a wreck or steer with WASD or the arrow keys. Space records a ghost." aria-describedby="jy-order"></canvas>
       <header id="jy-head">
