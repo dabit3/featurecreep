@@ -566,14 +566,15 @@
   },
   {
     "id": "reel-in-devin",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Reel in Devin",
     "description": "Cast into the ocean overhead. When the camera flips, you’re the fish. Reel Devin in without snapping the line, take his picture, then throw him back.",
     "prompt": "Suppose Devin went fishing on an exoplanet with an ocean for a sky. You cast your line straight up and get a bite. The camera flips and now you're the fish! Don't break the line reeling Devin in to take his picture. He's too small to keep so throw him back.",
     "author": "@pipipepe229222",
     "sourceUrl": "https://x.com/pipipepe229222/status/2134382318634643536",
     "plannedVersion": "v0.16.0",
-    "queuedAt": "2026-12-19T20:32:06Z"
+    "queuedAt": "2026-12-19T20:32:06Z",
+    "startedAt": "2026-12-20T07:16:46Z"
   },
   {
     "id": "the-floor-has-a-return-policy",
