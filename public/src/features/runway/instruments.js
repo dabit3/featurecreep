@@ -55,18 +55,27 @@ export function instruments(root) {
   };
 }
 
-function logbook(strip, record) {
+export function logbook(strip, local, save = false) {
   const key = 'runway:' + strip.id;
   try {
-    if (record) localStorage.setItem(key, JSON.stringify(record));
     const saved = JSON.parse(localStorage.getItem(key));
-    if (Number.isFinite(saved?.best) && Array.isArray(saved.marks)) return saved;
+    if (Number.isFinite(saved?.best) && Array.isArray(saved.marks)) {
+      local = {
+        best: Math.max(local.best, saved.best),
+        marks: goals.map((_, i) => !!(local.marks[i] || saved.marks[i])),
+      };
+    }
+    if (save) localStorage.setItem(key, JSON.stringify(local));
   } catch { /* Private browsing: keep flight marks for this visit. */ }
-  return { best: 0, marks: [] };
+  return local;
 }
 
 export function routeList(list, onPick) {
-  const logs = approaches.map(strip => logbook(strip));
+  const logs = approaches.map(() => ({ best: 0, marks: [] }));
+  function saved(i) {
+    logs[i] = logbook(approaches[i], logs[i]);
+    return logs[i];
+  }
   const rows = approaches.map((strip, i) => {
     const button = document.createElement('button');
     button.style.setProperty('--vista', `url("${artUrl(strip.id)}")`);
@@ -81,14 +90,13 @@ export function routeList(list, onPick) {
     return { button, best };
   });
   return {
-    saved: i => logs[i],
+    saved,
     save(i, value) {
-      logs[i] = value;
-      logbook(approaches[i], value);
+      logs[i] = logbook(approaches[i], value, true);
     },
     show(current) {
       rows.forEach(({ button, best }, i) => {
-        const log = logs[i];
+        const log = saved(i);
         best.textContent = log.best ? `${percentage(log.best)}% · ${log.marks.filter(Boolean).length}/3` : 'Unflown';
         button.setAttribute('aria-pressed', String(current === i));
       });
