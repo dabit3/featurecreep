@@ -1832,5 +1832,16 @@
     "sourceUrl": "https://x.com/hashphalt/status/2134345357618491893",
     "plannedVersion": "v0.111.0",
     "queuedAt": "2026-12-20T20:12:00Z"
+  },
+  {
+    "id": "batik-flood",
+    "status": "queued",
+    "title": "Batik Flood",
+    "description": "Trace the glowing pattern on cloth with hot wax. Dye floods the cloth every ten seconds and seeps through any gaps. Peel the wax after the final indigo flood to reveal your batik.",
+    "prompt": "Add BATIK FLOOD. Draw with hot wax on cloth. Every ten seconds a dye flood stains everything the wax didn't protect. Copy the glowing pattern before the final indigo flood, then peel the wax to reveal your batik. One crack in a line and the color bleeds through.",
+    "author": "@cekingzZ",
+    "sourceUrl": "https://x.com/cekingzZ/status/2134483095202275563",
+    "plannedVersion": "v0.112.0",
+    "queuedAt": "2026-12-20T20:27:00Z"
   }
 ]
