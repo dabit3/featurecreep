@@ -292,17 +292,19 @@ export async function mountReturns(root) {
   });
   window.addEventListener('blur', clearInput);
   window.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || blocked()) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
     const code = event.code;
+    const retryReceipt = code === 'KeyR' && sheet === 'outcome' && paper.contains(event.target);
+    if (blocked() && !retryReceipt) return;
     if (!run) {
-      if (['Enter', 'Space'].includes(code) && !event.target.closest('button,a') && !event.repeat) {
+      if (['Enter', 'Space'].includes(code) && !event.target.closest('button,a')) {
         event.preventDefault();
         start(0);
       }
       return;
     }
-    if (code === 'KeyR' && !event.repeat) start(level);
-    if (scene.finish || event.repeat) return;
+    if (code === 'KeyR') return start(level);
+    if (scene.finish) return;
     if (code === 'Escape' || code === 'KeyP') {
       event.preventDefault();
       pause();
