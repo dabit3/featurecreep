@@ -628,5 +628,16 @@
     "sourceUrl": "https://x.com/shantanux/status/2134339413824114888",
     "plannedVersion": "v0.34.0",
     "queuedAt": "2026-12-20T01:05:15Z"
+  },
+  {
+    "id": "re-entry-burrito",
+    "status": "queued",
+    "title": "Re-entry Burrito",
+    "description": "Skim a planet’s atmosphere to cook the frozen burrito taped to your ship’s nosecone. Boost and brake to hit 65°C without charring it or leaving the center frozen.",
+    "prompt": "Duct-tape a frozen burrito to the ship's nosecone. Skim planet atmospheres at precise boost/brake speeds to cook it via re-entry friction: brake early and the core stays icy, boost too hard and it chars, hit 65C for a cosmic microwave DING.",
+    "author": "@NCdeng0901",
+    "sourceUrl": "https://x.com/NCdeng0901/status/2134351713872032107",
+    "plannedVersion": "v0.35.0",
+    "queuedAt": "2026-12-20T01:19:33Z"
   }
 ]
