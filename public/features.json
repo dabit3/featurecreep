@@ -1230,5 +1230,38 @@
     "sourceUrl": "https://x.com/angelr_co/status/2134574535600943510",
     "plannedVersion": "v0.67.0",
     "queuedAt": "2026-12-20T09:20:42Z"
+  },
+  {
+    "id": "table-seven",
+    "status": "queued",
+    "title": "Table Seven",
+    "description": "Swim upstream on a sushi conveyor belt. Avoid landing on the same plate twice until the waiter’s shoes point toward table seven, then jump back on for a ride to the red exit.",
+    "prompt": "You're a salmon swimming upstream on a sushi conveyor belt. Land on the same plate twice and somebody orders you. Watch the waiter's shoes. If they're pointing toward table seven, right beside the red exit, jump back onto that plate and enjoy the ride.",
+    "author": "@pipipepe229222",
+    "sourceUrl": "https://x.com/pipipepe229222/status/2134568294485053594",
+    "plannedVersion": "v0.68.0",
+    "queuedAt": "2026-12-20T09:27:00Z"
+  },
+  {
+    "id": "museum-of-borrowed-colors",
+    "status": "queued",
+    "title": "Museum of Borrowed Colors",
+    "description": "Borrow a painting’s red to blend into a museum wall. The gray canvas draws a guard, and you have until sunrise to return every color, even the one you’re wearing.",
+    "prompt": "Add Museum of Borrowed Colors. You’re a chameleon sneaking through a museum. Borrow the red from a painting to hide on a red wall, but the painting goes gray and a guard comes to check. Return every color before sunrise, including the one you’re wearing.",
+    "author": "@jhahimanshu653",
+    "sourceUrl": "https://x.com/jhahimanshu653/status/2134520550785798514",
+    "plannedVersion": "v0.69.0",
+    "queuedAt": "2026-12-20T09:42:00Z"
+  },
+  {
+    "id": "knitted-road",
+    "status": "queued",
+    "title": "Knitted Road",
+    "description": "Keep pace with Grandma’s knitting on the drive to the wedding. Honk to switch between grippy red wool and icy blue. Go too fast and the road ends. Too slow and she knits sleeves.",
+    "prompt": "A grandmother is knitting the road you're driving on. Drive too fast and you run out of road. Too slow and she gets bored and adds sleeves. Honk to make her switch colors: red wool is grippy, blue is ice. Reach the wedding before she runs out of yarn.",
+    "author": "@SivaramPg",
+    "sourceUrl": "https://x.com/SivaramPg/status/2134566527810916753",
+    "plannedVersion": "v0.70.0",
+    "queuedAt": "2026-12-20T09:57:00Z"
   }
 ]
