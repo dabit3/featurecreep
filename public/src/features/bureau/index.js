@@ -259,6 +259,11 @@ export async function mountBureau(root) {
     el('left').classList.toggle('bb-held', held.includes(-1));
     el('right').classList.toggle('bb-held', held.includes(1));
   }
+  function runTo(clientX) {
+    game.start();
+    const { margin, span } = game.layout;
+    target = Math.max(0, Math.min(1, (clientX - margin) / span));
+  }
   function down(e) {
     if (e.button !== 0 || !canPlay()) return;
     const key = e.target.closest('button');
@@ -272,18 +277,16 @@ export async function mountBureau(root) {
       } else {
         if (key === el('jump')) game.jump();
         if (game.penDown(e.clientX, e.clientY)) {
-          pointer = id;
+          pointer = e;
           ink.draw(game.stroke, false);
-        } else if (!key && e.target === stage && !game.airborne) {
-          game.start();
-          const { margin, span } = game.layout;
-          target = Math.max(0, Math.min(1, (e.clientX - margin) / span));
+        } else if (e.target === stage) {
+          runTo(e.clientX);
         }
       }
     });
   }
   function move(e) {
-    if (e.pointerId !== pointer) return;
+    if (e.pointerId !== pointer?.pointerId) return;
     input(() => {
       game.penMove(e.clientX, e.clientY);
       ink.draw(game.stroke, game.signedThisJump);
@@ -295,8 +298,12 @@ export async function mountBureau(root) {
       input(() => directions.delete(e.pointerId));
       showKeys();
     }
-    if (e.pointerId === pointer) {
-      if (e.type === 'pointerup') move(e);
+    if (e.pointerId === pointer?.pointerId) {
+      if (e.type === 'pointerup') {
+        move(e);
+        // A midair tap steers; a stroke signs without changing course.
+        if (pointer?.target === stage && game.distance < 10) runTo(e.clientX);
+      }
       game.penUp();
       ink.lift(game.signedThisJump);
       pointer = null;
