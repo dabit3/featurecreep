@@ -1,0 +1,355 @@
+@font-face {
+  font-family: 'Nova Display';
+  src: url('./fonts/caprasimo.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nova Sans';
+  src: url('./fonts/fredoka.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+body:has(#nova:not([hidden])) {
+  --display: 'Nova Display', Georgia, serif;
+  --sans: 'Nova Sans', sans-serif;
+  --night: #161333;
+  --muted: #dedcf2;
+  --amber: #ffd480;
+  --signal: #9af8ed;
+  --ink: #fff5da;
+  --edge: clamp(14px, 2.7vw, 65px);
+  overflow: hidden;
+  font-family: var(--sans);
+  background: #090e26;
+}
+
+#nova {
+  --button: clamp(44px, 5.6vmin, 66px);
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(#0207286e, transparent 20% 74%, #04092785),
+    url('./src/features/cat/art/nebula.webp') center/cover no-repeat;
+  user-select: none;
+  -webkit-user-select: none;
+  isolation: isolate;
+  touch-action: none;
+}
+#nova::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 26% 50%, #12143585, transparent 46%);
+}
+#nova[data-view="play"]::before {
+  background: linear-gradient(#0a112838, #0c0c28ad 55%, #060b24a6 80%, #040921f0);
+}
+#nc-lights, #nc-sky { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; }
+#nova[data-view="play"] #nc-lights { display: none; }
+#nc-sky { will-change: transform; }
+#nova[data-view="play"] #nc-sky { cursor: crosshair; }
+#nova[data-beam="tow"] #nc-sky { cursor: grabbing; }
+#nova[data-beam="hover"] #nc-sky { cursor: grab; }
+#nova button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  touch-action: manipulation;
+  font-weight: 550;
+  transition: transform .16s;
+}
+#nova button:active { transform: translateY(2px) scale(.98); }
+#nova svg { width: 1.3em; height: 1.3em; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+#nc-top {
+  position: absolute;
+  z-index: 2;
+  inset: max(2.8dvh, env(safe-area-inset-top)) var(--edge) auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  pointer-events: none;
+  text-shadow: 0 2px 6px #090418;
+}
+#nc-top > :is(a, button) { pointer-events: auto; }
+#nc-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  color: #fff2cc;
+  text-decoration: none;
+  font: 400 clamp(19px, 2.9vmin, 38px)/1 var(--display);
+  letter-spacing: -.045em;
+  text-shadow: 0 2px #51265b, 0 0 12px #241747;
+}
+#nc-brand::before {
+  content: '';
+  width: 1.62em;
+  height: 1.62em;
+  margin-right: .29em;
+  background: url('./src/features/cat/art/mooncat.svg') center/contain no-repeat;
+  transform: rotate(-10deg);
+}
+#nc-brand span { color: var(--amber); }
+#nova .nc-glass {
+  height: var(--button);
+  min-width: var(--button);
+  border-radius: calc(var(--button) / 2);
+  color: var(--ink);
+  background: linear-gradient(180deg, #454379da, #211940ed);
+  box-shadow: inset 0 2px 2px #fff5e638, 0 3px 0 #130c2c85, 0 4px 16px #06082452;
+  border: 1.5px solid #ffe3a6c9;
+  font-size: clamp(17px, 2.1vmin, 24px);
+}
+#nova #nc-games { padding-inline: .9em .7em; }
+#nc-games::before { display: none; }
+#nova #nc-games svg:first-child { transform: none; width: 1.36em; }
+#nova #nc-games svg:last-child { width: .82em; }
+#nc-sound[aria-pressed="true"] path:last-child, #nc-sound[aria-pressed="false"] path:nth-child(2) { display: none; }
+#nc-cover {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  top: 50%;
+  left: calc(50% - min(23vw, 42dvh));
+  width: min(49vw, 86dvh);
+  transform: translate(-50%, -48%);
+  text-align: center;
+  pointer-events: none;
+}
+#nc-cover h1 {
+  margin: 0;
+  width: min(41vw, 60dvh);
+  aspect-ratio: 1160/861;
+  background: url('./src/features/cat/art/lettering.webp') center/contain no-repeat;
+  font-size: 0;
+}
+#nc-launch { display: grid; justify-items: center; }
+#nc-launch p {
+  margin: 1.85dvh 0 3dvh;
+  font-size: clamp(16px, min(1.58vw, 2.7dvh), 32px);
+  font-weight: 500;
+  text-shadow: 0 2px 4px #06091d, 0 1px 12px #090d28;
+  color: #fff7e5;
+}
+#nc-launch b { color: var(--amber); font-weight: 600; white-space: nowrap; }
+#nc-launch button { pointer-events: auto; }
+#nova .nc-gold {
+  position: relative;
+  padding: 0 1.25em;
+  height: 2.43em;
+  min-width: 8.75em;
+  color: #49213b;
+  font: 400 clamp(24px, 3.6vmin, 44px)/1 var(--display);
+  text-shadow: 0 1px 1px #fff6a7;
+  border: 2px solid #fff3b3;
+  border-radius: 2em;
+  background: linear-gradient(#ffefaa, #ffd573 42%, #ffad51);
+  box-shadow: inset 0 0 0 2px #ffd974, inset 0 -4px 3px #f88639, inset 0 5px 4px #ffffe2,
+    0 2px #ffd679, 0 6px #ad5136, 0 8px #53254b, 0 10px 26px #090a27c4, 0 0 30px #ffb4474a;
+}
+#nova .nc-gold::before, #nova .nc-gold::after {
+  content: '';
+  position: absolute;
+  width: .57em;
+  height: .77em;
+  top: -.24em;
+  right: 16%;
+  background: #fffff2;
+  clip-path: polygon(50% 0,63% 39%,100% 50%,63% 59%,50% 100%,37% 59%,0 50%,37% 39%);
+}
+#nova .nc-gold::after { top: auto; bottom: -.28em; right: auto; left: 12%; scale: .68; }
+#nova .nc-gold svg { fill: currentColor; stroke: none; width: 1.08em; transform: rotate(-16deg); }
+#nova .nc-gold:disabled { opacity: .75; cursor: progress; }
+#nova #nc-help {
+  padding: 0 .8em;
+  margin-top: 1.8dvh;
+  color: #fff4db;
+  text-shadow: 0 2px 5px #080820;
+  font-size: clamp(16px, 2.25vmin, 26px);
+}
+#nc-help svg { color: var(--amber); filter: drop-shadow(0 1px 2px #111132); }
+
+#nc-stats { margin-right: auto; font-weight: 600; }
+#nc-stats > div { display: flex; align-items: center; gap: .34em; }
+#nc-clock { font: 400 clamp(30px, 4.6vmin, 64px)/1 var(--display); color: #fff3ce; }
+#nc-clock[data-urgent] { color: #ff8f86; }
+#nova #nc-clock svg { height: .83em; width: .83em; color: var(--amber); stroke-width: 3; }
+#nc-points { color: #ffe3a3; font-size: clamp(19px, 2.72vmin, 37px); margin-top: .3em; }
+#nova #nc-points svg { fill: #ffd970; color: #fff2bd; height: 1em; }
+#nc-deck {
+  position: absolute;
+  inset: auto var(--edge) max(2.8dvh, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr 2.5fr 1fr;
+  align-items: end;
+  gap: 10px;
+  font-weight: 550;
+  font-size: clamp(17px, 2.25vmin, 32px);
+  pointer-events: none;
+  text-shadow: 0 1px 4px #02071d;
+}
+#nc-hint { text-align: center; text-wrap: balance; color: #fff1d3; }
+#nc-hint[data-tone="warn"] { color: #ffac9f; }
+#nc-hint[data-tone="tow"], #nc-tally svg { color: #8dfff8; }
+#nc-tally { display: flex; justify-self: end; gap: .35em; align-items: center; white-space: nowrap; }
+#nova #nc-tally svg { width: 1.9em; height: 1.55em; stroke-width: 2.5; }
+#nc-tally b { color: #8dfff8; }
+#nc-battery { width: min(19vw, 24vmin); font-size: .95em; }
+#nc-battery > div:first-child { display: flex; justify-content: space-between; align-items: end; gap: .35em; }
+#nc-percent { font-size: .9em; color: #ffacbf; }
+#nc-cell {
+  height: clamp(14px, 2.1vmin, 24px);
+  border: 1.5px solid #ffbaab;
+  padding: 2px;
+  border-radius: 18px;
+  background: #321632;
+  margin-top: .24em;
+}
+#nc-cell i {
+  display: block;
+  height: 100%;
+  border-radius: 18px;
+  background: linear-gradient(#ffd9cf, #ff657d 50%, #f13760);
+  box-shadow: 0 0 10px #ff6d7b90;
+}
+#nc-battery[data-empty] #nc-percent { display: none; }
+
+#nc-book {
+  padding: 5px;
+  width: min(94vw, 495px);
+  max-width: none;
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+  background: linear-gradient(160deg, #363475, #181538 51%, #24204c);
+  color: #fff3da;
+  border: 2px solid var(--amber);
+  border-radius: 34px;
+  box-shadow: inset 0 2px 5px #ffffff3d, 0 14px 76px #030725b3;
+  touch-action: pan-y;
+}
+#nc-book::backdrop { background: #080921b8; }
+#nc-page {
+  padding: clamp(16px, 3.5dvh, 32px) clamp(16px, 4.5vw, 38px) 16px;
+  border: 1px solid #ffd68254;
+  border-radius: 28px;
+  text-align: center;
+  font-size: clamp(16px, 2.4vmin, 19px);
+  line-height: 1.36;
+}
+#nc-heading { color: #ffdfa0; font: 400 clamp(29px, 6vmin, 44px)/1 var(--display); text-transform: none; }
+#nc-guide { margin: 1.25em 0; text-align: left; }
+#nc-guide p { margin: .95em 0; padding-left: 3.25em; background: url('./src/features/cat/art/earth.webp') left center/2.9em auto no-repeat; }
+#nc-guide p:nth-child(2) { background-image: url('./src/features/cat/art/paw.webp'); }
+#nc-guide p:nth-child(3) { background-image: url('./src/features/cat/art/rocket.webp'); background-size: 2.45em; }
+#nc-guide b { color: #ffda92; font-weight: 600; }
+#nova #nc-next { font-size: clamp(21px, 3.7vmin, 26px); margin-bottom: 15px; }
+#nc-options { display: flex; justify-content: space-evenly; font-size: .95em; }
+#nc-picture { height: min(24dvh, 54vw, 200px); background: center/contain no-repeat; margin-bottom: .4em; }
+#nc-book[data-page="lost"] #nc-picture { background-image: url('./src/features/cat/art/toy.webp'); }
+#nc-book[data-page="won"] #nc-picture { background-image: url('./src/features/cat/art/snooze.webp'); }
+#nc-line { margin: .75em auto; font-weight: 550; text-wrap: balance; }
+#nc-lesson { margin: .6em 0; color: #c8cced; font-size: .9em; text-wrap: balance; }
+#nc-record { white-space: pre-line; color: #97fbec; font-weight: 600; margin: .8em 0 1.05em; }
+
+body:has(#nova:not([hidden])) .site-footer {
+  bottom: max(1.75dvh, env(safe-area-inset-bottom));
+  color: #ebe5fb;
+  font-weight: 500;
+}
+body:has(#nova[data-view="play"]:not([hidden])) .site-footer { display: none; }
+body:has(#nova:not([hidden])) :is(.history-trigger, .devin-credit) { font-size: clamp(14px, 1.72vmin, 21px); }
+body:has(#nova:not([hidden])) :is(.version, .feature-count) { font: 550 clamp(13px, 1.68vmin, 21px) var(--sans); }
+body:has(#nova:not([hidden])) .status-dot { background: var(--amber); box-shadow: 0 0 8px #ecb260; }
+body:has(#nova:not([hidden])) #games-menu {
+  width: min(280px, calc(100% - 16px));
+  max-height: calc(100dvh - 100px);
+  background: linear-gradient(#2b285e, #151538);
+  border: 1px solid #ffdf92bf;
+  border-radius: 20px;
+  padding: 7px;
+  overscroll-behavior: contain;
+}
+body:has(#nova:not([hidden])) #games-menu a { font-weight: 500; min-height: 44px; border-radius: 14px; }
+body:has(#nova:not([hidden])) #games-menu a[aria-current] { background: #ffde981f; color: var(--amber); }
+body:has(#nova:not([hidden])) #games-menu a[aria-current]::after { content: '✦'; width: auto; height: auto; background: none; }
+body:has(#nova:not([hidden])) #history-dialog { background: linear-gradient(#1e1b47, #100e2e); border-color: #ffe1a54a; }
+body:has(#nova:not([hidden])) #history-title { text-transform: none; font-weight: 400; color: #ffe7b4; }
+body:has(#nova:not([hidden])) #history-close { border-radius: 50%; }
+body:has(#nova:not([hidden])) .feature-meta { font: 500 14px/1.4 var(--sans); }
+
+@media (hover: hover) {
+  #nova button:enabled:hover { filter: brightness(1.14); }
+  #nova button.nc-gold:enabled:hover { transform: translateY(-2px); }
+  #nc-options button:hover, #nc-help:hover { text-decoration: underline; text-underline-offset: .18em; }
+}
+@media (pointer: coarse) {
+  .nc-keys { display: none; }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  #nc-top { top: max(1.35dvh, env(safe-area-inset-top)); }
+  #nova .nc-glass { font-size: 16px; }
+  #nc-clock { font-size: 28px; }
+  #nc-points { font-size: 18px; margin-top: .2em; }
+  #nc-deck { font-size: 15px; bottom: max(2dvh, env(safe-area-inset-bottom)); }
+  #nc-cell { height: 13px; }
+  #nc-cover h1 { width: min(41vw, 53dvh); }
+  #nc-launch p { font-size: 15px; }
+  #nova .nc-gold { font-size: 21px; }
+  body:has(#nova:not([hidden])) .site-footer { bottom: max(2px, env(safe-area-inset-bottom)); }
+  body:has(#nova:not([hidden])) :is(.version, .feature-count, .devin-credit, .history-trigger) { gap: 5px; font-size: 12px; }
+  body:has(#nova:not([hidden])) .version { padding-right: 8px; margin-right: 0; }
+}
+@media (max-aspect-ratio: 19/20) {
+  #nc-cover { inset: 0; width: 100%; transform: none; align-content: space-between; padding: max(8dvh, 58px) 0 max(6.1dvh, 45px); }
+  #nc-cover h1 { width: min(82vw, 36dvh); }
+  #nc-launch p { font-size: clamp(15px, 4.15vw, 24px); margin: 0 0 1.85dvh; }
+  #nova #nc-play { font-size: clamp(21px, 3.1dvh, 36px); }
+  #nova #nc-help { margin-top: 1dvh; }
+  #nc-deck { grid-template-columns: 1fr 1fr; row-gap: 1.25dvh; }
+  #nc-battery { width: 38vw; }
+  #nc-hint { grid-column: span 2; grid-row: 2; align-self: center; min-height: 1.3em; font-size: clamp(15px, 3.8vw, 22px); }
+  #nc-tally { font-size: 1.06em; }
+  #nc-stats { align-self: start; }
+}
+@media (max-width: 430px) {
+  #nc-brand { font-size: 17px; }
+  #nova #nc-games { padding-inline: .7em; font-size: 15px; }
+  #nc-guide p { padding-left: 2.8em; background-size: 2.35em; }
+}
+@media (max-width: 370px) {
+  #nc-brand { font-size: 15px; }
+  #nc-games svg:first-child { display: none; }
+  body:has(#nova:not([hidden])) .site-footer { inset-inline: 8px; }
+  body:has(#nova:not([hidden])) :is(.version, .devin-credit, .history-trigger) { font-size: 11px; gap: 4px; }
+  body:has(#nova:not([hidden])) :is(.status-dot, .feature-count) { display: none; }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1) {
+  #nc-cover { top: 52%; transform: translate(-50%, -50%); }
+  #nc-cover h1 { width: min(38vw, 47dvh); }
+  #nc-launch p { font-size: clamp(13px, 3.7dvh, 17px); margin: 1dvh 0 2.3dvh; }
+  #nova #nc-play { font-size: clamp(18px, 4.7dvh, 23px); }
+  #nova #nc-help { font-size: 14px; margin-top: .5dvh; }
+  #nc-clock { font-size: 23px; }
+  #nc-deck { font-size: 14px; }
+  #nc-battery { width: 17vw; }
+  #nc-stats { display: flex; align-items: center; gap: 1em; }
+  #nc-points { margin: 0; }
+  #nc-book { width: min(635px, 95vw); }
+  #nc-page { padding: 14px 18px 6px; font-size: 15px; line-height: 1.18; }
+  #nc-guide { margin: .65em 0 1em; }
+  #nc-guide p { margin: .6em 0; min-height: 2.3em; background-size: 2.4em; }
+  #nc-page:has(#nc-result:not([hidden])) { padding-left: 33%; position: relative; }
+  #nc-picture { position: absolute; inset: 0 auto 0 1%; width: 32%; height: auto; }
+  #nc-record { margin: .5em 0 .7em; }
+  #nova #nc-next { font-size: 18px; margin-bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nova button { transition: none; }
+}

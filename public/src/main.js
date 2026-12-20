@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'the-universe-has-one-outlet') {
+  if (game === 'the-cat-outside-the-universe') {
+    const { mountCat } = await import('./features/cat/index.js');
+    await mountCat(section);
+  } else if (game === 'the-universe-has-one-outlet') {
     const { mountOutlet } = await import('./features/outlet/index.js');
     await mountOutlet(section);
   } else if (game === 'sinking-stash') {
