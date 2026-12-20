@@ -555,5 +555,16 @@
     "sourceUrl": "https://x.com/angelr_co/status/2134406557211181397",
     "plannedVersion": "v0.30.0",
     "queuedAt": "2026-12-20T00:00:36Z"
+  },
+  {
+    "id": "breadcrumb-trail",
+    "status": "queued",
+    "title": "Breadcrumb Trail",
+    "description": "Guide a hiker home with six breadcrumbs. Pinch two together to turn a thieving pigeon into a winged crumb, then clap to steer it before its third flap.",
+    "prompt": "Lead a hiker back to his house, dropping 6 breadcrumbs along the way. Drop 1 breadcrumb for every step you take. The hiker will always follow the closest one. Some pigeons will try to steal your largest breadcrumb. If you pinch 2 breadcrumbs together, the thief will turn into a breadcrumb with wings. Clap to make it change direction. It will take 3 flaps before the breadcrumb is eaten. Ring the doorbell when you arrive at the house. There are new trails to explore each day.",
+    "author": "@Pipc2025",
+    "sourceUrl": "https://x.com/Pipc2025/status/2134439943321931856",
+    "plannedVersion": "v0.31.0",
+    "queuedAt": "2026-12-20T00:16:35Z"
   }
 ]
