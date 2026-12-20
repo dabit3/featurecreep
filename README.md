@@ -3,9 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Reel in Devin (v0.16.0)
+
+Open `/` or `/?game=reel-in-devin`. **Cast up** or press **Space** to
+send a bobber into the ocean overhead. After the bite the camera rolls
+and you're the fish. Hold **Space**, the mouse or a finger to pull.
+Let go before the needle hits red. Stay off the reel until a kick's ring
+runs out to gain 1.5 m. With no pressure for too long the line pays out.
+
+When Devin is close, tap or press **Space** to take a photo. A green
+viewfinder earns three stars. Save the print if you like, then
+**Throw back**. Choose Dawn, Sunset or Moonrise with the arrows on the
+pier; each tide adds line and shortens the warning before a kick.
+**Esc** pauses and **M** toggles sound.
+
+Canvas 2D layers the flexible rod, line, swimming fish, fins and animated
+angler over a refracted sky-ocean. WebGL is optional; software rendering
+uses moving bands of water. Reduced motion skips the roll and flash.
+Original artwork produced with Astra and Nano Banana 2, sounds synthesized
+with Web Audio. Cabin, Bevan and Caveat are bundled under the OFL in
+`public/fonts/`. No runtime art service or camera permission is needed.
+
 ## Asteroid Fetch (v0.15.0)
 
-Open `/` or `/?game=asteroid-fetch`. A giant golden retriever thinks
+Open `/?game=asteroid-fetch`. A giant golden retriever thinks
 Chicxulub is a ball. Keep it away from the dinosaurs for 60 seconds.
 Use **← / →** or **A / D**, tap, click or drag to fly along Earth's
 limb. Get your shield under the gold ring: it turns mint when lined

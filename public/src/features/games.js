@@ -1,4 +1,8 @@
 export const gamePages = {
+  'reel-in-devin': {
+    title: 'Reel in Devin', section: '#reel', fallback: '#reel-fallback',
+    icon: './reel/art/bobber.svg',
+  },
   'asteroid-fetch': {
     title: 'Asteroid Fetch', section: '#fetch', fallback: '#fetch-fallback',
     icon: './fetch/art/paw.svg',
@@ -55,5 +59,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'asteroid-fetch';
+  return Object.hasOwn(gamePages, game) ? game : 'reel-in-devin';
 }
