@@ -1389,5 +1389,16 @@
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134572676593414308",
     "plannedVersion": "v0.80.0",
     "queuedAt": "2026-12-20T12:27:00Z"
+  },
+  {
+    "id": "orange-on-tiptoe",
+    "status": "queued",
+    "title": "Orange on Tiptoe",
+    "description": "Give Grandma's Christmas orange six clove feet. Set them long enough to step over crumbs and short enough to slip under the napkin ring on the way to the saucer.",
+    "prompt": "Orange on Tiptoe: Set how far six cloves stick out of Grandma's Christmas orange. They become feet as it rolls: long ones lift it over crumbs, short ones fit under the napkin ring. Get the orange to its saucer.",
+    "author": "@angelr_co",
+    "sourceUrl": "https://x.com/angelr_co/status/2134612184663756844",
+    "plannedVersion": "v0.81.0",
+    "queuedAt": "2026-12-20T12:42:00Z"
   }
 ]
