@@ -796,5 +796,16 @@
     "sourceUrl": "https://x.com/rimjhim35852/status/2134485588761878993",
     "plannedVersion": "v0.44.0",
     "queuedAt": "2026-12-20T03:35:58Z"
+  },
+  {
+    "id": "eclipse-smuggler",
+    "status": "queued",
+    "title": "Eclipse Smuggler",
+    "description": "Smuggle cargo from Earth to Mars. Wait for moving shadows to line up or risk a shortcut through sunlight. Orbital customs locks on after five seconds in the open.",
+    "prompt": "Eclipse Smuggler: Hauling contraband from Earth to Mars, you can only fly unseen inside planetary and lunar shadow cones. Drift into direct sunlight and orbital customs locks on in 5 seconds. Hop from moon shadow to asteroid shadow and slip into the drop zone before orbit moves.",
+    "author": "@RajanthaR",
+    "sourceUrl": "https://x.com/RajanthaR/status/2134481875062460752",
+    "plannedVersion": "v0.45.0",
+    "queuedAt": "2026-12-20T03:49:07Z"
   }
 ]
