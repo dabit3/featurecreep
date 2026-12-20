@@ -63,8 +63,10 @@ function input(section, actions) {
   }
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
-    if (['Enter', 'Space'].includes(e.code) && e.target.closest('a,button')) return;
-    const action = keys[e.code];
+    const target = ['Enter', 'Space'].includes(e.code) && e.target.closest('a,button');
+    const focusedControl = target && heldControls.find(name => button(name) === target);
+    if (target && !focusedControl) return;
+    const action = focusedControl || keys[e.code];
     if (action) e.preventDefault();
     if (e.repeat) return;
     if (/^(Digit|Numpad)[1-3]$/.test(e.code)) actions.use(Number(e.code.at(-1)) - 1);
@@ -74,7 +76,7 @@ function input(section, actions) {
     else if (actions.intro()) {
       if (e.code === 'Enter' || e.code === 'Space') actions.use(0);
     } else if (action) {
-      button('world').focus({ preventScroll: true });
+      if (!focusedControl) button('world').focus({ preventScroll: true });
       hold(e.code, action);
     }
   });
