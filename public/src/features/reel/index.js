@@ -119,7 +119,7 @@ export async function mountReel(root) {
   function sound(event) {
     audio.toggle();
     hud.sound.setAttribute('aria-pressed', String(audio.enabled));
-    if (event?.detail > 0) hud.world.focus({ preventScroll: true });
+    if (playing() || event?.detail > 0) hud.world.focus({ preventScroll: true });
   }
   hud.sound.addEventListener('click', sound);
 
