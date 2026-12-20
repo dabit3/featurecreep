@@ -1,0 +1,428 @@
+@font-face {
+  font-family: Oswald;
+  src: url('./fonts/oswald.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Karla;
+  src: url('./fonts/karla.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('./fonts/spacemono.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+body:has(#junkyard:not([hidden])) {
+  --display: Oswald, Impact, sans-serif;
+  --sans: Karla, system-ui, sans-serif;
+  --mono: 'Space Mono', monospace;
+  --paper: #0c181c;
+  --ink: #fff6e2;
+  --muted: #c4cfca;
+  --night: #0e1e21;
+  --amber: #ff8148;
+  --accent: #ffc350;
+  --signal: #6dece6;
+  --edge: clamp(16px, 3.5vw, 72px);
+  --rust: #ff601e;
+  --coal: #132024;
+  --stock: url('./src/features/junkyard/art/stock.webp');
+  background: #081113;
+  min-width: 0;
+  font-family: var(--sans);
+}
+
+#junkyard {
+  --gutter: max(var(--edge), env(safe-area-inset-left), env(safe-area-inset-right));
+  --cap: max(3vh, env(safe-area-inset-top));
+  --top-h: clamp(64px, 10dvh, 94px);
+  --bottom-h: clamp(84px, 13dvh, 122px);
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  user-select: none;
+  background: linear-gradient(90deg, #051014ed, transparent 88%), url('./src/features/junkyard/art/orbit.webp') center / cover;
+}
+#jy-scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; z-index: -1; }
+#junkyard.jy-in-shift #jy-scene { cursor: crosshair; }
+#junkyard svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 2; fill: none; flex: none; }
+#junkyard button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  gap: 10px;
+  background: none;
+  font: 700 16px/1.1 var(--sans);
+  touch-action: manipulation;
+}
+#junkyard button:not(.jy-primary):hover, #junkyard a:hover { color: var(--amber); }
+#junkyard button:active:not(:disabled) { translate: 0 2px; }
+#junkyard button:disabled { cursor: wait; }
+#jy-head, #jy-sound {
+  position: absolute;
+  top: var(--cap);
+  color: var(--ink);
+  filter: drop-shadow(0 1px 6px #000b);
+}
+#jy-head { inset-inline: var(--gutter) calc(var(--gutter) + 70px); display: flex; align-items: center; }
+#jy-head a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 700 22px/1 var(--display);
+  letter-spacing: -.035em;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: inherit;
+}
+#jy-head a::before { content: ''; width: 36px; aspect-ratio: 1; background: url('./src/features/junkyard/art/bolt.svg') center / contain no-repeat; }
+#jy-head .games-button { padding-left: 25px; gap: 7px; }
+#jy-head .games-button::before { display: none; }
+#jy-head .games-button svg { width: 14px; }
+#jy-guide { margin-left: auto; }
+#jy-sound { right: var(--gutter); width: 44px; z-index: 1; }
+#jy-sound[aria-pressed="true"] .jy-mute, #jy-sound[aria-pressed="false"] .jy-waves { display: none; }
+
+#jy-poster {
+  position: absolute;
+  top: 50%;
+  left: max(6.3vw, var(--gutter));
+  translate: 0 -48%;
+  width: min(44vw, 88dvh, 930px);
+}
+#jy-poster h1 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0;
+  aspect-ratio: 1700 / 622;
+  background: url('./src/features/junkyard/art/title.webp') center / contain no-repeat;
+  filter: drop-shadow(0 4px 16px #04131644);
+}
+#jy-poster p {
+  font: 500 clamp(16px, 1.52vw, 28px)/1.38 var(--sans);
+  margin: clamp(18px, 3.25dvh, 52px) 0 clamp(24px, 4.6dvh, 56px);
+  text-shadow: 0 2px 5px #061214;
+  letter-spacing: -.025em;
+}
+#jy-poster strong { font-weight: 800; }
+.jy-dispatch { display: flex; align-items: center; gap: clamp(19px, 2.6vw, 52px); }
+#junkyard .jy-primary {
+  --cut: 12px;
+  position: relative;
+  padding: 0 1.35em;
+  min-height: clamp(56px, 7.9dvh, 85px);
+  color: #131a19;
+  background: linear-gradient(#ff8043, transparent 20%), var(--stock) var(--rust);
+  background-blend-mode: normal, overlay;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  box-shadow: inset 0 -4px 0 #922d0b66, inset 0 1px #fff9c994;
+  font: 700 clamp(21px, 1.74vw, 32px)/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .004em;
+  gap: .98em;
+  white-space: nowrap;
+}
+#junkyard .jy-primary:hover:not(:disabled), #junkyard .jy-primary:focus-visible { background-color: #ffa35a; }
+#junkyard .jy-primary:focus-visible { box-shadow: inset 0 0 0 4px white; }
+#junkyard .jy-primary svg { width: 1.2em; height: 1.2em; stroke-width: 3; }
+#junkyard #jy-yards { font-size: clamp(16px, 1.24vw, 24px); white-space: nowrap; }
+#junkyard #jy-yards svg { width: 1.4em; height: 1.4em; }
+#junkyard-fallback { position: absolute; top: 9%; left: var(--gutter); padding: 8px 16px; background: var(--coal); }
+#junkyard-fallback a { color: var(--amber); }
+
+/* The margins are also the instrument cut-outs used by the camera. */
+#jy-top, #jy-bottom {
+  position: absolute;
+  inset-inline: 0;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  text-shadow: 0 2px 3px #041215;
+  gap: clamp(13px, 2vw, 42px);
+}
+#jy-top {
+  top: 0;
+  padding-top: env(safe-area-inset-top);
+  height: calc(var(--top-h) + env(safe-area-inset-top));
+  background: linear-gradient(#061113fa, #061113d4 58%, transparent);
+}
+#jy-bottom {
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  height: calc(var(--bottom-h) + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #061113e8 33%, #061113);
+}
+#jy-instruments button { pointer-events: auto; }
+#jy-counter, #jy-placard { display: grid; gap: 7px; text-transform: uppercase; }
+#jy-counter span:first-child, #jy-name { font: 700 clamp(20px, 2vw, 30px)/1 var(--display); }
+#jy-fleet, #jy-id { font: 700 clamp(11px, .92vw, 15px)/1 var(--mono); color: var(--signal); letter-spacing: .06em; }
+#jy-timer {
+  width: clamp(148px, 22vw, 350px);
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+  font: 700 clamp(30px, 4.4dvh, 52px)/1 var(--mono);
+  letter-spacing: -.06em;
+}
+#jy-decimal { font-size: .72em; }
+#jy-reel {
+  margin-top: 7px;
+  height: 7px;
+  background: #ede8d54f;
+  mask: repeating-linear-gradient(to right, #000 0 calc(100% / 30 - 2px), transparent calc(100% / 30 - 2px) calc(100% / 30));
+}
+#jy-reel i { display: block; height: 100%; transform-origin: left; background: var(--rust); }
+#jy-timer.jy-last { color: var(--amber); }
+#jy-haul {
+  margin-left: auto;
+  margin-right: 37px;
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  font: 700 clamp(14px, 1.25vw, 22px)/1 var(--mono);
+}
+#jy-haul::before { content: ''; width: 1.55em; aspect-ratio: 1; background: url('./src/features/junkyard/art/nut.webp') center / contain no-repeat; }
+#jy-pause { width: 44px; }
+#junkyard #jy-pause svg { stroke-width: 5; }
+#junkyard.jy-in-shift #jy-sound {
+  top: calc(env(safe-area-inset-top) + var(--top-h) / 2 - 22px);
+  right: calc(var(--gutter) + 44px);
+}
+#jy-placard { padding-right: 2vw; border-right: 1px solid #e5f4eb55; }
+#jy-id { color: var(--amber); }
+#jy-order { display: grid; gap: 4px; }
+#jy-order b { font: 800 clamp(18px, 1.65vw, 28px)/1.1 var(--sans); letter-spacing: -.035em; }
+#jy-order span { color: #d9e6dc; font-size: clamp(14px, 1.18vw, 19px); font-weight: 500; line-height: 1.2; }
+#junkyard #jy-loop { margin-left: auto; gap: .48em; padding-inline: 1em; min-height: clamp(50px, 7dvh, 72px); }
+#jy-loop kbd { border: 1.5px solid; border-bottom-width: 3px; padding: .32em .4em; font: 700 .53em/1 var(--mono); }
+#junkyard #jy-loop.jy-ready { background-color: #ffb351; }
+#jy-splice {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: .25em .55em;
+  pointer-events: none;
+  text-transform: uppercase;
+  color: var(--coal);
+  background: var(--signal);
+  font: 700 clamp(26px, 5vw, 64px)/1 var(--display);
+  white-space: nowrap;
+  rotate: -3deg;
+  animation: jy-feed .65s both;
+}
+@keyframes jy-feed {
+  0% { opacity: 0; transform: translateX(30px); }
+  16%, 67% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(-30px); }
+}
+
+/* Punched work orders */
+#jy-sheet, body:has(#junkyard:not([hidden])) #games-menu {
+  color-scheme: light;
+  background: var(--stock) #f3ead2;
+  background-blend-mode: soft-light;
+  color: var(--coal);
+  font-family: var(--sans);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 18px 90px #0009;
+  --accent: #da4418;
+}
+#jy-sheet { width: min(480px, 94vw); padding: 0; max-height: 93dvh; overscroll-behavior: contain; }
+#jy-sheet::backdrop { background: #041014b5; backdrop-filter: blur(5px); }
+.jy-paper { padding: 8px clamp(18px, 5vw, 34px) 28px; border-block: 6px solid var(--rust); }
+.jy-stub { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px dashed #1320244f; }
+#jy-stamp {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#jy-stamp::before { content: ''; background: repeating-linear-gradient(-55deg, currentColor 0 4px, transparent 4px 7px); width: 36px; height: 13px; }
+#jy-close { width: 44px; margin-right: -9px; }
+#jy-heading { margin: 18px 0; font: 700 clamp(32px, 8vw, 46px)/1.13 var(--display); letter-spacing: -.035em; }
+#jy-manual { line-height: 1.33; font-weight: 500; }
+#jy-manual ol { padding-left: 1.5em; }
+#jy-manual li { padding-left: .24em; margin-block: 12px; }
+#jy-manual li::marker { font: 700 16px var(--mono); color: #c2350a; }
+#jy-manual p { border-top: 1px solid #13202466; padding-top: 12px; font-size: 15px; }
+#jy-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; }
+#jy-actions .jy-primary { grid-column: 1 / -1; min-height: 53px; margin: 8px 0; font-size: 21px; }
+#jy-sheet button:not(.jy-primary):hover { color: #b9350c; }
+#jy-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  text-align: left;
+  gap: 0 14px;
+  border-top: 1px solid #13202466;
+  padding: 10px 4px;
+}
+#jy-list button::before { content: attr(data-no); grid-row: span 2; font: 700 17px var(--mono); color: #b9350c; }
+#jy-list b { font: 650 21px var(--display); text-transform: uppercase; }
+#jy-list span { font-size: 14px; font-weight: 500; }
+#jy-list em { grid-area: 1 / 3 / 3; font: 700 24px var(--mono); color: #b9350c; rotate: -6deg; }
+#jy-report { display: flex; align-items: center; gap: 24px; font: 600 18px/1.44 var(--sans); margin: 24px 0; }
+#jy-grade { padding: .06em .32em .14em; border: 4px double; rotate: -7deg; color: #c83b18; font: 700 65px/1 var(--display); }
+#jy-results { white-space: pre-line; margin: 0; }
+
+body:has(#junkyard:not([hidden])) #games-menu { width: 240px; max-height: calc(100dvh - 86px); padding: 4px 11px; border-top: 5px solid var(--rust); }
+body:has(#junkyard:not([hidden])) #games-menu a { border-radius: 0; color: var(--coal); padding-inline: 8px; font-weight: 700; min-height: 44px; }
+body:has(#junkyard:not([hidden])) #games-menu a[aria-current] { color: #b0330b; }
+body:has(#junkyard:not([hidden])) #games-menu a:hover { background: #47371418; }
+body:has(#junkyard:not([hidden])) .history-dialog { border-left: 5px solid var(--rust); }
+body:has(#junkyard:not([hidden])) .site-footer { bottom: max(1.7vh, env(safe-area-inset-bottom)); color: #eff0de; font-weight: 600; }
+body:has(#junkyard:not([hidden])) :is(.history-trigger,.devin-credit) { font-size: 15px; }
+body:has(#junkyard:not([hidden])) :is(.version,.feature-count) { font: 700 12px/1 var(--mono); }
+body:has(#junkyard:not([hidden])) .status-dot { border-radius: 0; background: var(--rust); }
+body:has(#junkyard.jy-in-shift) .site-footer { display: none; }
+
+@media (max-width: 940px) {
+  #jy-placard { display: none; }
+  #jy-haul { margin-right: 30px; }
+  #junkyard #jy-loop { font-size: 19px; }
+  #jy-loop kbd { display: none; }
+  #jy-poster p { font-size: clamp(14px, 1.9vw, 16px); }
+  #jy-poster { width: 49vw; left: var(--gutter); }
+  #junkyard #jy-launch { padding-inline: 1.1em; gap: .6em; }
+}
+@media (aspect-ratio < 9/10) {
+  #jy-poster {
+    left: 50%;
+    top: auto;
+    bottom: max(10dvh, calc(46px + env(safe-area-inset-bottom)));
+    width: min(90vw, 56dvh);
+    text-align: center;
+    translate: -50% 0;
+  }
+  #jy-poster p { margin: 2dvh -3vw 2.8dvh; font-size: clamp(14px, 3.86vw, 22px); }
+  .jy-dispatch { justify-content: center; gap: 6vw; }
+  #jy-head .games-button { padding-left: 14px; }
+  #jy-head { right: calc(var(--gutter) + 46px); }
+  #jy-sound { right: calc(var(--gutter) - 6px); }
+}
+@media (max-width: 660px) {
+  #junkyard { --cap: max(10px, env(safe-area-inset-top)); }
+  #jy-head a { font-size: 18px; gap: 6px; }
+  #jy-head a::before { width: 28px; }
+  #junkyard #jy-guide, #jy-head .games-button { font-size: 14px; gap: 4px; }
+  #jy-guide svg { display: none; }
+  #jy-timer { width: 24vw; font-size: 28px; }
+  #jy-reel { mask: none; height: 4px; margin-top: 4px; }
+  #jy-counter span:first-child { font-size: 18px; }
+  #jy-fleet { font-size: 10px; }
+  #jy-haul { font-size: 12px; gap: 4px; }
+  #jy-haul::before { width: 18px; }
+  #jy-top { gap: 0; }
+  #jy-pause { margin-right: -9px; }
+  #junkyard.jy-in-shift #jy-sound { display: none; }
+  #jy-haul { margin-right: 0; }
+  #jy-order b { font-size: 16px; }
+  #jy-order span { font-size: 13px; }
+  #junkyard #jy-loop { min-height: 50px; font-size: 18px; padding-inline: .82em; }
+  body:has(#junkyard:not([hidden])) :is(.devin-credit,.history-trigger) { font-size: 13px; gap: 5px; }
+  body:has(#junkyard:not([hidden])) .version { padding-right: 8px; margin-right: 0; font-size: 10px; }
+  body:has(#junkyard:not([hidden])) :is(.feature-count,.status-dot) { display: none; }
+}
+@media (max-width: 380px) {
+  #jy-head a { font-size: 0; gap: 0; }
+  #junkyard #jy-launch { font-size: 18px; padding-inline: .9em; }
+  #junkyard #jy-yards { font-size: 14px; gap: 6px; }
+  #jy-poster p { font-size: 13px; }
+  body:has(#junkyard:not([hidden])) :is(.devin-credit,.history-trigger) { font-size: 11px; }
+  #jy-haul { font-size: 0; }
+  #jy-haul b { font-size: 13px; }
+}
+@media (max-width: 345px) {
+  #junkyard { --gutter: 10px; --bottom-h: 104px; }
+  #jy-poster p { margin-inline: 0; }
+  #jy-poster p br, #jy-yards svg, #jy-launch svg, #jy-loop svg { display: none; }
+  #jy-poster { width: 94vw; }
+  #jy-head .games-button { padding-left: 8px; }
+  #jy-head .games-button, #junkyard #jy-guide { font-size: 12px; }
+  body:has(#junkyard:not([hidden])) .site-footer { inset-inline: 10px; }
+  body:has(#junkyard:not([hidden])) :is(.devin-logo,.history-trigger svg) { display: none; }
+}
+@media (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  #junkyard { --cap: max(1px, env(safe-area-inset-top)); --top-h: 44px; --bottom-h: 56px; }
+  #jy-poster { width: min(47vw, 83dvh); top: 49%; translate: 0 -47%; }
+  #jy-poster p { margin: 3vh -3vw 4vh 0; font-size: clamp(12px, 3.6vh, 16px); line-height: 1.23; }
+  #junkyard #jy-launch, #junkyard #jy-loop { font-size: 17px; padding-inline: 17px; min-height: 43px; }
+  #junkyard #jy-yards { font-size: 14px; gap: 6px; }
+  #jy-head a { font-size: 16px; }
+  #jy-head a::before { width: 26px; }
+  #jy-head { right: calc(var(--gutter) + 48px); }
+  #junkyard #jy-head button { font-size: 14px; }
+  #jy-counter { display: flex; align-items: center; gap: 13px; }
+  #jy-counter span:first-child { font-size: 17px; }
+  #jy-placard { display: none; }
+  #jy-fleet { font-size: 10px; }
+  #jy-timer { font-size: 23px; }
+  #jy-reel { margin-top: 2px; height: 4px; }
+  #jy-order { gap: 1px; }
+  #jy-order b { font-size: 16px; }
+  #jy-order span { font-size: 13px; }
+  #jy-sheet { width: min(680px, 94vw); }
+  .jy-paper { padding: 0 20px 10px; border-width: 4px; }
+  #jy-heading { font-size: 28px; margin: 6px 0; }
+  #jy-manual, #jy-manual p { font-size: 14px; line-height: 1.25; }
+  #jy-manual ol, #jy-manual li, #jy-manual p { margin-block: 6px; }
+  #jy-manual p { padding-top: 5px; }
+  #jy-actions .jy-primary { margin-block: 4px; min-height: 44px; font-size: 18px; }
+  #jy-report { margin: 10px 0; }
+  #jy-list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 16px; }
+  #jy-list button { gap: 0 8px; padding: 6px 0; }
+  #jy-list b { font-size: 17px; }
+  #jy-list span { font-size: 13px; }
+  body:has(#junkyard:not([hidden])) .site-footer { bottom: 0; }
+  body:has(#junkyard:not([hidden])) :is(.devin-credit,.history-trigger) { font-size: 12px; }
+}
+@media (max-height: 330px) and (min-aspect-ratio: 9/10) {
+  #jy-poster { width: min(51vw, 110dvh); top: 50%; translate: 0 -50%; }
+  #jy-poster h1 { width: min(100%, 79dvh); }
+  #jy-poster p { margin-block: 5px; }
+  #jy-poster .jy-dispatch { gap: 15px; }
+  #jy-head { right: calc(var(--gutter) + 42px); }
+  #junkyard #jy-launch { padding-inline: 15px; }
+  #jy-launch svg, #jy-yards svg { display: none; }
+  #jy-head, #jy-sound { filter: drop-shadow(0 1px 3px #020704); }
+  #jy-placard, #jy-loop kbd { display: none; }
+  #jy-top { background: linear-gradient(#061113, #06111363); }
+  #jy-order span { font-size: 12px; }
+}
+@media (max-height: 284px) and (min-aspect-ratio: 9/10) {
+  #jy-poster { width: 53vw; }
+  #jy-poster h1 { width: min(100%, calc((100dvh - 146px) * 2.72)); margin-bottom: 10px; }
+  #jy-poster p { display: none; }
+  #jy-guide svg { display: none; }
+  #jy-head a { font-size: 0; gap: 0; }
+}
+@media (max-width: 610px) and (min-aspect-ratio: 9/10) {
+  #jy-poster { left: var(--gutter); }
+  .jy-dispatch { gap: 12px; }
+  #jy-yards svg, #jy-launch svg, #jy-guide svg { display: none; }
+  #junkyard #jy-launch { padding: 0 13px; font-size: 16px; }
+  #junkyard #jy-yards { font-size: 13px; }
+  #jy-head a { font-size: 0; gap: 0; }
+  #jy-counter { display: grid; gap: 2px; }
+}
+@media (max-width: 470px) and (min-aspect-ratio: 9/10) {
+  #jy-poster { width: 52vw; }
+  #jy-poster p { font-size: 12px; }
+  .jy-dispatch { align-items: flex-start; flex-direction: column; gap: 0; }
+  #junkyard #jy-yards { padding-left: 6px; }
+  #jy-head .games-button { padding-left: 8px; }
+}
