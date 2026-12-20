@@ -544,5 +544,16 @@
     "sourceUrl": "https://x.com/rimjhim35852/status/2134433406658199690",
     "plannedVersion": "v0.29.0",
     "queuedAt": "2026-12-19T23:45:44Z"
+  },
+  {
+    "id": "last-pixel",
+    "status": "queued",
+    "title": "Last Pixel",
+    "description": "As the last pixel in a disappearing game, steal colors from enemies and paint platforms back into place before the world vanishes.",
+    "prompt": "You are the last surviving pixel of a game being deleted. Steal colors from enemies to rebuild platforms and restore the world before the deletion catches you.",
+    "author": "@angelr_co",
+    "sourceUrl": "https://x.com/angelr_co/status/2134406557211181397",
+    "plannedVersion": "v0.30.0",
+    "queuedAt": "2026-12-20T00:00:36Z"
   }
 ]
