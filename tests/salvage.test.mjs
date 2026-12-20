@@ -193,6 +193,7 @@ test('the usable field fits between touch controls on narrow and wide screens', 
 test('Games lists only Astra builds and preserves legacy direct-only routes', async () => {
   const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
   const games = [...html.matchAll(/data-game="([^"]+)"/g)].map(match => match[1]);
+  assert.ok(games.includes('bureaucracy-boss'));
   assert.ok(games.includes('ocean-moon-rescue'));
   assert.ok(games.includes('ufo-driving-test'));
   assert.ok(games.includes('the-floor-has-a-return-policy'));

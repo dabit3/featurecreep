@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="A little robot is adrift on an ocean moon. Pump the sea to raise its lifeboat, then skim the water that’s left and slingshot home." />
-    <title>Ocean-moon rescue · FeatureCreep</title>
-    <link rel="icon" href="/src/features/ocean/art/mark.svg" type="image/svg+xml" />
+    <meta name="description" content="Bureaucracy Boss: catch stamps, sign waivers in midair and dodge red-tape lasers to file Form 4B before the DMV shuts in 20 seconds." />
+    <title>Bureaucracy Boss · FeatureCreep</title>
+    <link rel="icon" href="/src/features/bureau/art/seal.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="/returns.css" />
     <link rel="stylesheet" href="/ufo.css" />
     <link rel="stylesheet" href="/ocean.css" />
+    <link rel="stylesheet" href="/bureau.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -35,6 +36,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=bureaucracy-boss" data-game="bureaucracy-boss">Bureaucracy Boss</a>
         <a href="/?game=ocean-moon-rescue" data-game="ocean-moon-rescue">Ocean-moon rescue</a>
         <a href="/?game=ufo-driving-test" data-game="ufo-driving-test">UFO Driving Test</a>
         <a href="/?game=the-floor-has-a-return-policy" data-game="the-floor-has-a-return-policy">The Floor Has a Return Policy</a>
@@ -54,6 +56,122 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="bureau" hidden data-page="cover">
+      <div id="bb-cover">
+        <div id="bb-photo"></div>
+        <header id="bb-mast">
+          <a id="bb-brand" href="/" aria-label="FeatureCreep home">FeatureCreep</a>
+          <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+            Games <svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+        </header>
+        <div id="bb-title">
+          <h1>Bureaucracy Boss</h1>
+          <p>File Form 4B in 20 seconds. No exceptions.</p>
+          <div id="bb-actions">
+            <button class="bb-brass" id="bb-start" disabled>
+              <svg viewBox="0 0 24 24"><path d="M3 21h18M2 17v-2a2 2 0 0 1 2-2h5C10 10 7 9 7 6a5 5 0 0 1 10 0c0 3-3 4-2 7h5a2 2 0 0 1 2 2v2Z"/></svg>
+              Start game
+            </button>
+            <button id="bb-guide" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg>
+              How to play
+            </button>
+          </div>
+          <button id="bb-express" hidden>Rush hour <span>Faster lasers →</span></button>
+          <p id="bb-fallback" role="alert" hidden>Window unavailable. Reload to try again.</p>
+        </div>
+      </div>
+      <section id="bb-counter" aria-label="DMV window 04" hidden>
+        <canvas id="bb-stage" tabindex="-1" aria-label="Move under the falling stamps. Leap over the red tape and draw a signature during each jump."></canvas>
+        <div id="bb-hud">
+          <div id="bb-totals">
+            <span id="bb-stamps">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18M2 17v-2a2 2 0 0 1 2-2h5C10 10 7 9 7 6a5 5 0 0 1 10 0c0 3-3 4-2 7h5a2 2 0 0 1 2 2v2Z"/></svg>
+              <span>Stamps</span><b>0/3</b>
+            </span>
+            <span id="bb-waivers">
+              <svg viewBox="0 0 24 24"><path d="M3 17 16 4a3 3 0 0 1 4 4L7 21l-5 1zM14 6l4 4M3 17l4 4m4 0h10"/></svg>
+              <span>Waivers</span><b>0/2</b>
+            </span>
+          </div>
+          <div id="bb-clock" role="timer" aria-label="Seconds left">
+            <span><b>2</b><b>0</b></span><span id="bb-hundredths">.<b>0</b><b>0</b></span>
+            <small hidden>Rush hour</small>
+          </div>
+          <button id="bb-pause" class="bb-tool" aria-label="Pause game" aria-haspopup="dialog" title="Pause (Esc)">
+            <svg viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="square" d="M8 6v12m8-12v12"/></svg>
+          </button>
+        </div>
+        <div id="bb-cue" role="status"></div>
+        <div id="bb-controls">
+          <div id="bb-arrows">
+            <button class="bb-key" id="bb-left" aria-label="Move left" title="Left (A or ←)">
+              <svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg><kbd>A</kbd>
+            </button>
+            <button class="bb-key" id="bb-right" aria-label="Move right" title="Right (D or →)">
+              <svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg><kbd>D</kbd>
+            </button>
+          </div>
+          <div id="bb-form">
+            <strong>Form 4B</strong>
+            <span id="bb-instruction"></span>
+            <canvas width="300" height="88" id="bb-signatures" aria-hidden="true"></canvas>
+          </div>
+          <button id="bb-jump" class="bb-brass" aria-label="Jump and drag to sign">
+            <svg viewBox="0 0 24 24"><path d="M12 20V3m-8 8 8-8 8 8"/></svg>
+            Jump <kbd>Space</kbd>
+          </button>
+          <button id="bb-submit" disabled>Submit 4B <kbd>Enter</kbd></button>
+        </div>
+        <canvas id="bb-ink" aria-hidden="true"></canvas>
+      </section>
+      <button id="bb-sound" class="bb-tool" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="bb-muted" d="m16 10 5 5m0-5-5 5"/>
+          <path class="bb-audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+        </svg>
+      </button>
+      <dialog id="bb-manual" class="bb-paper" aria-labelledby="bb-manual-heading">
+        <button class="bb-x" aria-label="Close instructions">×</button>
+        <div class="bb-letterhead">DMV · Window 04</div>
+        <h2 id="bb-manual-heading">How to play</h2>
+        <p>No weapons work on this clerk. Defeat him with a complete Form 4B.</p>
+        <ol>
+          <li><b>Catch 3 stamps.</b> Run to the gold rings with <span class="bb-desktop">A / D or </span>the arrows, or tap the floor.</li>
+          <li><b>Dodge red tape.</b> Tap Jump<span class="bb-desktop"> or press Space</span> as the laser nears. Each hit voids a stamp.</li>
+          <li><b>Sign 2 waivers.</b> Drag in midair, once per jump. You can swipe straight from Jump.</li>
+          <li><b>Submit 4B</b> <span class="bb-desktop">or press Enter </span>before the window shuts in 20 seconds.</li>
+        </ol>
+        <p class="bb-origin">Idea by <a href="https://x.com/vornicx/status/2134337056486674900" target="_blank" rel="noopener noreferrer">@vornicx</a></p>
+        <button id="bb-understood" class="bb-brass">Got it</button>
+      </dialog>
+      <dialog id="bb-break" class="bb-paper" aria-labelledby="bb-break-heading">
+        <div class="bb-letterhead">DMV · Window 04</div>
+        <h2 id="bb-break-heading">On break</h2>
+        <p>Your place in line is safe.</p>
+        <button id="bb-resume" class="bb-brass">Resume</button>
+        <button id="bb-restart">Restart</button>
+        <button id="bb-remind" aria-haspopup="dialog">How to play</button>
+        <button class="bb-home">Main menu</button>
+      </dialog>
+      <dialog id="bb-receipt" class="bb-paper" aria-labelledby="bb-verdict">
+        <div class="bb-letterhead">DMV · Form 4B</div>
+        <h2 id="bb-verdict"></h2>
+        <p id="bb-ruling"></p>
+        <dl>
+          <div><dt>Stamps</dt><dd id="bb-count"></dd></div>
+          <div><dt>Waivers</dt><dd id="bb-signed"></dd></div>
+          <div><dt>Time used</dt><dd id="bb-elapsed"></dd></div>
+        </dl>
+        <canvas width="600" height="96" id="bb-copy" aria-label="Your signatures"></canvas>
+        <p id="bb-fastest"></p>
+        <button id="bb-again" class="bb-brass">Try again</button>
+        <button id="bb-rush">Rush hour · Faster lasers</button>
+        <button class="bb-home">Main menu</button>
+      </dialog>
+    </main>
     <main id="ocean" hidden data-page="cover">
       <canvas id="om-sea" tabindex="-1" aria-label="The robot is stranded in the left basin. Pump water to the raft, hoist the robot, then dive and release the ship near shore."></canvas>
       <header id="om-mast">
