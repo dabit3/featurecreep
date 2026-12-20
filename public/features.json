@@ -694,14 +694,15 @@
   },
   {
     "id": "ocean-moon-rescue",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Ocean-moon rescue",
     "description": "Pump water between basins to lift a stranded robot’s lifeboat. Save enough to skim the surface and use the shifting gravity near shore to slingshot home.",
     "prompt": "Ocean-moon rescue: pump a finite sea between basins to raise a stranded robot's lifeboat. Shifting tides change gravity near shore: skim the surface to slingshot your ship, but choose whether to spend water on the rescue or a path home.",
     "author": "@Jmcoroo",
     "sourceUrl": "https://x.com/Jmcoroo/status/2134342983101317582",
     "plannedVersion": "v0.19.0",
-    "queuedAt": "2026-12-19T21:17:11Z"
+    "queuedAt": "2026-12-19T21:17:11Z",
+    "startedAt": "2026-12-20T10:46:30Z"
   },
   {
     "id": "bureaucracy-boss",
