@@ -1795,5 +1795,16 @@
     "sourceUrl": "https://x.com/Doug_Polo/status/2134718441940779328",
     "plannedVersion": "v0.109.0",
     "queuedAt": "2026-12-20T19:42:00Z"
+  },
+  {
+    "id": "counting-sheep",
+    "status": "queued",
+    "title": "Counting Sheep",
+    "description": "Jump the fence and race back underneath it as one tired sheep. The kid’s eyes close a little more each lap. By jump 20, time your leap by sound alone.",
+    "prompt": "What if counting sheep is just one very tired sheep running laps?\n\nTap to jump the fence, then race back underneath it. The kid’s eyes close a little more each lap. By jump 20, you’re going by sound alone.\n\nMiss and the kid goes, “Wait, I lost count.”",
+    "author": "@wazukimusashi",
+    "sourceUrl": "https://x.com/wazukimusashi/status/2134696358569529479",
+    "plannedVersion": "v0.110.0",
+    "queuedAt": "2026-12-20T19:57:00Z"
   }
 ]
