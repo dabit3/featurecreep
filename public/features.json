@@ -690,5 +690,16 @@
     "sourceUrl": "https://x.com/pipipepe229222/status/2134460557646234020",
     "plannedVersion": "v0.37.0",
     "queuedAt": "2026-12-20T01:49:41Z"
+  },
+  {
+    "id": "last-second-swap",
+    "status": "queued",
+    "title": "Last-Second Swap",
+    "description": "Tap seats to hear what the audience cheers for. Swap roles at the last second to save the milk, finish the concert and earn exactly one cheer.",
+    "prompt": "Last second of each exhibit: swap. The violinist dives like a goalie, saves the milk, knocks over her stand. He bows. Tap on the seats to hear who cheers for what. Save the milk, finish the concert, and you'll get exactly one cheer. New exhibits daily. Keep your worst failure as a postcard",
+    "author": "@rimjhim35852",
+    "sourceUrl": "https://x.com/rimjhim35852/status/2134439191375192390",
+    "plannedVersion": "v0.38.0",
+    "queuedAt": "2026-12-20T02:07:16Z"
   }
 ]
