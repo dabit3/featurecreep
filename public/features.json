@@ -1518,5 +1518,16 @@
     "sourceUrl": "https://x.com/GeampierMe72182/status/2134656154152407499",
     "plannedVersion": "v0.89.0",
     "queuedAt": "2026-12-20T14:42:00Z"
+  },
+  {
+    "id": "one-stamp",
+    "status": "queued",
+    "title": "One Stamp",
+    "description": "Help a snail cross a rainy postcard. Lay down one stamp as a dry bridge and peel it up to use it again. Each peel costs a corner, so make all four crossings count.",
+    "prompt": "A snail has exactly one postage stamp to cross a rainy postcard. Stick it down to make a dry bridge, peel it up to move on — but each peel tears off one corner. Four crossings, no stamp left.",
+    "author": "@caiojanguas",
+    "sourceUrl": "https://x.com/caiojanguas/status/2134615644695875749",
+    "plannedVersion": "v0.90.0",
+    "queuedAt": "2026-12-20T14:57:00Z"
   }
 ]
