@@ -406,15 +406,43 @@
   },
   {
     "id": "intergalactic-movers",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Intergalactic Movers",
     "description": "You and Devin each steer a robot holding one end of a couch. Choose who leads, pivot through the apartment doorway and get the couch onto your ship before dawn.",
     "prompt": "Add INTERGALACTIC MOVERS. Fly through a wormhole to a player’s scanned apartment. You and Devin each control a warehouse robot holding one end of a couch. Get it onto your ship before dawn. The final boss is their actual doorway.",
     "author": "@cryptowolf07",
     "sourceUrl": "https://x.com/cryptowolf07/status/2134338026549739774",
-    "plannedVersion": "v0.12.0",
     "queuedAt": "2026-12-19T19:33:00Z",
-    "startedAt": "2026-12-20T01:44:30Z"
+    "startedAt": "2026-12-20T01:44:30Z",
+    "shippedAt": "2026-12-20T02:55:35Z",
+    "version": "v0.12.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.12.0/pivot.webp",
+        "alt": "Devin holds the brake as the gold robot swings the red couch around the kitchen island in Sunbeam Studio."
+      },
+      {
+        "src": "/media/v0.12.0/split-level.webp",
+        "alt": "The crew carries the couch right past the stacked boxes to get around the dividing wall in Split Level."
+      },
+      {
+        "src": "/media/v0.12.0/dogleg.webp",
+        "alt": "The player holds the touch stick to the right to squeeze the couch through the gap in the Dogleg divider."
+      },
+      {
+        "src": "/media/v0.12.0/doorway.webp",
+        "alt": "The gold robot reaches the cargo deck with half the couch still in the apartment doorway."
+      },
+      {
+        "src": "/media/v0.12.0/touch.webp",
+        "alt": "On a phone, the player pushes the stick up to guide both robots through the studio door before dawn."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.12.0/before-dawn.mp4",
+      "poster": "/media/v0.12.0/pivot.webp",
+      "caption": "A three-star move through Sunbeam Studio, from the wormhole to liftoff without a scratch."
+    }
   },
   {
     "id": "99-percent-runway",
