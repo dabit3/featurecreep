@@ -846,15 +846,30 @@
   },
   {
     "id": "stitch-the-planet",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Stitch the Planet",
     "description": "Fly your ship like a needle to sew a planet back together. Pull the last stitch tight from orbit. A second too early and you become the core.",
     "prompt": "If your ship were a needle, you'd have to stitch a planet back together. Each stitch decreases the size of the tear. Go through the last stitch from orbit and pull it tight. If you do it a second too soon, you still save the planet. You just become the core",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134415183841808857",
-    "plannedVersion": "v0.25.0",
     "queuedAt": "2026-12-19T22:47:13Z",
-    "startedAt": "2026-12-20T17:47:18Z"
+    "startedAt": "2026-12-20T17:47:18Z",
+    "shippedAt": "2026-12-20T18:42:58Z",
+    "version": "v0.25.0",
+    "screenshots": [
+      { "src": "/media/v0.25.0/orbit.webp", "alt": "A silver needle trails a luminous thread around a planet split apart by a molten rift." },
+      { "src": "/media/v0.25.0/eyes.webp", "alt": "The needle passes through the first pair of gold eyes above the magma." },
+      { "src": "/media/v0.25.0/rift.webp", "alt": "Three blue stitches draw the crust together in landscape touch play." },
+      { "src": "/media/v0.25.0/loop.webp", "alt": "All five stitches are in place. The last gold loop opens at the center in portrait play." },
+      { "src": "/media/v0.25.0/pull.webp", "alt": "The needle clears the crust and the pull signal turns blue." },
+      { "src": "/media/v0.25.0/escape.webp", "alt": "A late enough pull leaves the ship in orbit around the healed planet." },
+      { "src": "/media/v0.25.0/core.webp", "alt": "The other victory: the planet is safe with the ship glowing inside its new core." }
+    ],
+    "video": {
+      "src": "/media/v0.25.0/stitch.mp4",
+      "poster": "/media/v0.25.0/orbit.webp",
+      "caption": "Watch the rift shrink, then see both ways to finish the last stitch. Wait for blue to escape, or pull a second earlier to become the core."
+    }
   },
   {
     "id": "tow-a-sunrise",

@@ -1,0 +1,397 @@
+@font-face {
+  font-family: Marcellus;
+  src: url('./fonts/marcellus.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Albert Sans';
+  src: url('./fonts/albert-sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body:has(#stitch:not([hidden])) {
+  --display: Marcellus, Georgia, serif;
+  --sans: 'Albert Sans', system-ui, sans-serif;
+  --edge: max(3.4vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --mast: max(2.4dvh, env(safe-area-inset-top));
+  --ink: #fff6df;
+  --amber: #ffd395;
+  --night: #071323;
+  --muted: #d1dce6;
+  --line: #eac38845;
+  --signal: #86faff;
+  background: #030b16;
+  font-family: var(--sans);
+  overflow: hidden;
+}
+#stitch {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #000612b3, transparent 18% 82%, #00061291),
+    linear-gradient(90deg, #000713a8, #06102038 40%, transparent 68%),
+    url('./src/features/stitch/art/dust.webp') 55% center / cover;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+#stitch :is(p, h1, dl, dd) { margin: 0; }
+#stitch :where(h2) { font: 400 2rem/1.1 var(--display); text-transform: none; text-wrap: balance; }
+#stitch button { padding: 0; background: none; border: 0; }
+#stitch button:disabled { cursor: default; }
+#stitch button:not(:disabled):active { scale: .965; }
+#stitch button:focus-visible { outline-offset: 3px; }
+#stitch svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+#sew-world { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; }
+#sew-frame {
+  position: absolute;
+  pointer-events: none;
+  left: 71%;
+  top: 49%;
+  width: min(40vw, 73dvh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+#stitch[data-view="cover"] #sew-frame { left: 50%; top: 52.5%; width: min(42vw, 56dvh); }
+#stitch[data-view="play"] #sew-frame { left: 50%; top: 50%; width: min(35vw, 57dvh); }
+#stitch[data-view="play"] #sew-world { cursor: crosshair; }
+#sew-mast {
+  position: absolute;
+  inset: var(--mast) var(--edge) auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.5vw, 26px);
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 1;
+}
+#sew-mast > * { pointer-events: auto; }
+#sew-brand {
+  display: inline-flex;
+  align-items: center;
+  font: 400 clamp(19px, 1.8vw, 30px)/1 var(--display);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  letter-spacing: -.045em;
+}
+#sew-brand::before {
+  content: '';
+  width: 1.88em;
+  aspect-ratio: 1;
+  margin-right: .35em;
+  background: url('./src/features/stitch/art/sigil.svg') center / contain no-repeat;
+}
+#sew-brand span { color: var(--amber); }
+#sew-mast .games-button { font: 550 clamp(14px, 1.15vw, 18px)/1 var(--sans); gap: 9px; }
+#sew-mast .games-button::before { margin-right: clamp(0px, 1vw, 16px); border-color: #ebc99982; }
+#sew-mast .games-button svg { width: 13px; height: 13px; color: var(--amber); }
+#sew-audio, #sew-pause { display: grid; place-items: center; width: 44px; height: 44px; color: var(--amber); }
+#sew-audio { margin-left: auto; }
+#sew-audio svg { width: 30px; height: 28px; stroke-linecap: round; }
+#sew-audio[aria-pressed="false"] path:first-child { opacity: .58; }
+#sew-audio[aria-pressed="true"] path:last-child { display: none; }
+#sew-pause svg { stroke-width: 4; }
+#sew-mast button:hover { color: white; }
+body:has(#stitch:not([hidden])) #games-menu {
+  background: linear-gradient(130deg, #13273b, #060e1c);
+  border: 1px solid #e7bc75a1;
+  border-radius: 0 16px 0 16px;
+  max-height: calc(100dvh - 88px - env(safe-area-inset-top));
+  width: min(294px, 94vw);
+  padding: 9px;
+  scrollbar-color: #dfbd8d #1a2635;
+  overscroll-behavior: contain;
+}
+body:has(#stitch:not([hidden])) #games-menu a { font-weight: 500; border-radius: 0; }
+body:has(#stitch:not([hidden])) #games-menu a[aria-current] { color: var(--amber); background: #ffd99815; }
+body:has(#stitch:not([hidden])) #games-menu a[aria-current]::after { rotate: 45deg; border-radius: 0; }
+
+#sew-cover, #sew-ending {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 2px 10px #000;
+}
+#sew-cover :is(a, button), #sew-ending button { pointer-events: auto; }
+#sew-cover h1 {
+  position: absolute;
+  left: 50%;
+  top: 15.6%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 1.5%;
+  align-items: center;
+  width: min(82vw, 100dvh);
+  filter: drop-shadow(0 3px 4px #02060b) drop-shadow(0 0 17px #000914);
+}
+#sew-cover h1 span { width: 42%; aspect-ratio: 563/156; background: url('./src/features/stitch/art/stitch.svg') center / contain no-repeat; }
+#sew-cover h1 span:last-child { width: 44%; aspect-ratio: 591/156; background-image: url('./src/features/stitch/art/planet.svg'); }
+#sew-cover h1 i { width: 11%; aspect-ratio: 158/156; background: url('./src/features/stitch/art/the.svg') center / contain no-repeat; }
+.sew-launch { display: flex; flex-direction: column; align-items: center; gap: clamp(5px, 1.35dvh, 17px); margin-top: 2.6dvh; }
+.sew-launch p { font: 450 clamp(15px, min(1.44vw, 2.55dvh), 25px)/1.52 var(--sans); color: #edf3fc; text-wrap: balance; }
+#stitch .sew-gilt {
+  position: relative;
+  isolation: isolate;
+  min-width: clamp(195px, 19vw, 330px);
+  min-height: clamp(52px, 7.8dvh, 78px);
+  margin-top: 1.7dvh;
+  color: #211507;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  font: 750 clamp(14px, min(1.2vw, 2.05dvh), 21px)/1 var(--sans);
+  filter: drop-shadow(0 3px 14px #edab4f4d);
+  transition: filter .18s;
+}
+#stitch .sew-gilt::before, #stitch .sew-gilt::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(150deg, #e0a962, #fff3cc 26%, #ffc76e 60%, #fff8d9 83%, #df9b43);
+  clip-path: polygon(0 50%, 8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%);
+}
+#stitch .sew-gilt::after {
+  inset: 3px 4px;
+  background: radial-gradient(ellipse, #ffe6b3, #fac87c 74%, #df9641);
+  box-shadow: inset 0 1px #8e5c29, inset 0 -1px #be813a;
+  border-inline: 2px solid #b78754;
+}
+#stitch .sew-gilt:hover { filter: drop-shadow(0 2px 18px #edab4f90) brightness(1.14); }
+#stitch .sew-link {
+  min-height: 44px;
+  font-weight: 550;
+  font-size: clamp(15px, 1.1vw, 20px);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #f8c67d80;
+  text-underline-offset: .38em;
+}
+#stitch .sew-link:hover { color: var(--amber); }
+#stitch:has(#sew-error:not([hidden])) :is(#sew-start, #sew-help, #sew-audio) { display: none; }
+#sew-error a { color: var(--amber); }
+
+#sew-hud { position: absolute; inset: 0; pointer-events: none; text-align: center; text-shadow: 0 2px 10px #01030b, 0 1px 4px black; }
+#sew-hud, #sew-ending { animation: sew-in .42s ease-out both; }
+@keyframes sew-in { from { opacity: 0; } to { opacity: 1; } }
+#sew-gauge, #sew-control { position: absolute; top: 50%; width: 21%; transform: translate(-50%, -50%); }
+#sew-gauge { left: 13%; }
+#sew-round, #sew-action { font: 400 clamp(22px, 2.45vw, 49px)/1.12 var(--display); color: var(--ink); }
+#sew-selvedge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(14vw, 225px);
+  margin: clamp(14px, 2.6dvh, 32px) auto;
+  background: linear-gradient(90deg, #fad69e82, #faf0cf37) center / 100% 1px no-repeat;
+}
+#sew-selvedge i {
+  width: clamp(10px, 1.1vw, 22px);
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  border: 1px solid #ffdeaf87;
+  background: #0c1726;
+}
+#sew-selvedge i.sew-here { border-color: #fff5d4; background: #ffbb60; box-shadow: 0 0 13px #ffa74c; }
+#sew-selvedge i.sew-done { border-color: white; background: #bffaff; box-shadow: 0 0 13px #41d9ff; }
+#sew-seal, #sew-guide { color: #e0edf8; font-size: clamp(15px, 1.3vw, 24px); font-weight: 550; text-wrap: balance; line-height: 1.35; }
+#sew-control { left: 87%; --thread: var(--amber); }
+#stitch[data-signal="gold"] #sew-control { --thread: #ffde8b; }
+#stitch[data-signal="blue"] #sew-control { --thread: #90f9ff; }
+#stitch[data-signal="red"] #sew-control { --thread: #ff9566; }
+#sew-shuttle {
+  pointer-events: auto;
+  touch-action: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .7vw;
+  width: min(19vw, 35dvh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: auto;
+  box-shadow: inset 0 0 0 1px #ffdba32b, inset 0 0 32px #d591381d;
+}
+#sew-shuttle::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  border: 1px solid var(--thread);
+  mask: linear-gradient(90deg, transparent, black 22%, black 78%, transparent);
+}
+#stitch[data-signal]:not([data-signal=""]) #sew-shuttle { background: color-mix(in srgb, var(--thread) 11%, #04121ac9); box-shadow: 0 0 36px color-mix(in srgb, var(--thread) 25%, transparent); }
+#stitch #sew-shuttle svg { width: 34%; height: auto; fill: currentColor; stroke: none; color: var(--thread); }
+#sew-action { font-size: clamp(19px, min(2.08vw, 3.9dvh), 42px); color: var(--thread); }
+#sew-key { font-size: clamp(11px, min(1vw, 1.9dvh), 20px); font-weight: 500; color: var(--muted); }
+#sew-guide { position: absolute; inset: calc(100% + 2.3dvh) 0 auto; }
+#sew-clock {
+  position: absolute;
+  inset: auto 8% calc(100% + 2dvh);
+  height: 8px;
+  background: linear-gradient(90deg, #ec714c 49.5%, #020916 49.5% 50.5%, #83fcff 50.5%);
+}
+#sew-clock i { position: absolute; inset: -6px auto -6px -2px; width: 4px; background: white; box-shadow: 0 0 6px #000; }
+
+.sew-kicker { text-transform: uppercase; font: 650 clamp(13px, 1.3vw, 22px)/1.4 var(--sans); letter-spacing: .32em; color: var(--amber); }
+#sew-fate { margin-top: 1.6dvh; font-size: clamp(38px, min(5.7vw, 10dvh), 100px); letter-spacing: -.04em; }
+#sew-score { display: flex; width: 100%; justify-content: space-evenly; margin-block: 2dvh; }
+#sew-score dt { font: 550 clamp(11px, 1vw, 18px)/1 var(--sans); color: var(--muted); }
+#sew-score dd { color: var(--amber); margin-top: .35em; font: 400 clamp(21px, 2.2vw, 40px)/1 var(--display); }
+#sew-book {
+  background: radial-gradient(ellipse at top, #20354c, #08111e 70%);
+  width: min(92vw, 485px);
+  max-width: none;
+  max-height: 92dvh;
+  padding: clamp(20px, 4vmin, 35px);
+  color: var(--ink);
+  border: 1px solid #eac992;
+  border-radius: 0 12% 0 12% / 0 9% 0 9%;
+  text-align: center;
+  overflow: auto;
+  touch-action: pan-y;
+}
+#sew-close { position: absolute; top: 10px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; }
+#sew-book h2 { font-size: clamp(25px, 5vmin, 36px); }
+#sew-book ol { padding: 0 0 0 1.65em; margin: 1.35em auto 1em; text-align: left; }
+#sew-book li, #sew-book p { font-size: clamp(14px, 2.2vmin, 17px); line-height: 1.4; color: var(--muted); }
+#sew-book li { padding-left: .25em; margin: 0 auto .85em; }
+#sew-book b, #sew-book li::marker { color: var(--amber); font-weight: 650; }
+#sew-book p { border-top: 1px solid var(--line); padding: 1em 0 .35em; color: var(--ink); text-wrap: balance; }
+#sew-book button:not(#sew-close) { display: block; margin-inline: auto; }
+#sew-book #sew-restart { margin-top: .5em; }
+
+body:has(#stitch:not([hidden])) .site-footer { color: var(--muted); bottom: max(1.4dvh, env(safe-area-inset-bottom)); }
+body:has(#stitch:not([hidden])) :is(.version, .feature-count, .devin-credit, .history-trigger) { font: 500 clamp(13px, 1.02vw, 18px)/1 var(--sans); }
+body:has(#stitch:not([hidden])) .version { color: var(--amber); }
+body:has(#stitch:not([hidden])) .status-dot { background: var(--amber); border-radius: 0; transform: rotate(45deg); }
+body:has(#stitch:not([hidden])) #history-title { text-transform: none; font-weight: 400; }
+
+@media (aspect-ratio > 11/10) {
+  #sew-cover .sew-launch { display: contents; }
+  #sew-verse p {
+    position: absolute;
+    width: 23vw;
+    left: 15%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(13px, min(1.44vw, 2.32dvh), 27px);
+    text-shadow: 0 2px 5px #000, 0 0 16px #000;
+  }
+  #sew-verse p:last-child { left: 85%; top: 59%; }
+  #sew-verse span { display: block; color: var(--ink); font: 400 1.21em/1.55 var(--display); }
+  #sew-dock {
+    position: absolute;
+    left: 50%;
+    top: 89%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  #sew-dock::before, #sew-dock::after {
+    content: '';
+    width: min(12vw, 20dvh);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ffd493);
+  }
+  #sew-dock::after { transform: rotate(180deg); }
+  #sew-dock #sew-start { margin: 0; }
+  #sew-cover #sew-help { position: absolute; right: calc(var(--edge) + 60px); top: var(--mast); min-height: 44px; }
+  #sew-ending { inset: 50% auto auto 25%; width: min(37vw, 66dvh); transform: translate(-50%, -50%); }
+}
+@media (max-aspect-ratio: 11/10) {
+  #stitch { background-position: 60% center; }
+  #sew-epilogue { position: absolute; left: 50%; top: 16%; transform: translate(-50%, -50%); }
+  #sew-cover h1 { width: min(90vw, 66dvh); }
+  #sew-frame, #stitch[data-view="cover"] #sew-frame { left: 50%; top: 44%; width: min(68vw, 41dvh); }
+  .sew-launch { position: absolute; top: 70%; width: 100%; padding-inline: 4vw; margin: 0; pointer-events: auto; }
+  .sew-launch p { font-size: clamp(14px, min(4.18vw, 2dvh), 22px); }
+  #stitch .sew-gilt { margin-top: 1dvh; min-width: clamp(188px, 56vw, 300px); min-height: clamp(48px, 6.9dvh, 68px); }
+  #sew-epilogue { width: 96%; }
+  #sew-fate { font-size: min(8vw, 5dvh); margin-top: .6dvh; }
+  #sew-ending .sew-launch { top: 66%; gap: .6dvh; }
+  #sew-score { width: min(86vw, 400px); margin-block: .9dvh; }
+  #sew-score dt { font-size: 13px; }
+  #sew-score dd { font-size: clamp(18px, 2.7dvh, 28px); }
+  #stitch[data-view="end"] #sew-frame { width: min(68vw, 34dvh); }
+  #stitch[data-view="play"] #sew-frame { top: 44%; width: min(58vw, 31dvh); }
+  #sew-gauge, #sew-control { left: 50%; width: 94%; }
+  #sew-gauge { top: 15%; }
+  #sew-round, #sew-seal { display: inline; font-size: clamp(18px, 3.3dvh, 32px); vertical-align: middle; }
+  #sew-seal { padding-left: 3vw; font-size: clamp(13px, 2dvh, 19px); }
+  #sew-selvedge { position: absolute; top: 100%; margin: 1.3dvh 0 0; width: 45%; left: 27.5%; }
+  #sew-control { top: 79%; }
+  #sew-shuttle { width: min(82vw, 420px); height: clamp(64px, 10.8dvh, 110px); aspect-ratio: auto; border-radius: 50%; gap: .45dvh; }
+  #stitch #sew-shuttle svg { display: none; }
+  #sew-action { font-size: clamp(22px, 3.4dvh, 36px); }
+  #sew-key { font-size: clamp(13px, 1.75dvh, 18px); }
+  #sew-guide { top: calc(100% + 1.35dvh); font-size: clamp(14px, 2.08dvh, 23px); }
+  #sew-clock { left: 18%; right: 18%; }
+}
+@media (max-width: 620px), (max-height: 590px) {
+  body:has(#stitch:not([hidden])) { --mast: max(3px, env(safe-area-inset-top)); }
+  #sew-mast { gap: 6px; }
+  #sew-brand { font-size: clamp(14px, 3.8vw, 18px); }
+  #sew-mast .games-button { gap: 4px; font-size: 14px; }
+  #sew-mast .games-button::before { height: 13px; margin-right: 3px; }
+  #sew-audio svg { width: 24px; }
+  body:has(#stitch:not([hidden])) .site-footer { bottom: env(safe-area-inset-bottom); }
+  body:has(#stitch:not([hidden])) :is(.version, .feature-count, .devin-credit, .history-trigger) { font-size: clamp(10px, 2.9vw, 13px); }
+  body:has(#stitch:not([hidden])) :is(.version, .footer-meta, .devin-credit, .history-trigger) { gap: 4px; margin: 0; }
+  body:has(#stitch:not([hidden])) .version { padding-right: 6px; }
+  #sew-book #sew-return { min-height: 46px; }
+}
+@media (max-width: 380px) {
+  #sew-brand { text-transform: none; font-size: 16px; }
+  #sew-mast { gap: 0; }
+  #sew-mast .games-button::before { margin-left: 8px; }
+  body:has(#stitch:not([hidden])) :is(.status-dot, .history-trigger svg) { display: none; }
+}
+@media (max-height: 690px) {
+  .sew-launch { gap: .4dvh; }
+  #stitch .sew-gilt { margin-top: .6dvh; min-height: 44px; }
+  .sew-launch p { line-height: 1.32; font-size: clamp(13px, min(3.9vw, 2.55dvh), 16px); }
+  #sew-book { padding-block: 18px; }
+  #sew-book ol { margin-block: .8em; }
+  #sew-book li { margin-bottom: .45em; }
+}
+@media (max-height: 650px) and (max-aspect-ratio: 11/10) {
+  #stitch[data-view="end"] #sew-frame { top: 40%; width: min(62vw, 32dvh); }
+  #sew-ending .sew-launch { top: 61%; }
+}
+@media (max-height: 600px) and (aspect-ratio > 11/10) {
+  #sew-ending { width: min(43vw, 78dvh); }
+  #sew-cover h1 { top: max(15.6%, 46px + 5dvh); width: min(78vw, 91dvh); }
+  #sew-frame { width: min(38vw, 62dvh); }
+  #sew-gauge { left: 14%; }
+  #sew-control { left: 86%; width: 26%; }
+  #sew-shuttle { width: min(23vw, 40dvh); gap: 1.8dvh; }
+  #sew-guide, #sew-seal { font-size: 14px; }
+  #sew-key { font-size: 12px; max-width: 84%; }
+  #sew-action { font-size: clamp(16px, 2.4vw, 20px); }
+  #sew-fate { font-size: min(4.5vw, 8dvh); }
+  #sew-score { margin-block: 1.45dvh; }
+}
+@media (max-height: 450px) and (aspect-ratio > 11/10) {
+  #sew-ending .sew-launch { margin-top: 1dvh; }
+  #stitch[data-view="cover"] #sew-frame { top: 53%; width: 51dvh; }
+  #sew-dock #sew-start { min-width: 155px; }
+  #sew-dock::before, #sew-dock::after { display: none; }
+  body:has(#stitch:not([hidden])) :is(.version, .feature-count, .devin-credit, .history-trigger) { font-size: clamp(10px, 1.88vw, 13px); }
+  #stitch .sew-link { min-height: 36px; font-size: 14px; }
+  #stitch .sew-gilt { min-width: 174px; }
+  #sew-round { font-size: clamp(16px, 3vw, 22px); }
+  #sew-score dd { margin-top: .2em; }
+  #sew-book { width: min(90vw, 630px); border-radius: 22px; padding: 12px 26px; }
+  #sew-book p { padding-block: .45em; }
+  #sew-book ol { margin-block: .45em; }
+  #sew-book li { margin-bottom: .35em; }
+  #sew-book button:not(#sew-close) { display: inline-block; margin: 0 8px; }
+}
