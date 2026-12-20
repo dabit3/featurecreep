@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'bottled-sounds') {
+  if (game === 'sinking-stash') {
+    const { mountStash } = await import('./features/stash/index.js');
+    await mountStash(section);
+  } else if (game === 'bottled-sounds') {
     const { mountBottled } = await import('./features/bottled/index.js');
     await mountBottled(section);
   } else if (game === 'bureaucracy-boss') {

@@ -772,15 +772,27 @@
   },
   {
     "id": "sinking-stash",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Sinking Stash",
     "description": "Coins weigh your boat down. Sneak them onto rival ships and guard your own. Stay afloat with the fewest coins when the 60 seconds are up.",
     "prompt": "Sinking Stash Reverse-scoring pirate game! Coins make your boat sink Secretly plant your coins in other pirates' boats without being seen guard your own boat from saboteurs and win with the FEWEST coins before the ship goes down Family-friendly 60-second rounds, chaotic stealth!",
     "author": "@eternaanarquia",
     "sourceUrl": "https://x.com/eternaanarquia/status/2134401216868413891",
-    "plannedVersion": "v0.22.0",
     "queuedAt": "2026-12-19T22:01:35Z",
-    "startedAt": "2026-12-20T14:30:39Z"
+    "startedAt": "2026-12-20T14:30:39Z",
+    "shippedAt": "2026-12-20T15:12:32Z",
+    "version": "v0.22.0",
+    "screenshots": [
+      { "src": "/media/v0.22.0/toss.webp", "alt": "A gold coin flies onto Pip’s purple ship as the red pirate slips past the lookout beam." },
+      { "src": "/media/v0.22.0/guard.webp", "alt": "A ring spreads from the red ship as the bell repels Pip. The red ship has four coins left." },
+      { "src": "/media/v0.22.0/portrait.webp", "alt": "On a portrait phone, Pip turns back after a blocked raid while the Guard bell recharges." },
+      { "src": "/media/v0.22.0/spotted.webp", "alt": "On a landscape phone, Pip’s lookout spots the red pirate and sends them back to their ship." }
+    ],
+    "video": {
+      "src": "/media/v0.22.0/raid.mp4",
+      "poster": "/media/v0.22.0/cover.webp",
+      "caption": "Slip two coins onto Pip’s ship, ring the bell to block a raid, then paddle across the cove to Snap."
+    }
   },
   {
     "id": "the-universe-has-one-outlet",
