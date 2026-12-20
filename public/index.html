@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="The Cat Outside the Universe. Keep Earth out of a cosmic kitten’s paws for 90 seconds with a laser pointer and a tiny rescue rocket." />
-    <title>The Cat Outside the Universe · FeatureCreep</title>
-    <link rel="icon" href="/src/features/cat/art/mooncat.svg" type="image/svg+xml" />
+    <meta name="description" content="Stitch the Planet. Fly a needle through a broken world. Pull the last stitch tight a second too soon and you become its core." />
+    <title>Stitch the Planet · FeatureCreep</title>
+    <link rel="icon" href="/src/features/stitch/art/sigil.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="/stash.css" />
     <link rel="stylesheet" href="/outlet.css" />
     <link rel="stylesheet" href="/cat.css" />
+    <link rel="stylesheet" href="/stitch.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -40,6 +41,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=stitch-the-planet" data-game="stitch-the-planet">Stitch the Planet</a>
         <a href="/?game=the-cat-outside-the-universe" data-game="the-cat-outside-the-universe">The Cat Outside the Universe</a>
         <a href="/?game=the-universe-has-one-outlet" data-game="the-universe-has-one-outlet">The Universe Has One Outlet</a>
         <a href="/?game=sinking-stash" data-game="sinking-stash">Sinking Stash</a>
@@ -64,6 +66,87 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="stitch" hidden data-view="cover" aria-label="Stitch the Planet">
+      <div id="sew-frame" aria-hidden="true"></div>
+      <canvas id="sew-world" tabindex="-1" aria-label="Your needle orbits clockwise. Hold Space or press and hold anywhere to aim. Release in the gold arc. Press again to pull the last stitch."></canvas>
+      <header id="sew-mast">
+        <a id="sew-brand" href="/" aria-label="FeatureCreep home">Feature<span>Creep</span></a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 5 6-5"/></svg>
+        </button>
+        <button id="sew-audio" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+          <svg viewBox="0 0 32 26" aria-hidden="true"><path d="M3 10v6M9 6v14M15 2v22M21 6v14M27 10v6"/><path d="M3 25 29 1"/></svg>
+        </button>
+        <button id="sew-pause" aria-label="Pause game" title="Pause (P)" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16"/></svg>
+        </button>
+      </header>
+      <section id="sew-cover">
+        <h1 aria-label="Stitch the Planet"><span></span><i></i><span></span></h1>
+        <div class="sew-launch">
+          <div id="sew-verse">
+            <p><span>Your ship is a needle.</span> Sew a world shut.</p>
+            <p><span>Pull too soon</span> and you become its core.</p>
+          </div>
+          <div id="sew-dock">
+            <button id="sew-start" class="sew-gilt" disabled>Loading…</button>
+            <p id="sew-error" hidden role="alert">The needle is offline. <a href="/?game=stitch-the-planet">Reload</a></p>
+          </div>
+          <button id="sew-help" class="sew-link" aria-haspopup="dialog">How to play</button>
+        </div>
+      </section>
+      <section id="sew-hud" hidden>
+        <div id="sew-gauge">
+          <h2 id="sew-round"></h2>
+          <div id="sew-selvedge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <p id="sew-seal"></p>
+        </div>
+        <div id="sew-control">
+          <button id="sew-shuttle" aria-describedby="sew-guide">
+            <svg viewBox="0 0 116 42" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5 27Q-6 21 3 17C15 10 42 14 115 21C52 26 18 32 5 27M7 24C18 28 39 21 43 21C8 12 2 19 7 24"/>
+              <path d="M4 41C27 36 25 20 20 20C11 20 13 32 33 32C51 32 56 2 73 3" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span id="sew-action"></span>
+            <small id="sew-key"></small>
+          </button>
+          <p id="sew-guide" role="status"></p>
+          <div id="sew-clock" hidden aria-hidden="true"><i></i></div>
+        </div>
+      </section>
+      <section id="sew-ending" aria-live="polite" hidden>
+        <div id="sew-epilogue">
+          <p class="sew-kicker">Planet saved</p>
+          <h2 id="sew-fate"></h2>
+        </div>
+        <div class="sew-launch">
+          <p id="sew-story"></p>
+          <dl id="sew-score">
+            <div><dt>Precision</dt><dd id="sew-precision"></dd></div>
+            <div><dt>Misses</dt><dd id="sew-misses"></dd></div>
+            <div><dt>Endings</dt><dd id="sew-endings"></dd></div>
+          </dl>
+          <button id="sew-again" class="sew-gilt">Fly again</button>
+          <button id="sew-back" class="sew-link">Title screen</button>
+        </div>
+      </section>
+      <dialog id="sew-book" aria-labelledby="sew-book-title">
+        <form method="dialog">
+          <button id="sew-close" aria-label="Close" value="close" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>
+          </button>
+          <h2 id="sew-book-title">How to play</h2>
+          <ol>
+            <li><b>Hold to aim.</b> Hold anywhere or hold Space to slow near the gold arc.</li>
+            <li><b>Release in gold.</b> Fly through both eyes. Hit the diamond for a perfect stitch.</li>
+            <li><b>After five stitches,</b> release in gold to thread the last loop. Tap or press Space to pull tight.</li>
+          </ol>
+          <p>Pull in the first second to become the core. Pull in the next to escape. Both save the planet.</p>
+          <button class="sew-gilt" id="sew-return" value="return">Got it</button>
+          <button class="sew-link" id="sew-restart" value="restart" hidden>Restart flight</button>
+        </form>
+      </dialog>
+    </main>
     <main id="nova" hidden data-view="title" aria-label="The Cat Outside the Universe">
       <canvas id="nc-lights" aria-hidden="true"></canvas>
       <canvas id="nc-sky" tabindex="-1" aria-label="Solar system. Aim with the pointer or arrow keys. Hold in empty space or press Space to lure. Drag loose planets or hold Shift to tow."></canvas>

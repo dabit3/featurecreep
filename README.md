@@ -3,9 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Stitch the Planet (v0.25.0)
+
+Open `/` or `/?game=stitch-the-planet`. Your needle orbits clockwise.
+Sew five stitches, then fly through the last loop and pull the thread.
+
+- Hold anywhere or hold **Space** to slow near the gold arc. Release in
+  gold, or tap as you cross it. The center diamond gives the best precision.
+  A miss costs precision, not your previous stitches.
+- After threading the last loop, tap or press **Space** again. Pull in
+  the first second to become the core, or in the second to escape.
+  Wait too long and you have to thread that loop again.
+- **P / Esc** pauses with a restart option. **M** toggles sound.
+  Both endings are tracked on the device.
+
+The 120 Hz flight model projects each shot through paired eyelets.
+Canvas 2D layers a rotating mantle, separate crust plates, drifting shards
+and a silver needle with a trailing filament. Reduced motion skips camera
+moves, idle motion and vibration. Marcellus and Albert Sans are local OFL fonts.
+
 ## The Cat Outside the Universe (v0.24.0)
 
-Open `/` or `/?game=the-cat-outside-the-universe`. Keep Earth out of
+Open `/?game=the-cat-outside-the-universe`. Keep Earth out of
 Nova’s paws for 90 seconds. Watch the tail: a wiggle means she’s about to pounce.
 
 - Move the pointer, drag, or use **WASD / arrows** to steer.

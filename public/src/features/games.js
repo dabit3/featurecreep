@@ -1,4 +1,8 @@
 export const gamePages = {
+  'stitch-the-planet': {
+    title: 'Stitch the Planet', section: '#stitch', fallback: '#sew-error',
+    icon: './stitch/art/sigil.svg',
+  },
   'the-cat-outside-the-universe': {
     title: 'The Cat Outside the Universe', section: '#nova', fallback: '#nc-error',
     icon: './cat/art/mooncat.svg',
@@ -91,5 +95,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'the-cat-outside-the-universe';
+  return Object.hasOwn(gamePages, game) ? game : 'stitch-the-planet';
 }
