@@ -667,5 +667,16 @@
     "sourceUrl": "https://x.com/NCdeng0901/status/2134351713872032107",
     "plannedVersion": "v0.35.0",
     "queuedAt": "2026-12-20T01:19:33Z"
+  },
+  {
+    "id": "antipode-rescue",
+    "status": "queued",
+    "title": "Antipode Rescue",
+    "description": "Build an escape route for someone stranded on the far side of a planet. Everything you build appears upside down there, turning your staircase into a hanging ladder.",
+    "prompt": "Give me a planet that copies whatever I build on its opposite side, but upside down. I build a staircase here and it becomes a hanging ladder there. Make a rescue mission where I have to build the escape route from the other side of the world.",
+    "author": "@jhahimanshu653",
+    "sourceUrl": "https://x.com/jhahimanshu653/status/2134368454849499308",
+    "plannedVersion": "v0.36.0",
+    "queuedAt": "2026-12-20T01:33:09Z"
   }
 ]
