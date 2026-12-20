@@ -446,15 +446,43 @@
   },
   {
     "id": "99-percent-runway",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "99% Runway",
     "description": "Mars is still loading. Its progress bar is your runway. Wait until it’s long enough to stop on, then touch down before it hits 100%.",
     "prompt": "devin imagine going to through a wormhole but mars isn't loaded yet , the loading bar is literally your runway , too early and you run ot of runway at 100% you are cooked, devin please stay at 99% 😭",
     "author": "@SPAC89",
     "sourceUrl": "https://x.com/SPAC89/status/2134370639737942520",
-    "plannedVersion": "v0.13.0",
     "queuedAt": "2026-12-19T19:47:32Z",
-    "startedAt": "2026-12-20T03:21:36Z"
+    "startedAt": "2026-12-20T03:21:36Z",
+    "shippedAt": "2026-12-20T04:06:21Z",
+    "version": "v0.13.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.13.0/portal.webp",
+        "alt": "The Skiff emerges from a wormhole over Marineris with Mars at 82% and no runway under the ship."
+      },
+      {
+        "src": "/media/v0.13.0/noctis.webp",
+        "alt": "A night approach over Noctis as the glowing tip of the loading bar builds a bridge across the canyon."
+      },
+      {
+        "src": "/media/v0.13.0/tharsis.webp",
+        "alt": "Five metres above the deck in a Tharsis dust storm, the pilot gets a cue to flare."
+      },
+      {
+        "src": "/media/v0.13.0/touch.webp",
+        "alt": "The portrait touch controls flank the glide cue as the landing gear comes down at 97.84%."
+      },
+      {
+        "src": "/media/v0.13.0/rollout.webp",
+        "alt": "Braking on the cyan bar at 99.24% with 39 metres of pavement left."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.13.0/marineris.mp4",
+      "poster": "/media/v0.13.0/portal.webp",
+      "caption": "From wormhole to wheels down: freeze Mars at 99.21% and stop with 23 metres to spare. Shown at 1.5× speed."
+    }
   },
   {
     "id": "time-loop-junkyard",

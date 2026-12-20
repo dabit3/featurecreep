@@ -1,0 +1,531 @@
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('./fonts/hankengrotesk.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Tomorrow;
+  src: url('./fonts/tomorrow-800i.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./fonts/geistmono.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+body:has(#runway:not([hidden])) {
+  --sans: 'Hanken Grotesk', sans-serif;
+  --display: Tomorrow, sans-serif;
+  --mono: 'Geist Mono', monospace;
+  --night: #121617;
+  --ink: #fffdf3;
+  --muted: #c2c7c5;
+  --amber: #e1ff38;
+  --signal: #7fffee;
+  --accent: var(--amber);
+  --edge: clamp(20px, 3.3vw, 68px);
+  --cut: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  margin: 0;
+  overflow: hidden;
+  background: #080d11;
+  font: 500 16px/1.3 var(--sans);
+}
+
+#runway {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(#040a0fba, #080b1000 47%, #07090bc9 85%, #07090b),
+    url('./src/features/runway/art/marineris.webp') 78% center / cover;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#runway [hidden] { display: none !important; }
+#runway svg { fill: none; stroke: currentColor; stroke-width: 1.9; width: 21px; height: 21px; flex: none; }
+#runway button { border: none; padding: 0; background: transparent; touch-action: manipulation; }
+#runway button:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+#runway small {
+  display: block;
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#rw-view { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; touch-action: none; }
+
+/* Dispatch board */
+.rw-mast {
+  position: absolute;
+  top: max(2.7dvh, env(safe-area-inset-top));
+  inset-inline: var(--edge);
+  z-index: 2;
+  display: flex;
+  gap: clamp(16px, 2.4vw, 42px);
+  align-items: center;
+  pointer-events: none;
+}
+.rw-mast > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  text-shadow: 0 1px 3px #0a101870;
+  font: 700 15px/1 var(--sans);
+  pointer-events: auto;
+}
+.rw-mast .rw-brand {
+  gap: 0;
+  text-transform: uppercase;
+  letter-spacing: -.045em;
+  font: italic 800 clamp(15px, 1.4vw, 22px)/1 var(--display);
+}
+.rw-brand::before {
+  content: '';
+  width: 1.85em;
+  aspect-ratio: 1;
+  background: url('./src/features/runway/art/wing.svg') center / contain no-repeat;
+  margin-right: .48em;
+}
+#runway .games-button {
+  border: 0;
+  color: inherit;
+  font: 700 15px/1 var(--sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+#runway .games-button svg { width: 15px; height: 15px; }
+#rw-guide { margin-left: auto; }
+#runway #rw-audio, #runway #rw-pause { width: 44px; }
+#runway #rw-audio { margin: 0 -10px 0 -12px; }
+#rw-audio[aria-pressed="true"] .rw-muted, #rw-audio[aria-pressed="false"] .rw-audible { display: none; }
+.rw-mast button:hover, .rw-mast button:focus-visible { color: var(--amber); }
+#rw-title h1 {
+  position: absolute;
+  inset: 13% 0 auto;
+  width: min(75vw, 121dvh, 1510px);
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  filter: drop-shadow(0 4px 14px #0003);
+}
+#rw-title h1 span { font-size: 0; background: center / contain no-repeat; }
+#rw-title h1 span:first-child {
+  width: 32.5%;
+  aspect-ratio: 3.46;
+  background-image: url('./src/features/runway/art/nines.svg');
+}
+#rw-title h1 span:last-child {
+  width: 69.3%;
+  margin-left: -1.8%;
+  aspect-ratio: 7.38;
+  background-image: url('./src/features/runway/art/runway.svg');
+}
+.rw-clearance {
+  position: absolute;
+  inset: auto 12px 11.5%;
+  text-align: center;
+}
+.rw-clearance p {
+  font-size: clamp(17px, 2.5dvh, 25px);
+  line-height: 1.32;
+  letter-spacing: -.02em;
+  text-shadow: 0 1px 8px #000, 0 1px 2px #10090688;
+  margin: 0 0 clamp(16px, 3dvh, 32px);
+}
+.rw-clearance strong { font-weight: 800; }
+.rw-dispatch { display: flex; justify-content: center; gap: 5px; }
+#runway .rw-start, #runway #rw-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: var(--cut);
+  transition: background .15s, transform .15s;
+  min-height: clamp(60px, 8dvh, 82px);
+}
+#runway .rw-start {
+  padding: 0 clamp(34px, 3.2vw, 58px);
+  gap: 1.3em;
+  background: var(--amber);
+  color: #111513;
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+  font: italic 800 clamp(17px, 2.35dvh, 25px)/1 var(--display);
+}
+#runway .rw-start::after {
+  content: '';
+  width: 1.26em;
+  height: 1.1em;
+  background: repeating-linear-gradient(currentColor 0 18%, transparent 18% 27%) center / 12% 100% no-repeat,
+    linear-gradient(90deg,currentColor 0 23%, transparent 23% 77%, currentColor 77%);
+  transform: perspective(1.9em) rotateX(38deg);
+}
+#runway .rw-start:focus-visible, #runway #rw-strip:focus-visible { clip-path: none; }
+#runway .rw-start:hover { background: var(--ink); transform: translateY(-2px); }
+#runway .rw-start:active, #runway #rw-strip:active { transform: translateY(2px); }
+#runway #rw-strip {
+  text-align: left;
+  gap: 26px;
+  margin-left: -11px;
+  padding: 0 32px;
+  background: #22292df5;
+}
+#runway #rw-strip:hover { background: #394047; }
+#rw-strip b { font-size: clamp(18px, 2.35dvh, 24px); line-height: 1.1; letter-spacing: -.01em; }
+#runway #rw-conditions { color: var(--muted); margin-bottom: 3px; letter-spacing: .035em; }
+#runway-fallback {
+  position: absolute;
+  bottom: 1.5em;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  padding: .65em 1.25em;
+  background: #151819;
+  z-index: 7;
+  text-align: center;
+}
+#runway-fallback a { color: var(--amber); }
+
+/* Approach instruments */
+#runway.rw-flying .rw-mast > :is(a,.games-button,#rw-guide),
+body:has(#runway.rw-flying) .site-footer { display: none; }
+#runway.rw-flying #rw-audio { margin-left: auto; }
+#runway.rw-flying #rw-pause { margin-left: -10px; }
+.rw-instruments {
+  position: absolute;
+  text-align: center;
+  left: 50%;
+  top: max(3.6dvh, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4.6vw, 95px);
+  pointer-events: none;
+  text-shadow: 0 2px 8px #080e1690;
+  white-space: nowrap;
+}
+.rw-gauge {
+  width: 8.5em;
+  font: 500 clamp(11px, 1vw, 15px)/1 var(--mono);
+  text-transform: uppercase;
+  color: #ecedeb;
+}
+.rw-gauge b {
+  font: italic 800 clamp(24px, 3.9dvh, 46px)/1.3 var(--display);
+  letter-spacing: -.04em;
+  color: var(--ink);
+}
+.rw-mars {
+  min-width: 4.5em;
+  font: italic 800 clamp(42px, 7dvh, 82px)/1.1 var(--display);
+  letter-spacing: -.055em;
+  color: var(--ink);
+}
+#runway .rw-instruments small { font-size: clamp(11px, 1.45dvh, 16px); }
+#runway .rw-gauge small:last-child { letter-spacing: 0; text-transform: none; color: #f2e8d7; }
+#runway #rw-state { color: var(--amber); letter-spacing: .13em; }
+#rw-percent { font-weight: 800; }
+.rw-mars i { color: var(--amber); font-size: .7em; margin-left: .05em; }
+#rw-cockpit.rw-pinned .rw-mars, #rw-cockpit.rw-pinned #rw-state,
+#rw-cockpit.rw-pinned i { color: var(--signal); }
+#rw-cockpit.rw-critical .rw-mars, #rw-cockpit.rw-critical #rw-state,
+#rw-cockpit.rw-critical i { color: #ff9767; }
+.rw-controls {
+  position: absolute;
+  inset: auto max(4.4vw, env(safe-area-inset-right)) max(4.5dvh, env(safe-area-inset-bottom)) max(4.4vw, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+#runway .rw-controls button {
+  display: inline-flex;
+  gap: clamp(10px, 1.2vw, 24px);
+  width: clamp(200px, 20vw, 330px);
+  min-height: clamp(72px, 9.7dvh, 112px);
+  background: linear-gradient(110deg,#293137f5,#161e22f5);
+  border-bottom: 4px solid #ecf2ec;
+  border-top: 1px solid #ffffff60;
+  text-align: left;
+  padding: 0 clamp(26px, 2.5vw, 48px);
+  align-items: center;
+  clip-path: polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);
+  touch-action: none;
+  font: italic 800 clamp(19px, 2.8dvh, 32px)/1 var(--display);
+  text-transform: uppercase;
+  transition: transform 90ms;
+}
+#runway .rw-controls button:focus-visible { clip-path: none; }
+#runway .rw-controls #rw-brake { clip-path: polygon(18px 0,100% 0,100% 100%,0 100%); }
+#runway .rw-controls svg { width: 1.25em; height: 1.25em; stroke-width: 3px; color: var(--amber); }
+#runway .rw-controls small { font-size: clamp(10px, 1.25dvh, 14px); margin-top: 5px; letter-spacing: .02em; }
+#runway kbd {
+  color: inherit;
+  display: inline-block;
+  border: 1px solid #fff7;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font: 500 12px/1 var(--mono);
+  padding: 5px 7px;
+}
+.rw-controls kbd { margin-left: auto; }
+#runway #rw-brake kbd { font-size: 18px; padding: 2px 6px 5px; }
+#runway .rw-controls button[aria-pressed="true"] {
+  background: var(--amber);
+  border-color: #a5b91f;
+  color: #111516;
+  transform: translateY(4px);
+}
+#runway .rw-controls button[aria-pressed="true"] svg { color: inherit; }
+#runway .rw-controls button[aria-pressed="true"] kbd { border-color: #111516; }
+#runway .rw-controls button:disabled { opacity: .36; }
+.rw-guidance {
+  text-align: center;
+  text-shadow: 0 2px 9px #05080d;
+  padding: 0 12px;
+  pointer-events: none;
+  font-size: clamp(15px, 2.1dvh, 22px);
+}
+.rw-guidance strong { display: block; font: italic 800 clamp(20px, 3.15dvh, 38px)/1.3 var(--display); text-transform: uppercase; letter-spacing: -.035em; }
+.rw-guidance[data-tone="go"] strong { color: var(--amber); }
+.rw-guidance[data-tone="warn"] strong { color: #ffa27a; }
+.rw-guidance[data-tone="lock"] strong { color: var(--signal); }
+
+/* Pilot log and flight cards */
+#runway .rw-panel {
+  padding: clamp(24px, 4.5vw, 46px);
+  width: min(536px, 92vw);
+  max-width: 94vw;
+  max-height: 92dvh;
+  border: 0;
+  background: #121719;
+  color: var(--ink);
+  box-shadow: 0 20px 90px #08090b70;
+  border-top: 5px solid var(--amber);
+  overscroll-behavior: contain;
+}
+#runway .rw-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 110px;
+  height: 11px;
+  background: repeating-linear-gradient(-61deg, var(--amber) 0 6px, transparent 6px 11px);
+}
+#runway .rw-panel::backdrop { background: #050b0f91; }
+#runway .rw-panel > small { color: var(--amber); line-height: 1.6; }
+#runway .rw-panel h2 {
+  margin: 8px 0 .45em;
+  font: italic 800 clamp(32px, 5.6dvh, 55px)/1.03 var(--display);
+  letter-spacing: -.05em;
+}
+.rw-panel p { color: #d7dbd8; margin: 0 0 1.4em; font-size: clamp(16px, 2.1dvh, 20px); line-height: 1.42; }
+.rw-panel p b { color: var(--ink); display: block; }
+#runway .rw-x { position: absolute; top: 20px; right: 14px; width: 46px; height: 46px; }
+.rw-x::before, .rw-x::after { content: ''; position: absolute; width: 22px; height: 2px; background: currentColor; top: 50%; left: 12px; transform: rotate(45deg); }
+.rw-x::after { transform: rotate(-45deg); }
+.rw-steps { counter-reset: instruction; }
+.rw-steps p { padding-left: 40px; position: relative; margin-bottom: 1.1em; }
+.rw-steps p::before {
+  counter-increment: instruction;
+  content: '0' counter(instruction);
+  position: absolute;
+  left: 0;
+  font: italic 800 19px/1.4 var(--display);
+  color: var(--amber);
+}
+#runway .rw-panel .rw-start { width: 100%; min-height: 56px; }
+.rw-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rw-options .rw-start { grid-column: 1/-1; }
+#runway .rw-options button:not(.rw-start) { font-weight: 700; min-height: 45px; background: #ffffff0c; }
+#runway .rw-options button:hover:not(.rw-start), #runway .rw-x:hover { color: var(--amber); }
+#rw-next[hidden] + .rw-home { grid-column: 1/-1; }
+#runway #rw-list button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  position: relative;
+  text-align: left;
+  padding: 15px 18px;
+  margin-bottom: 7px;
+  min-height: 95px;
+  align-content: center;
+  border-left: 4px solid transparent;
+  background: linear-gradient(90deg,#040d14d9,#080a0c40), var(--vista) center 45% / cover;
+  text-shadow: 0 1px 4px #101012;
+}
+#runway #rw-list button:is(:hover,[aria-pressed="true"]) { border-color: var(--amber); }
+#rw-list b { font: italic 800 24px/1.1 var(--display); letter-spacing: -.04em; text-transform: uppercase; }
+#rw-list span { font-size: 15px; grid-column: 1/-1; margin-top: 4px; }
+#rw-list small { align-self: center; text-align: right; color: var(--amber); }
+.rw-panel .rw-note { color: var(--muted); font-size: 15px; margin: 18px 0 0; }
+#runway #rw-report { width: min(560px,92vw); }
+#rw-report.rw-loss { --amber: #ff9964; }
+#rw-trace { margin: 0 0 18px; }
+#rw-trace svg {
+  display: block;
+  height: clamp(42px, 7.6dvh, 75px);
+  width: 100%;
+  background: linear-gradient(#ffffff0c 1px, transparent 1px) 0 0 / 100% 25%,
+    linear-gradient(90deg,#ffffff0c 1px, transparent 1px) 0 0 / 5% 100%, #090f11;
+  overflow: visible;
+}
+#rw-trace :is(rect,circle) { stroke: none; }
+#rw-zone { fill: #e1ff3829; }
+#rw-path { stroke: var(--signal); vector-effect: non-scaling-stroke; }
+#rw-deck { stroke: var(--amber); stroke-width: 4; }
+#rw-pin { fill: var(--ink); }
+#rw-trace figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  font: 500 10px/1.2 var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#rw-trace figcaption span:last-child { color: #e1ff38; }
+#rw-report #rw-marks { padding: 0; list-style: none; margin: 0 0 24px; }
+#rw-marks li { padding: 7px 0; border-top: 1px solid var(--line); color: var(--muted); }
+#rw-marks li::before { content: '◇'; margin-right: 12px; }
+#rw-marks .rw-earned { color: var(--amber); }
+#rw-marks .rw-earned::before { content: '◆'; }
+
+/* The global collection surfaces get the same flight-deck type and markings. */
+body:has(#runway:not([hidden])) .site-footer {
+  bottom: max(1.6dvh, env(safe-area-inset-bottom));
+  color: var(--ink);
+  font-weight: 600;
+}
+body:has(#runway:not([hidden])) :is(.version, .feature-count) { font: 500 12px/1 var(--mono); color: var(--amber); }
+body:has(#runway:not([hidden])) .status-dot { display: none; }
+body:has(#runway:not([hidden])) :is(.history-trigger,.devin-credit) { font-size: 14px; }
+body:has(#runway:not([hidden])) :is(.history-trigger,.devin-credit):hover { color: var(--amber); }
+body:has(#runway:not([hidden])) #games-menu {
+  width: min(268px, 95vw);
+  padding: 4px 0;
+  max-height: calc(95dvh - 76px);
+  background: var(--night);
+  color: var(--ink);
+  border: none;
+  border-top: 4px solid var(--amber);
+  border-radius: 0;
+}
+body:has(#runway:not([hidden])) #games-menu nav { counter-reset: games; }
+body:has(#runway:not([hidden])) #games-menu a { justify-content: start; gap: 15px; min-height: 43px; font-weight: 700; border-radius: 0; }
+body:has(#runway:not([hidden])) #games-menu a::before {
+  counter-increment: games;
+  content: counter(games,decimal-leading-zero);
+  font: 500 11px var(--mono);
+  opacity: .65;
+}
+body:has(#runway:not([hidden])) #games-menu a[aria-current] { color: var(--amber); }
+body:has(#runway:not([hidden])) #games-menu a[aria-current]::after { display: none; }
+body:has(#runway:not([hidden])) .history-dialog { border-left: 4px solid var(--amber); font-family: var(--sans); }
+body:has(#runway:not([hidden])) #history-title { font: italic 800 clamp(24px, 6.5vw, 32px)/1 var(--display); letter-spacing: -.04em; }
+body:has(#runway:not([hidden])) .feature-entry h3 { font-weight: 800; }
+body:has(#runway:not([hidden])) :is(.feature-status,.feature-version)::before { transform: skew(-14deg); border-radius: 0; }
+
+@media (any-pointer: coarse), (max-width: 1000px) {
+  #runway kbd { display: none; }
+}
+@media (max-aspect-ratio: 1/1) {
+  #rw-title h1 { inset-block-start: 12%; flex-direction: column; gap: 1dvh; width: min(89vw,80dvh); }
+  #rw-title h1 span:first-child { width: min(63%, 46dvh); }
+  #rw-title h1 span:last-child { width: 100%; margin: 0; }
+  .rw-clearance { bottom: 11%; }
+  .rw-clearance p { font-size: clamp(16px, 3.8vw, 22px); }
+  .rw-controls { grid-template-columns: 1fr 1fr; gap: 0 6px; inset-inline: 5vw; }
+  #runway .rw-controls button { width: 100%; justify-content: center; min-height: clamp(66px, 9.4dvh, 96px); }
+  .rw-guidance { grid-column: 1/-1; grid-row: 1; margin-bottom: 2.1dvh; padding: 0; }
+  .rw-guidance strong { font-size: clamp(20px, 5vw, 28px); }
+  .rw-guidance span { font-size: 16px; }
+  .rw-instruments { gap: 3.5vw; top: 8dvh; }
+  .rw-mars { font-size: clamp(38px, 8.5vw, 66px); }
+  .rw-gauge { width: 16vw; }
+  .rw-gauge b { font-size: clamp(22px, 4.9vw, 36px); }
+}
+@media (max-width: 680px) {
+  body:has(#runway:not([hidden])) { --edge: 4.5vw; }
+  .rw-mast { top: max(1.4dvh, env(safe-area-inset-top)); gap: 4vw; }
+  .rw-mast .rw-brand { font-size: clamp(12px, 3.5vw, 16px); }
+  #runway .games-button { font-size: 14px; gap: 5px; }
+  #runway #rw-guide { width: 40px; }
+  #rw-guide span { display: none; }
+  .rw-clearance p { margin-bottom: 2.1dvh; }
+  .rw-clearance p strong { display: block; }
+  .rw-clearance br { display: none; }
+  .rw-dispatch { flex-direction: column; align-items: center; gap: 7px; }
+  #runway .rw-dispatch .rw-start { width: min(76vw,340px); min-height: clamp(52px,7dvh,67px); font-size: 19px; }
+  #runway #rw-strip { background: none; min-height: 44px; padding: 0 15px; margin: 0; gap: 5px; }
+  #rw-strip span { display: flex; flex-direction: row-reverse; gap: 10px; align-items: center; }
+  #rw-strip b { font-size: 16px; }
+  #runway #rw-conditions { margin: 0; color: var(--amber); }
+  #runway .rw-controls button { gap: 10px; padding-inline: 14px; font-size: clamp(17px,4.7vw,23px); }
+  #runway .rw-controls small { font-size: 10px; }
+  body:has(#runway:not([hidden])) .site-footer { bottom: env(safe-area-inset-bottom); }
+  body:has(#runway:not([hidden])) :is(.devin-credit,.history-trigger,.version,.feature-count) { font-size: clamp(10px, 2.9vw, 13px); gap: 5px; }
+  body:has(#runway:not([hidden])) .version { padding-right: 7px; margin-right: 0; }
+  #runway .rw-instruments small { font-size: 10px; }
+  #runway .rw-mars { font-size: min(10.2vw,5.3dvh); }
+  .rw-instruments { gap: 1.8vw; }
+  .rw-gauge { width: 18vw; font-size: 10px; }
+  #runway.rw-flying .rw-mast { top: max(.4dvh, env(safe-area-inset-top)); }
+  .rw-guidance span { font-size: 14px; }
+  #runway .rw-panel { padding: 25px 20px; }
+  #runway .rw-panel h2 { font-size: clamp(30px, 11vw, 44px); }
+  .rw-panel .rw-note { font-size: 13px; }
+  #runway #rw-list button { min-height: 80px; padding-inline: 10px; }
+  #rw-list b { font-size: 19px; }
+  #runway #rw-list small { font-size: 10px; }
+}
+@media (max-width: 360px) {
+  body:has(#runway:not([hidden])) :is(.history-trigger svg,.devin-logo) { display: none; }
+  #runway .rw-controls svg { width: 20px; }
+  .rw-clearance p { font-size: 15px; }
+  #runway .rw-dispatch .rw-start { font-size: 16px; padding: 0 20px; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 620px) {
+  .rw-mast { top: max(1dvh, env(safe-area-inset-top)); }
+  #rw-title h1 { inset-block-start: 15%; width: min(64vw,113dvh); flex-direction: row; }
+  #rw-title h1 span:first-child { width: 32.5%; }
+  #rw-title h1 span:last-child { width: 69.3%; margin-left: -1.8%; }
+  .rw-clearance { bottom: 11%; }
+  .rw-clearance p { font-size: clamp(14px, 3.2dvh, 17px); margin-bottom: 2dvh; }
+  .rw-clearance p strong { display: inline; }
+  .rw-clearance br { display: none; }
+  .rw-dispatch { flex-direction: row; }
+  #runway .rw-dispatch .rw-start, #runway #rw-strip { min-height: clamp(44px,10.8dvh,58px); padding: 0 24px; font-size: 15px; width: auto; }
+  #runway #rw-strip { gap: 10px; background: #22292df5; }
+  #rw-strip b { font-size: 16px; }
+  #runway #rw-conditions { display: none; }
+  .rw-instruments { top: 2dvh; gap: 2vw; }
+  #runway .rw-mars { font-size: clamp(26px, 7dvh, 38px); }
+  #runway .rw-instruments small { font-size: 10px; }
+  .rw-gauge { width: 70px; }
+  .rw-gauge b { font-size: 19px; }
+  .rw-controls { bottom: max(3.5dvh, env(safe-area-inset-bottom)); inset-inline: 3.2vw; }
+  #runway .rw-controls button { width: min(22vw, 195px); padding: 0 13px; min-height: 14dvh; gap: 7px; font-size: 16px; justify-content: center; }
+  #runway .rw-controls small { font-size: 9px; margin-top: 2px; }
+  .rw-guidance strong { font-size: 18px; }
+  .rw-guidance span { font-size: 13px; }
+  #runway .rw-panel { width: min(94vw, 630px); padding: 15px 25px; }
+  #runway .rw-panel h2 { font-size: 28px; margin: 4px 0 8px; }
+  .rw-panel p { margin-bottom: 10px; font-size: 15px; }
+  #runway .rw-panel .rw-start { min-height: 45px; font-size: 16px; }
+  .rw-steps p b { display: inline; margin-right: .45em; }
+  #runway #rw-list button { padding: 8px 14px; min-height: 60px; }
+  #rw-list b { font-size: 18px; }
+  #rw-list span { margin-top: 2px; font-size: 13px; }
+  #rw-report #rw-marks { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
+  #rw-trace { display: none; }
+  body:has(#runway:not([hidden])) .site-footer { bottom: 0; }
+  body:has(#runway:not([hidden])) :is(.devin-credit,.history-trigger,.version,.feature-count) { font-size: 11px; }
+}

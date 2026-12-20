@@ -3,9 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## 99% Runway (v0.13.0)
+
+Open `/` or `/?game=99-percent-runway`. **Start descent** sends the Skiff
+through a wormhole toward an unfinished Mars. Hold **Lift** (Space or ↑)
+to stay up while the loading bar builds the runway. Let go to descend,
+then tap Lift to soften the landing. At 99%, hold **Brake** (↓) to freeze
+the bar, touch down and stop. Freeze it too high and you'll use up the
+strip on the way down. Let Mars finish loading in flight and you're cooked.
+
+Compare the distance left at the tip of the bar with **Stop** under Speed.
+A hard touchdown adds a skid before the tyres grip. Choose the approach
+beside Start descent for calm air at Marineris, drafts at Noctis or
+surging construction at Tharsis. Each strip saves the best landing and
+three marks locally across flights. **Esc** pauses, **R** restarts and
+**M** toggles sound.
+
+The 120 Hz flight model and the renderer use the same moving edge of the
+deck. The scene composites locally served renders and original Mars artwork
+in Canvas 2D with Web Audio for the turbine, tyre noise and approach cues.
+Neither WebGL nor an external asset service is required at runtime.
+
 ## Intergalactic Movers (v0.12.0)
 
-Open `/` or `/?game=intergalactic-movers`. **Start move** flies through a
+Open `/?game=intergalactic-movers`. **Start move** flies through a
 wormhole to a furnished apartment. Choose **Apartments** for all three scans,
 or try **Use my door width** to refit the studio with a measured 93–170 cm opening.
 You drive the gold robot and Devin holds the other end of the couch. Drag,
