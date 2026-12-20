@@ -1,4 +1,4 @@
-import { room, stoppingDistance } from './flight.js';
+import { room, runwayDistance, stoppingDistance } from './flight.js';
 import { clamp, fract, glow } from './light.js';
 
 const LIME = '#e1ff38', FROZEN = '#7fffee', FIRE = '#ff7749';
@@ -108,8 +108,7 @@ export function stripGauge(ctx, s, view) {
   const end = nose + distance * m;
   const locked = s.locked || s.contact;
   const size = Math.max(11, Math.min(h / 55, w / 31, 20));
-  const metres = distance < 10 ? distance.toFixed(1) : Math.floor(distance);
-  const label = distance < 0 ? 'NO STRIP' : metres + ' m' + (end > w ? ' ›' : '');
+  const label = runwayDistance(distance) + (end > w ? ' ›' : '');
   const enough = distance >= stoppingDistance(s);
   const color = !enough ? '#ffac82' : locked ? FROZEN : LIME;
   const width = size * 6.6;

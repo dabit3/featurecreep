@@ -1,4 +1,4 @@
-import { approaches, glideHeight, goals, percentage, room, stoppingDistance } from './flight.js';
+import { approaches, glideHeight, goals, percentage, room, runwayDistance, stoppingDistance } from './flight.js';
 import { artUrl } from './scene.js';
 
 export function guidance(s) {
@@ -33,11 +33,16 @@ export function instruments(root) {
   const alt = el('alt'), speed = el('speed'), call = el('call'), advice = el('advice');
   const pedal = el('pedal'), lift = el('lift'), brake = el('brake');
   const guide = call.parentNode, sink = el('sink'), roll = el('roll');
+  const remaining = el('remaining'), margin = el('margin');
   return s => {
     text(alt, String(Math.ceil(s.height)));
     text(speed, String(Math.ceil(s.speed)));
     text(sink, s.contact ? 'On deck' : (s.vertical > 0 ? '↑ ' : '↓ ') + Math.abs(s.vertical).toFixed(1) + ' m/s');
-    text(roll, 'Stop ' + Math.ceil(stoppingDistance(s)) + ' m');
+    const distance = room(s), stop = stoppingDistance(s);
+    text(roll, 'Stop ' + Math.ceil(stop) + ' m');
+    text(remaining, 'Runway remaining: ' + runwayDistance(distance));
+    // Announce threshold crossings, not every passing metre.
+    text(margin, s.result ? '' : distance >= stop ? 'Enough runway to stop.' : 'Not enough runway to stop.');
     text(percent, percentage(s.load));
     const pinned = s.contact || s.locked;
     text(status, s.load === 100 ? 'Mars loaded' : s.contact ? 'Load at touchdown'

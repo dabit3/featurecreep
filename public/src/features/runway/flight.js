@@ -35,6 +35,11 @@ export function room(s) {
   return pavement(s) - s.x;
 }
 
+export function runwayDistance(metres) {
+  if (metres < 0) return 'NO STRIP';
+  return (metres < 10 ? metres.toFixed(1) : Math.floor(metres)) + ' m';
+}
+
 const SKID_DRAG = .3;
 
 export function stoppingDistance(s) {
