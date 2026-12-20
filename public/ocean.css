@@ -1,0 +1,526 @@
+@font-face {
+  font-family: Sora;
+  src: url('./fonts/sora.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fragment Mono';
+  src: url('./fonts/fragmentmono.woff2') format('woff2');
+  font-display: swap;
+}
+
+body:has(#ocean:not([hidden])) {
+  --night: #07182a;
+  --paper: #021022;
+  --ink: #fffaf1;
+  --muted: #d0e0eb;
+  --amber: #ffad77;
+  --signal: #78ffe1;
+  --accent: var(--signal);
+  --line: #bbdeef38;
+  --sans: Sora, system-ui, sans-serif;
+  --display: var(--sans);
+  --mono: 'Fragment Mono', monospace;
+  --edge: clamp(22px, 3.7vw, 72px);
+  font-family: var(--sans);
+  overflow: hidden;
+}
+#ocean {
+  --foot: max(13px, env(safe-area-inset-bottom));
+  --veil: #04142bc9;
+  --hit: clamp(50px, 6.7svh, 64px);
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  background: var(--paper);
+}
+#ocean button { touch-action: manipulation; }
+#ocean svg {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#om-sea {
+  position: absolute;
+  outline: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  z-index: -2;
+}
+#ocean::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#00081982, transparent 18%, transparent 67%, #010c21a1 93%, #010815dd);
+  pointer-events: none;
+}
+#ocean[data-page=cover]::before {
+  background:
+    linear-gradient(90deg, #030e1d99, #030e1d33 37%, transparent 60%),
+    linear-gradient(#00081677, transparent 20%, transparent 68%, #01102438 73%, #010817ed);
+}
+#om-mast {
+  position: absolute;
+  inset: max(2.8svh, env(safe-area-inset-top)) var(--edge) auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.1vw, 40px);
+  text-shadow: 0 1px 5px #011225;
+}
+#om-brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 650;
+  font-size: clamp(18px, 1.55vw, 24px);
+  text-decoration: none;
+  color: var(--ink);
+  letter-spacing: -.055em;
+  margin-right: auto;
+  min-height: 44px;
+}
+#om-brand::before {
+  content: '';
+  width: 1.95em;
+  aspect-ratio: 52/48;
+  background: url('./src/features/ocean/art/mark.svg') center/contain no-repeat;
+}
+#om-site {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-right: auto;
+  font-size: clamp(15px, 1.4vw, 21px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+#ocean:not([data-page=cover]) #om-brand { margin-right: -10px; }
+#ocean:not([data-page=cover]) #om-brand span { display: none; }
+#om-site small, #om-end small {
+  color: var(--signal);
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+#om-mast button { text-shadow: inherit; }
+#ocean .games-button, #om-mast .om-plain { font: 500 15px var(--sans); }
+#ocean .games-button::before { content: none; }
+#ocean .games-button svg { width: 16px; }
+.om-plain, .om-main, .om-tool, #om-valve button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-weight: 500;
+  min-height: 44px;
+  transition: background-color .14s, color .14s, transform .14s;
+}
+.om-tool {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #e5f8ff63;
+  background: #06162c5c;
+}
+#om-pause { margin-left: -12px; }
+#om-sound[aria-pressed=true] .om-off, #om-sound[aria-pressed=false] .om-on { display: none; }
+.om-main {
+  min-height: var(--hit);
+  padding: 0 clamp(24px, 2.4vw, 38px);
+  color: #1d160f;
+  background: linear-gradient(165deg, #ffc191, transparent 64%), #ff945d;
+  box-shadow: inset 0 1px 0 #fff8de8c, 0 6px 30px #ec703626;
+  border-radius: 40px;
+  font-size: clamp(16px, 1.25vw, 21px);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.om-main:disabled { color: #c4d7e3bb; background: #081628df; box-shadow: inset 0 0 0 1px #d5eeff4d; cursor: default; }
+#om-start:not(:disabled):active, .om-main:active:not(:disabled) { transform: scale(.97); }
+.om-actions {
+  display: flex;
+  gap: clamp(24px, 2.2vw, 42px);
+  align-items: center;
+  font-size: clamp(14px, 1.1vw, 18px);
+  letter-spacing: -.03em;
+}
+.om-actions .om-plain { text-shadow: 0 1px 7px var(--paper); }
+@media (hover: hover) {
+  #ocean .om-plain:hover, #ocean .games-button:hover { color: var(--signal); }
+  .om-tool:hover { background: #163951; }
+  .om-main:enabled:hover { background-color: #ffc598; transform: translateY(-2px); }
+}
+
+#om-end {
+  position: absolute;
+  top: 50%;
+  left: max(7vw, var(--edge));
+  transform: translateY(-48%);
+  text-align: left;
+}
+#om-cover {
+  position: absolute;
+  inset: max(17svh, 72px) 0 max(11.5svh, 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+#om-cover .om-actions, #om-fallback { pointer-events: auto; }
+#ocean[data-page=cover] #om-sites { display: none; }
+#om-cover h1, #om-cover > p {
+  width: min(40vw, 72svh, 730px);
+  text-align: center;
+  align-self: flex-start;
+  margin-left: 7.5vw;
+}
+#om-cover h1 {
+  margin-block: auto 0;
+  display: grid;
+  row-gap: min(1.65vw, 3svh);
+  font-size: min(2.4vw, 4.2svh, 42px);
+  text-transform: uppercase;
+  color: var(--amber);
+  line-height: 1;
+  letter-spacing: .62em;
+  font-weight: 650;
+  filter: drop-shadow(0 3px 12px #00122c66);
+}
+#om-cover h1::before {
+  content: '';
+  display: block;
+  aspect-ratio: 498/208;
+  background: url('./src/features/ocean/art/title.svg') center/contain no-repeat;
+}
+#om-cover h1 span { display: flex; align-items: center; gap: .85em; }
+#om-cover h1 span::before, #om-cover h1 span::after {
+  content: '';
+  background: currentColor;
+  height: 1.5px;
+  flex: 1;
+}
+#om-cover h1 span::after { margin-left: -.62em; }
+#om-cover p, #om-end p {
+  font-size: clamp(15px, min(1.42vw, 2.65svh), 23px);
+  margin-block: clamp(16px, 3.5svh, 44px);
+  line-height: 1.55;
+  letter-spacing: -.035em;
+  font-weight: 450;
+  text-shadow: 0 1px 8px #010410, 0 1px 28px #020a11;
+}
+#om-cover .om-actions {
+  margin-top: auto;
+  gap: clamp(22px, 3vw, 58px);
+}
+#om-cover .om-plain { min-width: 9em; }
+#om-cover .om-actions::before, #om-cover .om-actions::after {
+  content: '';
+  width: clamp(44px, 10vw, 170px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff6ce95);
+}
+#om-cover .om-actions::after { transform: rotate(180deg); }
+#ocean #om-start svg { stroke: none; width: 1.12em; }
+#ocean a { color: inherit; }
+
+#om-console {
+  position: absolute;
+  inset: auto 0 calc(50px + var(--foot));
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  pointer-events: none;
+  touch-action: none;
+}
+#om-console button { touch-action: none; pointer-events: auto; }
+#om-hint {
+  margin: 0 10px clamp(10px, 1.6svh, 17px);
+  font-size: clamp(15px, 1.2vw, 21px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.023em;
+  text-shadow: 0 1px 8px #000, 0 0 24px #011026;
+}
+#om-pump { display: flex; gap: 16px; }
+#om-valve {
+  display: flex;
+  position: relative;
+  background: var(--veil);
+  box-shadow: inset 0 0 0 1px #b8effb70;
+  border-radius: 16px;
+  overflow: hidden;
+}
+#om-valve button {
+  font-size: clamp(15px, 1.14vw, 18px);
+  letter-spacing: -.035em;
+  padding: 0 1em;
+  min-height: var(--hit);
+  min-width: 12em;
+  gap: .7em;
+}
+#om-valve button:focus-visible { outline-offset: -4px; }
+#om-valve button b { min-width: 3em; font: 1em var(--mono); }
+#om-left b { color: var(--amber); }
+#om-right b { color: var(--signal); }
+#om-valve #om-right { border-left: 1px solid #cfeaff57; }
+#om-valve #om-left[data-on] { background: #944926; }
+#om-valve #om-right[data-on] { background: #135865; }
+#om-split {
+  height: 4px;
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(to right, var(--amber) var(--water), var(--signal) var(--water));
+  pointer-events: none;
+}
+#ocean kbd {
+  font: 13px/1 var(--mono);
+  letter-spacing: 0;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 5px 7px;
+  opacity: .9;
+}
+#om-valve kbd { font-family: system-ui, sans-serif; font-size: 17px; }
+#om-hoist { min-width: 178px; border-radius: 16px; }
+#om-dive {
+  min-width: 265px;
+  background: var(--veil);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px #d8f4fe8a;
+}
+#om-dive[data-hold] { background: #cdefff; color: #061d2d; }
+#om-dive[data-send], #om-hoist:enabled {
+  transition: none;
+  color: #062429;
+  background: var(--signal);
+  box-shadow: 0 0 30px #4cffe44f;
+}
+#om-dive:disabled { color: #cce2ec; }
+#om-dive[data-send] svg { transform: rotate(180deg); }
+#om-end { width: min(38vw, 500px); }
+#ocean[data-page=result]::before {
+  background: linear-gradient(90deg, #010819f5, #05152bc9 30%, transparent 75%),
+    linear-gradient(transparent 50%, #041027de);
+}
+#om-end h2, #om-book h2 {
+  text-transform: none;
+  font: 650 clamp(38px, 5.1vw, 80px)/1.07 var(--sans);
+  letter-spacing: -.068em;
+  margin-top: 15px;
+  text-wrap: balance;
+}
+#om-end p { max-width: 30em; }
+#om-home { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+#om-book {
+  padding: 0;
+  width: min(480px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100svh - 28px);
+  border-radius: 26px;
+  color: var(--ink);
+  border: 1px solid #b0eaff5e;
+  background: radial-gradient(ellipse farthest-side at 20% 0%, #143852, transparent), #061328;
+}
+#om-book::backdrop { background: #000d20b8; backdrop-filter: blur(9px); }
+.om-sheet { padding: clamp(20px, 4vw, 34px); }
+#om-close { position: absolute; top: 14px; right: 14px; border: 0; }
+#om-book h2 { font-size: clamp(26px, 5vw, 36px); margin: 0 30px 24px 0; }
+#om-guide { font-size: 15px; line-height: 1.52; letter-spacing: -.02em; color: #cee2f6; }
+#om-guide ol { padding: 0; list-style: none; counter-reset: step; }
+#om-guide li { position: relative; padding-left: 40px; margin-bottom: 16px; counter-increment: step; }
+#om-guide li::before {
+  position: absolute;
+  content: "0" counter(step);
+  color: var(--amber);
+  font: 15px/1.6 var(--mono);
+  left: 0;
+}
+#om-guide li b { display: block; color: var(--ink); font-size: 17px; font-weight: 600; }
+#om-guide strong { font-weight: 600; color: var(--signal); }
+#om-guide a, .om-keys { font: 12px/1.55 var(--mono); }
+.om-keys { border-top: 1px solid var(--line); padding-top: 12px; }
+#om-options { margin-top: 22px; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+#om-options .om-main { min-height: 46px; font-size: 15px; padding: 0 24px; }
+#om-chart { display: grid; gap: 14px; }
+#om-chart button {
+  text-align: left;
+  border: 1px solid #b3dcf95e;
+  background: linear-gradient(90deg, #010c1d, #05163094, transparent), var(--photo) center/cover;
+  padding: 20px;
+  border-radius: 16px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+#om-chart button:hover { border-color: var(--signal); }
+#om-chart small { display: block; font: 12px/1.5 var(--mono); color: var(--signal); letter-spacing: 0; margin-top: 8px; }
+
+body:has(#ocean:not([hidden])) .site-footer { font-weight: 450; }
+body:has(#ocean:not([hidden])) .version { font-size: 12px; }
+body:has(#ocean:not([hidden])) #games-menu {
+  width: min(340px, calc(100vw - 16px));
+  max-height: calc(100dvh - 100px);
+  padding: 10px;
+  background: #041426f7;
+  border-color: var(--line);
+  border-radius: 18px;
+  font-size: 14px;
+}
+body:has(#ocean:not([hidden])) #games-menu a { min-height: 49px; justify-content: flex-start; gap: 12px; font-weight: 500; }
+body:has(#ocean:not([hidden])) #games-menu a::before {
+  content: '';
+  flex: 0 0 26px;
+  height: 26px;
+  background: var(--emblem) center/contain no-repeat;
+}
+body:has(#ocean:not([hidden])) #games-menu a::after { margin-left: auto; }
+body:has(#ocean:not([hidden])) #games-menu a[aria-current] { background: #1a374b; color: var(--signal); }
+body:has(#ocean:not([hidden])) #history-title { font: 600 29px var(--sans); text-transform: none; letter-spacing: -.045em; }
+body:has(#ocean:not([hidden])) .close-button { border-radius: 50%; }
+body:has(#ocean:not([hidden])) .history-dialog { background: linear-gradient(#0f2c44, var(--paper) 80vh); }
+body:has(#ocean:not([hidden])) .history-dialog h3 { letter-spacing: -.04em; }
+body:has(#ocean:not([hidden])) .history-dialog p { font-size: 14px; }
+body:has(#ocean:not([hidden])) .feature-meta { font-size: 11px; }
+body:has(#ocean:not([hidden])) .feature-entry a { font-size: 13px; }
+
+@media (pointer: coarse) {
+  #om-dive kbd, #om-hoist kbd, .om-keys { display: none; }
+  #om-valve kbd { border: 0; padding: 0; }
+  #om-hoist { min-width: 114px; }
+}
+@media (max-width: 900px) {
+  #om-end { left: 5vw; width: 46vw; }
+  #om-cover h1, #om-cover > p { margin-left: 5vw; width: 45vw; }
+  #om-cover .om-actions::before, #om-cover .om-actions::after { display: none; }
+  #om-cover h1 { font-size: 2.75vw; }
+  .om-actions { gap: 16px; }
+  .om-main { padding: 0 20px; }
+  #om-site { gap: 8px; }
+  #om-site small { font-size: 11px; }
+}
+@media (max-width: 700px), (max-height: 500px) {
+  body:has(#ocean:not([hidden])) { --edge: 16px; }
+  #ocean { --foot: max(3px, env(safe-area-inset-bottom)); --hit: 48px; }
+  #om-mast { gap: 12px; top: max(8px, env(safe-area-inset-top)); }
+  #om-brand { font-size: 16px; gap: 6px; }
+  #om-mast .om-plain, #ocean .games-button { font-size: 14px; gap: 4px; }
+  #om-mast #om-sites svg { display: none; }
+  #om-pause { margin-left: -8px; }
+  #om-site { align-items: start; flex-direction: column; gap: 0; }
+  #ocean:not([data-page=cover]) #om-brand { margin-right: -5px; }
+  body:has(#ocean:not([hidden])) .site-footer { bottom: max(1px, env(safe-area-inset-bottom)); }
+  body:has(#ocean:not([hidden])) :is(.devin-credit,.history-trigger,.version,.footer-meta) { gap: 5px; font-size: 11px; }
+  body:has(#ocean:not([hidden])) .version { padding-right: 8px; margin-right: 3px; }
+  body:has(#ocean:not([hidden])) .feature-count { display: none; }
+  #om-pump { gap: 10px; }
+  #om-valve button { min-width: 0; gap: 8px; font-size: 14px; }
+  #om-hint { font-size: 14px; }
+  #om-hoist { min-width: 108px; }
+  #om-console { bottom: calc(44px + var(--foot)); }
+  #om-guide { font-size: 14px; }
+  #om-guide li { padding-left: 32px; margin-bottom: 11px; }
+  #om-guide li b { font-size: 16px; }
+}
+@media (max-aspect-ratio: 1/1) and (min-height: 501px) {
+  #ocean[data-page=cover]::before {
+    background: linear-gradient(#000c1a36, transparent 44%, transparent 57%, #01122585 69%, #010b1a 101%);
+  }
+  #om-cover {
+    justify-content: end;
+    text-align: center;
+    width: auto;
+    inset: max(12svh, 72px) 10px max(10.5svh, 62px);
+    transform: none;
+  }
+  #om-cover h1 { align-self: center; margin: 0 0 auto; width: min(78vw, 41svh); font-size: min(4.8vw, 2.4svh); row-gap: 1.5svh; }
+  #om-cover p { width: 100%; font-size: clamp(14px, 3.9vw, 21px); margin: 0 0 2.2svh; }
+  #om-cover .om-actions { margin-top: 0; gap: 5vw; }
+  #om-cover .om-plain { min-width: 0; }
+  #om-cover #om-map, #om-cover .om-actions::before, #om-cover .om-actions::after { display: none; }
+  #ocean[data-page=cover] #om-sites { display: inline-flex; }
+  .om-actions { justify-content: center; gap: clamp(15px, 5vw, 32px); }
+  #om-start { min-height: clamp(48px, 6.5svh, 62px); }
+  #om-end { left: 0; top: auto; bottom: 9svh; width: 100%; transform: none; text-align: center; padding: 18px; }
+  #om-end p { margin: 14px auto; }
+  #om-end h2 { font-size: min(10vw, 54px); }
+  #om-home { margin-top: 4px; }
+  #ocean[data-page=result]::before { background: linear-gradient(transparent, #03132716 26%, #010d20f5 71%); }
+}
+@media (max-width: 610px) and (min-height: 501px) {
+  #om-pump { flex-direction: column; width: min(94vw, 400px); gap: 10px; }
+  #om-valve button { width: 50%; padding-inline: 3px; }
+  #om-hoist { border-radius: 30px; }
+  #om-console { bottom: max(54px, calc(47px + var(--foot))); }
+  #om-hint { max-width: 350px; text-wrap: balance; margin-bottom: 12px; }
+  #om-valve kbd { padding: 2px; font-size: 14px; }
+}
+@media (max-height: 500px) {
+  #om-mast { top: 3px; }
+  #om-end { top: 49%; width: 49vw; left: 6vw; }
+  #om-cover { inset-block: max(48px, 14svh) max(12svh, 44px); }
+  #om-cover h1, #om-cover > p { width: min(42vw, 72svh); margin-left: 8vw; }
+  #om-cover h1 { font-size: min(2.5vw, 4.6svh); row-gap: 2svh; }
+  #om-cover p, #om-end p { font-size: 14px; margin-block: 2.6svh; }
+  #om-end h2 { font-size: 30px; margin-top: 4px; }
+  #om-home { margin-top: 0; }
+  #ocean { --hit: 44px; }
+  #om-valve, #om-hoist { border-radius: 12px; }
+  #om-hint { margin-bottom: 6px; }
+  #om-console { bottom: max(39px, calc(34px + var(--foot))); }
+  #om-site { flex-direction: row; gap: 10px; align-items: center; }
+  #om-site small { font-size: 10px; }
+  #om-pump { gap: 10px; }
+  #om-valve button { padding-inline: 12px; }
+  .om-main { font-size: 14px; padding: 0 16px; }
+  .om-actions { font-size: 14px; }
+  #om-dive { min-width: 196px; }
+  #om-book { width: min(680px, calc(100vw - 28px)); border-radius: 18px; }
+  .om-sheet { padding: 18px 23px; }
+  #om-book h2 { margin-bottom: 13px; }
+  #om-guide ol, #om-chart { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; }
+  #om-guide li { padding: 0; font-size: 13px; }
+  #om-guide li::before { display: none; }
+  #om-guide li b { color: var(--amber); font-size: 14px; margin-bottom: 4px; }
+  #om-options { margin-top: 10px; }
+  #om-chart button { padding: 14px; }
+  #om-chart { gap: 10px; }
+  #om-chart small { margin-top: 18px; max-width: 13ch; text-shadow: 0 1px 4px #010816; }
+}
+@media (max-width: 380px), (max-height: 500px) and (max-width: 640px) {
+  body:has(#ocean:not([hidden])) { --edge: 10px; }
+  body:has(#ocean:not([hidden])) :is(.status-dot,.devin-logo,.history-trigger svg) { display: none; }
+  #om-mast { gap: 9px; }
+  #om-mast .om-tool { background: none; border: none; }
+  #om-brand { font-size: 14px; }
+  #ocean .games-button, #om-mast .om-plain { font-size: 13px; }
+  .om-actions { font-size: 13px; gap: 12px; }
+  .om-main { font-size: 14px; padding-inline: 16px; }
+}
+@media (max-height: 500px) and (max-width: 640px) {
+  #om-how svg, #om-hoist kbd, #om-site small { display: none; }
+  #om-valve kbd { border: 0; padding: 0; }
+  #om-valve button { padding-inline: 6px; gap: 3px; font-size: 12px; }
+  #om-cover .om-actions { gap: 10px; }
+  #om-cover .om-plain { min-width: 0; }
+  #om-cover p { font-size: 12px; }
+}
