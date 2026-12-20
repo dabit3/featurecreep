@@ -1577,5 +1577,16 @@
     "sourceUrl": "https://x.com/zermx07/status/2134665940461588943",
     "plannedVersion": "v0.92.0",
     "queuedAt": "2026-12-20T15:27:00Z"
+  },
+  {
+    "id": "slice",
+    "status": "queued",
+    "title": "SLICE",
+    "description": "Tap as fruit rolls under the knife to cut slices of equal thickness. Each cut earns a score and reveals what’s inside, from a kiwi’s seed ring to a hidden emoji in a mystery cake.",
+    "prompt": "Build a browser game called SLICE. A chef's knife hovers over a wooden cutting board. Fruits roll in at their true relative sizes: a kiwi is tiny and a watermelon is huge. Tap to cut. The goal is perfectly even slices: the game measures every slice's thickness and grades the cut from 0–100%. Each cut shows the real inside of the fruit, like a kiwi's seed ring, an orange's segments or an avocado's stone. Unlock soap bars, layered candles, rainbow cakes and a \"mystery cake\" that hides a random emoji inside, revealed only when you cut through its centre. Pieces fall over with real physics. The best runs fan out like a food-magazine photo at the end of each level.",
+    "author": "@Admiano",
+    "sourceUrl": "https://x.com/Admiano/status/2134567190854558053",
+    "plannedVersion": "v0.93.0",
+    "queuedAt": "2026-12-20T15:42:00Z"
   }
 ]
