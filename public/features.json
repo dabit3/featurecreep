@@ -723,5 +723,16 @@
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134368429394235410",
     "plannedVersion": "v0.40.0",
     "queuedAt": "2026-12-20T02:34:59Z"
+  },
+  {
+    "id": "two-splashes",
+    "status": "queued",
+    "title": "Two Splashes",
+    "description": "Blow a trench through the wheat to guide a whale to sea. Turn the windmill one way to bend her path or the other to hurry her calf into the trench before the wheat springs back.",
+    "prompt": "The whale makes its way through the field of wheat. Be the wind, and make waves on the surface of the wheat to guide her towards the sea. Blow strongly enough to cut a trench that she will be unable to leave. Her calf must reach this trench before the wheat stands upright again. Turn the windmill one way to curve the path, and the other way to speed the calf along. There will be fresh fields at every harvest. Await 2 splashes.",
+    "author": "@rimjhim35852",
+    "sourceUrl": "https://x.com/rimjhim35852/status/2134476217420013690",
+    "plannedVersion": "v0.41.0",
+    "queuedAt": "2026-12-20T02:50:19Z"
   }
 ]
