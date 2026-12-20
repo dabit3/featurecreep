@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080808" />
-    <meta name="description" content="Lift a garden gnome. Swerve as the neighbor snaps a photo. Can you keep the gnome sharp and your UFO blurry enough to earn a license?" />
-    <title>UFO Driving Test · FeatureCreep</title>
-    <link rel="icon" href="/src/features/ufo/art/orbit.svg" type="image/svg+xml" />
+    <meta name="description" content="A little robot is adrift on an ocean moon. Pump the sea to raise its lifeboat, then skim the water that’s left and slingshot home." />
+    <title>Ocean-moon rescue · FeatureCreep</title>
+    <link rel="icon" href="/src/features/ocean/art/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="/reel.css" />
     <link rel="stylesheet" href="/returns.css" />
     <link rel="stylesheet" href="/ufo.css" />
+    <link rel="stylesheet" href="/ocean.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -34,6 +35,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=ocean-moon-rescue" data-game="ocean-moon-rescue">Ocean-moon rescue</a>
         <a href="/?game=ufo-driving-test" data-game="ufo-driving-test">UFO Driving Test</a>
         <a href="/?game=the-floor-has-a-return-policy" data-game="the-floor-has-a-return-policy">The Floor Has a Return Policy</a>
         <a href="/?game=reel-in-devin" data-game="reel-in-devin">Reel in Devin</a>
@@ -52,6 +54,89 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="ocean" hidden data-page="cover">
+      <canvas id="om-sea" tabindex="-1" aria-label="The robot is stranded in the left basin. Pump water to the raft, hoist the robot, then dive and release the ship near shore."></canvas>
+      <header id="om-mast">
+        <a id="om-brand" href="/" aria-label="FeatureCreep home"><span>FeatureCreep</span></a>
+        <div id="om-site" hidden><span></span><small></small></div>
+        <button class="om-plain" id="om-sites" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4Z"/></svg>
+          Sites
+        </button>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <button id="om-sound" class="om-tool" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="om-off" d="m16 10 5 5m0-5-5 5"/><path class="om-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+        </button>
+        <button id="om-pause" class="om-tool" aria-label="Pause rescue" title="Pause (Esc)" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 6v12M16 6v12"/></svg>
+        </button>
+      </header>
+      <section id="om-cover">
+        <h1 aria-label="Ocean-moon rescue"><span>Rescue</span></h1>
+        <p>Raise the lifeboat. Ride the tide home.</p>
+        <div class="om-actions">
+          <button id="om-map" class="om-plain" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4Z"/></svg>
+            Rescue sites
+          </button>
+          <button id="om-start" class="om-main" disabled>
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5q0-3 3-1.5l12 7q2.5 1.5 0 3l-12 7Q6 22 6 19Z"/></svg>
+            <span>Start rescue</span>
+          </button>
+          <button id="om-how" class="om-plain" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+            How to play
+          </button>
+        </div>
+        <p id="om-fallback" hidden>The rescue craft couldn’t load. <a href="">Try again</a></p>
+      </section>
+      <section id="om-console" aria-label="Rescue controls" hidden>
+        <div id="om-hint" role="status"></div>
+        <div id="om-pump">
+          <div id="om-valve" role="group" aria-label="Pump the same water between two basins">
+            <button id="om-left" aria-label="Pump to raft"><kbd>←</kbd><span>To raft</span><b></b></button>
+            <button id="om-right" aria-label="Pump to run"><b></b><span>To run</span><kbd>→</kbd></button>
+            <div id="om-split"></div>
+          </div>
+          <button id="om-hoist" class="om-main">Hoist <kbd>Space</kbd></button>
+        </div>
+        <button class="om-main" id="om-dive" hidden>
+          <svg viewBox="0 0 24 24"><path d="m5 6 7 6 7-6M2 18q4-3 10 0t10 0"/></svg>
+          <span>Hold to dive</span><kbd>Space</kbd>
+        </button>
+      </section>
+      <section id="om-end" aria-live="polite" hidden>
+        <small></small><h2></h2><p></p>
+        <div class="om-actions">
+          <button class="om-main" id="om-again"></button>
+          <button class="om-plain" id="om-other"></button>
+        </div>
+        <button class="om-plain" id="om-home">Back to title</button>
+      </section>
+      <dialog id="om-book" aria-labelledby="om-heading">
+        <div class="om-sheet">
+          <button class="om-tool" id="om-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+          <h2 id="om-heading">How to play</h2>
+          <div id="om-chart" hidden></div>
+          <div id="om-guide">
+            <ol>
+              <li><b>Raise the raft</b>Hold <strong>To raft</strong> to pump water from the run. Hoist when the hook lights up. Catch high tide to use less water.</li>
+              <li><b>Keep a way home</b>The buttons show your split. The tide shifts water back and forth. Use <strong>To run</strong> to leave at least 40% for the flight.</li>
+              <li><b>Skim and release</b>Hold to dive. The deeper the sea, the stronger gravity pulls you along it. Let go when the path turns mint to sling over the ice.</li>
+            </ol>
+            <p class="om-keys">Pump ← / → or A / D · Hoist or dive Space<br>Pause Esc · Retry R · Sound M</p>
+            <a href="https://x.com/Jmcoroo/status/2134342983101317582" target="_blank" rel="noopener noreferrer">Idea by @Jmcoroo ↗</a>
+          </div>
+          <div class="om-actions" id="om-options">
+            <button id="om-go" class="om-main">Start rescue</button>
+            <button id="om-reset" class="om-plain">Restart</button>
+            <button id="om-exit" class="om-plain">Title</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
     <main id="ufo" hidden data-screen="title">
       <canvas id="uf-yard" tabindex="-1" aria-label="Steer your beam with the left and right arrows or drag across the yard. Swerve with Space when the marker reaches green."></canvas>
       <header id="uf-bar">

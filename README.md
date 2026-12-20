@@ -3,9 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Ocean-moon rescue (v0.19.0)
+
+Open `/` or `/?game=ocean-moon-rescue`. Hold **To raft** (← / A) to
+pump water under Pip. Catch high tide to **Hoist** (Space) with less
+water. Hold **To run** (→ / D) to send some back. The split is fixed
+when you hoist, but tides keep moving the sea. Save at least 40% for
+the run: deeper water pulls the ship faster along the surface.
+
+Hold **Dive** (Space) to skim, then release when the path turns mint.
+Try to clear the ice and landing deck with the greatest margin.
+**Rescue sites** includes two longer runs: dive again after each launch.
+**Esc** pauses, **R** rebalances from scratch and **M** toggles sound.
+
+The 120 Hz simulation and Canvas 2D renderer use the same waves, local
+gravity and ballistic path. The water atlas is baked offline with
+`scripts/ocean_water.py` (NumPy, SciPy and Pillow); it isn't a build
+step. Art and OFL fonts Sora and Fragment Mono are served locally.
+No WebGL or remote art service is needed. Reduced motion suppresses
+idle drift, spray, camera pullback and other decorative animation.
+
 ## UFO Driving Test (v0.18.0)
 
-Open `/` or `/?game=ufo-driving-test`. Drag, tap, or use **← / →**
+Open `/?game=ufo-driving-test`. Drag, tap, or use **← / →**
 or **A / D** to steer the beam. Hold it on the garden gnome until he
 floats and gives a thumbs-up. Keep him in focus and hit **Swerve** or
 **Space** in the green interval. The neighbor's phone must capture a
