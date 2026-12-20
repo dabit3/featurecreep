@@ -3,9 +3,35 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Moon Reflection (v0.28.0)
+
+Open `/` or `/?game=moon-reflection`. Jump into the Moon’s reflection.
+Devin falls straight onto the Moon. One tear slips down his cheek.
+
+- Choose **Jump into the pool** or press **Space**. Hold the left or right
+  side of the scene, **← / →** or **A / D** to tilt the Moon. Each star you
+  roll through enlarges the tear. Release to brake. Keep the entire Earth
+  inside the tear until the gold ring closes.
+- Or choose **Close eyes**, then **Open eyes** (**Space** twice).
+- **High tide** adds a moving Earth and an 18-second clock, starting on
+  the first tilt. Bring Earth home to set a personal best.
+- **Esc** pauses, **R** returns to the pool and **M** toggles sound.
+
+The 120 Hz simulation and Canvas 2D renderer run without WebGL. The reflection
+samples the [Clementine lunar mosaic](https://images-assets.nasa.gov/image/PIA00302/PIA00302~medium.jpg)
+(NASA/JPL/USGS) in moving wave bands. Earth combines Reto Stöckli’s
+[Blue Marble surface](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/)
+and [clouds](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)
+with [Black Marble night lights](https://science.nasa.gov/svs/black-marble-2016/)
+(NASA Earth Observatory / GSFC; VIIRS data, Miguel Román and Joshua Stevens).
+The globe rotates under fixed sunlight with ocean highlights, an atmosphere
+and a night side. The tear uses baked water optics with Fresnel reflection
+and refraction. Original scene art was made with fal.ai and composited locally.
+Kumbh Sans and Zen Old Mincho are served under the OFL.
+
 ## Physics Market (v0.27.0)
 
-Open `/` or `/?game=physics-market`. Take physical laws from three planets
+Open `/?game=physics-market`. Take physical laws from three planets
 and sell them on the black market. Bank $1,000 in eight pulls to rewrite
 one law for the entire system.
 

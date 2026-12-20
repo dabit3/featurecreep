@@ -924,15 +924,29 @@
   },
   {
     "id": "moon-reflection",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Moon Reflection",
     "description": "Dive through the moon’s reflection and land on its surface. To get home, tilt the moon until Earth fits in a single tear, or blink.",
     "prompt": "Jump into a pool of water reflecting the moon; you'll fall straight down onto it. How would you return?  A single tear rolls down Devin's face.  He has to tilt the moon so the whole planet will fit, or close his eyes and open them again https://t.co/P0bz0nMeQG",
     "author": "@Pipc2025",
     "sourceUrl": "https://x.com/Pipc2025/status/2134425128561721798",
-    "plannedVersion": "v0.28.0",
     "queuedAt": "2026-12-19T23:32:26Z",
-    "startedAt": "2026-12-20T21:45:00Z"
+    "startedAt": "2026-12-20T21:45:00Z",
+    "shippedAt": "2026-12-20T22:33:00Z",
+    "version": "v0.28.0",
+    "screenshots": [
+      { "src": "/media/v0.28.0/leap.webp", "alt": "Devin jumps from the stone ledge into the Moon’s reflection beside a floating paper crane." },
+      { "src": "/media/v0.28.0/landing.webp", "alt": "Devin lands in a puff of lunar dust with Earth hanging above the ridge." },
+      { "src": "/media/v0.28.0/cheek.webp", "alt": "A single tear rolls down Devin’s cheek inside his helmet." },
+      { "src": "/media/v0.28.0/tilt.webp", "alt": "Holding right tilts the Moon, rolling the tear toward the two remaining stars." },
+      { "src": "/media/v0.28.0/full-roll.webp", "alt": "With all three stars collected, the gold ring nearly closes around Earth inside the tear." },
+      { "src": "/media/v0.28.0/lifted-drop.webp", "alt": "In portrait play, a drop holding the whole Earth rises beside Devin’s visor." }
+    ],
+    "video": {
+      "src": "/media/v0.28.0/two-ways-home.mp4",
+      "poster": "/media/v0.28.0/leap.webp",
+      "caption": "Jump through the reflection, tilt the Moon and bring Earth home in a tear. Then try the other way back: close your eyes and open them again."
+    }
   },
   {
     "id": "the-604",
