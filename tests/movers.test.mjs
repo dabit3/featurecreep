@@ -90,6 +90,20 @@ test('both jambs check the whole couch, including fabric wider than the robots',
   }
 });
 
+test('sideways momentum scraping a jamb costs the clean star even as Devin recenters', () => {
+  const m = startMove(jobs[0]);
+  pivot(m, 1);
+  carry(m, 'x', 5.82);
+  carry(m, 'y', 0.35);
+  for (let i = 0; i < 18; i++) step(m, { x: 1, y: 0 });
+  assert.equal(m.dings, 0);
+  carry(m, 'y', -3);
+  assert.equal(m.phase, 'loaded');
+  assert.equal(m.impact?.kind, 'jamb');
+  assert.equal(m.dings, 1);
+  assert.equal(awards(m), 2);
+});
+
 test('Devin helps line up the couch on both sides of the Dogleg divider', () => {
   const m = startMove(jobs[2]);
   const hint = () => advice(m, true, paths(m));

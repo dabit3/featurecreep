@@ -175,7 +175,7 @@ function drive(move, input) {
   if (yHit) move.vy = 0;
   else move.y = ny;
   const hit = xHit || yHit;
-  if (hit && !move.blocked && !wait) bump(move, hit);
+  if (hit && !move.blocked) bump(move, hit);
   move.blocked = !!hit;
 }
 
