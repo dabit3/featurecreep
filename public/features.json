@@ -1037,5 +1037,16 @@
     "sourceUrl": "https://x.com/rimjhim35852/status/2134529090891727008",
     "plannedVersion": "v0.58.0",
     "queuedAt": "2026-12-20T07:05:51Z"
+  },
+  {
+    "id": "two-cuts-one-tilt",
+    "status": "queued",
+    "title": "Two Cuts, One Tilt",
+    "description": "Cut the cake twice and tilt it once to roll the berries between slices. Watch the children’s faces to see who serves first, and try to get all three grinning.",
+    "prompt": "One cake, two cuts. One child loves all the icing, one the berries, one just wants the biggest piece. Angriest first, they each give the next child the smallest piece left. Tilt the cake once to roll the berries across the cuts. Watch the expressions reshuffle the order. Three grinning children. New grudges to hold for another year.",
+    "author": "@Pipc2025",
+    "sourceUrl": "https://x.com/Pipc2025/status/2134530592146403671",
+    "plannedVersion": "v0.59.0",
+    "queuedAt": "2026-12-20T07:19:43Z"
   }
 ]
