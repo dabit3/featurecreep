@@ -869,5 +869,16 @@
     "sourceUrl": "https://x.com/shijasee/status/2134503637003215322",
     "plannedVersion": "v0.48.0",
     "queuedAt": "2026-12-20T04:33:00Z"
+  },
+  {
+    "id": "punctured-moon",
+    "status": "queued",
+    "title": "Punctured Moon",
+    "description": "Pump up the moon to send it rolling over the rooftops. Let out just enough air to slip under the bridge, then pump it back into the sky. Each stroke raises the water around your shop.",
+    "prompt": "The moon's got a puncture.  Inflate it and send it bowling along the roofs and up into the sky. With every stroke of the pump the level rises in the road. Deflate it a little to fit under the bridge. Pump it up quick, or your shop will float off.",
+    "author": "@Pipc2025",
+    "sourceUrl": "https://x.com/Pipc2025/status/2134508910555828733",
+    "plannedVersion": "v0.49.0",
+    "queuedAt": "2026-12-20T04:49:40Z"
   }
 ]
