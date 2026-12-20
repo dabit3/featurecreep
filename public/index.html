@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#030d1b" />
-    <meta name="description" content="Tow a Sunrise. Haul a giant mirror into orbit and keep the sun on a city trapped in endless night." />
-    <title>Tow a Sunrise · FeatureCreep</title>
-    <link rel="icon" href="/src/features/sunrise/art/sun.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#091619" />
+    <meta name="description" content="Mine gravity, steal time and sell friction on the intergalactic black market. Earn enough to rewrite the laws of physics." />
+    <title>Physics Market · FeatureCreep</title>
+    <link rel="icon" href="/src/features/market/art/mint.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="/cat.css" />
     <link rel="stylesheet" href="/stitch.css" />
     <link rel="stylesheet" href="/sunrise.css" />
+    <link rel="stylesheet" href="/market.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -42,6 +43,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=physics-market" data-game="physics-market">Physics Market</a>
         <a href="/?game=tow-a-sunrise" data-game="tow-a-sunrise">Tow a Sunrise</a>
         <a href="/?game=stitch-the-planet" data-game="stitch-the-planet">Stitch the Planet</a>
         <a href="/?game=the-cat-outside-the-universe" data-game="the-cat-outside-the-universe">The Cat Outside the Universe</a>
@@ -68,6 +70,106 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="physics-market" aria-label="Physics Market" hidden>
+      <section id="pm-view" aria-label="Mining site">
+        <canvas id="pm-sky" aria-label="Hold to mine the selected planet, then release in the green part of the gauge."></canvas>
+        <header id="pm-mast">
+          <a id="pm-brand" href="/" aria-label="FeatureCreep"><span>FeatureCreep</span></a>
+          <button class="games-button" type="button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+            Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+          <button id="pm-guide" type="button" aria-label="How to play" aria-haspopup="dialog" aria-controls="pm-manual">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+            <span>How to play</span>
+          </button>
+          <button id="pm-sound" type="button" aria-label="Sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="pm-off" d="m17 10 5 5m-5 0 5-5"/><path class="pm-on" d="M16 8q3 4 0 8m3-11q6 7 0 14"/></svg>
+          </button>
+        </header>
+        <div id="pm-survey">
+          <div>
+            <h2 id="pm-planet">Jupiter</h2>
+            <span id="pm-condition"></span><span id="pm-time"></span>
+          </div>
+          <div id="pm-reserve">
+            <div><span id="pm-law">Gravity</span> <strong id="pm-percent">100%</strong></div>
+            <div id="pm-deposit"><i></i></div>
+          </div>
+        </div>
+        <div id="pm-yield" hidden></div>
+        <p id="pm-error" hidden>The observatory couldn’t load. <a href="/?game=physics-market">Try again</a></p>
+      </section>
+
+      <section id="pm-ticket" aria-label="Trading desk">
+        <div id="pm-slip">
+          <div id="pm-name">
+            <div id="pm-print" aria-hidden="true">Intergalactic black market</div>
+            <h1>Physics <em>Market</em></h1>
+            <div id="pm-goal">Earn <b>$1,000</b> to rewrite the laws of the universe.</div>
+          </div>
+          <div id="pm-vault">
+            <div><span>Balance</span><strong id="pm-cash" aria-live="polite">$0</strong></div>
+            <div><span>Pulls left</span><strong id="pm-pulls">8</strong><i id="pm-stubs"></i></div>
+          </div>
+          <section id="pm-trade" aria-label="Intergalactic black market">
+            <div id="pm-board">
+              <div class="pm-row pm-heading" aria-hidden="true"><span>Choose a law</span><span>Bid</span><span>Next</span><span>Held</span></div>
+              <div id="pm-quotes" role="group" aria-label="Select a law to mine or sell"></div>
+            </div>
+            <div id="pm-controls">
+              <div id="pm-readout" aria-live="polite" aria-atomic="true"></div>
+              <div id="pm-pressure" aria-hidden="true">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>!</span>
+                <i id="pm-fill"></i><b id="pm-needle"></b>
+              </div>
+              <div id="pm-keys">
+                <button type="button" id="pm-mine" class="pm-action" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 4 10 6L22 4M2 10l10 6 10-6M2 16l10 6 10-6"/></svg>
+                  <span>Hold to mine</span>
+                </button>
+                <button type="button" id="pm-sell" class="pm-action" disabled>Sell</button>
+              </div>
+            </div>
+          </section>
+          <section id="pm-outcome" hidden aria-labelledby="pm-end-title">
+            <h2 id="pm-end-title" tabindex="-1"></h2>
+            <p id="pm-summary"></p>
+            <div id="pm-decrees"></div>
+            <div id="pm-visits" hidden></div>
+            <button type="button" id="pm-launch" class="pm-action" hidden>Launch test moons</button>
+            <button type="button" id="pm-again" class="pm-action">New run</button>
+            <div id="pm-record"></div>
+          </section>
+        </div>
+        <button id="pm-restart" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9a6.6 6.6 0 1 1 1.3 5.4M3.5 4v5h5"/></svg>
+          Restart
+        </button>
+      </section>
+
+      <dialog id="pm-manual" aria-labelledby="pm-guide-title">
+        <form method="dialog">
+          <h2 id="pm-guide-title" tabindex="-1" autofocus>Market rules</h2>
+          <ol>
+            <li><b>Pick a law.</b> Each planet holds 12 units. Drain them to split Jupiter, freeze Saturn or unleash Neptune’s storms.</li>
+            <li><b>Hold to mine.</b> Release in green for up to 4 units. Red loses the load. The gauge changes as you drain each world.</li>
+            <li><b>Sell or wait.</b> Sell at the current bid for free. After each pull, the prices under Next become the new bids.</li>
+            <li><b>Bank $1,000</b> to rewrite one law on all three worlds. Your last pull sells all remaining stock.</li>
+          </ol>
+          <p id="pm-shortcuts">1–3 select · Space mine · S sell · Esc cancel<br>M sound · R restart</p>
+          <label><input type="checkbox" id="pm-tap" /> Use two taps instead of holding</label>
+          <button class="pm-action">Back to market</button>
+        </form>
+      </dialog>
+      <dialog id="pm-confirm" aria-labelledby="pm-confirm-title">
+        <form method="dialog">
+          <h2 id="pm-confirm-title">Start over?</h2>
+          <p>You’ll lose the balance and stock from this run.</p>
+          <button class="pm-action" value="cancel" autofocus>Keep trading</button>
+          <button class="pm-action" value="reset">Restart</button>
+        </form>
+      </dialog>
+    </main>
     <main id="sunrise" hidden data-view="cover" aria-label="Tow a Sunrise">
       <canvas id="sun-world" tabindex="-1" aria-label="Hold Space or press to tow the mirror into orbit. Drag or steer with the left and right arrows to keep the beam on the city."></canvas>
       <header id="sun-mast">
