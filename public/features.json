@@ -1713,5 +1713,16 @@
     "sourceUrl": "https://x.com/debugbin1024/status/2134592687521042453",
     "plannedVersion": "v0.103.0",
     "queuedAt": "2026-12-20T18:12:00Z"
+  },
+  {
+    "id": "spiral-stairlift",
+    "status": "queued",
+    "title": "Spiral Stairlift",
+    "description": "Twist the spiral staircase to lift a giant. Ease to a stop when a step matches a neighbor’s door so they can get home. Brake too hard and the giant sits back down.",
+    "prompt": "A giant is stuck halfway up a spiral staircase. Turn the whole thing like a screw to lift him out. Pause whenever a step matches the color of a neighbor's door so they can get home. Brake too hard and the giant sits down again.",
+    "author": "@zermx07",
+    "sourceUrl": "https://x.com/zermx07/status/2134714487731298443",
+    "plannedVersion": "v0.104.0",
+    "queuedAt": "2026-12-20T18:27:00Z"
   }
 ]
