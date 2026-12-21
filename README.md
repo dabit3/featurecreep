@@ -3,11 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Two Splashes (v0.41.0)
+## Record Skater (v0.42.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=two-splashes`. No keys, install or build needed.
+`/?game=record-skater`. No keys, install or build needed.
+
+- Choose one of four concert recordings and press **Play record**.
+  Tap, click or press **Space** as a red wave crosses the diamond. Each
+  leap cuts from one groove to the next. Keep gold notes out of each cut.
+- Listen to the needle follow your cuts on the second spin. Clear the
+  audience noise without losing a note to earn a **Spotless Pressing**.
+- **Esc** pauses or resumes, **R** rewinds, **M** toggles the sound and
+  **?** opens the guide. On a retry, blue marks show your last jumps.
+
+Canvas 2D projects the score onto the vinyl. The same cuts drive the
+needle and the Web Audio arrangement of music-box tones, strings and
+original ElevenLabs audience samples. The artwork is original; Bona Nova
+SC and Alegreya Sans are bundled under the OFL.
+
+## Two Splashes (v0.41.0)
+
+Open `/?game=two-splashes`.
 
 - Pick a field and press **Play**. Hold the wheat and drag sideways, or
   hold **Space** and steer with **← →**. The mother follows the trench
