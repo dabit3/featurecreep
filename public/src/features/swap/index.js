@@ -266,8 +266,12 @@ export async function mountSwap(root) {
   });
   document.addEventListener('pointerdown', () => { keyboardControl = null; }, true);
   window.addEventListener('keydown', event => {
-    if (paused() || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+    if (paused() || event.metaKey || event.ctrlKey || event.altKey) return;
     const key = event.code;
+    if (event.repeat) {
+      if (event.target === action && (key === 'Space' || key === 'Enter')) event.preventDefault();
+      return;
+    }
     if (key === 'Space' || (key === 'Enter' && event.target === document.body)) {
       if (event.target === keyboardControl && event.target !== action) return;
       play();
