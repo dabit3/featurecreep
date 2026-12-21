@@ -2,7 +2,7 @@ import { midi } from './score.js';
 
 export function parlorSound() {
   let ctx, bus, noise;
-  let enabled = true;
+  let enabled = false;
 
   function open() {
     if (!enabled || !window.AudioContext) return;

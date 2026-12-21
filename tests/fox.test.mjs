@@ -2,6 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Crossing, lastKey, letter, midi, moves, octave, shortcut } from '../public/src/features/fox/score.js';
 import { keyboard } from '../public/src/features/fox/keybed.js';
+import { parlorSound } from '../public/src/features/fox/sound.js';
+
+test('starting the lullaby and playing notes do not request audio before opt-in', () => {
+  const sound = parlorSound();
+  assert.equal(sound.enabled, false);
+  sound.open();
+  sound.note(0, false, 'playing');
+  sound.snore();
+  assert.equal(sound.enabled, false);
+});
 
 test('the piano spans A0 to C8 with an exact twelve-semitone lift at each natural', () => {
   assert.equal(midi(0), 21);

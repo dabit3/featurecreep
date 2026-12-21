@@ -17,7 +17,8 @@ and open [localhost:5173](http://localhost:5173/). The permanent route is
   over the raised keys, or use **← / A** to play four keys behind you
   with the tail. The tail lowers the keys without moving your paws.
 - Tap the score or press **H** for a hint. **Esc / P** pauses, **R**
-  restarts the whole crossing, **?** opens the guide and **M** toggles sound.
+  restarts the whole crossing and **?** opens the guide. Tap the speaker
+  or press **M** to turn on sound.
 
 Canvas 2D combines original parlor and character art (Nano Banana 2 via
 fal.ai) with a moving keyboard and jointed paws, ears and tail. Web Audio
