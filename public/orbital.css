@@ -1,0 +1,434 @@
+@font-face {
+  font-family: Commissioner;
+  src: url('./fonts/commissioner.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Limelight;
+  src: url('./fonts/limelight.woff2') format('woff2');
+  font-display: swap;
+}
+
+body:has(#orbital:not([hidden])) {
+  --sans: Commissioner, system-ui, sans-serif;
+  --display: Limelight, Georgia, serif;
+  --mono: Commissioner, sans-serif;
+  --paper: #05151b;
+  --night: #0a2228;
+  --muted: #b5c7c8;
+  --ink: #fff5df;
+  --signal: #79ffca;
+  --accent: #f2c379;
+  --amber: #ffda96;
+  --line: #bd9c644d;
+  --edge: clamp(18px, 3.2vw, 64px);
+  font-family: var(--sans);
+  background: var(--paper);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+#orbital {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #04151d;
+  --foot: max(49px, 7.2dvh);
+  --head: clamp(62px, 10dvh, 99px);
+}
+#orbital button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+#or-poster, #or-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#or-poster {
+  background: url('./src/features/orbital/art/poster.webp') 70% 50% / cover no-repeat;
+}
+#or-poster::after, #orbital:not([data-scene=station])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#020d16ce, transparent 16%, transparent 78%, #01090de6);
+}
+#orbital:not([data-scene=station])::after {
+  background: linear-gradient(#01060be6, transparent 24%, transparent 68%, #010912f7);
+}
+#orbital:not([data-scene=station]) #or-poster { display: none; }
+#or-nav, #or-hud, #or-controls, #or-result, #or-departure { z-index: 1; position: absolute; }
+#or-nav {
+  inset: env(safe-area-inset-top) var(--edge) auto;
+  height: var(--head);
+  display: flex;
+  align-items: center;
+  gap: clamp(13px, 1.7vw, 28px);
+}
+#or-nav :is(a,button) {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-shadow: 0 1px 4px #031217;
+  gap: 8px;
+  transition: color .2s;
+}
+#or-brand {
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: .052em;
+  font: 400 clamp(15px, 1.3vw, 22px)/1 var(--display);
+}
+#or-brand img { width: clamp(46px, 4vw, 72px); height: auto; }
+#or-nav button { font-weight: 550; font-size: 15px; }
+#or-nav .games-button { margin-right: auto; }
+#or-nav .games-button::before { margin-right: 1vw; border-left-color: var(--line); }
+#or-nav button:is(:hover,:focus-visible), #or-credit a:hover { color: var(--amber); }
+#or-nav svg:not(.games-button svg), .or-ticket svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#or-nav :is(#or-sound,#or-pause) { width: 44px; margin-inline: -7px; }
+#or-nav #or-pause { margin-left: -12px; }
+#or-sound[aria-pressed=false] .or-loud, #or-sound[aria-pressed=true] .or-muted { display: none; }
+#or-departure {
+  top: 49%;
+  left: 3.8%;
+  width: min(45vw, 89dvh, 910px);
+  transform: translateY(-48%);
+  text-align: center;
+  text-shadow: 0 2px 10px #000;
+}
+#or-departure h1 { line-height: 0; margin: 0; }
+#or-departure h1 img { width: 100%; height: auto; filter: drop-shadow(0 7px 13px #0007); }
+.or-booking p {
+  color: #f0eada;
+  font-size: clamp(16px, 1.35vw, 25px);
+  line-height: 1.55;
+  margin: 1.45dvh 0 3.7dvh;
+  letter-spacing: .006em;
+}
+#orbital .or-ticket {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 23px;
+  min-height: clamp(58px, 7.9dvh, 82px);
+  padding: 0 34px;
+  color: #1e1a0e;
+  font: 800 clamp(16px, 1.36vw, 25px)/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .065em;
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(117deg,#5b2c0310 0 1px,transparent 1px 3px),
+    linear-gradient(104deg, #e6ad54 0%, #ffdd8e 22%, #fff1be 49%, #f6cb79 77%, #dea659);
+  box-shadow: inset 0 1px 1px #fff7cd, inset 0 -3px #7d4519;
+  mask: radial-gradient(8px at 0 50%,transparent 95%,#000) left / 51% 100% no-repeat,
+    radial-gradient(8px at 100% 50%,transparent 95%,#000) right / 51% 100% no-repeat;
+  transition: filter .2s, transform .16s;
+}
+#orbital .or-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 6px 13px 8px;
+  border: 1px solid #61371285;
+  border-inline: 3px double #61371285;
+  pointer-events: none;
+}
+#orbital .or-ticket svg { width: 32px; height: 24px; stroke-width: 2.5; }
+#or-start span { border-right: 2px dotted #3c1d0966; padding: 8px 21px 8px 0; }
+#orbital .or-ticket:enabled:hover { filter: brightness(1.14); transform: translateY(-2px); }
+#orbital .or-ticket:focus-visible { outline: 3px solid #101e23; outline-offset: -6px; }
+#orbital .or-ticket:active { transform: translateY(2px); }
+#orbital .or-ticket:disabled { filter: saturate(.4); cursor: progress; }
+#or-credit { font-size: clamp(13px, 1vw, 17px); color: #b9c9ca; margin-top: 2.35dvh; }
+#or-credit a { text-decoration: none; color: #f4d194; font-weight: 600; }
+
+/* The station board and floating alignment instrument. */
+#or-hud {
+  pointer-events: none;
+  top: calc(var(--head) * .33 + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(34vw, 600px);
+  text-shadow: 0 2px 6px #000;
+  font-variant-numeric: tabular-nums;
+}
+#or-route, #or-board {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+}
+#or-route {
+  font: 400 clamp(15px, 1.27vw, 25px)/1 var(--display);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+#or-line {
+  position: relative;
+  flex: 1;
+  height: 9px;
+  border-block: 1px solid #ffe6bc85;
+  background: repeating-linear-gradient(90deg, #f5d2926b 0 2px, transparent 2px 5%);
+}
+#or-line i { display: block; background: linear-gradient(90deg,#ffb34b99,#ffdf98); width: 0; height: 100%; position: relative; }
+#or-line i::after {
+  content: "";
+  position: absolute;
+  right: -5px; top: -2px;
+  width: 11px; height: 11px;
+  background: #fff1bf;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px #ffad47;
+}
+#or-board { margin: 12px auto 0; justify-content: center; gap: 1.65em; color: #d8dfe1; font-size: clamp(13px,1vw,20px); }
+#or-board b { color: var(--amber); font-size: 1.23em; }
+#or-controls {
+  left: 50%; bottom: var(--foot);
+  transform: translateX(-50%);
+  text-align: center;
+  width: min(440px, 48vw);
+}
+#or-call {
+  font-size: clamp(15px, 1.2vw, 20px);
+  line-height: 1.4;
+  color: #fff7e3;
+  text-shadow: 0 1px 8px #000, 0 1px 3px #010810;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+#orbital #or-weld {
+  position: relative;
+  width: 100%;
+  border: 1px solid #aa884f;
+  outline-offset: 5px;
+  padding: 12px 25px 10px;
+  color: var(--amber);
+  background: linear-gradient(#10252e, #07151c 45%, #183138 49%, #0c1e26 93%);
+  box-shadow: 0 5px 0 #041118, inset 0 0 0 3px #101719, inset 0 0 0 4px #8d7449, 0 8px 30px #020810ad;
+  border-radius: 20px 20px 8px 8px;
+  line-height: 1;
+  transition: background-color .1s, transform .1s;
+}
+#or-weld:active { transform: translateY(3px); }
+#or-dial, .or-sample {
+  position: relative;
+  height: clamp(22px, 3.4dvh, 35px);
+  display: block;
+  border-radius: 3px;
+  background: #030b10;
+  box-shadow: inset 0 1px 5px black, 0 0 0 1px #8c754a;
+  margin-bottom: 10px;
+}
+#or-dial::after, .or-sample::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg,#ffe8bc85 0 1px,transparent 1px 2.5%) top / 100% 20% no-repeat,
+    repeating-linear-gradient(90deg,#ffe8bc85 0 1px,transparent 1px 10%) bottom / 100% 30% no-repeat;
+}
+#or-zone, .or-sample i {
+  position: absolute;
+  top: 0; bottom: 0;
+  background: linear-gradient(90deg,#19ce8c 34%,#ffe9a3 34% 66%,#19ce8c 66%);
+  box-shadow: 0 0 12px #41ffa63d;
+}
+#or-needle, .or-sample::before {
+  position: absolute;
+  width: 5px;
+  z-index: 2;
+  top: -4px;
+  bottom: -4px;
+  margin-left: -2.5px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #07151c,0 0 15px #fff9;
+}
+#or-needle::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -5px;
+  width: 15px; height: 9px;
+  background: white;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+}
+#or-command { font-size: 17px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+#or-weld kbd {
+  display: inline-block;
+  border-radius: 4px;
+  border: 1px solid;
+  font: 550 12px/1.3 var(--sans);
+  text-transform: uppercase;
+  padding: 0 5px;
+  margin-left: 8px;
+  vertical-align: 1px;
+}
+#or-weld[data-fit=aligned] {
+  color: #98ffce !important;
+  border-color: #59ffbc !important;
+  background: linear-gradient(#0c3029,#134338) !important;
+}
+#or-weld:not([data-phase=aim]) :is(#or-dial,kbd) { opacity: .38; }
+#or-weld[data-phase=broken], #or-controls:has([data-phase=broken]) #or-call { color: #ff9577; }
+#or-result {
+  bottom: var(--foot);
+  width: 100%;
+  text-align: center;
+  padding: 7dvh 0 0;
+  background: linear-gradient(transparent,#020b14cb 65%,#030b12a8);
+  text-shadow: 0 1px 10px #000;
+}
+#or-cause { color: var(--amber); font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .18em; }
+#or-result h2 { font: 400 clamp(28px, 4vw, 65px)/1.16 var(--display); margin: 6px 0; }
+#or-result p { margin: 0 0 2dvh; line-height: 1.45; }
+#orbital #or-retry { min-height: 50px; font-size: 15px; }
+#orbital :is(#or-home,#or-reset) { display: block; margin: 8px auto 0; min-height: 32px; color: #e4cdab; font-weight: 550; }
+#or-guide {
+  width: min(420px,93vw);
+  max-height: 92dvh;
+  padding: clamp(24px, 4vw, 44px);
+  color: #e9eddf;
+  background: radial-gradient(ellipse at top, #19383a, #06151a);
+  text-align: center;
+  border: 1px solid var(--accent);
+  outline: 3px double #977946;
+  outline-offset: -9px;
+  box-shadow: 0 22px 120px #000c;
+  touch-action: pan-y;
+}
+#or-guide h2 { font: 400 clamp(24px, 3.3vw, 35px)/1.1 var(--display); color: var(--amber); }
+#or-guide p { line-height: 1.5; }
+#or-guide strong { color: var(--signal); }
+#or-guide .or-ticket { font-size: 15px; min-height: 49px; }
+.or-sample { margin: 27px 5%; height: 22px; }
+.or-sample i { left: 28%; width: 42%; }
+.or-sample::before { content: ""; left: 49%; animation: or-example 2.6s ease-in-out infinite; }
+@keyframes or-example { 0%,100% { left: 5%; } 35%,55% { left: 49%; } 76% { left: 96%; } }
+#or-error { position: absolute; z-index: 2; bottom: 48px; width: 100%; text-align: center; background: #01151e; padding: 12px; }
+#or-error a { color: var(--amber); }
+body:has(#orbital:not([hidden])) #games-menu {
+  border-radius: 3px;
+  border-color: var(--line);
+  background: #081d23;
+  width: min(290px, 94vw);
+  padding: 7px 13px;
+  max-height: calc(100dvh - 96px);
+}
+body:has(#orbital:not([hidden])) #games-menu a { border-radius: 0; padding: 0 9px; border-bottom: 1px solid #fbd69020; }
+body:has(#orbital:not([hidden])) #games-menu a[aria-current]::after { border-radius: 0; transform: rotate(45deg); background: var(--amber); }
+body:has(#orbital:not([hidden])) .history-dialog { border-left: 4px double #9e8052; }
+body:has(#orbital:not([hidden])) #history-title { font-weight: 400; color: var(--amber); }
+body:has(#orbital:not([hidden])) .site-footer { color: #d5ddd9; bottom: max(7px,env(safe-area-inset-bottom)); }
+body:has(#orbital:not([hidden])) .version { color: var(--amber); font-weight: 600; font-size: 13px; }
+body:has(#orbital:not([hidden])) .status-dot { border-radius: 0; transform: rotate(45deg); background: var(--amber); }
+body:has(#orbital:not([hidden])) :is(.history-trigger,.devin-credit) { font-size: 14px; font-weight: 500; }
+
+@media (max-aspect-ratio: 8/5) {
+  #or-poster {
+    background-size: 111% auto;
+    mask-image: linear-gradient(transparent,black 15%,black 83%,transparent);
+  }
+  #or-departure { width: 46vw; left: .7vw; }
+  .or-booking p { font-size: clamp(14px,1.6vw,18px); }
+}
+@media (max-width: 1100px) {
+  #orbital:not([data-scene=station]) #or-brand span, #or-help span { display: none; }
+  #or-hud { width: 44vw; }
+  #or-nav { gap: 13px; }
+  #or-controls { width: min(390px, 53vw); }
+}
+@media (max-width: 800px) {
+  #or-brand { font-size: 13px; }
+  #or-nav button { font-size: 14px; }
+  #or-nav .games-button::before { display: none; }
+  #or-nav #or-help { width: 44px; margin: 0 -8px; }
+  #or-nav { gap: 10px; }
+  #or-hud { width: 48vw; }
+  #or-board { gap: .9em; font-size: 12px; }
+  #or-route { font-size: 13px; gap: 7px; }
+  #orbital:not([data-scene=station]) #or-help { display: none; }
+  #orbital .or-ticket { gap: 14px; font-size: 14px; padding-inline: 26px; min-height: 50px; }
+  #or-start span { padding-right: 15px; }
+  body:has(#orbital:not([hidden])) :is(.history-trigger,.devin-credit,.version) { font-size: 12px; }
+  body:has(#orbital:not([hidden])) .version { padding-right: 7px; margin-right: 0; }
+}
+@media (max-aspect-ratio: 1/1) {
+  #orbital { --head: clamp(52px, 8dvh, 86px); }
+  #or-poster {
+    background-position: right center;
+    background-size: auto 60%;
+    mask-image: linear-gradient(transparent 20%,black 34%,black 64%,transparent 79%);
+  }
+  #or-departure { inset: 0; width: auto; transform: none; pointer-events: none; }
+  #or-departure h1 { position: absolute; top: 11%; width: min(94vw,47dvh); left: 50%; transform: translateX(-50%); }
+  .or-booking { position: absolute; bottom: 8.4%; width: 100%; pointer-events: auto; }
+  .or-booking p { font-size: clamp(14px,2dvh,21px); margin: 0 0 2.2dvh; line-height: 1.4; }
+  #orbital #or-start { min-height: clamp(47px,6.9dvh,82px); font-size: clamp(14px,1.95dvh,22px); padding-inline: 32px; }
+  #or-credit { margin-top: 1.45dvh; }
+  #or-hud { top: calc(var(--head) + env(safe-area-inset-top)); width: min(82vw,500px); }
+  #or-controls { width: min(87vw,480px); bottom: max(70px,11%); }
+  #or-result { bottom: max(62px,8%); }
+  #or-result p { max-width: 90%; margin-inline: auto; font-size: 14px; }
+  #or-result h2 { font-size: clamp(23px, 6.7vw, 42px); }
+  #orbital:not([data-scene=station]) #or-nav #or-help { display: inline-flex; }
+}
+@media (max-width: 490px) {
+  #or-brand img { width: 37px; }
+  #or-brand span { letter-spacing: .02em; }
+  #or-nav #or-brand { gap: 3px; }
+  #or-nav button { font-size: 13px; }
+  #or-board { font-size: 13px; }
+  body:has(#orbital:not([hidden])) .feature-count { display: none; }
+  body:has(#orbital:not([hidden])) .footer-meta { gap: 7px; }
+  body:has(#orbital:not([hidden])) .devin-credit { gap: 4px; }
+}
+@media (max-width: 365px) {
+  #or-brand span, body:has(#orbital:not([hidden])) .devin-credit span:last-child { display: none; }
+  .or-booking p { font-size: 13px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #orbital { --head: 46px; --foot: 10px; }
+  #or-brand img { width: 36px; }
+  #or-departure { top: 48%; width: min(46vw,81dvh); }
+  #or-departure h1 { width: min(100%,70dvh); margin: auto; }
+  .or-booking p { font-size: clamp(12px,3.4dvh,15px); margin: 0 0 2.3dvh; }
+  #orbital .or-ticket, #orbital #or-retry { min-height: 42px; font-size: 13px; }
+  #or-credit { font-size: 11px; margin-top: 1dvh; }
+  #or-controls { width: min(350px,45vw); }
+  #or-hud { top: 12px; }
+  #or-board { margin-top: 6px; font-size: 11px; }
+  #or-call { margin-bottom: 5px; font-size: 13px; }
+  #orbital #or-weld { padding: 9px 18px 7px; }
+  #or-dial { height: 16px; margin-bottom: 6px; }
+  #or-command { font-size: 13px; }
+  #or-result h2 { font-size: 23px; margin: 3px; }
+  #or-result p { font-size: 13px; }
+  #or-result #or-home { display: inline-block; margin: 0 0 0 15px; font-size: 13px; }
+  #or-cause { font-size: 11px; }
+  #or-guide { width: min(550px,90%); padding: 20px 30px; font-size: 14px; }
+  #or-guide p { margin: 7px 0; }
+  .or-sample { margin: 14px 12%; height: 13px; }
+  #orbital #or-guide #or-reset:not([hidden]) { display: inline-block; margin-left: 14px; }
+  body:has(#orbital:not([hidden])) .devin-credit span:last-child { display: none; }
+  body:has(#orbital:not([hidden])) .site-footer { bottom: env(safe-area-inset-bottom); }
+}
+@media (pointer:coarse) { #or-weld kbd { display: none; } }
