@@ -25,7 +25,10 @@ export async function mountAntipode(root) {
   let paused = false;
   let dirty = true;
   let rescued = 0;
-  try { rescued = Number(localStorage.getItem(storageKey)) || 0; } catch {}
+
+  function readRescues() {
+    try { rescued |= Number(localStorage.getItem(storageKey)); } catch {}
+  }
 
   function chime(...tones) {
     if (!sound || sound.state === 'closed') return;
@@ -226,6 +229,7 @@ export async function mountAntipode(root) {
     get('title').textContent = mode === 'levels' ? 'Missions' : mode === 'pause' ? 'Paused' : 'Field guide';
     get('back').textContent = game.phase === 'run' ? 'Resume rescue' : 'Back to the planet';
     if (mode === 'levels') {
+      readRescues();
       get('levels').replaceChildren(...stages.map((stage, i) => {
         const button = element('button', number(i) + '   ' + stage.name);
         const state = rescued & (1 << i) ? 'Rescued' : i === game.level ? 'Restart' : stage.spans + ' parts';
@@ -312,6 +316,7 @@ export async function mountAntipode(root) {
           game.step(Math.min(1 / 60, remaining));
         }
         if (game.phase === 'won') {
+          readRescues();
           rescued |= 1 << game.level;
           try { localStorage.setItem(storageKey, rescued); } catch {}
           chime(392, 523, 659, 784, 1046);
