@@ -1,0 +1,15 @@
+<svg viewBox="0 0 720 116" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="metal" x1="0" x2=".1" y1="0" y2="1">
+      <stop stop-color="#425056"/><stop offset=".3" stop-color="#fff"/><stop offset=".65" stop-color="#687987"/><stop offset="1" stop-color="#293c49"/>
+    </linearGradient>
+    <path id="thread" d="M10 94C125 89 213 1 262 45c39 35-36 70-42 26-7-58 240-103 268-38 16 39-30 52-42 28-25-51 159-42 190-29"/>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <use href="#thread" stroke="#83112b" stroke-width="7"/>
+    <use href="#thread" stroke="#d31638" stroke-width="5"/>
+    <use href="#thread" stroke="#ff9890" stroke-width="1.5" stroke-dasharray="3 4" transform="translate(0 -1.5)"/>
+    <path fill="url(#metal)" fill-rule="evenodd" stroke="#142d39" stroke-width="1.2" d="M496 103 638 22c21-12 26 4 10 10ZM618 39l25-13q6-3 1 2l-23 13Z"/>
+    <path stroke="#c21130" stroke-width="6" d="M635 32q37 26 70-2"/>
+  </g>
+</svg>

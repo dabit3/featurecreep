@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090b0e" />
-    <meta name="description" content="Smuggle contraband from Earth to Mars. Hide in moving shadows, break the five-second customs lock and slip into the drop zone before Mars moves on." />
-    <title>Eclipse Smuggler · FeatureCreep</title>
-    <link rel="icon" href="/src/features/eclipse/art/eclipse.svg" />
+    <meta name="theme-color" content="#fffae9" />
+    <meta name="description" content="Sew a rooftop to a canyon wall, walk up the fold and lead a seaside town to safety. One spool of thread. Three districts drifting out to sea." />
+    <title>One Spool · FeatureCreep</title>
+    <link rel="icon" href="/src/features/spool/art/beacon.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -52,6 +52,7 @@
     <link rel="stylesheet" href="/shush.css" />
     <link rel="stylesheet" href="/strawberry.css" />
     <link rel="stylesheet" href="/eclipse.css" />
+    <link rel="stylesheet" href="/spool.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -61,6 +62,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=one-spool" data-game="one-spool">One Spool</a>
         <a href="/?game=eclipse-smuggler" data-game="eclipse-smuggler">Eclipse Smuggler</a>
         <a href="/?game=strawberry-clock" data-game="strawberry-clock">Strawberry Clock</a>
         <a href="/?game=three-shushes" data-game="three-shushes">Three Shushes</a>
@@ -106,6 +108,90 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="spool" aria-label="One Spool" data-view="home" hidden>
+      <canvas id="os-bay" aria-label="Stitch the drifting islands together and lead the town to the lighthouse."></canvas>
+      <div id="os-cover">
+        <div id="os-sun"></div>
+        <div id="os-bill">
+          <h1>
+            <img src="/src/features/spool/art/lettering.webp" alt="One Spool" />
+            <img src="/src/features/spool/art/flourish.svg" alt="" />
+          </h1>
+          <p>Sew a path to the lighthouse<br />before the island drifts away.</p>
+          <button id="os-start" class="os-ribbon" disabled><span>Loading…</span>
+            <svg viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10h25m-9-8 9 8-9 8"/></svg>
+          </button>
+          <div id="os-district">
+            <button id="os-prev" aria-label="Previous district"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m13 3-7 7 7 7"/></svg></button>
+            <span id="os-name" aria-live="polite">01 · Bellavista</span>
+            <button id="os-next" aria-label="Next district"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <header id="os-header">
+        <div id="os-brand">
+          <a href="/"><img src="/src/features/spool/art/beacon.svg" alt="" />FeatureCreep</a>
+          <button class="games-button" aria-haspopup="dialog" aria-expanded="false">Games
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </div>
+        <div id="os-kit">
+          <button id="os-help" aria-label="How to play" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2c.3-3.6 6.3-3.1 5.2.6C14.1 11.3 12 11 12 13.5m0 3.3v-.2"/></svg>
+            <span>How to play</span>
+          </button>
+          <button id="os-sound" aria-label="Sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path d="M4 3l17 18"/>
+            </svg>
+          </button>
+          <button id="os-pause" aria-label="Pause" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="os-hud">
+        <div id="os-stock" class="os-cloth">
+          <canvas id="os-reel" width="200" height="220" aria-hidden="true"></canvas>
+          <div><small>Thread</small> <strong id="os-length"></strong></div>
+          <div id="os-scale"><i></i><i></i></div>
+          <span id="os-quote"></span>
+        </div>
+        <div id="os-rescue" class="os-cloth">
+          <div><small>Drift</small><strong id="os-time"></strong></div>
+          <div><small>Safe</small><strong id="os-safe"></strong></div>
+        </div>
+        <div id="os-orders" class="os-cloth">
+          <div aria-live="polite"><strong id="os-order"></strong><span id="os-tip"></span></div>
+          <div id="os-buttons">
+            <button id="os-snip" aria-label="Snip seam" title="Snip seam (X)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 12M8 16 21 4"/></svg>
+              Snip
+            </button>
+            <button id="os-switch" aria-label="Switch edge">Switch</button>
+            <button id="os-act" class="os-ribbon"><span></span><kbd>Space</kbd></button>
+          </div>
+        </div>
+      </div>
+      <dialog id="os-sheet" aria-labelledby="os-heading" class="os-cloth">
+        <div id="os-stamp"><img src="/src/features/spool/art/beacon.svg" alt="" /></div>
+        <small id="os-caption"></small>
+        <h2 id="os-heading"></h2>
+        <div id="os-lesson">
+          <p><b>1</b><span>Drag the <strong>red ring</strong> to a gold one, or tap both. Each price comes out of your one spool.</span></p>
+          <p><b>2</b><span><strong>Walk the seam</strong> to bring everyone along. Changed your mind? Snip before walking to rewind the thread.</span></p>
+          <p><b>3</b><span>Reach the <strong>lighthouse</strong> before time runs out. Watch the price drop when ledges swing close.</span></p>
+          <p class="os-keys">Space · pick up, sew, walk &nbsp; ↑ ↓ · switch edge<br />← → · walk manually &nbsp; X · snip &nbsp; R · retry &nbsp; Esc · pause</p>
+        </div>
+        <p id="os-message"></p>
+        <div id="os-actions">
+          <button id="os-primary" class="os-ribbon" autofocus></button>
+          <button id="os-retry">Retry</button>
+          <button id="os-home">Districts</button>
+        </div>
+      </dialog>
+      <p id="os-error" role="alert" hidden>The town couldn’t load. <a href="/">Try again</a> or choose another game.</p>
+    </main>
     <main id="eclipse" aria-label="Eclipse Smuggler" data-view="home" hidden>
       <header id="es-header">
         <div id="es-nav">

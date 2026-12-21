@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Eclipse Smuggler (v0.45.0)
+## One Spool (v0.46.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=eclipse-smuggler`. No keys, install or build needed.
+`/?game=one-spool`. No keys, install or build needed.
+
+- Drag the red eyelet to a gold edge, or tap both rings. **Space** picks up
+  the needle, **↑/↓** select an edge, and **Space** sews. The price changes
+  as islands move. A high canyon stitch saves walking; the low one often
+  saves thread. Watch how many gaps are left.
+- **Walk seam** or **Space** leads the town across the fold. **←/→** walk
+  manually. Before crossing, **Snip** or **X** unwinds the last seam. Get
+  everyone to the lighthouse before the drift clock runs out.
+- Play three districts in order or choose one with the title arrows.
+  **Esc** pauses, **R** retries, **?** opens the guide and **M** toggles sound.
+
+Canvas 2D combines an original coastal diorama (Nano Banana 2 via fal.ai)
+with articulated walkers, a turned spool, a needle and tensioned silk.
+Web Audio synthesizes the spindle, stitches, footsteps, horn and bells.
+Patua One and Plus Jakarta Sans are bundled under the SIL Open Font License.
+
+## Eclipse Smuggler (v0.45.0)
+
+Open `/?game=eclipse-smuggler`.
 
 - Haul black ice from Earth to Mars. Tap or click a blue diamond to plot a
   course, drag to adjust or fly with **WASD** or the **arrow keys**. Brake
