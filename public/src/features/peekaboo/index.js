@@ -265,7 +265,7 @@ export async function mountPeekaboo(root) {
   for (const button of root.querySelectorAll('.pp-home')) button.addEventListener('click', () => scene());
 
   window.addEventListener('keydown', event => {
-    const { code } = event;
+    const code = /^[a-z]$/i.test(event.key) ? 'Key' + event.key.toUpperCase() : event.code;
     if (event.ctrlKey || event.altKey || event.metaKey || modal() || event.defaultPrevented) return;
     if (code === 'KeyM' && !event.repeat) get('sound').click();
     if (event.key === '?' && !event.repeat) manual.showModal();
@@ -291,7 +291,7 @@ export async function mountPeekaboo(root) {
     if (!key) return;
     if (code === 'Space' && event.target.matches('button:focus-visible:not([data-push]), a:focus-visible')) return;
     event.preventDefault();
-    if (!event.repeat) press(code, code === 'Space' && event.target.dataset.push || key);
+    if (!event.repeat) press(event.code, code === 'Space' && event.target.dataset.push || key);
   });
   window.addEventListener('keyup', event => press(event.code));
 
