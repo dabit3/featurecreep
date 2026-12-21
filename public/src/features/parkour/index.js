@@ -2,6 +2,11 @@ import { Journey, routes, stride } from './journey.js';
 import { loadArt, makeView } from './view.js';
 import { carAudio } from './audio.js';
 
+function readBest({ sky }) {
+  try { return Number(localStorage.getItem('parkour:' + sky)) || 0; }
+  catch { return 0; }
+}
+
 export async function mountParkour(root) {
   const $ = id => root.querySelector('#cw-' + id);
   const canvas = $('window');
@@ -14,10 +19,7 @@ export async function mountParkour(root) {
   const action = $('action');
   const label = action.querySelector('span');
   const guide = $('guide');
-  const best = routes.map(({ sky }) => {
-    try { return Number(localStorage.getItem('parkour:' + sky)) || 0; }
-    catch { return 0; }
-  });
+  const best = routes.map(readBest);
   let index, run, draw, input, last, clock, frame;
 
   function select(next) {
@@ -196,9 +198,12 @@ export async function mountParkour(root) {
       if (!reduced.matches) navigator.vibrate?.(32);
     } else if (score < run.score) {
       audio.land(run.phase === 'won');
-      best[index] = Math.max(run.score, best[index]);
-      try { localStorage.setItem('parkour:' + run.route.sky, best[index]); }
-      catch { /* Private browsing: keep the best for this tab. */ }
+      const saved = readBest(run.route);
+      best[index] = Math.max(run.score, best[index], saved);
+      if (best[index] > saved) {
+        try { localStorage.setItem('parkour:' + run.route.sky, best[index]); }
+        catch { /* Private browsing: keep the best for this tab. */ }
+      }
     } else if (!cue && run.cue) audio.cue();
     else if (!run.air && Math.floor(2 * distance / stride) !== Math.floor(2 * run.distance / stride)) audio.step();
     if (run.phase !== 'running') showPhase();
