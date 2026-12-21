@@ -1,4 +1,8 @@
 export const gamePages = {
+  'last-second-swap': {
+    title: 'Last-Second Swap', section: '#swap', fallback: '#lss-error',
+    icon: './swap/art/mask.webp',
+  },
   'piano-lily-pads': {
     title: 'Piano lily pads', section: '#lily', fallback: '#ly-error',
     icon: './lily/art/mark.svg',
@@ -143,5 +147,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'piano-lily-pads';
+  return Object.hasOwn(gamePages, game) ? game : 'last-second-swap';
 }
