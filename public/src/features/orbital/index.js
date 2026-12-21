@@ -179,7 +179,15 @@ export async function mountOrbital(section) {
   });
   weld.addEventListener('click', event => { if (event.detail === 0) strike(); });
   window.addEventListener('keydown', event => {
-    if (event.altKey || event.metaKey || event.ctrlKey || event.repeat || document.querySelector('dialog[open]')) return;
+    if (event.altKey || event.metaKey || event.ctrlKey || document.querySelector('dialog[open]')) return;
+    // A closed dialog restores focus to its opener. Space still runs the welder;
+    // Enter continues to activate the focused navigation control.
+    if (event.code === 'Space' && run && result.hidden) {
+      event.preventDefault();
+      if (!event.repeat) strike();
+      return;
+    }
+    if (event.repeat) return;
     if (event.code === 'KeyM') get('sound').click();
     else if (event.key === '?') guidebook();
     else if (event.key === 'Escape' && run && result.hidden) guidebook(true);
