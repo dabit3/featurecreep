@@ -3,11 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Car Window Parkour · 車窓パルクール (v0.39.0)
+## Unzip the Moon (v0.40.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=car-window-parkour`. No keys, install or build needed.
+`/?game=unzip-the-moon`. No keys, install or build needed.
+
+- Launch the tug, hold **Fly**, the moon or **Space**, then release in
+  the gold ring. Hold **Reverse** or **←** to go back if you miss.
+- Hold again to unzip. Release in the turquoise band; the gap has to
+  fit the mast and leave enough water for the entire crossing. Closing
+  the zipper slows the leak but doesn't return any water.
+- Use **Sail out** or **Enter** to free the boat. Keep adjusting until
+  the hull clears. **R** retries, **Esc** pauses, **?** opens the handbook
+  and **M** toggles sound. The moon chart saves the most sea retained
+  on each of three moons in local storage.
+
+Canvas 2D projects the zipper teeth, tug, spray and inverted sea over
+original artwork. Web Audio synthesizes engine, metal, sail and water
+cues. Bitter and Atkinson Hyperlegible Next are bundled under the OFL.
+
+## Car Window Parkour · 車窓パルクール (v0.39.0)
+
+Open `/?game=car-window-parkour`.
 
 - Choose a route on the car radio and press **スタート** or **Space**.
 - **昼の田園**: tap, click or press **Space** when the gold cue lights up.

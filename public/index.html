@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b151b" />
-    <meta name="description" content="Car Window Parkour · 車窓パルクール — Run two fingers along a passing Japanese landscape. Jump the rooftops at the golden cue." />
-    <title>Car Window Parkour · FeatureCreep</title>
-    <link rel="icon" href="/src/features/parkour/art/window.svg" />
+    <meta name="theme-color" content="#041321" />
+    <meta name="description" content="Catch the zipper with your orbital tug. Unzip a moon just far enough to sail a boat out of its upside-down ocean." />
+    <title>Unzip the Moon · FeatureCreep</title>
+    <link rel="icon" href="/src/features/unzip/art/tide.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -46,6 +46,7 @@
     <link rel="stylesheet" href="/lily.css" />
     <link rel="stylesheet" href="/swap.css" />
     <link rel="stylesheet" href="/parkour.css" />
+    <link rel="stylesheet" href="/unzip.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -55,6 +56,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=unzip-the-moon" data-game="unzip-the-moon">Unzip the Moon</a>
         <a href="/?game=car-window-parkour" data-game="car-window-parkour">Car Window Parkour</a>
         <a href="/?game=last-second-swap" data-game="last-second-swap">Last-Second Swap</a>
         <a href="/?game=piano-lily-pads" data-game="piano-lily-pads">Piano lily pads</a>
@@ -94,6 +96,109 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="unzip" aria-label="Unzip the Moon" data-phase="loading" hidden>
+      <header id="um-header">
+        <a href="/" aria-label="FeatureCreep">
+          <img src="/src/features/unzip/art/tide.svg" alt="" />
+          <img src="/src/features/unzip/art/brand.webp" alt="FeatureCreep" />
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+        </button>
+        <button id="um-help" title="How to play (?)" aria-label="How to play" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 2v14M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>
+          <span>How to play</span>
+        </button>
+        <button id="um-sound" title="Sound (M)" aria-label="Sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button id="um-pause" title="Pause (Esc)" aria-label="Pause" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+        </button>
+      </header>
+      <canvas id="um-sea" width="1024" height="960" aria-label="The tug flies around a brass zipper on the moon. Hold to fly; release in the gold ring to catch the pull."></canvas>
+      <div id="um-home">
+        <h1><img src="/src/features/unzip/art/title.webp" alt="Unzip the Moon" /></h1>
+        <p>Free a boat from an upside-down sea.</p>
+        <button id="um-start" class="um-brass" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 18 8-15 8 15-8-4ZM12 14v7"/></svg>
+          <span>Loading…</span>
+        </button>
+        <button id="um-chart" aria-haspopup="dialog" hidden>Choose moon</button>
+        <p id="um-error" role="alert" hidden>The tug couldn’t launch. <a href="/?game=unzip-the-moon">Try again</a></p>
+      </div>
+      <section id="um-bridge" aria-label="Pilot controls" hidden>
+        <div class="um-legend" id="um-moon"></div>
+        <h2 id="um-heading"></h2>
+        <div id="um-instruments">
+          <div id="um-wheel">
+            <svg viewBox="0 0 300 158" aria-hidden="true">
+              <defs>
+                <linearGradient id="um-metal" x1="0" x2="1" y1=".4" y2=".8">
+                  <stop stop-color="#885732"/><stop offset=".32" stop-color="#ffedb2"/>
+                  <stop offset=".68" stop-color="#a86b31"/><stop offset=".93" stop-color="#ffe7a2"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 149a138 138 0 0 1 276 0Z" fill="#051c29" stroke="url(#um-metal)" stroke-width="4"/>
+              <path d="M19 148a131 131 0 0 1 262 0" stroke="#ccac6f" stroke-width="1"/>
+              <path d="M37 149a113 113 0 0 1 226 0" stroke="#314452" stroke-width="15"/>
+              <path id="um-green" stroke="#4ffbd3" stroke-width="15"/>
+              <path id="um-danger" stroke="#f07c5a" stroke-width="15"/>
+              <path id="um-ticks" stroke="#fff1c7" stroke-width="1.5"/>
+              <path id="um-needle" d="m19 149 29-8v16Z" fill="#ffda80" stroke="#482106" stroke-width="2"/>
+              <path d="M32 149h236" stroke="url(#um-metal)" stroke-width="1.5"/>
+            </svg>
+            <div><small>Seam</small><strong id="um-gap">0.0 m</strong><span id="um-mast"></span></div>
+          </div>
+          <div id="um-tide">
+            <div><span>Sea left</span><b id="um-water">100%</b></div>
+            <div id="um-glass"><i></i><b></b></div>
+            <small id="um-reserve"></small>
+          </div>
+        </div>
+        <p id="um-hint" role="status"></p>
+        <div id="um-orders">
+          <button id="um-back" title="Fly back (←)" aria-label="Reverse">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a8 8 0 1 1 2 7M5 4v7h7"/></svg>
+            <span>Reverse</span>
+          </button>
+          <button id="um-fly" class="um-brass"><span>Fly</span><kbd>Space</kbd></button>
+          <button id="um-sail" title="Sail out (Enter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-8 12h8Zm3 3 5 9h-5ZM2 18h20l-4 4H6Z"/></svg>
+            <span>Sail out</span>
+          </button>
+        </div>
+      </section>
+      <section id="um-outcome" aria-live="polite" hidden>
+        <div class="um-legend"></div>
+        <h2></h2><p></p><strong></strong>
+        <button class="um-brass" id="um-next"></button>
+        <button class="um-text" id="um-again"></button>
+      </section>
+      <dialog id="um-book" aria-labelledby="um-book-title">
+        <button class="um-close" aria-label="Close" autofocus>×</button>
+        <div class="um-legend">Pilot’s handbook</div>
+        <h2 id="um-book-title">How to play</h2>
+        <ol>
+          <li><b>Hook the pull.</b> Hold Fly or Space. Release when your tug reaches the gold ring. Use Reverse or ← if you overshoot.</li>
+          <li><b>Unzip the moon.</b> Hold again to tow the zipper around the moon. Brake by letting go in the turquoise band. Reverse closes the gap but won’t bring back lost water.</li>
+          <li><b>Sail out.</b> Tap Sail out or press Enter. Keep the seam wider than the mast and the sea above the minimum until the hull clears. You can still adjust as you sail.</li>
+        </ol>
+        <p>R · Retry &nbsp; Esc · Pause &nbsp; M · Sound</p>
+        <a href="https://x.com/jhahimanshu653/status/2134368429394235410" target="_blank" rel="noopener noreferrer">Idea by @jhahimanshu653 ↗</a>
+      </dialog>
+      <dialog id="um-harbor" aria-label="Paused">
+        <div class="um-legend">All stop</div><h2>Paused</h2>
+        <button class="um-brass" id="um-resume" autofocus>Resume</button>
+        <button class="um-text" id="um-retry">Retry moon</button>
+        <button class="um-text" id="um-exit">Return to title</button>
+      </dialog>
+      <dialog id="um-log" aria-label="Moon chart">
+        <button class="um-close" aria-label="Close" autofocus>×</button>
+        <div class="um-legend">Captain’s log</div><h2>Choose moon</h2>
+        <div id="um-list"></div>
+      </dialog>
+    </main>
     <main id="parkour" aria-label="Car Window Parkour" lang="ja" data-phase="loading" data-sky="day" hidden>
       <header id="cw-header">
         <a href="/" aria-label="FeatureCreep" lang="en">
