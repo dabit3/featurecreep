@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'unzip-the-moon') {
+  if (game === 'two-splashes') {
+    const { mountSplashes } = await import('./features/splashes/index.js');
+    await mountSplashes(section);
+  } else if (game === 'unzip-the-moon') {
     const { mountUnzip } = await import('./features/unzip/index.js');
     await mountUnzip(section);
   } else if (game === 'car-window-parkour') {

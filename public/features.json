@@ -1276,15 +1276,28 @@
   },
   {
     "id": "two-splashes",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Two Splashes",
     "description": "Blow a trench through the wheat to guide a whale to sea. Turn the windmill one way to bend her path or the other to hurry her calf into the trench before the wheat springs back.",
     "prompt": "The whale makes its way through the field of wheat. Be the wind, and make waves on the surface of the wheat to guide her towards the sea. Blow strongly enough to cut a trench that she will be unable to leave. Her calf must reach this trench before the wheat stands upright again. Turn the windmill one way to curve the path, and the other way to speed the calf along. There will be fresh fields at every harvest. Await 2 splashes.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134476217420013690",
-    "plannedVersion": "v0.41.0",
     "queuedAt": "2026-12-20T02:50:19Z",
-    "startedAt": "2026-12-21T09:08:29Z"
+    "startedAt": "2026-12-21T09:08:29Z",
+    "shippedAt": "2026-12-21T09:51:30Z",
+    "version": "v0.41.0",
+    "screenshots": [
+      { "src": "/media/v0.41.0/wind-curve.webp", "alt": "The wind carves a bend through golden wheat to steer the mother whale past a red barn." },
+      { "src": "/media/v0.41.0/tailwind.webp", "alt": "A tailwind races down the trench to hurry the calf through Gullhaven." },
+      { "src": "/media/v0.41.0/flint-abbey.webp", "alt": "The whales thread between a silo and a hedge in the fields of Flint Abbey." },
+      { "src": "/media/v0.41.0/breach.webp", "alt": "The mother breaches beyond the red pennants as her calf approaches the coast." },
+      { "src": "/media/v0.41.0/peak-second-splash.webp", "alt": "The calf lands in a fan of spray beside ripples from the first splash." }
+    ],
+    "video": {
+      "src": "/media/v0.41.0/two-splashes.mp4",
+      "poster": "/media/v0.41.0/wind-curve.webp",
+      "caption": "Carve a path through Gullhaven, turn the mill to hurry the calf along and watch both whales splash down."
+    }
   },
   {
     "id": "record-skater",
