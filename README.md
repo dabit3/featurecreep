@@ -3,11 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Three Shushes (v0.43.0)
+## Strawberry Clock (v0.44.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=three-shushes`. No keys, install or build needed.
+`/?game=strawberry-clock`. No keys, install or build needed.
+
+- Fly into all 12 strawberries before 6:00. Steer with **WASD**, the
+  **arrow keys** or the red thumbstick, or tap, click or drag on the dial.
+- Each pluck springs the minute hand ahead. The tip costs more time than
+  the hub, and a lighter hand moves faster. The clock predicts the jump
+  for the nearest berry.
+- **Drop** or **Space** returns the last berry, winding the hand back
+  but knocking the bee down. You must pick the berry again.
+- **Esc** pauses, **R** retries and **M** toggles sound.
+
+Canvas 2D draws the clockwork and bee over an original pâtisserie scene.
+Web Audio synthesizes the escapement, flight, plucks, ratchet and bells.
+Calistoga, Oleo Script and Quicksand are bundled under the OFL.
+
+## Three Shushes (v0.43.0)
+
+Open `/?game=three-shushes`.
 
 - Hold the screen, mouse or **Space** to tug when the film is loud.
   Release when it goes quiet. Watch the red annoyance bar.

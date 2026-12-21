@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'three-shushes') {
+  if (game === 'strawberry-clock') {
+    const { mountClock } = await import('./features/strawberry/index.js');
+    await mountClock(section);
+  } else if (game === 'three-shushes') {
     const { mountShush } = await import('./features/shush/index.js');
     await mountShush(section);
   } else if (game === 'record-skater') {

@@ -1351,15 +1351,39 @@
   },
   {
     "id": "strawberry-clock",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Strawberry Clock",
     "description": "Fly up to a giant clock’s minute hand and pick all 12 strawberries before the shop closes at six. Each berry you pluck makes the lighter hand jump ahead. Drop one back to buy time at the cost of altitude.",
     "prompt": "Fly up to the minute hand of a huge clock and pluck strawberries off it. Each strawberry plucked causes the hand to be lighter and jump ahead. The shop shuts at 6 o'clock.  Will you manage to collect all 12 in time? You can drop a strawberry onto the hand to gain more time, but lose height.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134485588761878993",
-    "plannedVersion": "v0.44.0",
     "queuedAt": "2026-12-20T03:35:58Z",
-    "startedAt": "2026-12-21T12:03:10Z"
+    "startedAt": "2026-12-21T12:03:10Z",
+    "shippedAt": "2026-12-21T12:28:10Z",
+    "version": "v0.44.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.44.0/ascent.webp",
+        "alt": "The bee climbs past nine on the porcelain dial toward 12 strawberries on the minute hand."
+      },
+      {
+        "src": "/media/v0.44.0/spring.webp",
+        "alt": "The third pluck springs the gilded hand ahead by two minutes."
+      },
+      {
+        "src": "/media/v0.44.0/rewind.webp",
+        "alt": "A strawberry arcs back to an empty socket as the bee falls and the clock rewinds eight minutes."
+      },
+      {
+        "src": "/media/v0.44.0/five-minutes.webp",
+        "alt": "A five-minute jump swings the last three strawberries past the bottom of the clock."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.44.0/strawberry-clock.mp4",
+      "poster": "/media/v0.44.0/shop.webp",
+      "caption": "A flight around the dial: pluck three, drop one to buy eight minutes, then pick the full dozen by 5:47."
+    }
   },
   {
     "id": "eclipse-smuggler",
