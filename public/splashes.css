@@ -68,6 +68,8 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
 #splashes {
   --brush: url('./src/features/splashes/art/brush.webp') center / 100% 100% no-repeat;
   --gold: #ffd484;
+  --hud-top: max(1.8dvh, env(safe-area-inset-top));
+  --below-hud: calc(var(--hud-top) + 48px);
   width: 100%;
   height: 100dvh;
   overflow: hidden;
@@ -103,7 +105,7 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
 }
 #ts-nav {
   position: absolute;
-  inset: max(1.8dvh, env(safe-area-inset-top)) var(--edge) auto;
+  inset: var(--hud-top) var(--edge) auto;
   display: flex;
   align-items: center;
   gap: clamp(7px, 1.6vw, 33px);
@@ -219,7 +221,7 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
 }
 #ts-pace, #ts-health {
   position: absolute;
-  top: max(1.8dvh, env(safe-area-inset-top));
+  top: var(--hud-top);
   display: flex;
   align-items: center;
   height: 44px;
@@ -300,7 +302,7 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
 #ts-hint, #ts-begin {
   position: absolute;
   isolation: isolate;
-  top: 10%;
+  top: max(10%, var(--below-hud));
   transform: translateX(-50%);
   left: 50%;
   white-space: nowrap;
@@ -315,9 +317,9 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
 #ts-begin > span { display: block; font: 500 .83em/1.15 var(--sans); margin-top: .4em; }
 #splashes[data-splashes="1"] #ts-hint,
 #splashes[data-splashes="2"] #ts-hint {
-  top: 11%;
+  top: max(11%, var(--below-hud));
   color: #ffedb2;
-  font-size: clamp(23px, 4dvh, 46px);
+  font-size: min(6.6vw, clamp(23px, 4dvh, 46px));
 }
 #ts-sheet {
   max-width: min(530px, 94vw);
@@ -372,7 +374,7 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
   #ts-call { bottom: max(6.4%, 44px, env(safe-area-inset-bottom)); }
   #ts-call p { font-size: clamp(16px, 4.65vw, 26px); }
   #ts-mill { left: 50%; transform: translateX(-50%); }
-  #ts-begin { top: 10.5%; bottom: auto; }
+  #ts-begin { top: max(10.5%, var(--below-hud)); bottom: auto; }
 }
 @media (max-aspect-ratio: 6/5) and (min-aspect-ratio: 7/10) {
   #ts-home { background-size: cover, 100% 122%; background-position: center 40%; }
@@ -417,8 +419,9 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
   #ts-logo img { width: 1.25em; }
 }
 @media (min-aspect-ratio: 6/5) and (max-height: 650px) {
+  #splashes { --hud-top: max(2px, env(safe-area-inset-top)); }
   #ts-home h1 { top: 2%; width: 68dvh; }
-  #ts-nav { top: 2px; font-size: 15px; }
+  #ts-nav { font-size: 15px; }
   #ts-call { bottom: 2.4%; gap: 0; }
   #ts-call p { font-size: 3.5dvh; }
   #ts-choose { font-size: 16px; }
@@ -428,8 +431,8 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
   #ts-mill { --tower: 15dvh; gap: 5px; }
   #ts-mill button { width: clamp(90px, 14vw, 111px); height: 55px; }
   #ts-mill kbd, #ts-help span, #ts-notes kbd, .ts-keys { display: none; }
-  #ts-pace, #ts-health { top: 2px; font-size: 16px; }
-  #ts-hint { top: 10.5%; font-size: 16px; }
+  #ts-pace, #ts-health { font-size: 16px; }
+  #ts-hint { top: max(10.5%, var(--below-hud)); font-size: 16px; }
   #ts-begin { bottom: 4%; left: 72%; font-size: 17px; }
   #ts-sheet > div { padding-block: 20px; }
   #ts-heading { margin: 6px 0; }
@@ -442,11 +445,14 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
   #ts-call { bottom: 0; }
   #ts-call #ts-error { display: block; }
   #ts-pace #ts-place { display: none; }
-  #ts-hint { top: 8.9%; padding: .28em 1.6em; }
+  #ts-hint { padding: .28em 1.6em; }
   #splashes[data-splashes="0"] #ts-hint { font-size: clamp(13px, 4dvh, 16px); }
   #ts-begin { left: 77%; }
   #ts-sheet p { font-size: 17px; margin-bottom: 8px; }
   #ts-sheet #ts-action { height: 48px; font-size: 21px; }
+}
+@media (min-aspect-ratio: 6/5) and (max-height: 470px) and (min-width: 601px) {
+  #splashes[data-splashes="0"] #ts-hint { top: max(8.9%, calc(var(--hud-top) + 34px)); }
 }
 @media (pointer: coarse) {
   #ts-mill kbd, #ts-notes kbd, .ts-keys { display: none; }
