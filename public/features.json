@@ -1019,15 +1019,27 @@
   },
   {
     "id": "breadcrumb-trail",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Breadcrumb Trail",
     "description": "Guide a hiker home with six breadcrumbs. Pinch two together to turn a thieving pigeon into a winged crumb, then clap to steer it before its third flap.",
     "prompt": "Lead a hiker back to his house, dropping 6 breadcrumbs along the way. Drop 1 breadcrumb for every step you take. The hiker will always follow the closest one. Some pigeons will try to steal your largest breadcrumb. If you pinch 2 breadcrumbs together, the thief will turn into a breadcrumb with wings. Clap to make it change direction. It will take 3 flaps before the breadcrumb is eaten. Ring the doorbell when you arrive at the house. There are new trails to explore each day.",
     "author": "@Pipc2025",
     "sourceUrl": "https://x.com/Pipc2025/status/2134439943321931856",
-    "plannedVersion": "v0.31.0",
     "queuedAt": "2026-12-20T00:16:35Z",
-    "startedAt": "2026-12-21T00:44:14Z"
+    "startedAt": "2026-12-21T00:44:14Z",
+    "shippedAt": "2026-12-21T01:24:12Z",
+    "version": "v0.31.0",
+    "screenshots": [
+      { "src": "/media/v0.31.0/trail.webp", "alt": "A hiker sets off along the golden bootprints toward a cottage in Fern Hollow." },
+      { "src": "/media/v0.31.0/dive.webp", "alt": "A pigeon swoops toward the larger of two breadcrumbs as the hiker closes in." },
+      { "src": "/media/v0.31.0/flight.webp", "alt": "A winged breadcrumb flies toward the pigeon. A clap will turn it toward the hiker." },
+      { "src": "/media/v0.31.0/bell.webp", "alt": "With all six crumbs dropped, the brass bell hangs beside the cottage door." }
+    ],
+    "video": {
+      "src": "/media/v0.31.0/fern-hollow.mp4",
+      "poster": "/media/v0.31.0/flight.webp",
+      "caption": "Walk Fern Hollow, pinch away two pigeon raids and clap to steer both winged crumbs. Pull the bell cord to get home for supper."
+    }
   },
   {
     "id": "peekaboo-planet",
