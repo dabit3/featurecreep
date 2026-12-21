@@ -1387,15 +1387,39 @@
   },
   {
     "id": "eclipse-smuggler",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Eclipse Smuggler",
     "description": "Smuggle cargo from Earth to Mars. Wait for moving shadows to line up or risk a shortcut through sunlight. Orbital customs locks on after five seconds in the open.",
     "prompt": "Eclipse Smuggler: Hauling contraband from Earth to Mars, you can only fly unseen inside planetary and lunar shadow cones. Drift into direct sunlight and orbital customs locks on in 5 seconds. Hop from moon shadow to asteroid shadow and slip into the drop zone before orbit moves.",
     "author": "@RajanthaR",
     "sourceUrl": "https://x.com/RajanthaR/status/2134481875062460752",
-    "plannedVersion": "v0.45.0",
     "queuedAt": "2026-12-20T03:49:07Z",
-    "startedAt": "2026-12-21T12:49:30Z"
+    "startedAt": "2026-12-21T12:49:30Z",
+    "shippedAt": "2026-12-21T13:19:53Z",
+    "version": "v0.45.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.45.0/earth.webp",
+        "alt": "The freighter waits in Earth's blue shadow as the Moon moves into range."
+      },
+      {
+        "src": "/media/v0.45.0/lock.webp",
+        "alt": "The freighter has 3.8 seconds to reach the Moon’s shadow before customs locks on."
+      },
+      {
+        "src": "/media/v0.45.0/belt.webp",
+        "alt": "A plotted course leads from Vesta toward the tip of Pallas’s shadow."
+      },
+      {
+        "src": "/media/v0.45.0/mars.webp",
+        "alt": "The freighter leaves Deimos behind to catch the gold drop ring in the shadow of Mars."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.45.0/lunar-pass.mp4",
+      "poster": "/media/v0.45.0/eclipse.webp",
+      "caption": "Six locks broken: a shipment of black ice crosses the asteroid belt and slips past Phobos and Deimos to dock at Mars."
+    }
   },
   {
     "id": "one-spool",
