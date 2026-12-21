@@ -2,6 +2,7 @@ import { W, H, clamp } from './flight.js';
 
 export const TRAVEL = 42;
 export const SNAP = 19;
+export const POPUP_STEP = 16;
 
 // Positions along the facing edges use the same units as ship.y. A grip
 // pushed against a stop slides the other pane instead of stranding a gate.
@@ -60,7 +61,8 @@ export function edge(win, rect, room) {
 export function alignment(a, b, shift) {
   const dx = b.x - a.x;
   const dy = b.y + b.height * (.5 + shift / H) - (a.y + a.height / 2);
-  const tolerance = Math.max(8, Math.min(a.height, b.height) * .055);
+  // Even the shortest window must have a link range at least one key step wide.
+  const tolerance = Math.max(POPUP_STEP / 2, Math.min(a.height, b.height) * .055);
   const horizontal = dx < -16 || dx > Math.max(190, a.height * .75);
   return { linked: !horizontal && Math.abs(dy) <= tolerance, horizontal, dx, dy };
 }

@@ -4,7 +4,7 @@ import {
   COOLDOWN, DOCK, GEMS, H, PHASE_TIME, STEP, W,
   gate, intersects, newFlight, phase, security, step, waypoint,
 } from '../public/src/features/wormhole/flight.js';
-import { alignment, desk, edge, point, slide, TRAVEL } from '../public/src/features/wormhole/layout.js';
+import { alignment, desk, edge, point, slide, POPUP_STEP, TRAVEL } from '../public/src/features/wormhole/layout.js';
 
 function fly(f, input, seconds, linked = true) {
   for (let i = 0; i < Math.round(seconds / STEP); i++) step(f, { x: 0, y: 0, ...input }, linked);
@@ -150,4 +150,14 @@ test('two browser windows compare the facing edges in desktop space, not local c
   assert.ok(!alignment(a, { ...b, x: 1600 }, 0).linked);
   assert.ok(!alignment(a, b, 58).linked);
   assert.ok(alignment(a, { ...b, y: b.y - 58 }, 58).linked);
+});
+
+test('keyboard nudges cannot jump across the link range of a short popup', () => {
+  const a = { x: 600, y: 0, height: 506 };
+  for (const offset of [-12, 12]) {
+    const b = { x: 608, y: (a.height - 168) / 2 + offset, height: 168 };
+    assert.equal(alignment(a, b, 0).linked, false);
+    b.y -= Math.sign(offset) * POPUP_STEP;
+    assert.equal(alignment(a, b, 0).linked, true);
+  }
 });

@@ -1,5 +1,5 @@
 import { gate, H, clamp } from './flight.js';
-import { desk, slide, point } from './layout.js';
+import { desk, slide, point, POPUP_STEP } from './layout.js';
 import { field } from './scene.js';
 
 export function workspace(root, art, controls) {
@@ -64,7 +64,7 @@ export function workspace(root, art, controls) {
     return { linked: !dy, dy };
   }
   function nudge(room, amount) {
-    if (split) controls.pair.move(0, amount);
+    if (split) controls.pair.move(0, Math.sign(amount) * POPUP_STEP);
     else {
       offsets = slide(offsets, room, amount, shift);
       position();
