@@ -67,6 +67,14 @@ export class Rescue {
     return span + Number(elapsed > 0 && !!this.slots[span]);
   }
 
+  nextSocket(aim, direction) {
+    const first = this.locked;
+    const last = this.slots.length - 1;
+    if (first > last || this.phase === 'won') return null;
+    if (direction > 0) return aim === null || aim === last ? first : aim + 1;
+    return aim === null || aim === first ? last : aim - 1;
+  }
+
   preview(index, kind) {
     if (index < this.locked) return { error: 'The crew is using that part.' };
     const slots = [...this.slots];

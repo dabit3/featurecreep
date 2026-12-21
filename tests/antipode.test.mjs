@@ -58,6 +58,19 @@ test('preview flips the whole route without committing, with the same endpoint f
   assert.deepEqual(game.slots, before);
 });
 
+test('arrows start at and wrap between editable sockets during a rescue', () => {
+  const game = new Rescue();
+  assemble(game, solutions[0]);
+  game.launch();
+  advance(game, .6);
+  assert.equal(game.nextSocket(null, 1), 1);
+  assert.equal(game.nextSocket(null, -1), 2);
+  assert.equal(game.nextSocket(2, 1), 1);
+  assert.equal(game.nextSocket(1, -1), 2);
+  advance(game, 3.5);
+  assert.equal(game.nextSocket(null, 1), null);
+});
+
 test('crew lock used segments but leave a gap editable during a rescue', () => {
   const game = new Rescue();
   game.place(0, 'stairs');

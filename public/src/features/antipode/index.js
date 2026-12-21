@@ -266,10 +266,8 @@ export async function mountAntipode(root) {
     if (event.repeat && !key.startsWith('arrow')) return;
     if (['1', '2', '3', '4'].includes(key)) choose(kinds[Number(key) - 1]);
     else if (key === 'arrowleft' || key === 'arrowright') {
-      const n = game.slots.length;
-      const step = key === 'arrowleft' ? -1 : 1;
-      const current = aim ?? (step > 0 ? -1 : 0);
-      target((current + step + n) % n);
+      const next = game.nextSocket(aim, key === 'arrowleft' ? -1 : 1);
+      if (next !== null) target(next);
     } else if (key === 'enter') place(aim);
     else if (key === ' ') send();
     else if (key === 'z') edit('undo');
