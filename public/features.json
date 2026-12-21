@@ -1423,14 +1423,15 @@
   },
   {
     "id": "one-spool",
-    "status": "queued",
+    "status": "in_progress",
     "title": "One Spool",
     "description": "With one spool of thread, stitch a rooftop to a canyon wall and walk across the seam. Give the town a way out before its island drifts away.",
     "prompt": "Give me a needle that stitches two surfaces together at the edges. I can sew a rooftop onto the side of a canyon and walk across the seam. Give me one spool of thread and a town that needs a route out before its island drifts away.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134476233379553554",
     "plannedVersion": "v0.46.0",
-    "queuedAt": "2026-12-20T04:05:08Z"
+    "queuedAt": "2026-12-20T04:05:08Z",
+    "startedAt": "2026-12-21T13:47:47Z"
   },
   {
     "id": "teapot-lighthouse",
