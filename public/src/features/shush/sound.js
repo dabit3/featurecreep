@@ -87,8 +87,17 @@ export class CinemaSound {
     source.stop(when + duration);
   }
 
-  cut(g) {
+  stopFilm() {
     this.film?.source.stop();
+    this.film = null;
+    // During a shot only the score uses oscillators, including scheduled notes.
+    for (const source of this.sources) {
+      if (source instanceof OscillatorNode) source.stop();
+    }
+  }
+
+  cut(g) {
+    this.stopFilm();
     const fx = soundtrack[g.shot];
     this.film = fx && this.sample(fx, 0.28);
     if (g.shot === 'clock') {
@@ -125,7 +134,7 @@ export class CinemaSound {
         this.sample('audience', 0.67);
       }
       if (event === 'open') {
-        this.film?.source.stop();
+        this.stopFilm();
         this.hiss?.gain.setTargetAtTime(0, now + 0.25, 0.15);
         this.sample('rip', 1.5);
         this.tone(96, 0.39, 0.28);
@@ -134,7 +143,7 @@ export class CinemaSound {
       if (event === 'crunch') this.sample('crunch', 1.8, 0.84 + (g.progress - 1.4) * 0.81);
       if (event === 'swallow') this.sample('gulp', 1.22);
       if (event === 'out' || event === 'won') {
-        this.film?.source.stop();
+        this.stopFilm();
         this.foil?.source.stop();
         if (event === 'out') {
           this.tone(1800, 0.28, 0.04, 0.35, 'square');

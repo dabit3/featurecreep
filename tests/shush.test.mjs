@@ -11,6 +11,33 @@ test('starting a show without opting in does not start Web Audio', () => {
   assert.equal(sound.ctx, undefined);
 });
 
+test('opening the bag cuts scheduled score notes but leaves the rip and shush audible', t => {
+  const original = globalThis.OscillatorNode;
+  globalThis.OscillatorNode = class {
+    stop() { this.stopped = true; }
+  };
+  t.after(() => {
+    if (original) globalThis.OscillatorNode = original;
+    else delete globalThis.OscillatorNode;
+  });
+  const sound = new CinemaSound();
+  sound.ctx = { currentTime: 1 };
+  const film = { stop() { this.stopped = true; } };
+  const shush = { stop() { this.stopped = true; } };
+  sound.sources.add(shush);
+  sound.sample = name => name === 'boom' ? { source: film } : undefined;
+  sound.tone = () => sound.sources.add(new OscillatorNode());
+  const game = new Showing();
+  game.shotIndex = game.reel.indexOf('blast');
+  sound.cut(game);
+  const score = [...sound.sources].slice(1);
+  assert.ok(score.length > 0);
+  sound.mix(game, ['open']);
+  assert.ok(film.stopped && score.every(note => note.stopped));
+  assert.ok(!shush.stopped);
+  assert.ok([...sound.sources].some(note => note instanceof OscillatorNode && !note.stopped));
+});
+
 function followCues(game, until, fps = 60) {
   const events = [];
   for (let i = 0; i < 60 * fps && !until(game); i++) {
