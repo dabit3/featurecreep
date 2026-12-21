@@ -136,7 +136,7 @@ export async function mountPixel(root) {
     get('finish').hidden = false;
     get('stat').textContent = run.painted + ' / 6 colors restored';
     get('result').querySelector('h2').textContent = win ? 'World restored' : 'Pixel deleted';
-    get('record').textContent = win ? bestTime(run) : 'The wave caught you after ' + run.time.toFixed(1) + ' s.';
+    if (!win) get('record').textContent = 'The wave caught you after ' + run.time.toFixed(1) + ' s.';
     get('again').textContent = win ? 'Run again' : 'Try again';
     get('mode').hidden = !win && !run.rush;
     get('mode').textContent = run.rush ? 'Classic run' : 'Faster wave';
@@ -154,6 +154,7 @@ export async function mountPixel(root) {
         remainder -= step;
       }
       for (const event of run.events) {
+        if (event.kind === 'restored') get('record').textContent = bestTime(run);
         display.flash(event);
         speaker.play(event);
       }
