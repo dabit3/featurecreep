@@ -259,7 +259,10 @@ export async function mountUnzip(root) {
     if (code === 'KeyM') $('sound').click();
     else if (event.key === '?') $('help').click();
     else if (code === 'KeyR' && run.phase !== 'title') start(run.index);
-    else if ((code === 'Escape' || code === 'KeyP') && run.running) $('pause').click();
+    else if ((code === 'Escape' || code === 'KeyP') && run.running) {
+      event.preventDefault();
+      $('pause').click();
+    }
     else if (code === 'Space' || code === 'Enter') {
       if (run.phase === 'title') start();
       else if (!run.running) next();
