@@ -1695,14 +1695,15 @@
   },
   {
     "id": "three-sips",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Three Sips",
     "description": "Get an ice cube out of a straw in three sips. Melt just enough to round each bend. Use the air bubble to plug gaps or take shelter inside it.",
     "prompt": "Play with an ice cube in a drinking straw. You have three sips to get out. Press to allow some ice to melt and mould around the bends. If you melt too much then you will fall through a gap and enter the glass. With each sip you move an air bubble which you can use to plug gaps – or take shelter in.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134519417815867901",
     "plannedVersion": "v0.53.0",
-    "queuedAt": "2026-12-20T05:51:36Z"
+    "queuedAt": "2026-12-20T05:51:36Z",
+    "startedAt": "2026-12-21T22:17:30Z"
   },
   {
     "id": "elevator-treaty",
