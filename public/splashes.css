@@ -407,12 +407,12 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
 @media (max-width: 375px) {
   #ts-nav { inset-inline: 8px; }
   #ts-nav .games-button { margin-left: 4px; }
-  #splashes:has(#ts-home[hidden]) #ts-help { visibility: hidden; }
+  #ts-health { left: auto; right: 151px; transform: none; gap: 5px; }
+  #ts-life { width: 12vw; }
   body:has(#splashes:not([hidden])) .site-footer .devin-credit { font-size: 0; }
 }
 @media (max-width: 325px) {
   #ts-nav .games-button svg { display: none; }
-  #ts-health { left: 51%; }
   #ts-logo img { width: 1.25em; }
 }
 @media (min-aspect-ratio: 6/5) and (max-height: 650px) {
