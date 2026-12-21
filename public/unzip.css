@@ -88,10 +88,10 @@ body:has(#unzip:not([hidden])) .history-dialog { border-color: #aa8f5b; }
   position: absolute;
   mask-image: linear-gradient(90deg, transparent, #000 4% 96%, transparent);
   width: 65vw;
-  height: 100dvh;
-  top: 50%;
+  height: calc(100dvh - clamp(58px, 8dvh, 96px));
+  bottom: 0;
   left: 31%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   touch-action: none;
   cursor: pointer;
 }
@@ -282,7 +282,13 @@ body:has(#unzip:not([hidden])) .history-dialog { border-color: #aa8f5b; }
 }
 @media (max-aspect-ratio: 11/10) {
   #unzip { background-position: 29% center; }
-  #um-sea { left: 50%; top: 34%; width: 100vw; height: 56dvh; }
+  #unzip::before {
+    content: '';
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, #01101eca 65%, #01101e66);
+  }
+  #um-sea { left: 50%; bottom: 38%; width: 100vw; height: min(56dvh, 62dvh - 62px); }
   #um-home, #um-bridge, #um-outcome { left: 50%; top: 76%; width: min(92vw, 450px); }
   #um-home h1 img { width: min(54vw, 27dvh); }
   #um-home p { margin: 1.1dvh auto 1.7dvh; font-size: clamp(15px, 2.05dvh, 20px); }
@@ -322,7 +328,7 @@ body:has(#unzip:not([hidden])) .history-dialog { border-color: #aa8f5b; }
   #um-header .games-button::before { display: none; }
 }
 @media (max-aspect-ratio: 11/10) and (max-height: 730px) {
-  #um-sea { top: 31%; height: 49dvh; }
+  #um-sea { bottom: 44.5%; height: min(49dvh, 55.5dvh - 50px); }
   #um-home { top: 73%; }
   #um-home h1 img { width: 24dvh; }
   #um-bridge { bottom: 44px; }
@@ -342,7 +348,7 @@ body:has(#unzip:not([hidden])) .history-dialog { border-color: #aa8f5b; }
   #um-home p { margin: 1.3dvh auto 2.5dvh; font-size: 15px; }
   #unzip #um-chart, #unzip #um-again { margin: 2px auto 0; min-height: 32px; font-size: 14px; }
   #unzip .um-brass { min-height: 42px; min-width: 175px; font-size: 16px; }
-  #um-sea { left: 27%; width: 57vw; height: 100dvh; }
+  #um-sea { left: 27%; width: 57vw; height: calc(100dvh - 60px); bottom: 16px; }
   #um-bridge h2, #um-outcome h2 { font-size: 22px; margin: 3px 0; }
   #um-instruments { display: flex; align-items: center; width: 100%; gap: 5%; margin: 1dvh auto; }
   #um-wheel { width: 52%; max-width: 48dvh; }
