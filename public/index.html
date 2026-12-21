@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#071325" />
-    <meta name="description" content="Slide the goalposts and save five penalties. An accordion signals your goal width to the other keeper. Did you leave your striker enough room to score?" />
-    <title>Accordion penalties · FeatureCreep</title>
-    <link rel="icon" href="/src/features/accordion/art/shield.svg" />
+    <meta name="theme-color" content="#064367" />
+    <meta name="description" content="Eight arms. Nine letters. One last boat. Match the seals, hook your arms on the ebb tide and get the mail out before the ferry sails." />
+    <title>Octopus Mail · FeatureCreep</title>
+    <link rel="icon" href="/src/features/mail/art/wings.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -58,6 +58,7 @@
     <link rel="stylesheet" href="/puncture.css" />
     <link rel="stylesheet" href="/fox.css" />
     <link rel="stylesheet" href="/accordion.css" />
+    <link rel="stylesheet" href="/mail.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -67,6 +68,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=octopus-mail" data-game="octopus-mail">Octopus Mail</a>
         <a href="/?game=accordion-penalties" data-game="accordion-penalties">Accordion penalties</a>
         <a href="/?game=fox-on-the-keys" data-game="fox-on-the-keys">Fox on the Keys</a>
         <a href="/?game=punctured-moon" data-game="punctured-moon">Punctured Moon</a>
@@ -118,6 +120,77 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="octopus" aria-label="Octopus Mail" data-screen="title" hidden>
+      <div id="mail-cover" aria-hidden="true"></div>
+      <a id="mail-brand" href="/?game=octopus-mail" aria-label="FeatureCreep — Octopus Mail">
+        <img src="/src/features/mail/art/brand.webp" alt="FeatureCreep" width="670" height="134" />
+      </a>
+      <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+        Games <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 6 5 6 5-6"/></svg>
+      </button>
+      <section id="mail-welcome">
+        <h1><img src="/src/features/mail/art/title.webp" width="1080" height="662" alt="Octopus Mail" /></h1>
+        <p>Eight arms. Nine letters. One last boat.</p>
+        <div id="mail-launch">
+          <button type="button" class="mail-play" id="mail-start" disabled>Start delivery</button>
+        </div>
+        <a href="https://x.com/rimjhim35852/status/2134518033141965305" rel="noopener noreferrer" target="_blank">Idea by <b>@rimjhim35852</b> ↗</a>
+      </section>
+      <div id="mail-playfield" hidden>
+        <canvas id="mail-harbor" aria-hidden="true"></canvas>
+        <div id="mail-targets" role="group" tabindex="-1" aria-label="Choose an arm from 1 to 8, then a matching mailbox A to H or a second arm to hook. I is the final quill mailbox."></div>
+        <div id="mail-score">
+          <img src="/src/features/mail/art/letter.webp" alt="" width="320" height="193" />
+          <div><strong id="mail-posted">0</strong><span> / 9</span><small id="mail-stamps">Posted</small></div>
+        </div>
+        <div id="mail-clock" role="timer"><span>Departs in </span><b>1:15</b></div>
+        <div id="mail-tide">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" />
+            <circle id="mail-ring" cx="20" cy="20" r="18" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" />
+            <path d="M18 10v15c-1.7-1-4.6-.5-6.3 1-2 1.7-2.4 4.5-.3 5.6 3.1 1.7 8.7-.7 8.7-4.9V15c4.3 1.1 6 3.9 5.2 7.7 5.7-6.3-.6-10.1-3.7-13.8L20 7h-2Z"/>
+          </svg>
+          <div><strong id="mail-flow" aria-live="polite">Flood tide →</strong><div id="mail-beat"><i></i></div></div>
+        </div>
+        <div id="mail-hint" role="status"></div>
+      </div>
+      <div id="mail-tools">
+        <button id="mail-sound" class="mail-pearl" aria-pressed="false" aria-label="Sound" title="Turn sound on (M)">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 12h5l7-6v20l-7-6H4z" fill="currentColor"/>
+            <path class="on" d="M21 11q5 5 0 10M25 6q9 10 0 20"/>
+            <path class="off" d="m21 13 7 7m-7 0 7-7"/>
+          </svg>
+        </button>
+        <button id="mail-help" class="mail-pearl" aria-label="How to play" title="How to play (?)" aria-haspopup="dialog">?</button>
+        <button id="mail-pause" class="mail-pearl" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 7v18m12-18v18" stroke-width="6"/></svg>
+        </button>
+      </div>
+      <p id="mail-error" role="alert" hidden>The post office couldn’t open. <a href="/?game=octopus-mail">Try again</a></p>
+      <dialog id="mail-card" aria-labelledby="mail-heading">
+        <div class="mail-paper">
+          <img class="mail-icon" src="/src/features/mail/art/wings.webp" alt="" width="128" height="111" />
+          <h2 id="mail-heading" tabindex="-1"></h2>
+          <div id="mail-guide" hidden>
+            <p><b>Match the seals.</b> Drag a bubble to its mailbox or tap both. Each note makes your arms repeat their last move.</p>
+            <p><b>When the tide turns,</b> repeats take letters back! Tap two arms or drag one to another. They hook for one note, so the clerk can stamp their mail safe.</p>
+            <p><b>Make as many pairs as you like.</b> Repost anything pulled out. Once eight letters are stamped, send Arm 8’s last letter to the gold box.</p>
+            <p class="mail-keys"><b>1–8</b> arm · <b>A–H</b> box · <b>I</b> gold box<br /><b>P</b> pause · <b>R</b> restart · <b>M</b> sound</p>
+          </div>
+          <p id="mail-report"></p>
+          <blockquote id="mail-resignation" hidden>
+            Dear Captain,<br />I resign. I’ve always wanted to be a solo act.<br /><em>Yours, Arm No. 8</em>
+          </blockquote>
+          <button id="mail-main" class="mail-play" autofocus></button>
+          <div class="mail-options">
+            <button id="mail-rules">How to play</button>
+            <button id="mail-reset">Restart</button>
+            <button id="mail-home">Back to title</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
     <main id="pen-match" aria-label="Accordion penalties" data-screen="title" hidden>
       <div id="pen-photo" aria-hidden="true"></div>
       <canvas id="pen-pitch" tabindex="-1" aria-label="Penalty area. Move the left post with A and D, the right with left and right arrows. Space locks or shoots." hidden></canvas>
@@ -4342,8 +4415,8 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.51.0</span></span>
-        <a class="devin-credit" href="https://devin.ai/" target="_blank" rel="noopener noreferrer">
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.52.0</span></span>
+        <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
         </a>
