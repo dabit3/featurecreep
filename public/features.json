@@ -1212,15 +1212,27 @@
   },
   {
     "id": "car-window-parkour",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Car Window Parkour",
     "description": "As rural Japan rolls past your car window, make two fingers jump at the golden cue. Land both fingertips beyond each house to keep your combo.",
     "prompt": "CAR WINDOW PARKOUR\n\nBuild a playable browser game in HTML, CSS and JavaScript Canvas. Match the three attached screenshots. Use realistic visuals, not pixel art or prerecorded video.\n\nFix the camera inside a moving car, facing the side window. Keep the window frame and mirror still. Scroll rural Japan right to left with parallax. A hand in a blue sleeve stays inside the car. Its index and middle fingers run as if touching the ground outside.\n\nTap, click or press Space at a golden cue to jump. Both fingertips must clear the entire house and land beyond it to score. Hitting a roof or wall resets the combo. Allow quick retries.\n\nModes:\n1. 昼の田園: Clear 5 houses, then offer もう一回.\n2. 夕暮れの海: Two houses, two timed jumps.\n3. 月夜の湖: Hold to charge and release at いま.\n\nUse Japanese UI, responsive 16:9 gameplay and natural hand motion. Test all modes, scoring, collisions and restart. Include local run instructions.",
     "author": "@taiyo_ai_gakuse",
     "sourceUrl": "https://x.com/taiyo_ai_gakuse/status/2134431850991067320",
-    "plannedVersion": "v0.39.0",
     "queuedAt": "2026-12-20T02:21:23Z",
-    "startedAt": "2026-12-21T07:16:51Z"
+    "startedAt": "2026-12-21T07:16:51Z",
+    "shippedAt": "2026-12-21T07:51:17Z",
+    "version": "v0.39.0",
+    "screenshots": [
+      { "src": "/media/v0.39.0/golden-cue.webp", "alt": "The golden jump cue lights up as a tiled roof approaches across the rice fields." },
+      { "src": "/media/v0.39.0/sunset.webp", "alt": "Two fingertips arc over a seaside house in the last rays of sunlight." },
+      { "src": "/media/v0.39.0/moonlight.webp", "alt": "A charged leap over a lit lakeside house beneath the full moon." },
+      { "src": "/media/v0.39.0/five-houses.webp", "alt": "Five consecutive clean landings in the countryside unlock a replay." }
+    ],
+    "video": {
+      "src": "/media/v0.39.0/car-window-parkour.mp4",
+      "poster": "/media/v0.39.0/sunset.webp",
+      "caption": "Jump on gold in the rice fields, clear both seaside houses, then hold and release at いま for the moonlit vault."
+    }
   },
   {
     "id": "unzip-the-moon",
