@@ -3,9 +3,36 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Dual-Window Wormhole (v0.33.0)
+
+Open `/` or `/?game=dual-window-wormhole`. Steal three crystals from
+the vault and smuggle them back to the orbital dock.
+
+- Drag either window by its title bar to line up the portals. Press
+  **Q / E** to slide the vault, or focus a title bar and use the arrows.
+  In portrait the portals face up and down, so slide the windows sideways.
+- Fly through the glowing edge with **WASD** or the **arrow keys**. You can
+  also tap a destination or drag across both windows to steer.
+- Dodge the red beams. **Phase** or **Space** shields you for 1.25 seconds
+  and recharges in five. The last crystal kills the lasers and moves the
+  exit. Realign the portals, fly back and land on the drop-off beacon.
+- **Esc** pauses, **R** retries, **?** opens the guide and **M** toggles
+  sound. Clear three vaults with faster traps and narrower openings.
+
+On desktop, **Pop out Vault Window** opens a second browser window. Move it
+beside the first on the same desktop. The two canvas edges are compared in
+screen coordinates; either window can steer the same 120 Hz flight over
+BroadcastChannel. Close the popup or select **Rejoin windows** to play
+inline. No popups, WebGL, account, or special permissions are required.
+
+Canvas 2D layers original fal.ai backgrounds, procedural portal textures,
+locally rendered ship and crystal sprites, and additive lighting. Reduced
+motion suppresses idle animation and flashes. Tektur and Instrument Sans
+are served locally under the OFL.
+
 ## Peekaboo Planet (v0.32.0)
 
-Open `/` or `/?game=peekaboo-planet`. Land on a planet that disappears
+Open `/?game=peekaboo-planet`. Land on a planet that disappears
 when you look straight at it. The pad is just as shy.
 
 - Choose **Begin descent**. Move the pointer or tap the window to look.

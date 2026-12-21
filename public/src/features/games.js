@@ -1,4 +1,8 @@
 export const gamePages = {
+  'dual-window-wormhole': {
+    title: 'Dual-Window Wormhole', section: '#wormhole', fallback: '#wh-error',
+    icon: './wormhole/art/fold.svg',
+  },
   'peekaboo-planet': {
     title: 'Peekaboo Planet', section: '#peekaboo', fallback: '#pp-error',
     icon: './peekaboo/art/iris.svg',
@@ -123,5 +127,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'peekaboo-planet';
+  return Object.hasOwn(gamePages, game) ? game : 'dual-window-wormhole';
 }

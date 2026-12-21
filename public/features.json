@@ -1067,15 +1067,27 @@
   },
   {
     "id": "dual-window-wormhole",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Dual-Window Wormhole",
     "description": "Drag two browser windows to line up their portals. Fly your ship across the gap, dodge the vault’s lasers and smuggle the loot back to safety.",
     "prompt": "Add a Dual-Window Wormhole mode: open two browser windows—one is safe space, the other is a laser-filled vault. Fly off the edge of Window A and your ship literally crosses into Window B. Drag the windows around your desktop to align portals, dodge traps, and smuggle loot.",
     "author": "@darkness131466",
     "sourceUrl": "https://x.com/darkness131466/status/2134441803214618815",
-    "plannedVersion": "v0.33.0",
     "queuedAt": "2026-12-20T00:48:37Z",
-    "startedAt": "2026-12-21T02:17:38Z"
+    "startedAt": "2026-12-21T02:17:38Z",
+    "shippedAt": "2026-12-21T02:45:57Z",
+    "version": "v0.33.0",
+    "screenshots": [
+      { "src": "/media/v0.33.0/orbit.webp", "alt": "The smuggler’s ship waits above a cobalt planet opposite a crimson vault with three golden crystals." },
+      { "src": "/media/v0.33.0/link.webp", "alt": "With the portals aligned, twin cyan thrusters fire toward the glowing edge of Window A." },
+      { "src": "/media/v0.33.0/phase.webp", "alt": "A blue phase shield surrounds the ship as it slips through the vault’s moving security beams." },
+      { "src": "/media/v0.33.0/escape.webp", "alt": "The ship returns to the orbital drop-off ring with all three crystals and the vault lasers offline." }
+    ],
+    "video": {
+      "src": "/media/v0.33.0/heist.mp4",
+      "poster": "/media/v0.33.0/link.webp",
+      "caption": "Slide the windows into line, slip through the vault lasers and steal all three crystals. Realign the exit and bring the haul home."
+    }
   },
   {
     "id": "orbital-railway",

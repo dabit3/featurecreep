@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'peekaboo-planet') {
+  if (game === 'dual-window-wormhole') {
+    const { mountWormhole } = await import('./features/wormhole/index.js');
+    await mountWormhole(section);
+  } else if (game === 'peekaboo-planet') {
     const play = section.querySelector('#pp-begin');
     const request = () => {
       play.setAttribute('aria-busy', 'true');

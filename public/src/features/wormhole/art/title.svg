@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 114">
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".18" stop-color="#f6f3ff"/><stop offset=".55" stop-color="#d8dcff"/>
+      <stop offset=".57" stop-color="#b2b4e3"/><stop offset=".92" stop-color="#eeedff"/><stop offset="1" stop-color="#a39de6"/>
+    </linearGradient>
+    <linearGradient id="bend">
+      <stop stop-color="#68c9ff"/><stop offset=".39" stop-color="#9768ff"/>
+      <stop offset=".72" stop-color="#dcaaff"/><stop offset="1" stop-color="#ff93de"/>
+    </linearGradient>
+    <g id="type" fill-rule="evenodd" transform="translate(25 16) skewX(-12)">
+      <path d="M0 0h27l7 53L55 0h24l9 53L107 0h28L99 78H68l-7-43-18 43H12Z"/>
+      <path d="M246 0h73q20 0 20 19v11q0 16-17 18l19 30h-30l-16-27h-22v27h-27Zm27 18v15h33q6 0 6-6v-3q0-6-6-6Z"/>
+      <path d="M349 0h37l23 42 24-42h35v78h-26V30l-25 43h-17l-25-43v48h-26Z"/>
+      <path d="M481 0h27v27h42V0h27v78h-27V49h-42v29h-27Z"/>
+      <path d="M610 0h55q23 0 23 21v36q0 21-23 21h-55q-22 0-22-21V21q0-21 22-21Zm13 21q-8 0-8 8v20q0 8 8 8h30q8 0 8-8V29q0-8-8-8Z"/>
+      <path d="M699 0h27v56h53l-8 22h-72Zm89 0h84v20h-57v10h51v17h-51v11h57v20h-84Z"/>
+    </g>
+    <radialGradient id="flare"><stop stop-color="#fff"/><stop offset=".26" stop-color="#ede5ff" stop-opacity=".8"/><stop offset="1" stop-color="#bfd6ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <use xlink:href="#type" y="4" fill="#645a94"/>
+  <use xlink:href="#type" fill="url(#steel)" stroke="#fff" stroke-opacity=".65" stroke-width="1.1"/>
+  <g transform="translate(201 55) rotate(-22)">
+    <ellipse rx="50" ry="37" fill="none" stroke="url(#bend)" stroke-width="13"/>
+    <ellipse rx="58" ry="43" fill="none" stroke="url(#bend)" stroke-width="2"/>
+    <ellipse rx="38" ry="28" fill="none" stroke="#dcd3ff" stroke-width="2.5"/>
+    <path d="M-81 12C-36 25 18 24 89-16 55 15-48 39-81 12" fill="url(#bend)"/>
+    <path d="M-90 13C-27 24 22 16 91-21 41 16-39 34-90 13" fill="white"/>
+  </g>
+  <ellipse fill="url(#flare)" cx="174" cy="30" rx="36" ry="3"/>
+  <ellipse fill="url(#flare)" cx="174" cy="30" rx="4" ry="16"/>
+</svg>
