@@ -287,14 +287,11 @@ export async function mountMail(root) {
     if (from !== undefined) selected = from;
     until = 0;
     if (kind === 'arm') {
-      if (game.arms[i].partner !== null) {
-        game.unhook(i);
+      if (selected !== null) {
+        game.hook(selected, i);
         selected = null;
-      } else if (selected === null) selected = i;
-      else {
-        if (i !== selected) game.hook(selected, i);
-        selected = null;
-      }
+      } else if (game.arms[i].partner !== null) game.unhook(i);
+      else selected = i;
     } else if (selected === null) {
       message('Pick a letter first, then its mailbox.', 1.15);
     } else if (game.letter(selected) === null) {
