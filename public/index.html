@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#09192d" />
-    <meta name="description" content="Aim a teapot lighthouse through the fog. Steam three ships past the rocks and keep enough sugar whole to pay the harbour toll." />
-    <title>Teapot Lighthouse · FeatureCreep</title>
-    <link rel="icon" href="/src/features/teapot/art/kettle.svg" />
+    <meta name="theme-color" content="#10191a" />
+    <meta name="description" content="Throw your only battery from robot to robot. Turn empty shells into steps, bridges and shields, then catch your own battery across the last gap." />
+    <title>One Battery · FeatureCreep</title>
+    <link rel="icon" href="/src/features/battery/art/cell.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -54,6 +54,7 @@
     <link rel="stylesheet" href="/eclipse.css" />
     <link rel="stylesheet" href="/spool.css" />
     <link rel="stylesheet" href="/teapot.css" />
+    <link rel="stylesheet" href="/battery.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -63,6 +64,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=one-battery" data-game="one-battery">One Battery</a>
         <a href="/?game=teapot-lighthouse" data-game="teapot-lighthouse">Teapot Lighthouse</a>
         <a href="/?game=one-spool" data-game="one-spool">One Spool</a>
         <a href="/?game=eclipse-smuggler" data-game="eclipse-smuggler">Eclipse Smuggler</a>
@@ -110,6 +112,94 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="battery" aria-label="One Battery" data-view="title" hidden>
+      <div id="ob-poster" aria-hidden="true"></div>
+      <canvas id="ob-yard" tabindex="-1" aria-label="Scrapyard. Move with left and right, jump with up. Select a chassis with Q or E and throw with Space, or drag to its battery bay."></canvas>
+      <header id="ob-head">
+        <a id="ob-brand" href="/">
+          <img src="/src/features/battery/art/cell.svg" alt="" />
+          <img src="/src/features/battery/art/brand.webp" alt="FeatureCreep" />
+        </a>
+        <div id="ob-zone">
+          <span id="ob-number"></span>
+          <div><b id="ob-bay"></b><div id="ob-route" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div id="ob-switches">
+          <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+            Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+          </button>
+          <button id="ob-reset" aria-label="Retry bay" title="Retry bay (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8.5 8.5 0 1 1 1 5M4 4v7h7"/></svg>
+          </button>
+          <button id="ob-sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path d="m16 9 6 6m0-6-6 6"/></svg>
+          </button>
+          <button id="ob-pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16m8-16v16" stroke-width="4"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="ob-cover">
+        <h1><img alt="One Battery" src="/src/features/battery/art/title.webp" /></h1>
+        <p>Throw your battery from bot to bot.<br />Use their empty shells to escape.</p>
+        <div id="ob-start">
+          <button id="ob-play" class="ob-primary" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1 3 14h7L9 23l12-14h-8z"/></svg>
+            <span>Power on</span>
+          </button>
+          <button id="ob-guide" aria-haspopup="dialog">How to play</button>
+        </div>
+        <p id="ob-error" role="alert" hidden>The yard didn’t load. <a href="/?game=one-battery">Reconnect</a></p>
+      </div>
+      <div id="ob-hud">
+        <div id="ob-hint" role="status"><b id="ob-task"></b><span id="ob-tip"></span></div>
+        <div id="ob-controls">
+          <div class="ob-group">
+            <button data-action="left" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h16"/></svg></button>
+            <button data-action="right" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5 7 7-7 7M19 12H3"/></svg></button>
+            <span>Move</span>
+          </div>
+          <div class="ob-group">
+            <button data-action="jump" aria-label="Jump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v16"/></svg><span>Jump</span></button>
+            <span>Jump</span>
+          </div>
+          <div class="ob-group" id="ob-select">
+            <button data-action="target" aria-label="Change target">Q</button>
+            <span>Aim</span>
+          </div>
+          <div class="ob-group">
+            <button data-action="throw" aria-label="Throw battery">
+              <span>Space</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18Q11-5 22 12m-6 0h6V6"/></svg><span>Throw</span>
+            </button>
+            <span>Throw</span>
+          </div>
+        </div>
+      </div>
+      <dialog id="ob-panel" aria-labelledby="ob-heading">
+        <div class="ob-sheet">
+          <p id="ob-stamp"></p>
+          <h2 id="ob-heading"></h2>
+          <div id="ob-manual">
+            <p>Carry the single cell through five bays. Get Devin to each striped gate to save a checkpoint.</p>
+            <dl>
+              <dt>01</dt><dd>Drag to a robot’s socket and release, or tap it. Its eyes light up. You’re inside.</dd>
+              <dt>02</dt><dd>Drive the heavy bot onto the stripes. Throw back to Devin to fold its shell into a step, bridge or shield. Only Devin jumps.</dd>
+              <dt>03</dt><dd>At the last spring, aim for where you’ll land. Ejecting the cell launches your empty shell after it.</dd>
+            </dl>
+            <p id="ob-keys">← → or A D move · ↑ or W jump<br />Q / E aim · Space throw · R retry · Esc pause</p>
+            <a href="https://x.com/shijasee/status/2134503637003215322" target="_blank" rel="noopener noreferrer">Idea by @shijasee ↗</a>
+          </div>
+          <p id="ob-message"></p>
+          <div id="ob-stats"></div>
+          <button id="ob-continue" class="ob-primary" autofocus>Resume</button>
+          <div id="ob-options">
+            <button id="ob-help">How to play</button>
+            <button id="ob-retry">Retry bay</button>
+            <button id="ob-home">Title screen</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
     <main id="teapot" aria-label="Teapot Lighthouse" data-view="title" hidden>
       <canvas id="tl-sea" tabindex="-1" aria-label="Aim the steam at a sailing ship. Use up and down to turn the spout and hold Space to blow steam."></canvas>
       <header id="tl-mast">
@@ -3950,7 +4040,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.0.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.48.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
