@@ -407,8 +407,9 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
 @media (max-width: 375px) {
   #ts-nav { inset-inline: 8px; }
   #ts-nav .games-button { margin-left: 4px; }
-  #ts-health { left: auto; right: 151px; transform: none; gap: 5px; }
-  #ts-life { width: 12vw; }
+  #ts-pace, #ts-health { height: 22px; left: 11px; }
+  #ts-health { transform: translateY(22px); gap: 5px; }
+  #ts-life { width: 22vw; }
   body:has(#splashes:not([hidden])) .site-footer .devin-credit { font-size: 0; }
 }
 @media (max-width: 325px) {
