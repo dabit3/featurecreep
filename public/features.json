@@ -1115,15 +1115,27 @@
   },
   {
     "id": "re-entry-burrito",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Re-entry Burrito",
     "description": "Skim a planet’s atmosphere to cook the frozen burrito taped to your ship’s nosecone. Boost and brake to hit 65°C without charring it or leaving the center frozen.",
     "prompt": "Duct-tape a frozen burrito to the ship's nosecone. Skim planet atmospheres at precise boost/brake speeds to cook it via re-entry friction: brake early and the core stays icy, boost too hard and it chars, hit 65C for a cosmic microwave DING.",
     "author": "@NCdeng0901",
     "sourceUrl": "https://x.com/NCdeng0901/status/2134351713872032107",
-    "plannedVersion": "v0.35.0",
     "queuedAt": "2026-12-20T01:19:33Z",
-    "startedAt": "2026-12-21T04:01:33Z"
+    "startedAt": "2026-12-21T04:01:33Z",
+    "shippedAt": "2026-12-21T04:18:39Z",
+    "version": "v0.35.0",
+    "screenshots": [
+      { "src": "/media/v0.35.0/dive.webp", "alt": "The spaceplane pitches into the gold band with a frozen burrito taped to its nose." },
+      { "src": "/media/v0.35.0/skim.webp", "alt": "A plasma bow shock toasts the tortilla as the cutaway shows the slower rise in core temperature." },
+      { "src": "/media/v0.35.0/char.webp", "alt": "An overheated burrito emerges from the atmosphere with a blackened shell." },
+      { "src": "/media/v0.35.0/ding.webp", "alt": "DING! The tortilla is golden and the core has reached exactly 65°C." }
+    ],
+    "video": {
+      "src": "/media/v0.35.0/reentry.mp4",
+      "poster": "/media/v0.35.0/skim.webp",
+      "caption": "Dive into Azul’s atmosphere, ride the heat and toast a frozen burrito all the way to 65°C."
+    }
   },
   {
     "id": "antipode-rescue",

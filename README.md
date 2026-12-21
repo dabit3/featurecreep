@@ -3,9 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Re-entry Burrito (v0.35.0)
+
+Open `/` or `/?game=re-entry-burrito`. One frozen burrito, one roll of
+duct tape, one pass through the atmosphere. Toast the tortilla and get
+the center to **65°C** before the crust reaches **230°C**.
+
+- Choose **Launch** or press **Space**. Flight starts on your first input.
+- Hold **↓ / S** to dive or **↑ / W** to climb. Release to level out.
+  Keep the nose in the gold band as it curves over the planet.
+- Tap **→ / D** to boost or **← / A** to brake. Speed raises the altitude
+  at which you can cook. Too slow for too long and you fall out of orbit.
+  On touch, hold the pitch and throttle buttons with separate thumbs.
+- **R** retries, **Esc** pauses, **?** opens the guide and **M** toggles
+  sound. Get the microwave ding on Azul, Paprika and Sorbet.
+
+Canvas 2D layers original fal.ai art with rotating clouds, a plasma wake
+and thermal overlays. The game models air density, speed-dependent heating,
+conduction and melting separately. Web Audio synthesizes the engine and bell.
+Lobster, Archivo Black and Readex Pro are bundled under the OFL.
+
 ## Orbital Railway (v0.34.0)
 
-Open `/` or `/?game=orbital-railway`. Take the night train from Rime
+Open `/?game=orbital-railway`. Take the night train from Rime
 to Cinder. The moons’ orbits bend and stretch the line. Only four rail
 panels exist, so two robots must lift the last one clear of the caboose,
 carry it overhead and swing it into place at the front.
