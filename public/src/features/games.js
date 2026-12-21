@@ -1,4 +1,8 @@
 export const gamePages = {
+  'two-splashes': {
+    title: 'Two Splashes', section: '#splashes', fallback: '#ts-error',
+    icon: './splashes/art/fluke.svg',
+  },
   'unzip-the-moon': {
     title: 'Unzip the Moon', section: '#unzip', fallback: '#um-error',
     icon: './unzip/art/tide.svg',
@@ -155,5 +159,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'unzip-the-moon';
+  return Object.hasOwn(gamePages, game) ? game : 'two-splashes';
 }

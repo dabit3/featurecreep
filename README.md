@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Unzip the Moon (v0.40.0)
+## Two Splashes (v0.41.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=unzip-the-moon`. No keys, install or build needed.
+`/?game=two-splashes`. No keys, install or build needed.
+
+- Pick a field and press **Play**. Hold the wheat and drag sideways, or
+  hold **Space** and steer with **← →**. The mother follows the trench
+  you cut. Aim for the gap between the red pennants.
+- Spin the sails clockwise (**Curve**, **E**) before the wind reaches
+  an obstacle. The mill bends the uncut path toward a gap. Spin the
+  other way (**Tailwind**, **Q**) to hurry the calf before the wheat
+  stands up. Listen for two splashes.
+- **Esc** pauses or resumes, **R** retries the same field, **?** opens
+  field notes, and **M** toggles sound. Play three coastal fields or choose
+  **Fresh harvest** for a new seeded course.
+
+Canvas 2D layers wind-driven stalks, articulated whales and surf over
+original fal.ai artwork. Web Audio synthesizes wind, straw, timber, whale
+calls and landings. Andada Pro and Afacad are bundled under the OFL.
+
+## Unzip the Moon (v0.40.0)
+
+Open `/?game=unzip-the-moon`.
 
 - Launch the tug, hold **Fly**, the moon or **Space**, then release in
   the gold ring. Hold **Reverse** or **←** to go back if you miss.

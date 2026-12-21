@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#041321" />
-    <meta name="description" content="Catch the zipper with your orbital tug. Unzip a moon just far enough to sail a boat out of its upside-down ocean." />
-    <title>Unzip the Moon · FeatureCreep</title>
-    <link rel="icon" href="/src/features/unzip/art/tide.svg" />
+    <meta name="theme-color" content="#083945" />
+    <meta name="description" content="Be the wind. Carve a trench through a field of wheat and guide two whales to sea before the stalks spring back." />
+    <title>Two Splashes · FeatureCreep</title>
+    <link rel="icon" href="/src/features/splashes/art/fluke.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -47,6 +47,7 @@
     <link rel="stylesheet" href="/swap.css" />
     <link rel="stylesheet" href="/parkour.css" />
     <link rel="stylesheet" href="/unzip.css" />
+    <link rel="stylesheet" href="/splashes.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -56,6 +57,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=two-splashes" data-game="two-splashes">Two Splashes</a>
         <a href="/?game=unzip-the-moon" data-game="unzip-the-moon">Unzip the Moon</a>
         <a href="/?game=car-window-parkour" data-game="car-window-parkour">Car Window Parkour</a>
         <a href="/?game=last-second-swap" data-game="last-second-swap">Last-Second Swap</a>
@@ -96,6 +98,90 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="splashes" aria-label="Two Splashes" data-phase="home" hidden>
+      <canvas id="ts-field" aria-label="A whale and her calf cross the wheat. Hold and drag to steer, or hold Space and use the arrow keys. Q hurries the calf. E curves the trench." hidden></canvas>
+      <div id="ts-home">
+        <div id="ts-drift" aria-hidden="true"></div>
+        <h1><img src="/src/features/splashes/art/title.webp" alt="Two Splashes" /></h1>
+        <div id="ts-call">
+          <p>Be the wind. Bring them both to sea.</p>
+          <button id="ts-start" class="ts-paint" disabled>
+            <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 9h15c9 0 6-10 1-7q-2 1-1 3M1 13h26c9 0 9-11 2-9q-3 1-2 4M7 17h14c7 0 5 7 1 5"/></svg>
+            <span>Loading…</span>
+          </button>
+          <div id="ts-choose" aria-label="Choose a field" role="group">
+            <button id="ts-prev" aria-label="Previous field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <span id="ts-field-name" aria-live="polite"></span>
+            <button id="ts-next" aria-label="Next field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+          <p id="ts-error" role="alert" hidden>The field couldn’t load. <a href="">Try again</a></p>
+        </div>
+      </div>
+      <header id="ts-nav">
+        <a id="ts-logo" href="/" aria-label="FeatureCreep">
+          <img src="/src/features/splashes/art/fluke.svg" alt="" />FeatureCreep
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+        </button>
+        <button id="ts-help" aria-haspopup="dialog" title="How to play (?)" aria-label="How to play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.4a3.6 3.6 0 1 1 5.2 3.2Q12 12.4 12 14m0 3.3v.2"/><circle cx="12" cy="12" r="10"/></svg>
+          <span>How to play</span>
+        </button>
+        <button id="ts-sound" aria-label="Sound" title="Sound (M)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button id="ts-pause" title="Pause (Esc)" aria-label="Pause" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+        </button>
+      </header>
+      <div id="ts-hud" hidden>
+        <div id="ts-pace">
+          <strong id="ts-place"></strong>
+          <span id="ts-distance"></span>
+        </div>
+        <div id="ts-health">
+          <span id="ts-space">Calf</span>
+          <div id="ts-life" role="meter" aria-label="Time before the trench closes on the calf" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        </div>
+        <strong id="ts-hint" role="status"></strong>
+        <div id="ts-mill">
+          <button id="ts-boost" title="Turn counterclockwise (Q)" aria-label="Tailwind: speed up the calf">
+            <svg viewBox="0 0 32 30" aria-hidden="true"><path d="m2 7 1 10 9-2M3 17C9 1 26 3 29 20"/></svg>
+            <span>Tailwind <kbd>Q</kbd></span>
+          </button>
+          <div id="ts-tower" title="Spin the sails either way" aria-hidden="true"><i></i></div>
+          <button id="ts-bend" title="Turn clockwise (E)" aria-label="Curve: bend around the next obstacle">
+            <svg viewBox="0 0 32 30" aria-hidden="true"><path d="m30 7-1 10-9-2M29 17C23 1 6 3 3 20"/></svg>
+            <span>Curve <kbd>E</kbd></span>
+          </button>
+        </div>
+        <div id="ts-begin">
+          <strong>Hold to blow</strong>
+          <span>Drag to steer<span class="ts-keys"> · or hold Space + ← →</span></span>
+        </div>
+      </div>
+      <dialog id="ts-sheet" aria-labelledby="ts-heading">
+        <div>
+          <span id="ts-kicker"></span>
+          <h2 id="ts-heading"></h2>
+          <p id="ts-copy"></p>
+          <dl id="ts-notes" hidden>
+            <dt>Cut a path</dt>
+            <dd>Hold the field and drag sideways, or hold Space and steer with ← →. Guide her between the red flags. Once the wheat folds, she can’t turn back.</dd>
+            <dt>Curve · clockwise <kbd>E</kbd></dt>
+            <dd>Spin the windmill or tap Curve before the wind reaches an obstacle. Only the uncut path will bend.</dd>
+            <dt>Tailwind · counterclockwise <kbd>Q</kbd></dt>
+            <dd>Watch the calf’s gauge. Tap Tailwind to hurry her before the wheat stands up. Wait for both splashes.</dd>
+          </dl>
+          <button class="ts-paint" id="ts-action" autofocus></button>
+          <div id="ts-links">
+            <button id="ts-retry">Retry</button>
+            <button id="ts-back">Choose field</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
     <main id="unzip" aria-label="Unzip the Moon" data-phase="loading" hidden>
       <header id="um-header">
         <a href="/" aria-label="FeatureCreep">
