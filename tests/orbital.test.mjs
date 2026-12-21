@@ -33,6 +33,7 @@ for (const express of [false, true]) {
         advance(run, () => run.phase === 'aim' && Math.abs(run.fit.error) < .06, fps);
         speeds.push(run.speed);
         run.weld();
+        if (run.phase === 'brake') assert.ok(run.speed <= speeds.at(-1));
         run.weld();
         assert.equal(run.welds, i + 1);
       }

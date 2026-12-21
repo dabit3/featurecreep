@@ -42,7 +42,7 @@ export class Crossing {
     if (this.phase === 'docked') return 0;
     const boost = this.express ? .1 : 0;
     const throttle = .31 + .19 * this.progress + boost + .036 * Math.sin(this.time * .92);
-    const brake = this.phase === 'brake' ? Math.sqrt(Math.max(.08, TERMINUS - this.position)) : 1;
+    const brake = this.phase === 'brake' ? Math.sqrt(clamp(TERMINUS - this.position, .08, 1)) : 1;
     return throttle * brake / this.moons.stretch;
   }
 
