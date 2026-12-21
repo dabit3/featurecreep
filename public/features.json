@@ -1043,15 +1043,27 @@
   },
   {
     "id": "peekaboo-planet",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Peekaboo Planet",
     "description": "Land using mirrors and peripheral vision. Look straight at the planet and it disappears. Even a glance at the landing pad makes it vanish.",
     "prompt": "peekaboo planet. look straight at it and it's gone, so you have to land using only mirrors and your peripheral vision, and every time you glance at the landing pad it politely stops existing",
     "author": "@Lotus30114691",
     "sourceUrl": "https://x.com/Lotus30114691/status/2134439979153760532",
-    "plannedVersion": "v0.32.0",
     "queuedAt": "2026-12-20T00:31:37Z",
-    "startedAt": "2026-12-21T01:38:21Z"
+    "startedAt": "2026-12-21T01:38:21Z",
+    "shippedAt": "2026-12-21T02:00:08Z",
+    "version": "v0.32.0",
+    "screenshots": [
+      { "src": "/media/v0.32.0/orbit.webp", "alt": "Looking into the right mirror reveals a turquoise planet and the landing ring below the lander." },
+      { "src": "/media/v0.32.0/pardon.webp", "alt": "The landing pad excuses itself in a shower of sparks, leaving both mirrors empty of the ring." },
+      { "src": "/media/v0.32.0/approach.webp", "alt": "The lander coasts over the sandstone cliffs of Blush Basin with the ring centered in the down mirror." },
+      { "src": "/media/v0.32.0/braking.webp", "alt": "The retro thruster fires above the glowing platform as the descent slows for touchdown." }
+    ],
+    "video": {
+      "src": "/media/v0.32.0/blush-basin.mp4",
+      "poster": "/media/v0.32.0/orbit.webp",
+      "caption": "Glance at the shy pad, find it again in the mirrors and brake for a soft landing in Blush Basin."
+    }
   },
   {
     "id": "dual-window-wormhole",

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#14291e" />
-    <meta name="description" content="Lead a hiker home with six breadcrumbs. Outsmart hungry pigeons, steer a flying crumb and ring the cottage bell on a new woodland trail every day." />
-    <title>Breadcrumb Trail · FeatureCreep</title>
-    <link rel="icon" href="/src/features/trail/art/loaf.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#071820" />
+    <meta name="description" content="Land on a planet too shy to be seen. Look away, fly by the wing mirrors and touch down softly before the landing pad excuses itself." />
+    <title>Peekaboo Planet · FeatureCreep</title>
+    <link rel="icon" href="/src/features/peekaboo/art/iris.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="/rail.css" />
     <link rel="stylesheet" href="/pixel.css" />
     <link rel="stylesheet" href="/trail.css" />
+    <link rel="stylesheet" href="/peekaboo.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -47,6 +48,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=peekaboo-planet" data-game="peekaboo-planet">Peekaboo Planet</a>
         <a href="/?game=breadcrumb-trail" data-game="breadcrumb-trail">Breadcrumb Trail</a>
         <a href="/?game=last-pixel" data-game="last-pixel">Last Pixel</a>
         <a href="/?game=the-604" data-game="the-604">The 6:04</a>
@@ -78,6 +80,128 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="peekaboo" aria-label="Peekaboo Planet" data-scene="title" hidden>
+      <canvas id="pp-sky" tabindex="-1" aria-label="Windows and wing mirrors of the lander. Look away from the planet and land on the glowing ring."></canvas>
+      <header id="pp-nav">
+        <a href="/" id="pp-brand" aria-label="FeatureCreep">Feature<span>Creep</span></a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <button id="pp-help" aria-label="Flight manual" aria-haspopup="dialog" title="Flight manual (?)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1Zm9 1v14M6 9l3 .4M6 12l3 .4"/></svg>
+          <span>Flight manual</span>
+        </button>
+        <button id="pp-sound" aria-label="Sound" title="Sound (M)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="pp-off" d="m16 10 5 5m0-5-5 5"/><path class="pp-on" d="M16 9q2 3 0 6m3-9q5 6 0 12"/></svg>
+        </button>
+        <button id="pp-pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (Esc)" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg>
+        </button>
+      </header>
+      <section id="pp-intro">
+        <h1 aria-label="Peekaboo Planet">
+          <svg viewBox="0 0 710 270" aria-hidden="true" fill-rule="evenodd">
+            <defs>
+              <path id="pp-P" d="M3 123V7h53Q99 7 99 49T56 91H36v32Zm33-60h17q13 0 13-14T53 35H36Z"/>
+              <path id="pp-e" d="M91 87H31q2 14 17 14 10 0 14-7h28q-8 31-43 31C19 125 1 107 1 80s19-45 46-45q46 0 44 52ZM31 70h30q-2-13-15-13T31 70Z"/>
+              <path id="pp-a" d="M92 37v86H62v-9q-8 11-23 11C16 125 1 106 1 80s15-45 38-45q15 0 23 11v-9ZM31 80a16 18 0 1 0 32 0 16 18 0 1 0-32 0Z"/>
+              <g id="pp-eye">
+                <ellipse cx="44" cy="80" rx="44" ry="45"/>
+                <g class="pp-iris">
+                  <ellipse cx="44" cy="80" rx="20" ry="24" fill="#071820"/>
+                  <circle cx="51" cy="69" r="6"/>
+                </g>
+              </g>
+              <linearGradient id="pp-coral" x2="0" y2="1">
+                <stop stop-color="#ff9b65"/><stop offset="1" stop-color="#ff5730"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(3 3) scale(.94 1)" fill="#fff6df">
+              <use href="#pp-P"/>
+              <use href="#pp-e" x="98"/><use href="#pp-e" x="193"/>
+              <path d="M290 123V7h30v61l23-31h34l-32 40 34 46h-37l-22-35v35Z"/>
+              <use href="#pp-a" x="376"/>
+              <path d="M474 7h30v39q8-11 23-11c23 0 38 19 38 45s-15 45-38 45q-15 0-23-11v9h-30Zm29 73a16 18 0 1 0 32 0 16 18 0 1 0-32 0Z"/>
+              <g id="pp-eyes"><use href="#pp-eye" x="569"/><use href="#pp-eye" x="661"/></g>
+            </g>
+            <g fill="url(#pp-coral)" transform="translate(126 130)">
+              <use href="#pp-P"/>
+              <path d="M101 7h31v116h-31Z"/>
+              <use href="#pp-a" x="134"/>
+              <path d="M231 123V37h30v11q7-13 25-13 31 0 31 35v53h-31V77q0-14-12-14-13 0-13 16v44Z"/>
+              <use href="#pp-e" x="318"/>
+              <path d="M416 17h31v20h19v25h-19v23q0 12 11 12h8v26h-18q-32 0-32-31V62h-10V37h10Z"/>
+            </g>
+            <path fill="#ff8451" d="m5 186 109-3v11Zm25 23 84-5v12Zm30 22 54-6v11Zm648-45-103-3v11Zm-23 23-80-5v12Zm-30 22-50-6v11Z"/>
+          </svg>
+        </h1>
+        <p>Look at the planet and it disappears.<br/>Land using only your mirrors.</p>
+      </section>
+      <div id="pp-signal" role="status" hidden>
+        <span id="pp-site"></span>
+        <strong id="pp-cue"></strong>
+        <span id="pp-instruction"></span>
+      </div>
+      <button class="pp-mirror" id="pp-left" aria-label="Look in the side mirror (Q)" hidden></button>
+      <button class="pp-mirror" id="pp-right" aria-label="Look in the down mirror (E)" hidden></button>
+      <div id="pp-deck">
+        <button id="pp-begin" class="pp-cap" type="button">
+          <span>Begin descent</span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 4 6 5 6-5m-12 6 6 5 6-5"/></svg>
+        </button>
+        <p id="pp-error" role="alert" hidden>Optics offline. <a href="/?game=peekaboo-planet">Reload</a></p>
+        <section id="pp-controls" aria-label="Flight controls" hidden>
+          <div id="pp-rocker">
+            <button data-push="left" aria-label="Steer left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5-8 7 8 7M6 12h14"/></svg><kbd>A</kbd>
+            </button>
+            <button data-push="right" aria-label="Steer right">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5 8 7-8 7M18 12H4"/></svg><kbd>D</kbd>
+            </button>
+          </div>
+          <div id="pp-instruments">
+            <div><small>Height</small><span id="pp-height">72</span><i>m</i></div>
+            <div><small>Descent</small><span id="pp-rate">0.0</span><i>m/s</i></div>
+            <div id="pp-gas"><small>Fuel</small><span><b id="pp-fuel"></b></span></div>
+          </div>
+          <button class="pp-cap" data-push="brake" aria-label="Brake">
+            <span>Brake</span><kbd>Space</kbd>
+          </button>
+        </section>
+      </div>
+      <section id="pp-result" aria-live="polite" hidden>
+        <span id="pp-report"></span>
+        <h2 id="pp-verdict"></h2>
+        <p id="pp-reason"></p>
+        <div>
+          <button id="pp-retry" class="pp-action">Try again</button>
+          <button id="pp-next" class="pp-action" hidden>Next landing</button>
+          <button class="pp-home">Title</button>
+        </div>
+      </section>
+      <dialog id="pp-manual" class="pp-sheet" aria-labelledby="pp-manual-heading">
+        <div>
+          <small>Optical lander</small>
+          <h2 id="pp-manual-heading">Flight manual</h2>
+          <button class="pp-close" aria-label="Close flight manual">×</button>
+          <ol>
+            <li><strong>Trust the mirrors.</strong> <span class="pp-mouse">Move the pointer or press Q / E to use a mirror. S looks ahead.</span><span class="pp-touch">Tap either mirror. Tap or drag on the window to look around.</span> Look at the planet or pad through the window and it vanishes. Mirrors are safe.</li>
+            <li><strong>Line up.</strong> <span class="pp-mouse">Steer with A / D or ← / →.</span><span class="pp-touch">Hold the arrows to steer.</span> Your first thrust starts the drop. Check the ship in the left mirror. Center the ring in the right one, then release to stop drifting.</li>
+            <li><strong>Touch down.</strong> Hold <span class="pp-mouse">Space or </span>Brake when prompted. Fuel is limited. Land at 3 m/s or less, centered and steady. No last peeks!</li>
+          </ol>
+          <a href="https://x.com/Lotus30114691/status/2134439979153760532" target="_blank" rel="noopener noreferrer">A game idea by @Lotus30114691 ↗</a>
+        </div>
+      </dialog>
+      <dialog id="pp-hold" class="pp-sheet" aria-labelledby="pp-hold-heading">
+        <div>
+          <small>Flight paused</small>
+          <h2 id="pp-hold-heading">Holding orbit</h2>
+          <button id="pp-resume" class="pp-action">Resume flight</button>
+          <button id="pp-reset">Restart landing</button>
+          <button class="pp-home">Back to title</button>
+        </div>
+      </dialog>
+    </main>
     <main id="trail" aria-label="Breadcrumb Trail" data-scene="cover" hidden>
       <div id="bt-photo" aria-hidden="true"></div>
       <canvas id="bt-view" tabindex="-1" aria-label="Woodland trail. Step on the glowing bootprints, pinch crumbs and clap to turn the flying crumb."></canvas>

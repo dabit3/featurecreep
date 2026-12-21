@@ -73,7 +73,28 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'breadcrumb-trail') {
+  if (game === 'peekaboo-planet') {
+    const play = section.querySelector('#pp-begin');
+    const request = () => {
+      play.setAttribute('aria-busy', 'true');
+      play.querySelector('span').textContent = 'Focusing…';
+    };
+    const key = event => {
+      if (event.target === document.body && ['Space', 'Enter'].includes(event.code)) {
+        event.preventDefault();
+        request();
+      }
+    };
+    play.addEventListener('click', request);
+    window.addEventListener('keydown', key);
+    try {
+      const { mountPeekaboo } = await import('./features/peekaboo/index.js');
+      await mountPeekaboo(section);
+    } finally {
+      play.removeEventListener('click', request);
+      window.removeEventListener('keydown', key);
+    }
+  } else if (game === 'breadcrumb-trail') {
     const play = section.querySelector('#bt-begin');
     play.onclick = () => {
       play.setAttribute('aria-busy', 'true');
@@ -190,6 +211,9 @@ try {
   }
 } catch (error) {
   document.querySelector(page.fallback).hidden = false;
+  if (game === 'peekaboo-planet') {
+    section.querySelector('#pp-begin').hidden = true;
+  }
   if (game === 'breadcrumb-trail') {
     const play = section.querySelector('#bt-begin');
     play.disabled = true;
