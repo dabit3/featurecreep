@@ -147,6 +147,7 @@ export class Hike {
       if (Math.floor(this.feet) !== before) this.cue('step');
     }
     if (this.phase !== 'walk' || Math.abs(destination - this.hiker) > 0.0001) return;
+    this.hiker = destination;
     if (target) {
       this.crumbs.splice(this.crumbs.indexOf(target), 1);
       this.eaten++;

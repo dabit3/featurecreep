@@ -130,6 +130,25 @@ test('clap reverses heading, three flaps end the flight and a missed bite can be
   assert.equal(run.dropped, 2);
 });
 
+test('a frame just short of the last crumb still completes each pair', () => {
+  const run = new Hike(dailyTrail(20808));
+  for (let pair = 0; pair < 3; pair++) {
+    if (pair === 1) takePair(run);
+    else {
+      launch(run);
+      steer(run, [true, true, true]);
+    }
+    until(run, 'walk');
+    const end = run.end;
+    for (let i = 0; i < 91; i++) run.advance(1 / 60);
+    assert.equal(run.crumbs.length, 1);
+    run.advance((end - run.hiker - 0.00005) / 1.32);
+    assert.equal(run.crumbs.length, 0);
+    assert.equal(run.phase, pair === 2 ? 'arrive' : 'lay');
+    assert.equal(run.hiker, end);
+  }
+});
+
 test('six steps, two defended pairs, then ring to win on every daily layout', () => {
   for (const orientation of ['wide', 'tall']) {
     for (let i = 0; i < 32; i++) {
