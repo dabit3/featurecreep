@@ -237,10 +237,14 @@ export async function mountSips(root) {
   }
   melt.addEventListener('contextmenu', e => e.preventDefault());
 
-  // Keep Space on the straw after pointer clicks, before a dialog saves focus.
-  document.addEventListener('click', e => {
-    if (e.detail && !menu.open && !elsewhere()) e.target.closest?.('button')?.blur();
-  }, { capture: true });
+  // Let dialogs restore focus first. Only return Space to play for pointer input.
+  function releasePointerFocus() {
+    if (playing() && document.activeElement?.matches('button:not(:focus-visible)')) {
+      document.activeElement.blur();
+    }
+  }
+  root.addEventListener('click', releasePointerFocus);
+  for (const dialog of [menu, ...menus]) dialog.addEventListener('close', releasePointerFocus);
 
   window.addEventListener('keydown', e => {
     if (elsewhere() || e.defaultPrevented) return;
