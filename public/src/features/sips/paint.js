@@ -1,4 +1,4 @@
-import { at, base, bends, gaps, rim } from './straw.js';
+import { at, base, bends, gaps, nearestGap, rim } from './straw.js';
 
 const tau = Math.PI * 2;
 const clamp = n => Math.min(1, Math.max(0, n));
@@ -132,10 +132,7 @@ export function painter(photo, canvas, art) {
     const box = canvas.getBoundingClientRect();
     const px = (x - box.left - box.width / 2) / scale;
     const py = (y - box.top) / scale;
-    return gaps.find(g => {
-      const p = at(g.s);
-      return Math.hypot(p.x - px, p.y + 29 - py) < Math.max(42, 19 / scale);
-    });
+    return nearestGap(px, py, Math.max(42, 19 / scale));
   }
 
   function burst(x, y, n, energy, warm = false) {

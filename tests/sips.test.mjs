@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Run, duration, keyAction, keyId } from '../public/src/features/sips/run.js';
-import { base, rim, bends, gaps } from '../public/src/features/sips/straw.js';
+import { at, base, rim, bends, gaps, nearestGap } from '../public/src/features/sips/straw.js';
 
 function game() {
   const events = [];
@@ -119,6 +119,16 @@ test('an insulating wrap protects one open gap, not the next', () => {
   run.advance(1);
   assert.equal(run.result, 'drop');
   assert.equal(run.gap, gaps[1]);
+});
+
+test('overlapping touch targets send the bubble to the closest gap', () => {
+  const [a, b] = gaps.map(g => at(g.s));
+  const scale = .21;
+  const x = (a.x + b.x) / 2;
+  const y = (a.y + b.y) / 2 + 29;
+  assert.equal(nearestGap(x, y - 2 / scale, 19 / scale), gaps[1]);
+  assert.equal(nearestGap(x, y + 2 / scale, 19 / scale), gaps[0]);
+  assert.equal(nearestGap(x, y, 42), undefined);
 });
 
 test('a bubble parked two slots ahead waits while the cube skims the first', () => {

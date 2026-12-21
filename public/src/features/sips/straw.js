@@ -54,3 +54,16 @@ export const bends = [84, 70, 56, 42].map((size, i) => ({
 export const gaps = [72, 58, 64, 54].map((size, i) => ({
   s: halfway(2 * i + 2), size,
 }));
+
+export function nearestGap(x, y, radius) {
+  let nearest;
+  for (const gap of gaps) {
+    const p = at(gap.s);
+    const distance = Math.hypot(p.x - x, p.y + 29 - y);
+    if (distance < radius) {
+      nearest = gap;
+      radius = distance;
+    }
+  }
+  return nearest;
+}
