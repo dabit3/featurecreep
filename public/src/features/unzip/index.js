@@ -87,7 +87,9 @@ export async function mountUnzip(root) {
         try { localStorage.setItem(saveKey(run.index), String(run.water)); } catch { /* Private tab */ }
       }
       write(result.querySelector('h2'), lastMoon ? 'Fleet freed!' : 'Clear sailing!');
-      write(result.querySelector('p'), 'The ' + vessel.toLowerCase() + ' sailed free with ' + meters(run.gap - mast) + ' to spare.');
+      const margin = run.gap - mast;
+      const clearance = margin < .1 ? 'by a whisker' : 'with ' + meters(margin) + ' to spare';
+      write(result.querySelector('p'), 'The ' + vessel.toLowerCase() + ' sailed free ' + clearance + '.');
       write(result.querySelector('strong'), saved + ' sea saved · ' + (best ? 'Personal best' : 'Best ' + water(records[run.index])));
     } else {
       const dry = shown === 'drained';

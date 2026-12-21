@@ -33,7 +33,7 @@ export function star(ctx, x, y, radius, color) {
 function stream(t, sign, width, offset) {
   const a = PI * t;
   return [
-    sign * (274 * cos(a) + 334 * sin(2 * a)),
+    sign * (274 * cos(a) + 247 * sin(2 * a)),
     offset + sign * (width * sin(a) - 34 * sin(a * 2)),
   ];
 }
@@ -122,8 +122,8 @@ export function vessel(ctx, art, run, clock, waterline) {
   const flight = freed ? clamp(run.elapsed / 1.25) : 0;
   const rise = Math.sin(flight * PI / 2);
   const x = -46 + 440 * run.sail + (1 - run.sail) * sin(.7 * clock) * 16 - 115 * rise;
-  const y = waterline + 13 * run.sail - rise * 222;
   const height = (run.moon.mast * 19 - 18) * (1 + .25 * rise);
+  const y = (waterline + 13 * run.sail) * (1 - rise) + (height - 415) * rise;
   const width = height * boat.width / boat.height;
   ctx.save();
   ctx.translate(x, y);

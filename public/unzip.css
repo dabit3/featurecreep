@@ -86,6 +86,7 @@ body:has(#unzip:not([hidden])) .history-dialog { border-color: #aa8f5b; }
 #um-sound[aria-pressed=false] path:nth-child(2), #um-sound[aria-pressed=true] path:last-child { display: none; }
 #um-sea {
   position: absolute;
+  mask-image: linear-gradient(90deg, transparent, #000 4% 96%, transparent);
   width: 65vw;
   height: 100dvh;
   top: 50%;

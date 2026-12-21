@@ -251,7 +251,12 @@ export function makeScene(canvas, art) {
     }
     ctx.save();
     ctx.beginPath();
-    ctx.rect(-299, -bottom - 60, 598, 2 * bottom + 170);
+    for (const side of [-1, 1]) {
+      for (let i = 0; i <= teeth; i++) {
+        const a = side * PI * (.5 - i / teeth);
+        ctx.lineTo((radius - 2) * sin(a), seam(run, a, side));
+      }
+    }
     ctx.clip();
     const waterline = interior(ctx, art, run, time, 46 - bottom);
     ctx.restore();
