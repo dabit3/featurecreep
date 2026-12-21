@@ -409,10 +409,13 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
 @media (max-width: 375px) {
   #ts-nav { inset-inline: 8px; }
   #ts-nav .games-button { margin-left: 4px; }
+  body:has(#splashes:not([hidden])) .site-footer .devin-credit { font-size: 0; }
+}
+@media (max-width: 375px), (max-height: 470px) {
+  #ts-pace #ts-place { display: none; }
   #ts-pace, #ts-health { height: 22px; left: 11px; }
   #ts-health { transform: translateY(22px); gap: 5px; }
-  #ts-life { width: 22vw; }
-  body:has(#splashes:not([hidden])) .site-footer .devin-credit { font-size: 0; }
+  #ts-life { width: min(22vw, 72px); }
 }
 @media (max-width: 325px) {
   #ts-nav .games-button svg { display: none; }
@@ -444,15 +447,27 @@ body:has(#splashes:not([hidden]) #ts-home[hidden]) .site-footer { display: none;
   #ts-call p { display: none; }
   #ts-call { bottom: 0; }
   #ts-call #ts-error { display: block; }
-  #ts-pace #ts-place { display: none; }
   #ts-hint { padding: .28em 1.6em; }
-  #splashes[data-splashes="0"] #ts-hint { font-size: clamp(13px, 4dvh, 16px); }
   #ts-begin { left: 77%; }
   #ts-sheet p { font-size: 17px; margin-bottom: 8px; }
   #ts-sheet #ts-action { height: 48px; font-size: 21px; }
 }
-@media (min-aspect-ratio: 6/5) and (max-height: 470px) and (min-width: 601px) {
-  #splashes[data-splashes="0"] #ts-hint { top: max(8.9%, calc(var(--hud-top) + 34px)); }
+@media (max-height: 470px) {
+  #splashes[data-splashes="0"] #ts-hint {
+    font-size: clamp(13px, 3vw, 16px);
+    padding: .28em .8em;
+  }
+}
+@media (max-height: 470px) and (min-width: 376px) {
+  /* Keep steering advice between the readouts and buttons, above the flags. */
+  #splashes[data-splashes="0"] #ts-hint {
+    top: calc(var(--hud-top) + 22px);
+    left: calc(50% - 12px);
+    transform: translate(-50%, -50%);
+    max-width: calc(100% - 270px);
+    white-space: normal;
+    text-wrap: balance;
+  }
 }
 @media (pointer: coarse) {
   #ts-mill kbd, #ts-notes kbd, .ts-keys { display: none; }
