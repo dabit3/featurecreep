@@ -28,6 +28,7 @@ body:has(#sips:not([hidden])) {
   --display: SipBold, sans-serif;
   --sans: SipPrint, sans-serif;
   --edge: max(2.6vw, 15px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --sip-footer-inset: max(1.8dvh, env(safe-area-inset-bottom));
   --lift: 0 3px 0 #a38c63, 0 5px 10px #36130340;
   color-scheme: light;
   background: #abe5f5;
@@ -289,9 +290,9 @@ body:has(#sips:not([hidden])) {
 #sip-options button:hover { text-decoration: underline; }
 #sip-options:not(:has(button:not([hidden]))) { display: none; }
 
-body:has(#sips:not([hidden])) .site-footer {
+#sips:not([hidden]) ~ .site-footer {
   color: var(--ink);
-  bottom: max(1.8dvh, env(safe-area-inset-bottom));
+  bottom: var(--sip-footer-inset);
   text-shadow: none;
 }
 #sips:not([hidden]) ~ .site-footer :is(.footer-meta, .history-trigger) {
@@ -328,17 +329,18 @@ body:has(#sips:not([hidden])) #games-menu a:is(:hover, :focus-visible, [aria-cur
   #sips:not([hidden]) ~ .site-footer :is(.version, .feature-count) { font-size: 12px; }
 }
 @media (max-aspect-ratio: 11/10), (max-width: 640px) and (min-height: 530px) {
+  body:has(#sips:not([hidden])) { --sip-footer-inset: max(.7dvh, env(safe-area-inset-bottom)); }
   #sips {
     --cap: clamp(38px, 10.5vw, 52px);
     --edge: max(3vw, 10px, env(safe-area-inset-left), env(safe-area-inset-right));
     --top: max(1.35dvh, env(safe-area-inset-top), 9px);
     --bar: clamp(61px, 9dvh, 89px);
-    --bottom: max(44px, 6dvh, calc(env(safe-area-inset-bottom) + 38px));
+    --bottom: max(6dvh, calc(var(--sip-footer-inset) + 47px));
     --headroom: calc(var(--top) + var(--cap) + 12px);
     --height: min(147vw, (100dvh - var(--headroom) - var(--bottom) - var(--bar) - 92px) * 1.15);
   }
   #sip-brand { font-size: min(6.7vw, 37px); }
-  #sips[data-scene=play] #sip-brand { font-size: min(5.45vw, 35px); }
+  #sips[data-scene=play] #sip-brand { font-size: min(5.1vw, 35px); }
   #sip-brand img { width: var(--cap); }
   #sip-tools { gap: max(5px, 1.6vw); }
   #sip-tools .games-button { padding: 0 .75em; }
@@ -406,7 +408,7 @@ body:has(#sips:not([hidden])) #games-menu a:is(:hover, :focus-visible, [aria-cur
   #sip-paper { padding: 19px 24px; }
   #sip-paper img { width: 50px; height: auto; }
   #sip-options button { font-size: 14px; }
-  #sips:not([hidden]) ~ .site-footer { bottom: max(.6dvh, env(safe-area-inset-bottom)); left: 3%; right: 3%; }
+  #sips:not([hidden]) ~ .site-footer { left: 3%; right: 3%; }
   #sips:not([hidden]) ~ .site-footer :is(.footer-meta, .history-trigger) { padding: 0 10px; gap: 6px; }
   #sips:not([hidden]) ~ .site-footer .devin-credit span:last-child { display: none; }
 }
