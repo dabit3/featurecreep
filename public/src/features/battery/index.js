@@ -303,7 +303,14 @@ export async function mountBattery(root) {
       if (event.repeat && (action === 'throw' || event.key === 'Enter')) event.preventDefault();
       return;
     }
-    if (event.target.closest?.('button, a') && (event.key === 'Enter' || action === 'throw')) return;
+    const focused = event.target.closest?.('button, a');
+    if (focused && (event.key === 'Enter' || action === 'throw')) {
+      if (running && focused.dataset.action === 'throw' && !event.metaKey && !event.ctrlKey && !event.altKey && !event.isComposing) {
+        event.preventDefault();
+        if (!event.repeat) down(keyId(event), 'throw');
+      }
+      return;
+    }
     if (!running) {
       if (!event.repeat && (action === 'throw' || event.key === 'Enter')) {
         event.preventDefault();
