@@ -108,6 +108,7 @@ export async function mountParkour(root) {
 
   function press(id) {
     if (input !== null) return;
+    if (run.phase === 'paused') return play();
     if (run.phase !== 'running') {
       play();
       if (!run.route.charge) return;
