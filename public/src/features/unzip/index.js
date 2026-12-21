@@ -4,6 +4,10 @@ import { makeSound } from './sound.js';
 
 const nameFor = i => 'Moon 0' + (i + 1) + ' · ' + moons[i].name;
 const saveKey = i => 'unzip-the-moon:' + i;
+function bestSaved(i) {
+  try { return clamp(Number(localStorage.getItem(saveKey(i))) || 0, 0, 100); }
+  catch { return 0; }
+}
 const meters = n => (Math.floor(n * 10 + 1e-7) / 10).toFixed(1) + ' m';
 const water = n => Math.floor(n) + '%';
 const write = (node, text) => { if (node.textContent !== text) node.textContent = text; };
@@ -41,10 +45,7 @@ export async function mountUnzip(root) {
   const draw = makeScene(canvas, art);
   const sound = makeSound();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const records = moons.map((_, i) => {
-    try { return clamp(Number(localStorage.getItem(saveKey(i))) || 0, 0, 100); }
-    catch { return 0; }
-  });
+  const records = moons.map((_, i) => bestSaved(i));
   const dialogs = [$('book'), $('harbor'), $('log'), document.querySelector('#games-menu'), document.querySelector('#history-dialog')];
   const blocked = () => document.hidden || dialogs.some(d => d.open);
   let run, input, last = 0, time = 0, frame, shown;
@@ -79,6 +80,7 @@ export async function mountUnzip(root) {
     const saved = water(run.water);
     write(result.querySelector('.um-legend'), nameFor(run.index));
     if (won) {
+      records[run.index] = Math.max(records[run.index], bestSaved(run.index));
       const best = run.water > records[run.index];
       if (best) {
         records[run.index] = run.water;
@@ -166,6 +168,7 @@ export async function mountUnzip(root) {
 
   function chart() {
     $('list').replaceChildren(...moons.map((moon, i) => {
+      records[i] = Math.max(records[i], bestSaved(i));
       const button = document.createElement('button');
       const score = document.createElement('small');
       button.disabled = i > 0 && !records[i - 1];
