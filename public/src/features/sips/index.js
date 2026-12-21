@@ -239,10 +239,12 @@ export async function mountSips(root) {
 
   window.addEventListener('keydown', e => {
     if (elsewhere() || e.defaultPrevented) return;
+    const control = e.target.closest?.('a, button');
+    if (e.key === ' ' && control && control !== melt) return;
     const action = keyAction(e);
     const enter = e.key === 'Enter' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.isComposing;
     if (menu.open && action !== 'reset' && action !== 'pause') return;
-    if (title && !menu.open && (enter || action === 'melt' && e.key === ' ') && !e.target.closest?.('a, button')) {
+    if (title && !menu.open && !control && (enter || action === 'melt' && e.key === ' ')) {
       e.preventDefault();
       if (!e.repeat) newGlass();
       return;
