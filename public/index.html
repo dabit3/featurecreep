@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#122629" />
-    <meta name="description" content="Catch The 6:04. Fold a paper city to join the rails, mind the birthday cake and get six passengers home in under 60 seconds." />
-    <title>The 6:04 · FeatureCreep</title>
-    <link rel="icon" href="/src/features/rail/art/express.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#030611" />
+    <meta name="description" content="You’re the last pixel in a game being deleted. Steal six colors, rebuild the missing platforms and outrun the void." />
+    <title>Last Pixel · FeatureCreep</title>
+    <link rel="icon" href="/src/features/pixel/art/signal.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="/market.css" />
     <link rel="stylesheet" href="/reflection.css" />
     <link rel="stylesheet" href="/rail.css" />
+    <link rel="stylesheet" href="/pixel.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -45,6 +46,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=last-pixel" data-game="last-pixel">Last Pixel</a>
         <a href="/?game=the-604" data-game="the-604">The 6:04</a>
         <a href="/?game=moon-reflection" data-game="moon-reflection">Moon Reflection</a>
         <a href="/?game=physics-market" data-game="physics-market">Physics Market</a>
@@ -74,6 +76,83 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="pixel" aria-label="Last Pixel" data-phase="title" hidden>
+      <canvas id="px-view" tabindex="-1" aria-label="Run right, take the drones’ colors and rebuild six platforms" hidden></canvas>
+      <header id="px-nav">
+        <a href="/" id="px-brand" aria-label="FeatureCreep"><span>FeatureCreep</span></a>
+        <button class="games-button" type="button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h3v2h2v2h2V7h2V5h3v3h-2v2h-2v2H6v-2H4V8H2z"/></svg>
+        </button>
+        <div id="px-tools">
+          <button id="px-help" type="button" aria-haspopup="dialog" aria-label="How to play" title="How to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3V2h12v3h3v14h-3v3H6v-3H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7h8v5h-3v2h-2v-4h3V9H8zm3 9h2v2h-2z"/></svg>
+            <span>How to play</span>
+          </button>
+          <button id="px-sound" type="button" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9h5V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H1z"/><path class="px-off" d="M15 9h2v2h2V9h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2v-2h-2z"/><path class="px-on" d="M15 8h2v8h-2zm4-3h2v3h2v8h-2v3h-2v-4h2V9h-2z"/></svg>
+          </button>
+          <button id="px-pause" type="button" aria-label="Pause" aria-haspopup="dialog" title="Pause (Esc)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+        </div>
+      </header>
+      <section id="px-start">
+        <div id="px-poster" aria-hidden="true"></div>
+        <div id="px-intro">
+          <h1>Last Pixel</h1>
+          <p>You’re the last pixel in a dying game.<br>Steal colors. Rebuild the world. <strong>Run.</strong></p>
+          <button type="button" class="px-primary" id="px-play">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1h4v2h4v2h3v2h3v2h3v2h-3v2h-3v2h-3v2H6v2H2Z"/></svg>
+            <span>Start game</span> <kbd>Space</kbd>
+          </button>
+          <a id="px-credit" href="https://x.com/angelr_co/status/2134406557211181397" target="_blank" rel="noopener noreferrer">Idea by <b>@angelr_co</b> ↗</a>
+        </div>
+      </section>
+      <section id="px-hud" aria-label="Run progress" hidden>
+        <div id="px-progress">
+          <div id="px-strip" aria-hidden="true"></div>
+          <span id="px-count"></span>
+        </div>
+        <span id="px-lead"></span>
+        <span id="px-clock"></span>
+        <div id="px-hint" role="status"></div>
+        <div id="px-pad">
+          <div>
+            <button type="button" data-key="left" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h3V7h3V4h4v5h10v6H12v5H8v-3H5v-3H2z"/></svg></button>
+            <button type="button" data-key="right" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10h-3V7h-3V4h-4v5H2v6h10v5h4v-3h3v-3h3z"/></svg></button>
+          </div>
+          <div>
+            <button type="button" data-key="jump"><kbd>Space</kbd>Jump</button>
+            <button type="button" data-key="pulse"><kbd>E</kbd><span>Steal</span></button>
+          </div>
+        </div>
+      </section>
+      <section id="px-finish" hidden aria-live="polite">
+        <div id="px-result">
+          <p id="px-stat"></p>
+          <h2></h2>
+          <p id="px-record"></p>
+          <button type="button" class="px-primary" id="px-again">Try again</button>
+          <button type="button" id="px-mode" class="px-link"></button>
+          <button type="button" id="px-quit" class="px-link">Title screen</button>
+        </div>
+      </section>
+      <dialog id="px-panel" aria-labelledby="px-heading">
+        <button id="px-close" type="button" aria-label="Close">×</button>
+        <h2 id="px-heading">How to play</h2>
+        <ol>
+          <li><b>Run right</b><span>Hold the arrows or A / D. The red deletion wave starts on your first move.</span></li>
+          <li><b>Steal</b><span>Get close to a drone and press E or tap Steal. Jump to reach the high ones.</span></li>
+          <li><b>Build</b><span>Press E again or tap Build to turn its color into a solid bridge.</span></li>
+          <li><b>Jump</b><span>Hold right and press Space or tap Jump at the arrows. You can also stop at the edge and click Jump. Cross six gaps to restore the world.</span></li>
+        </ol>
+        <button class="px-primary" type="button" id="px-continue">Got it</button>
+        <button type="button" id="px-reset" class="px-link">Restart</button>
+        <button type="button" id="px-home" class="px-link">Title screen</button>
+        <button type="button" id="px-history" class="px-link" aria-haspopup="dialog">Game History</button>
+      </dialog>
+      <p id="px-error" role="alert" hidden>Couldn’t power up the display. Reload to try again.</p>
+    </main>
     <main id="rail" aria-label="The 6:04" data-phase="cover" hidden>
       <header id="rail-nav">
         <a href="/" id="rail-brand" aria-label="FeatureCreep"><span>FeatureCreep</span></a>

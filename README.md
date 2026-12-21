@@ -3,9 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Last Pixel (v0.30.0)
+
+Open `/` or `/?game=last-pixel`. You’re the last surviving pixel of a game
+being deleted. Restore all six colors before the red wave reaches you.
+
+- Choose **Start game** or press **Space**. The wave starts on your first
+  gameplay input. Move with **← / →**, **A / D** or the on-screen arrows.
+- Press **E** or tap **Steal** when the drone’s brackets turn white.
+  Jump with **Space** or **Jump** to reach high drones. Press **E** again
+  or tap **Build** to spend that color on a bridge.
+- Jump right at the glowing arrows. If using one pointer, you can stop at
+  the edge, release Right and click **Jump**. Land on the final island to
+  unlock a faster wave with wider gaps and more high drones.
+- **Esc** pauses, **M** toggles sound and **R** restarts. Best times for
+  the two courses are saved separately on this device.
+
+The simulation runs at 120 Hz. Canvas 2D layers luminous glass, reflections,
+subpixel trails and the erasing edge over original fal.ai landscapes. Reduced
+motion limits parallax, particles and camera movement. Oxanium and Jersey 10
+are served locally under the OFL.
+
 ## The 6:04 (v0.29.0)
 
-Open `/` or `/?game=the-604`. Six commuters, three stations, one minute.
+Open `/?game=the-604`. Six commuters, three stations, one minute.
 
 - Choose **All aboard** or press **Space**. The first movement starts the clock.
   Drag the red tab onto the ring to line up both sides of the paper. The
