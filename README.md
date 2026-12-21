@@ -3,9 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Orbital Railway (v0.34.0)
+
+Open `/` or `/?game=orbital-railway`. Take the night train from Rime
+to Cinder. The moons’ orbits bend and stretch the line. Only four rail
+panels exist, so two robots must lift the last one clear of the caboose,
+carry it overhead and swing it into place at the front.
+
+- **Start crossing** or press **Space**. When the needle enters green,
+  click, tap or press **Space** to weld. Hit gold for a perfect streak.
+- A bad joint or a missing panel launches the whole train into space.
+  Press **R** to restart. Land eleven welds to reach Cinder and unlock
+  the faster express with tighter tolerances.
+- **Esc** pauses, **?** opens the guide and **M** toggles audio.
+
+Canvas 2D layers original fal.ai art, animated running gear, curved track,
+steam and weld particles. Audio is synthesized on demand. No WebGL or
+remote services are needed. Limelight and Commissioner are local OFL fonts.
+
 ## Dual-Window Wormhole (v0.33.0)
 
-Open `/` or `/?game=dual-window-wormhole`. Steal three crystals from
+Open `/?game=dual-window-wormhole`. Steal three crystals from
 the vault and smuggle them back to the orbital dock.
 
 - Drag either window by its title bar to line up the portals. Press

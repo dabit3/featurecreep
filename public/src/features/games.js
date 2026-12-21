@@ -1,4 +1,8 @@
 export const gamePages = {
+  'orbital-railway': {
+    title: 'Orbital Railway', section: '#orbital', fallback: '#or-error',
+    icon: './orbital/art/insignia.svg',
+  },
   'dual-window-wormhole': {
     title: 'Dual-Window Wormhole', section: '#wormhole', fallback: '#wh-error',
     icon: './wormhole/art/fold.svg',
@@ -127,5 +131,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'dual-window-wormhole';
+  return Object.hasOwn(gamePages, game) ? game : 'orbital-railway';
 }

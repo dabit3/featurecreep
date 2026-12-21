@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090817" />
-    <meta name="description" content="Drag two windows to link their portals. Fly off one edge, slip through a laser vault and smuggle three stolen crystals back to orbit." />
-    <title>Dual-Window Wormhole · FeatureCreep</title>
-    <link rel="icon" href="/src/features/wormhole/art/fold.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#07191e" />
+    <meta name="description" content="Four pieces of track. Two orbiting moons. Time each weld as robots recycle the rails under your moving train, or take the express to deep space." />
+    <title>Orbital Railway · FeatureCreep</title>
+    <link rel="icon" href="/src/features/orbital/art/insignia.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -40,6 +40,7 @@
     <link rel="stylesheet" href="/trail.css" />
     <link rel="stylesheet" href="/peekaboo.css" />
     <link rel="stylesheet" href="/wormhole.css" />
+    <link rel="stylesheet" href="/orbital.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -49,6 +50,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=orbital-railway" data-game="orbital-railway">Orbital Railway</a>
         <a href="/?game=dual-window-wormhole" data-game="dual-window-wormhole">Dual-Window Wormhole</a>
         <a href="/?game=peekaboo-planet" data-game="peekaboo-planet">Peekaboo Planet</a>
         <a href="/?game=breadcrumb-trail" data-game="breadcrumb-trail">Breadcrumb Trail</a>
@@ -82,6 +84,76 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="orbital" aria-label="Orbital Railway" data-scene="station" hidden>
+      <div id="or-poster" aria-hidden="true"></div>
+      <canvas id="or-sky" aria-label="An orbital locomotive and its two rail-laying robots between the moons of Rime and Cinder"></canvas>
+      <header id="or-nav">
+        <a id="or-brand" href="/" aria-label="FeatureCreep">
+          <img src="/src/features/orbital/art/insignia.svg" width="58" height="41" alt="" />
+          <span>FeatureCreep</span>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <button id="or-help" aria-haspopup="dialog" aria-label="How to play" title="How to play (?)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c4 0 7 0 9 2 2-2 5-2 9-2v15q-7-1-9 1-2-2-9-1zm9 2v14M6 9h3m6 0h3M6 13h3m6 0h3"/></svg>
+          <span>How to play</span>
+        </button>
+        <button id="or-sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="or-muted" d="m16 10 5 5m0-5-5 5"/>
+            <path class="or-loud" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg>
+        </button>
+        <button id="or-pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (Esc)" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+        </button>
+      </header>
+      <section id="or-departure">
+        <h1><img src="/src/features/orbital/art/title.webp" alt="Orbital Railway" width="1512" height="662" /></h1>
+        <div class="or-booking">
+          <p>Two moving moons. Four pieces of track.<br />One bad weld and your train’s a spacecraft.</p>
+          <button id="or-start" class="or-ticket" disabled>
+            <span>Start crossing</span>
+            <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 12h30M20 2l12 10-12 10"/></svg>
+          </button>
+          <div id="or-credit">Suggested by <a href="https://x.com/shantanux/status/2134339413824114888" target="_blank" rel="noopener noreferrer">@shantanux</a></div>
+        </div>
+      </section>
+      <div id="or-hud" hidden>
+        <div id="or-route">
+          <span>Rime</span><div id="or-line"><i></i></div><span>Cinder</span>
+        </div>
+        <div id="or-board"><span><b id="or-count">0 / 11</b> welds</span><span><b id="or-speed">0</b> km/h</span><span><b id="or-score">0</b> pts</span></div>
+      </div>
+      <div id="or-controls" hidden>
+        <div id="or-call" role="status"></div>
+        <button id="or-weld" aria-label="Weld rail" type="button">
+          <span id="or-dial" aria-hidden="true">
+            <i id="or-zone"></i><i id="or-needle"></i>
+          </span>
+          <span id="or-command">Weld</span>
+          <kbd>Space</kbd>
+        </button>
+      </div>
+      <section id="or-result" aria-live="polite" hidden>
+        <div id="or-cause"></div>
+        <h2></h2>
+        <p></p>
+        <button id="or-retry" class="or-ticket"></button>
+        <button id="or-home">Back to station</button>
+      </section>
+      <dialog id="or-guide" aria-labelledby="or-guide-heading">
+        <form method="dialog">
+          <h2 id="or-guide-heading">How to play</h2>
+          <p>The express never stops. Your crew lifts track from behind the last car and flies it to the front.</p>
+          <div class="or-sample" aria-hidden="true"><i></i></div>
+          <p><strong>Tap or press Space when the needle is in green.</strong> That’s when the swinging rail lines up. Hit the gold stripe for a perfect weld.</p>
+          <p>Weld all eleven sections before the wheels run out of track. One miss and you’re in orbit.</p>
+          <button class="or-ticket">Got it</button>
+          <button type="button" id="or-reset">Restart crossing</button>
+        </form>
+      </dialog>
+      <p id="or-error" hidden>Couldn’t load the railway. <a href="/">Retry</a> or choose another game.</p>
+    </main>
     <main id="wormhole" aria-label="Dual-Window Wormhole" hidden>
       <header id="wh-nav">
         <a id="wh-brand" href="/" aria-label="FeatureCreep">

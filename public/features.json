@@ -1091,15 +1091,27 @@
   },
   {
     "id": "orbital-railway",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Orbital Railway",
     "description": "Keep a train on track between two orbiting moons. Direct robots to lift the rails behind it and lay them ahead before it flies off into space.",
     "prompt": "Build a railway between two orbiting moons. The moons never stop moving, so your robots must constantly dismantle tracks behind the train and rebuild them ahead. One mistake and your entire train becomes a spacecraft.",
     "author": "@shantanux",
     "sourceUrl": "https://x.com/shantanux/status/2134339413824114888",
-    "plannedVersion": "v0.34.0",
     "queuedAt": "2026-12-20T01:05:15Z",
-    "startedAt": "2026-12-21T03:27:48Z"
+    "startedAt": "2026-12-21T03:27:48Z",
+    "shippedAt": "2026-12-21T03:49:28Z",
+    "version": "v0.34.0",
+    "screenshots": [
+      { "src": "/media/v0.34.0/carry.webp", "alt": "Two robots hoist the last section of track over the steaming brass locomotive as it leaves Rime." },
+      { "src": "/media/v0.34.0/align.webp", "alt": "The robots line up a curved rail in front of the train as the needle crosses the gold center of the welding gauge." },
+      { "src": "/media/v0.34.0/weld.webp", "alt": "Sparks fly from both ends of the new rail and the robots dive below the bridge for the next panel." },
+      { "src": "/media/v0.34.0/flight.webp", "alt": "The train tumbles nose down in space with blue exhaust streaming out of the coach after a missed weld." }
+    ],
+    "video": {
+      "src": "/media/v0.34.0/crossing.mp4",
+      "poster": "/media/v0.34.0/carry.webp",
+      "caption": "The robots leapfrog the train with recycled track. Two welds hold, but the next gap sends the whole train spinning into space."
+    }
   },
   {
     "id": "re-entry-burrito",
