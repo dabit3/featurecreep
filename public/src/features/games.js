@@ -1,4 +1,8 @@
 export const gamePages = {
+  'strawberry-clock': {
+    title: 'Strawberry Clock', section: '#strawberry', fallback: '#sc-error',
+    icon: './strawberry/art/mark.svg',
+  },
   'three-shushes': {
     title: 'Three Shushes', section: '#shush', fallback: '#hush-error',
     icon: './shush/art/projector.svg',
@@ -167,5 +171,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'three-shushes';
+  return Object.hasOwn(gamePages, game) ? game : 'strawberry-clock';
 }

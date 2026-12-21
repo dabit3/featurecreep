@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="1130" viewBox="-96 -880 192 1130">
+  <defs>
+    <linearGradient id="brass" gradientUnits="userSpaceOnUse" x1="-37" x2="37">
+      <stop stop-color="#6a340f"/><stop offset=".12" stop-color="#ec981e"/><stop offset=".3" stop-color="#ffde70"/>
+      <stop offset=".44" stop-color="#fff6bd"/><stop offset=".55" stop-color="#df942f"/><stop offset=".81" stop-color="#814210"/>
+      <stop offset="1" stop-color="#ffcd60"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".24" y2="1">
+      <stop stop-color="#fff3ab"/><stop offset=".29" stop-color="#884710"/><stop offset=".53" stop-color="#f9b843"/>
+      <stop offset=".61" stop-color="#fff8c4"/><stop offset=".83" stop-color="#6f2c0b"/><stop offset="1" stop-color="#f5af38"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#brass)" stroke="#61330d" stroke-width="5" stroke-linejoin="round">
+    <path fill-rule="evenodd" d="M0-871Q11-818 49-752L20-764 26-115 44-89 31-70V71C31 101 71 123 71 166A71 71 0 1 1-71 166C-71 123-31 101-31 71V-70L-44-89-26-115-20-764-49-752Q-11-818 0-871ZM0 125a41 41 0 1 0 .01 0Z"/>
+    <path d="M0-856V-786L-35-765Z" fill="#fff6b4" stroke="none"/>
+    <path d="M-14-756H14L12-117H-12Z" fill="#824309" stroke="url(#rim)" stroke-width="4"/>
+    <path d="M-4-746V-125" fill="none" stroke="#ffde89" stroke-width="7"/>
+    <path d="M-28-104H28L41-88H-41Z" fill="url(#rim)"/>
+    <circle cy="166" r="57" stroke="url(#rim)" stroke-width="8" fill="none"/>
+  </g>
+</svg>

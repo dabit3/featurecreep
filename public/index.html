@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090d19" />
-    <meta name="description" content="Open a bag of chips in a packed cinema. Hold during the loud scenes and use the second shush to hide the final rip. Three shushes and you're out." />
-    <title>Three Shushes · FeatureCreep</title>
-    <link rel="icon" href="/src/features/shush/art/projector.svg" />
+    <meta name="theme-color" content="#56101c" />
+    <meta name="description" content="Fly to the minute hand and pluck 12 strawberries before the shop shuts at six. Each berry makes the clock jump ahead. Drop one back to buy time." />
+    <title>Strawberry Clock · FeatureCreep</title>
+    <link rel="icon" href="/src/features/strawberry/art/mark.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -50,6 +50,7 @@
     <link rel="stylesheet" href="/splashes.css" />
     <link rel="stylesheet" href="/skater.css" />
     <link rel="stylesheet" href="/shush.css" />
+    <link rel="stylesheet" href="/strawberry.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -59,6 +60,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=strawberry-clock" data-game="strawberry-clock">Strawberry Clock</a>
         <a href="/?game=three-shushes" data-game="three-shushes">Three Shushes</a>
         <a href="/?game=record-skater" data-game="record-skater">Record Skater</a>
         <a href="/?game=two-splashes" data-game="two-splashes">Two Splashes</a>
@@ -102,6 +104,82 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="strawberry" aria-label="Strawberry Clock" data-view="home" hidden>
+      <div id="sc-sky">
+        <div id="sc-shutters"></div>
+        <div id="sc-sun"></div>
+        <div id="sc-machine">
+          <div id="sc-pendulum"></div>
+          <div id="sc-dial"></div>
+          <canvas id="sc-flight" aria-label="Fly the bee into strawberries on the minute hand to pluck them. Use arrow keys, WASD, or point on the dial. Space drops a berry." tabindex="-1"></canvas>
+        </div>
+        <div id="sc-flour"></div>
+      </div>
+      <header id="sc-top">
+        <div id="sc-shop">
+          <a href="/"><img src="/src/features/strawberry/art/mark.svg" alt="" />FeatureCreep</a>
+          <button class="games-button" aria-haspopup="dialog" aria-expanded="false">Games
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </div>
+        <div id="sc-tools">
+          <button id="sc-help" aria-label="How to play" title="How to play">?</button>
+          <button id="sc-audio" aria-label="Sound" title="Sound (M)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 9 4 0 5-5v16l-5-5H3Z" fill="currentColor"/>
+              <path class="sc-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+              <path class="sc-off" d="m16 9 6 6m0-6-6 6"/>
+            </svg>
+          </button>
+          <button id="sc-pause" aria-label="Pause" title="Pause (Esc)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg>
+          </button>
+        </div>
+      </header>
+      <section id="sc-home">
+        <h1><img src="/src/features/strawberry/art/name.webp" alt="Strawberry Clock" /></h1>
+        <p>Pluck <b>12 strawberries</b> before the shop shuts at <b>6:00</b>.</p>
+        <button class="sc-jam" id="sc-play" disabled>Winding up…</button>
+        <button class="sc-link" id="sc-guide">How to play</button>
+      </section>
+      <section id="sc-game" hidden aria-label="Flight">
+        <div id="sc-time" class="sc-tag">
+          <span>Closes at 6:00</span>
+          <strong id="sc-now">5:08</strong>
+          <span id="sc-jump">Next jump +1 min</span>
+        </div>
+        <div id="sc-score" class="sc-tag">
+          <img src="/src/features/strawberry/art/berry1.webp" alt="" />
+          <div><span>Picked</span><strong><span id="sc-count">0</span> / 12</strong></div>
+        </div>
+        <div id="sc-steer">
+          <div id="sc-stick" aria-hidden="true"><i></i></div>
+          <span id="sc-tip">Click or drag to fly<br />or use the arrow keys</span>
+        </div>
+        <button id="sc-drop" disabled>
+          <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 12a11 11 0 1 1 1 9M4 4v9h9M16 9v7l-5 3"/></svg>
+          <span>Drop <kbd>Space</kbd><small id="sc-buy">Trade height for time</small></span>
+        </button>
+        <div id="sc-warn" role="status" hidden>Drop a berry to buy time!</div>
+      </section>
+      <dialog id="sc-card" aria-labelledby="sc-title">
+        <button id="sc-close" aria-label="Close">×</button>
+        <img id="sc-prize" src="/src/features/strawberry/art/basket.webp" alt="" />
+        <h2 id="sc-title">How to play</h2>
+        <div id="sc-steps">
+          <p><b>Fly into the fruit.</b> <span id="sc-instructions">Click, drag, or use WASD or the arrow keys.</span> The ring marks the nearest berry.</p>
+          <p><b>Pick 12 before 6:00.</b> Each pluck springs the lighter hand ahead. Berries near the tip cost more time.</p>
+          <p><b>Running late?</b> Drop a berry to rewind. You’ll fall and have to pick it again.</p>
+        </div>
+        <p id="sc-receipt"></p>
+        <button class="sc-jam" id="sc-action">Take flight</button>
+        <div id="sc-extras">
+          <button class="sc-link" id="sc-back">Main menu</button>
+          <button class="sc-link" id="sc-retry">Retry</button>
+        </div>
+      </dialog>
+      <p id="sc-error" hidden>The clock couldn’t wind up. <a href="">Reload the shop</a></p>
+    </main>
     <main id="shush" aria-label="Three Shushes" data-view="home" hidden>
       <h1 class="hush-reader">Three Shushes</h1>
       <canvas id="hush-hall" aria-hidden="true"></canvas>

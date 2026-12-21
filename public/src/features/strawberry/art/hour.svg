@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="700" viewBox="-100 -530 200 700">
+  <defs>
+    <linearGradient id="steel">
+      <stop stop-color="#100b10"/><stop offset=".25" stop-color="#242529"/><stop offset=".45" stop-color="#696155"/>
+      <stop offset=".52" stop-color="#292837"/><stop offset=".65" stop-color="#161721"/><stop offset="1" stop-color="#452a1d"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".3" y2="1">
+      <stop stop-color="#6c3609"/><stop offset=".25" stop-color="#ffde87"/><stop offset=".75" stop-color="#935011"/><stop offset="1" stop-color="#d99a3e"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" d="M0-519C18-443 72-415 72-355C72-322 55-298 33-278L45-261 22-243 30-98 49-77 28-60V78L43 110Q47 153 0 153T-43 110L-28 78V-60L-49-77-30-98-22-243-45-261-33-278Q-72-308-72-355C-72-415-18-443 0-519ZM0-414Q-79-339 0-305Q79-339 0-414Z" fill="url(#steel)" stroke="url(#edge)" stroke-width="7"/>
+  <path d="M0-443V-482M0-229V-92M-35-262H35" stroke="url(#edge)" stroke-width="7"/>
+  <circle cy="114" r="17" fill="#35222a" stroke="url(#edge)" stroke-width="6"/>
+</svg>
