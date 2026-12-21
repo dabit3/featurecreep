@@ -1655,15 +1655,43 @@
   },
   {
     "id": "octopus-mail",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Octopus Mail",
     "description": "Deliver nine letters with eight arms before the boat leaves. Each arm repeats its last move on every note. When the tide turns, hook two arms together for a beat to keep them from taking letters back.",
     "prompt": "An octopus is delivering mail using eight arms and nine letters. Move letters in bubbles to their appropriate mailboxes. Each of the octopus’ arms re-creates the most recent action it has made with every musical note. Later, the tide reverses and the arms begin to remove letters. Hook together two arms to stop them for a single note. Deliver all nine letters before the boat departs. The final letter is a letter of ‘resignation’ from one of your own arms.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134518033141965305",
-    "plannedVersion": "v0.52.0",
     "queuedAt": "2026-12-20T05:36:01Z",
-    "startedAt": "2026-12-21T20:54:33Z"
+    "startedAt": "2026-12-21T20:54:33Z",
+    "shippedAt": "2026-12-21T21:51:50Z",
+    "version": "v0.52.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.52.0/letters.webp",
+        "alt": "The octopus holds eight letters in bubbles beneath the mail boat. Each wax seal matches a mailbox on the pier."
+      },
+      {
+        "src": "/media/v0.52.0/echo.webp",
+        "alt": "On a flood tide note, the first two arms stretch back to the moon and star mailboxes."
+      },
+      {
+        "src": "/media/v0.52.0/hooks.webp",
+        "alt": "The current reverses with all eight letters posted. Two pairs of arms hook together to skip the next note."
+      },
+      {
+        "src": "/media/v0.52.0/ebb.webp",
+        "alt": "Six letters have green stamps, but the two free arms have pulled the shell and lightning letters back out."
+      },
+      {
+        "src": "/media/v0.52.0/resignation.webp",
+        "alt": "Arm No. 8 signs its letter of resignation with a blue feather beneath the gold quill mailbox."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.52.0/last-boat.mp4",
+      "poster": "/media/v0.52.0/letters.webp",
+      "caption": "Listen for the note that turns the tide. Three pairs hold on, two letters come back and Arm No. 8 hands in its notice."
+    }
   },
   {
     "id": "three-sips",

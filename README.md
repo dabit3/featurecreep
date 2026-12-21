@@ -3,11 +3,36 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Accordion penalties (v0.51.0)
+## Octopus Mail (v0.52.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=accordion-penalties`. No install or build needed.
+`/?game=octopus-mail`. No install or build needed.
+
+- Match each bubble's seal to the same symbol on the pier. Drag, tap
+  both, or choose an arm (**1–8**) followed by a mailbox (**A–H**).
+  Each note makes the arms repeat their last moves.
+- The tide reverses after five notes or once all eight are posted.
+  Now the arms take mail back! Tap any two arms or drag one onto
+  another to hook them for a single note. The clerk stamps their posted
+  letters safe while they rest. Make multiple pairs, unhook with a tap,
+  and repost anything that comes back.
+- When eight letters are stamped, send Arm 8's resignation to the
+  quill box (**8**, then **I**) before the boat leaves at 75 seconds.
+  **P / Esc** pauses, **R** restarts the route, **?** explains the rules
+  and **M** enables or mutes sound. A new voyage after winning mixes up
+  the seals.
+
+Canvas 2D wraps a mottled surface around eight articulated curves, with
+rolling suction cups, refractive highlights, moving caustics and a rocking
+ferry. Original artwork generated with GPT Image and composited with
+procedural textures. Web Audio synthesizes marimba notes, latches, hooks,
+water and the boat horn. DynaPuff and Signika Negative use the SIL Open
+Font License.
+
+## Accordion penalties (v0.51.0)
+
+Open `/?game=accordion-penalties`.
 
 - Drag either post, tap the arrows or use **A / D** for the left post
   and **← / →** for the right. **Space** locks the opening. The accordion

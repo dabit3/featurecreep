@@ -1,4 +1,8 @@
 export const gamePages = {
+  'octopus-mail': {
+    title: 'Octopus Mail', section: '#octopus', fallback: '#mail-error',
+    icon: './mail/art/wings.webp',
+  },
   'accordion-penalties': {
     title: 'Accordion penalties', section: '#pen-match', fallback: '#pen-error',
     icon: './accordion/art/shield.svg',
@@ -199,5 +203,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'accordion-penalties';
+  return Object.hasOwn(gamePages, game) ? game : 'octopus-mail';
 }

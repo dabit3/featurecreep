@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'accordion-penalties') {
+  if (game === 'octopus-mail') {
+    const { mountMail } = await import('./features/mail/index.js');
+    await mountMail(section);
+  } else if (game === 'accordion-penalties') {
     const { mountPenalties } = await import('./features/accordion/index.js');
     await mountPenalties(section);
   } else if (game === 'fox-on-the-keys') {
