@@ -34,11 +34,14 @@ function trapezoid(c, color, x, y, w, a, b, width) {
   c.fill();
 }
 
+const ebonyWidth = .58, ebonyLength = .46, ebonyLip = .17;
+const hasSharp = i => i >= 0 && i < lastKey + octave && letter(i) !== 'B' && letter(i) !== 'E';
+
 function ebony(c, x, y, u, front, end) {
-  const width = u * .58;
+  const width = u * ebonyWidth;
   const a = front - width / 2;
   const b = x - width / 2;
-  const lip = (end - y) * .17;
+  const lip = (end - y) * ebonyLip;
   trapezoid(c, '#23100577', b, y, width * 1.2, a - .05 * u, end + lip, width * 1.39);
   trapezoid(c, '#0d0808', b, y, width, a, end + lip * .57, width);
   c.fillStyle = gradient(c, a, 0, width, 0, ['#3a251d', '#110b09', '#080508', '#271b19']);
@@ -172,7 +175,11 @@ export function keyboard(w, h, portrait, cover) {
     hit(x, y) {
       if (y < top || y > this.bottom) return null;
       const f = clamp((y - top) / length);
-      const i = Math.floor((x - center) / (u * mix(taper, 1, f)) + visible / 2 + this.first);
+      const position = (x - center) / (u * mix(taper, 1, f)) + visible / 2 + this.first;
+      const seam = Math.round(position);
+      if (f <= ebonyLength * (1 + .9 * ebonyLip) && hasSharp(seam - 1) &&
+          Math.abs(x - this.at(seam, Math.min(f, ebonyLength))) <= u * ebonyWidth / 2) return null;
+      const i = Math.floor(position);
       return i >= 0 && i <= lastKey && x >= this.at(this.first, f) &&
         x < this.at(this.first + visible, f) ? i : null;
     },
@@ -238,8 +245,7 @@ export function drawKeys(c, k, game, strike, t, hint, reduced) {
       game?.state === 'awake' && strike?.key === i);
   }
   for (let i = start; i <= end; i++) {
-    if (letter(i) === 'B' || letter(i) === 'E' || i === lastKey + octave) continue;
-    ebony(c, at(i + 1, 0), top, u, at(i + 1, .47), top + length * .46);
+    if (hasSharp(i)) ebony(c, at(i + 1, 0), top, u, at(i + 1, ebonyLength), top + length * ebonyLength);
   }
   for (const [i, height] of raised) {
     const dz = height * length * .335;

@@ -90,6 +90,23 @@ test('shortcuts follow the typed key on alternate layouts; no holds or modified 
   }
 });
 
+test('the black keys mask both neighboring naturals but not their white tips or B/C and E/F seams', () => {
+  for (const [w, h] of [[1440, 900], [390, 844], [844, 390]]) {
+    const k = keyboard(w, h, w <= h, false);
+    k.first = k.follow(-1);
+    for (let i = 0; i < octave; i++) {
+      for (const side of [-1, 1]) {
+        const hit = f => k.hit(k.at(i + 1, f) + side * k.u * .13, k.top + k.length * f);
+        const natural = side < 0 ? i : i + 1;
+        for (const f of [.05, .25, .51]) {
+          assert.equal(hit(f), [1, 4].includes(i) ? natural : null);
+        }
+        assert.equal(hit(.84), natural);
+      }
+    }
+  }
+});
+
 test('the camera keeps the octave in view at landing and the three actions tappable', () => {
   for (const [w, h] of [[320, 568], [390, 844], [844, 390], [1024, 768], [1440, 900], [2560, 1080]]) {
     const k = keyboard(w, h, w <= h, false);
