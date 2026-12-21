@@ -1,0 +1,410 @@
+@font-face {
+  font-family: 'Lily Lora';
+  src: url('./fonts/lora.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pond';
+  src: url('./fonts/wixmadefortext.woff2') format('woff2');
+  font-weight: 500 800;
+  font-display: swap;
+}
+body:has(#lily:not([hidden])) {
+  --paper: #032526;
+  --night: #063438;
+  --ink: #fff9e0;
+  --muted: #d1e2d8;
+  --amber: #ffdb8e;
+  --signal: #bcf390;
+  --line: #f8dc9838;
+  --accent: #ffffac;
+  --sans: Pond, sans-serif;
+  --display: 'Lily Lora', Georgia, serif;
+  --edge: clamp(14px, 2.4vw, 54px);
+  --ly-rail: clamp(38px, 5.1dvh, 56px);
+  --ly-bed: min(53vw, 85dvh, 1000px);
+  --ly-depth: 19dvh;
+  font: 600 15px/1.35 var(--sans);
+  overflow: hidden;
+}
+#lily:not([hidden]) {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #063339;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#lily [hidden] { display: none; }
+#lily button { background: none; padding: 0; border: 0; touch-action: manipulation; }
+#lily button svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#ly-water {
+  position: absolute;
+  inset: 0 0 calc(var(--ly-depth) + var(--ly-rail) - 6px);
+  background: url('./src/features/lily/art/pond.webp') center center/100% 100% no-repeat;
+}
+#ly-water::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #001818a3, transparent 20%, transparent 85%, #03202458),
+    radial-gradient(ellipse 45% 55% at 50% 0%, #001d22a6, transparent);
+}
+#ly-head {
+  position: absolute;
+  inset: max(14px, 2.4dvh) var(--edge) auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 26px);
+  z-index: 3;
+  pointer-events: none;
+  text-shadow: 0 2px 6px #001712;
+}
+#ly-head > * { pointer-events: auto; }
+#ly-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  text-decoration: none;
+  color: var(--ink);
+  font: italic 700 clamp(19px, 1.65vw, 28px)/1 var(--display);
+  letter-spacing: -.055em;
+}
+#ly-head a img { width: 1.85em; height: auto; filter: drop-shadow(0 2px 3px #001c1b80); }
+#ly-head .games-button { font: 700 14px var(--sans); gap: 4px; text-shadow: inherit; }
+#ly-head .games-button::before { border-color: var(--amber); margin-right: .9em; opacity: .6; }
+#ly-head .games-button svg { width: 14px; }
+#ly-head div { margin-left: auto; display: flex; gap: 9px; }
+#ly-head div button, #ly-close {
+  display: grid;
+  width: clamp(42px, 3.45vw, 51px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #fff0afaa;
+  background: radial-gradient(ellipse at 50% 0%, #285543eb, #052d2bfa 80%);
+  box-shadow: inset 0 1px 2px #ffffff40, 0 2px 0 #00181099, 0 4px 15px #00211b45;
+  transition: transform .15s, color .15s;
+}
+#ly-head div button:active { transform: translateY(2px); }
+#ly-head button:hover, #ly-book button:hover { color: var(--amber); }
+#ly-sound[aria-pressed="true"] path:last-child,
+#ly-sound[aria-pressed="false"] path:nth-child(2) { display: none; }
+#ly-scene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#ly-mast, #ly-call, #ly-result, #ly-error {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 97vw;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 2px 2px #002023, 0 3px 13px #02282b, 0 0 20px #011e1d;
+}
+#ly-mast { top: 1.6dvh; transition: opacity .28s; }
+#ly-mast h1 { margin: 0; }
+#ly-mast img {
+  display: block;
+  margin: auto;
+  width: min(42vw, 58dvh);
+  height: auto;
+  filter: drop-shadow(0 3px 1px #08261c) drop-shadow(0 3px 8px #001616ce);
+}
+#ly-mast p { margin: .6dvh 0 0; font-size: clamp(14px, 2dvh, 23px); letter-spacing: .015em; }
+#lily:is([data-playing],[data-phase="lost"]) #ly-mast { opacity: 0; }
+#ly-call, #ly-result { top: 40%; }
+#ly-call strong, #ly-result strong {
+  display: block;
+  font: italic 700 clamp(28px, min(4vw, 4.35dvh), 58px)/1.16 var(--display);
+  color: #ffefbd;
+  letter-spacing: -.035em;
+}
+#ly-call strong::before, #ly-call strong::after {
+  content: '';
+  width: 1.5em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber));
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 .5em;
+}
+#ly-call strong::after { transform: scaleX(-1); }
+#ly-call span, #ly-result p { display: block; margin: .4em 0; font-size: clamp(14px, 1.9dvh, 22px); }
+#ly-counts { display: none; }
+#lily[data-playing] #ly-call { top: 3.4dvh; }
+#ly-countdown { margin: 1.1dvh auto 0; width: min(260px, 44vw); height: 6px; background: #092922a3; border-radius: 10px; box-shadow: 0 0 0 1px #ffebba68; }
+#ly-countdown i { display: block; height: 100%; border-radius: inherit; background: #ffdf88; box-shadow: 0 0 9px #ffbc50ae; transform-origin: left; }
+#ly-countdown[data-low] i { background: #ff865e; }
+#ly-piano {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  place-items: center;
+  grid-template-columns: 1fr var(--ly-bed) 1fr;
+  height: calc(var(--ly-depth) + var(--ly-rail));
+  padding-bottom: var(--ly-rail);
+  background:
+    linear-gradient(180deg, #200e05 0, #ffdc87 2px, #683b16 5px, #ffdf99 6px, #301808 7px, transparent 12px, #2a080236 55%, #210903c9 calc(100% - var(--ly-rail)), #492312e0, #180c06ea),
+    linear-gradient(90deg, #41100661, #150701dd 38%, #1a0704cf 64%, #36130666),
+    url('./src/features/lily/art/wood.webp') center / cover;
+  box-shadow: 0 -1px 12px #00161280;
+}
+#ly-piano::after {
+  content: '';
+  position: absolute;
+  bottom: var(--ly-rail);
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(#ffdb8d, #724220);
+  box-shadow: 0 2px 2px #24120b;
+  opacity: .8;
+}
+.ly-inlay {
+  position: relative;
+  color: #ffe4a1;
+  text-shadow: 0 2px 2px #180700, 0 2px 14px #170500;
+  text-align: center;
+  line-height: 1;
+}
+.ly-inlay::before, .ly-inlay::after {
+  content: '';
+  display: block;
+  margin: .9dvh auto;
+  width: min(13vw, 18dvh);
+  aspect-ratio: 7;
+  background: url('./src/features/lily/art/vine.svg') center/contain no-repeat;
+  filter: drop-shadow(0 1px 1px #230b02);
+}
+.ly-inlay::after { transform: scaleY(-1); }
+.ly-inlay strong { display: block; font: italic 700 min(4.1dvh, 3.4vw)/1.1 var(--display); margin-top: .18em; }
+.ly-inlay span { font-size: clamp(11px, min(1.5dvh, 1.15vw), 16px); letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+#ly-keys {
+  height: var(--ly-depth);
+  position: relative;
+  width: 100%;
+  background: #120905;
+  box-shadow: 0 0 0 3px #331707, 0 0 0 5px #cc954d, 0 0 0 7px #481f08, 0 4px 23px #110300;
+  display: flex;
+  gap: 2px;
+  padding: 7px 4px 5px;
+  border-top: 5px solid #80232a;
+  touch-action: none;
+}
+#ly-keys::before {
+  content: '';
+  position: absolute;
+  inset: -4px 1px auto;
+  height: 12px;
+  background: linear-gradient(#2e0d0b, #df4848 28%, #962431 48%, #3a1612);
+  box-shadow: 0 3px 7px #34100a96;
+}
+#ly-keys button {
+  position: relative;
+  flex: 1;
+  height: 95%;
+  padding-bottom: min(2dvh, 16px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 3px 3px 8px 8px;
+  background:
+    linear-gradient(112deg, transparent 44%, #fff9e967 64%, transparent 71%),
+    linear-gradient(90deg, #846a48 0%, #faf1d9 2%, transparent 6%, #fffae6c7 91%, #fff 97%, #a9957f),
+    linear-gradient(#7a674c 0%, #d2c4a9 12%, #fbefcf 49%, #fffff1 86%, #f5e9ce 97%, #d8c6a4);
+  box-shadow: inset 0 8px 9px #21130751, inset 0 -2px #fffde5, 0 min(1.1dvh, 10px) 0 #baa582;
+  transition: transform .075s, box-shadow .08s;
+  touch-action: none;
+}
+#ly-keys button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -2px 4px #311c1538;
+  background: linear-gradient(transparent, #ffdb6888 45%, #ffeaac, #ffbf48);
+  opacity: 0;
+  transition: opacity .11s;
+}
+#ly-keys button span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font: 800 clamp(20px, 3.2dvh, 38px)/1 var(--sans);
+  color: #3f3023;
+  text-shadow: 0 1px white;
+  width: 1.8em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #75563362;
+  box-shadow: 0 1px 1px #fffefa, inset 0 1px 2px #825d2933;
+}
+#ly-keys i {
+  pointer-events: none;
+  position: absolute;
+  height: 55%;
+  width: 9.4%;
+  left: 25%;
+  top: 0;
+  transform: translateX(-50%);
+  border-radius: 1px 1px 6px 6px;
+  background:
+    linear-gradient(90deg,#040707 0%,#1f1914 4%,#716659 7%,#190f09 10%,#14100d 17%,#0b0c0b 80%,#24211b 91%,#928b78 96%,#0b0c0b 99% 100%);
+  box-shadow: -4px 6px 6px #301c0da1, 1px 12px 14px #2e1c0e54, 0 1px 2px #190d06;
+}
+#ly-keys i::after {
+  content: "";
+  position: absolute;
+  inset: 0 3% 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, transparent 10%, #d8ffc122 33%, transparent 49%), linear-gradient(180deg, #120f0bb8, transparent 44%, #6a655c39 78%, #a49478 81%, #2c2723 84%, #080604 100%);
+}
+#ly-keys i:nth-of-type(2) { left: 50%; }
+#ly-keys i:nth-of-type(3) { left: 75%; }
+#ly-keys button[aria-pressed=true] {
+  transform: translateY(min(.9dvh, 8px));
+  box-shadow: inset 0 7px 9px #4f3107a8, 0 2px 0 #997240, 0 0 22px #ffd96bb0;
+}
+#ly-keys button[aria-pressed=true]::before { opacity: 1; }
+#ly-keys button[aria-pressed=true] span { background: #1b5046; border-color: #052d28; color: #fffcd9; text-shadow: none; }
+#ly-keys button[data-lift] span { color: white; background: #9c371f; border-color: #6f200d; }
+#ly-keys button[data-add] span { color: #fffada; background: #096852; border-color: #003f31; text-shadow: none; animation: ly-ring 1s infinite; }
+#ly-keys button:is([data-lift],[data-add]) span::after { position: absolute; left: 112%; color: #12604b; content: '↓'; text-shadow: none; }
+#ly-keys button[data-lift] span::after { color: #9c371f; content: '↑'; }
+@keyframes ly-ring { 0%, 100% { box-shadow: 0 0 0 3px #45d58a44; } 55% { box-shadow: 0 0 0 7px #26ae737a; } }
+#ly-keys button:focus-visible { outline-offset: -5px; outline-color: #0a5a4e; }
+@media (hover: hover) {
+  #ly-keys button:hover:not([aria-pressed=true])::before { opacity: .38; }
+}
+#ly-result { top: 51%; pointer-events: auto; }
+#lily[data-phase="lost"] #ly-result { top: 46%; }
+#lily[data-phase="lost"] #ly-result::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -35% -20%;
+  background: radial-gradient(ellipse, #021f20eb, #02242399 39%, transparent 70%);
+}
+#ly-result strong { font-size: clamp(29px, 5.4dvh, 66px); }
+#ly-result p { margin: .25em 0 .85em; }
+#ly-error { top: 40%; background: var(--night); padding: 20px; pointer-events: auto; z-index: 4; }
+#ly-error a { color: var(--amber); }
+#lily .ly-action {
+  padding: .75em 2em;
+  font-weight: 800;
+  font-size: clamp(15px, 1.8dvh, 20px);
+  color: #33200f;
+  background: linear-gradient(#fff3bb, #f8c364);
+  box-shadow: 0 3px #865119, 0 6px 15px #00161375;
+  border-radius: 50px;
+  border: 1px solid #fff4ba;
+}
+#lily .ly-action:hover { color: #123c35; filter: brightness(1.08); }
+#ly-book, body:has(#lily:not([hidden])) #games-menu {
+  border: 1px solid #e4c487;
+  color: var(--ink);
+  background: linear-gradient(135deg, #14483d, #032829);
+  border-radius: 22px;
+  box-shadow: 0 10px 60px #00141470, inset 0 0 0 4px #032729, inset 0 0 0 5px #eacf8f59;
+}
+body:has(#lily:not([hidden])) #games-menu { width: 238px; max-height: 76dvh; padding: 12px; border-radius: 12px; }
+body:has(#lily:not([hidden])) #games-menu a { font-size: 14px; }
+body:has(#lily:not([hidden])) #games-menu a[aria-current] { background: #ffeeb717; color: var(--amber); }
+#ly-book { text-align: center; padding: 24px 26px; width: min(425px, 94vw); max-height: 92dvh; }
+#ly-book::backdrop { background: #001f20a1; backdrop-filter: blur(6px); }
+#ly-close { position: absolute; right: 15px; top: 15px; width: 36px; }
+#ly-book h2, body:has(#lily:not([hidden])) #history-title { font: italic 700 31px/1.2 var(--display); text-transform: none; color: var(--amber); }
+#ly-score { text-align: left; font-weight: 500; font-size: 15px; line-height: 1.45; }
+#ly-score b { color: #ffe296; font-weight: 800; }
+#ly-tempo { display: flex; border-block: 1px solid var(--line); margin-top: 20px; padding-block: 5px; }
+#ly-tempo button { flex: 1; padding: 10px 0; border-radius: 7px; }
+#ly-tempo button[aria-pressed=true] { color: var(--amber); background: #ffffff15; }
+#ly-mode { font-size: 13px; font-weight: 500; color: var(--muted); margin: 10px auto 22px; }
+#ly-book #ly-restart { display: block; margin: 18px auto 0; padding: 5px 15px; color: var(--amber); }
+#lily:not([hidden]) ~ .site-footer { height: var(--ly-rail); bottom: 0; color: #f1d9af; }
+#lily:not([hidden]) ~ .site-footer :is(.devin-credit,.history-trigger) { font-size: 13px; min-height: var(--ly-rail); }
+#lily:not([hidden]) ~ .site-footer :is(.version,.feature-count) { font: 700 12px var(--sans); }
+#lily:not([hidden]) ~ .site-footer .version { border-color: #dfbc7466; }
+@media (max-aspect-ratio: 1/1) {
+  #ly-water { background-image: url('./src/features/lily/art/pool.webp'); }
+  #ly-water::before { background: linear-gradient(#001915d9, #032e2f60 25%, #073d4166 45%, #001e2230 69%, transparent); }
+  body:has(#lily:not([hidden])) { --ly-bed: min(96vw, 78dvh); --ly-depth: 17dvh; }
+  #ly-mast { top: 8.5dvh; }
+  #ly-mast img { width: min(78vw, 48dvh); }
+  #ly-call { top: 44%; }
+  #lily[data-playing] #ly-call { top: 9.5dvh; }
+  #lily[data-playing] #ly-counts { display: block; color: #ffe6aa; font-size: clamp(12px, 1.65dvh, 16px); }
+  #ly-piano { grid-template-columns: 1fr; }
+  .ly-inlay { display: none; }
+  #ly-call strong::before, #ly-call strong::after { width: .76em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ly-keys button[data-add] span { animation: none; }
+}
+@media (max-width: 970px) {
+  #ly-head { top: 8px; gap: 10px; }
+  #ly-head > div { gap: 5px; }
+  #ly-head div button { width: 38px; }
+  #ly-head a { font-size: 17px; }
+  #ly-head .games-button { font-size: 13px; }
+  #ly-head .games-button::before { display: none; }
+  #lily:not([hidden]) ~ .site-footer .devin-credit span:last-child { display: none; }
+  #ly-call strong { font-size: min(6.6vw, 4.25dvh); }
+  #ly-keys button span { font-size: min(5.1vw, 3.4dvh); }
+}
+@media (max-width: 370px), (orientation: landscape) and (max-width: 780px) {
+  #ly-head a span { display: none; }
+}
+@media (orientation: portrait) and (max-height: 660px) {
+  #ly-head div button { width: 34px; }
+  #ly-mast { top: 9dvh; }
+  #ly-mast img { width: 43dvh; }
+  #ly-call span { margin: .2em 0; }
+  #ly-countdown { margin-top: .6dvh; height: 4px; }
+}
+@media (max-height: 720px) {
+  #ly-book { padding: 19px; }
+  #ly-book > img { display: none; }
+  #ly-book h2 { font-size: 26px; }
+  #ly-score { font-size: 14px; line-height: 1.35; }
+  #ly-score p { margin: 9px 0; }
+  #ly-tempo { margin-top: 10px; padding-block: 3px; font-size: 14px; }
+  #ly-mode { margin: 8px auto 12px; }
+  #ly-book #ly-restart { margin-top: 7px; }
+}
+@media (orientation: landscape) and (max-height: 580px) and (min-width: 540px) {
+  #ly-book[open]:has(#ly-score:not([hidden])) {
+    display: grid;
+    width: min(94vw, 750px);
+    grid-template-columns: 1.25fr 1fr;
+    column-gap: 20px;
+    align-items: center;
+  }
+  #ly-book h2 { grid-column: 1 / -1; }
+  #ly-score { grid-area: 2 / 1 / 6 / 2; font-size: clamp(13px, 2vw, 15px); }
+  #ly-book .ly-action { padding: .65em 1em; }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  body:has(#lily:not([hidden])) { --ly-depth: 21dvh; --ly-rail: 29px; --ly-bed: min(54vw, 105dvh); }
+  #ly-head { top: 5px; }
+  #ly-head div button { width: 34px; }
+  #ly-head div button svg { width: 17px; }
+  #ly-mast { top: 1dvh; }
+  #ly-mast img { width: min(35vw, 55dvh); }
+  #ly-mast p, #ly-call span, #ly-result p { font-size: clamp(11px, 2.95dvh, 14px); margin: 1px 0; }
+  #ly-call { top: 39%; }
+  #ly-call strong { font-size: 5dvh; }
+  #lily[data-playing] #ly-call { top: 1.8dvh; }
+  #ly-result { top: 48%; }
+  #lily[data-phase="lost"] #ly-result { top: 38%; }
+  #ly-result strong { font-size: 5dvh; }
+  #ly-result .ly-action { font-size: 13px; margin-top: 5px; padding: .4em 1.8em; }
+  #ly-keys { padding: 3px 3px 1px; border-top-width: 3px; }
+  #ly-keys button { padding-bottom: .7dvh; }
+  #ly-keys button span { font-size: 4.2dvh; }
+  #lily:not([hidden]) ~ .site-footer :is(.devin-credit,.history-trigger) { font-size: 11px; }
+}
