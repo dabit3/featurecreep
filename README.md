@@ -3,9 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Last-Second Swap (v0.38.0)
+
+Open `/` or `/?game=last-second-swap`. Save the milk, finish the concert
+and get **exactly one cheer**. The music stand is expendable.
+
+- Tap the four velvet seats or press **1–4** to hear the patrons' tastes.
+- Start the concert with the ticket or **Space**. In the final second,
+  tap the stage, tap **Swap** or press **Space** as the needle crosses gold.
+- Tap the exhibit name or use **← / →** to change shows. The Daily Exhibit
+  changes its prop, score and timing at midnight UTC.
+- The postcard drawer prints your worst failure. **Keep** saves it on this
+  device; **Download** saves a JPEG, even if local storage is unavailable.
+- **R** retries, **Esc** pauses, **M** mutes and **?** opens the guide.
+
+Canvas 2D animates original fal.ai puppets and scenery. Web Audio plays
+local samples, including AI-generated patron voices. Bodoni Moda and
+Source Sans 3 are bundled under the OFL.
+
 ## Piano lily pads (v0.37.0)
 
-Open `/` or `/?game=piano-lily-pads`. Play a chord to grow lily pads.
+Open `/?game=piano-lily-pads`. Play a chord to grow lily pads.
 The frogs hop together, leaving ripples where their pads used to be.
 
 - Hold any three of **D F J K** through the hop. Once they land,

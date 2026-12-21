@@ -1187,15 +1187,28 @@
   },
   {
     "id": "last-second-swap",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Last-Second Swap",
     "description": "Tap seats to hear what the audience cheers for. Swap roles at the last second to save the milk, finish the concert and earn exactly one cheer.",
     "prompt": "Last second of each exhibit: swap. The violinist dives like a goalie, saves the milk, knocks over her stand. He bows. Tap on the seats to hear who cheers for what. Save the milk, finish the concert, and you'll get exactly one cheer. New exhibits daily. Keep your worst failure as a postcard",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134439191375192390",
-    "plannedVersion": "v0.38.0",
     "queuedAt": "2026-12-20T02:07:16Z",
-    "startedAt": "2026-12-21T05:56:40Z"
+    "startedAt": "2026-12-21T05:56:40Z",
+    "shippedAt": "2026-12-21T06:54:00Z",
+    "version": "v0.38.0",
+    "screenshots": [
+      { "src": "/media/v0.38.0/countess-cream.webp", "alt": "Countess Cream whispers her conditions for a cheer from the first velvet seat." },
+      { "src": "/media/v0.38.0/diving-save.webp", "alt": "The violinist catches the milk mid-dive as the goalie plays the final notes and sheet music flies." },
+      { "src": "/media/v0.38.0/single-bravo.webp", "alt": "The goalie bows to exactly one cheer after the milk is saved and the concert finished." },
+      { "src": "/media/v0.38.0/milk-spill.webp", "alt": "An early swap sends milk splashing across the stage while the goalie breaks a string." },
+      { "src": "/media/v0.38.0/worst-failure.webp", "alt": "A vintage postcard of the failed Milk in A Minor performance, stamped and kept in the museum gift shop." }
+    ],
+    "video": {
+      "src": "/media/v0.38.0/last-second-swap.mp4",
+      "poster": "/media/v0.38.0/diving-save.webp",
+      "caption": "Hear Countess Cream’s clue, swap on gold for one bravo, then go too early and keep the disaster as a postcard."
+    }
   },
   {
     "id": "car-window-parkour",

@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'piano-lily-pads') {
+  if (game === 'last-second-swap') {
+    const { mountSwap } = await import('./features/swap/index.js');
+    await mountSwap(section);
+  } else if (game === 'piano-lily-pads') {
     const { mountLily } = await import('./features/lily/index.js');
     await mountLily(section);
   } else if (game === 'antipode-rescue') {

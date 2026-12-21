@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#052e30" />
-    <meta name="description" content="Play three piano keys to grow lily pads. Change chords as the frogs hop and land all four on the stone." />
-    <title>Piano lily pads · FeatureCreep</title>
-    <link rel="icon" href="/src/features/lily/art/mark.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#19080b" />
+    <meta name="description" content="Swap a violinist and a goalie in the final second. Save the milk, finish the concert and earn exactly one cheer." />
+    <title>Last-Second Swap · FeatureCreep</title>
+    <link rel="icon" href="/src/features/swap/art/mask.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -44,6 +44,7 @@
     <link rel="stylesheet" href="/burrito.css" />
     <link rel="stylesheet" href="/antipode.css" />
     <link rel="stylesheet" href="/lily.css" />
+    <link rel="stylesheet" href="/swap.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -53,6 +54,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=last-second-swap" data-game="last-second-swap">Last-Second Swap</a>
         <a href="/?game=piano-lily-pads" data-game="piano-lily-pads">Piano lily pads</a>
         <a href="/?game=antipode-rescue" data-game="antipode-rescue">Antipode Rescue</a>
         <a href="/?game=re-entry-burrito" data-game="re-entry-burrito">Re-entry Burrito</a>
@@ -90,6 +92,105 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="swap" aria-label="Last-Second Swap" data-phase="loading" hidden>
+      <header id="lss-head">
+        <a href="/" aria-label="FeatureCreep"><img src="/src/features/swap/art/mask.webp" alt="" /><span>Feature<i>Creep</i></span></a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+        </button>
+        <div>
+          <button id="lss-cards" title="Worst failure postcard" aria-haspopup="dialog" aria-label="Postcards">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM12 8v8m3-2h4m-4 2h4M5 9h4m-4 3h3"/><path d="M16 8h3v3h-3z"/></svg>
+            <span>Postcards</span>
+          </button>
+          <button id="lss-guide" title="How to play (?)" aria-label="How to play" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M9 9c.4-4 7-3.5 6 .8-.4 1.5-3 1.7-3 4m0 3.2v.1"/></svg>
+          </button>
+          <button id="lss-sound" title="Sound (M)" aria-label="Sound" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path d="m16 9 6 6m0-6-6 6"/></svg>
+          </button>
+          <button id="lss-pause" title="Intermission (Esc)" aria-label="Pause" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="lss-theatre">
+        <canvas id="lss-stage" aria-label="A violinist, a brass music stand, one precarious glass of milk and a very nervous goalie."></canvas>
+        <h1><img src="/src/features/swap/art/title.webp" alt="Last-Second Swap" /></h1>
+        <p id="lss-goal">Save the milk. Finish the concert. <em>Earn one cheer.</em></p>
+        <div id="lss-timing" hidden>
+          <div id="lss-call">Swap on gold</div>
+          <div id="lss-track" role="meter" aria-label="Concert progress" aria-valuenow="0" aria-valuemax="100">
+            <i id="lss-passed"></i><i id="lss-gold"></i><i id="lss-needle"></i>
+          </div>
+          <div id="lss-beats"><span>Overture</span><span>Final second</span></div>
+        </div>
+        <section id="lss-verdict" aria-live="polite" hidden>
+          <h2></h2>
+          <div id="lss-breakdown"></div>
+          <p></p>
+        </section>
+        <p id="lss-error" hidden>The curtain is stuck. <a href="">Reload the theatre</a></p>
+      </div>
+      <div id="lss-stalls" role="group" aria-label="Audience seats"></div>
+      <div id="lss-whisper" role="status" hidden><strong></strong><span></span></div>
+      <div id="lss-console">
+        <div id="lss-selector">
+          <button id="lss-prev" aria-label="Previous exhibit"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg></button>
+          <button id="lss-program" title="Exhibits &amp; Daily Exhibit" aria-haspopup="dialog" aria-label="Choose exhibit">
+            <span>Exhibit I</span><b>Milk in A Minor</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+          </button>
+          <button id="lss-next" aria-label="Next exhibit"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+        </div>
+        <button id="lss-action" disabled><span>Taking the stage…</span><kbd hidden>Space</kbd></button>
+        <div id="lss-under">
+          <span id="lss-hint">Tap a seat to eavesdrop</span>
+          <button id="lss-souvenir" aria-haspopup="dialog" hidden>View postcard</button>
+          <button id="lss-forward" hidden>Next exhibit →</button>
+        </div>
+      </div>
+      <dialog id="lss-exhibits" class="lss-dialog" aria-labelledby="lss-list-name">
+        <button class="lss-close" aria-label="Close">×</button>
+        <small>Tonight’s programme</small>
+        <h2 id="lss-list-name">Exhibits</h2>
+        <div id="lss-list"></div>
+      </dialog>
+      <dialog id="lss-rules" class="lss-dialog" aria-labelledby="lss-rules-name">
+        <button class="lss-close" aria-label="Close">×</button>
+        <small>Patron’s guide</small>
+        <h2 id="lss-rules-name">How to play</h2>
+        <ol>
+          <li><b>Tap a seat</b> or press <b>1–4</b> to hear who cheers for what. You want precisely one cheer.</li>
+          <li><b>Start the concert.</b> Watch the white needle. In the final second, tap <b>Swap</b>, tap the stage or press <b>Space</b> as the needle crosses gold.</li>
+          <li>She dives for the milk. He plays the last note and bows. The music stand is expendable.</li>
+        </ol>
+        <p>Choose an exhibit by name. A new Daily Exhibit opens at midnight UTC. The postcard drawer keeps your worst disaster.</p>
+        <small>R · Retry &nbsp; Esc · Pause &nbsp; M · Sound</small>
+        <p class="lss-credit">The animals’ voices are AI-generated.</p>
+        <button class="lss-ticket" data-dismiss>Take my seat</button>
+      </dialog>
+      <dialog id="lss-break" class="lss-dialog" aria-labelledby="lss-pause-name">
+        <small>House lights up</small>
+        <h2 id="lss-pause-name">Intermission</h2>
+        <button class="lss-ticket" data-dismiss autofocus>Resume</button>
+        <button id="lss-restart">Restart concert</button>
+      </dialog>
+      <dialog id="lss-drawer" class="lss-dialog" aria-labelledby="lss-drawer-name">
+        <button class="lss-close" aria-label="Close">×</button>
+        <small>Museum gift shop</small>
+        <h2 id="lss-drawer-name">Worst failure postcard</h2>
+        <p id="lss-empty">An empty rack. Miss a swap to print your first disaster.</p>
+        <div id="lss-print" hidden>
+          <img alt="" />
+          <p role="status"></p>
+          <div>
+            <button class="lss-ticket" id="lss-keep">Keep postcard</button>
+            <button id="lss-view">View kept</button>
+            <a id="lss-download" download="last-second-swap.jpg">Download</a>
+          </div>
+        </div>
+      </dialog>
+    </main>
     <main id="lily" aria-label="Piano lily pads" hidden>
       <div id="ly-water"></div>
       <header id="ly-head">
