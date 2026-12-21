@@ -327,12 +327,13 @@ export async function mountSpool(root) {
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || history.open || document.querySelector('#games-menu').open) return;
     const key = event.code;
-    if (key === 'KeyR' && run && !event.repeat) return start(index);
+    const letter = event.key.toLowerCase();
+    if (letter === 'r' && run && !event.repeat) return start(index);
     if (page) {
-      if (key === 'KeyP' && page === 'pause' && !event.repeat) play();
+      if (letter === 'p' && page === 'pause' && !event.repeat) play();
       return;
     }
-    if (key === 'KeyM' && !event.repeat) return el('sound').click();
+    if (letter === 'm' && !event.repeat) return el('sound').click();
     if (event.key === '?' && !event.repeat) return el('help').click();
     if (key === 'Space' && event.target.closest('button, a') && event.target.matches(':focus-visible') && event.target !== action) return;
     if (!run) {
@@ -351,11 +352,11 @@ export async function mountSpool(root) {
     }
     if (key === 'Space') event.preventDefault();
     if (event.repeat) return;
-    if (key === 'KeyP' || key === 'Escape') {
+    if (letter === 'p' || key === 'Escape') {
       event.preventDefault();
       open('pause');
     } else if (key === 'Space') act();
-    else if (key === 'KeyX') snip();
+    else if (letter === 'x') snip();
     else if (key === 'ArrowUp' || key === 'ArrowDown') {
       event.preventDefault();
       const pins = run.options;
