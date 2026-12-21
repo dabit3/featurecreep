@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Strawberry Clock (v0.44.0)
+## Eclipse Smuggler (v0.45.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=strawberry-clock`. No keys, install or build needed.
+`/?game=eclipse-smuggler`. No keys, install or build needed.
+
+- Haul black ice from Earth to Mars. Tap or click a blue diamond to plot a
+  course, drag to adjust or fly with **WASD** or the **arrow keys**. Brake
+  with **Space** or the brake button. In portrait, fly up instead of right.
+- The shadow cones move. Lead the diamonds, watch the small direction arrows
+  and keep the ship's center in the blue. Five seconds in direct sunlight
+  costs you the cargo. Each new shadow resets the customs lock.
+- Dock inside the moving gold ring in the shadow of Mars before the window
+  closes. Choose from three alignments with progressively shorter windows.
+  **Esc** pauses or resumes, **R** retries, **?** opens the guide and
+  **M** toggles opt-in sound.
+
+Canvas 2D draws the orbital chart, shadow tangents and [lit spacecraft and
+planetary art](public/src/features/eclipse/ATTRIBUTION.md). Web Audio
+synthesizes the thrusters, ship hum, lock pings and docking sounds.
+
+## Strawberry Clock (v0.44.0)
+
+Open `/?game=strawberry-clock`.
 
 - Fly into all 12 strawberries before 6:00. Steer with **WASD**, the
   **arrow keys** or the red thumbstick, or tap, click or drag on the dial.

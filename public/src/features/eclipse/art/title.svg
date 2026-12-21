@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 116" fill="#fff7e9">
+  <defs>
+    <path id="e" d="M0 2h84L74 17H0zm0 28h75L65 44H21v12h63L74 71H0Z"/>
+    <path id="s" d="M83 2 73 17H23a6 6 0 0 0 0 12h39c30 0 30 42 0 42H0l10-15h50a6 6 0 0 0 0-12H22C-7 44-7 2 22 2Z"/>
+    <path id="g" d="M0 0h-12q-9 0-9 9t9 9H0V9h-10"/>
+  </defs>
+  <use href="#e"/>
+  <path d="M199 2 189 17h-43c-32 0-32 39 0 39h53l-10 15h-46c-57 0-57-69 0-69Z"/>
+  <path d="M217 2h21v54h59l-10 15h-70ZM316 2h21v69h-21Z"/>
+  <path d="M363 2h65c36 0 36 49 0 49h-44v20h-21V36h60c15 0 15-19 0-19h-60Z"/>
+  <use href="#s" x="479"/>
+  <use href="#e" x="584"/>
+  <g transform="translate(0 95)" fill="none" stroke="#fff7e9" stroke-width="4">
+    <path d="M112 0H97a4.5 4.5 0 0 0 0 9h11a4.5 4.5 0 0 1 0 9H92m64 2V0h2l10 13 10-13h2v20M224-2V9q0 9 10 9t10-9V-2"/>
+    <use href="#g" x="309"/>
+    <use href="#g" x="374"/>
+    <path d="M419-2v20h19M503 0h-20v18h20m-20-9h18m46 11V0h14c10 0 10 10 0 10h-14m12 0 10 10"/>
+    <path d="M0 9h50m568 0h50" stroke="#ff652c"/>
+  </g>
+</svg>

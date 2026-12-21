@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#56101c"', html)
+            self.assertIn('<meta name="theme-color" content="#090b0e"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -105,7 +105,12 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'href="{prefix}/shush.css"', html)
             self.assertIn(f'src="{prefix}/src/features/shush/art/projector.svg"', html)
             self.assertIn(f'href="{prefix}/strawberry.css"', html)
-            self.assertIn(f'href="{prefix}/src/features/strawberry/art/mark.svg"', html)
+            self.assertIn(f'src="{prefix}/src/features/strawberry/art/mark.svg"', html)
+            self.assertIn(f'href="{prefix}/eclipse.css"', html)
+            self.assertIn(f'href="{prefix}/src/features/eclipse/art/eclipse.svg"', html)
+            eclipse = output / prefix.lstrip("/") / "src/features/eclipse/art"
+            for image in ["key", "sky", "ship", "cold", "earth", "mars", "moon", "rock", "phobos", "deimos"]:
+                self.assertTrue((eclipse / f"{image}.webp").is_file())
             clock_art = output / prefix.lstrip("/") / "src/features/strawberry/art"
             for image in ["shop", "name", "bee", "dial", "basket", "berry1", "berry2", "berry3"]:
                 self.assertTrue((clock_art / f"{image}.webp").is_file())
@@ -156,11 +161,11 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Strawberry Clock · FeatureCreep</title>', html)
+            self.assertIn('<title>Eclipse Smuggler · FeatureCreep</title>', html)
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
-            self.assertEqual(menu[:18], ["strawberry-clock", "three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
-            self.assertEqual(len(menu), 42)
-            self.assertEqual(len(set(menu)), 42)
+            self.assertEqual(menu[:19], ["eclipse-smuggler", "strawberry-clock", "three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
+            self.assertEqual(len(menu), 43)
+            self.assertEqual(len(set(menu)), 43)
             self.assertNotIn("irl-spaces", menu)
             self.assertNotIn("marsbound", menu)
             self.assertIn(f'href="{prefix}/styles.css"', html)
