@@ -1139,15 +1139,27 @@
   },
   {
     "id": "antipode-rescue",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Antipode Rescue",
     "description": "Build an escape route for someone stranded on the far side of a planet. Everything you build appears upside down there, turning your staircase into a hanging ladder.",
     "prompt": "Give me a planet that copies whatever I build on its opposite side, but upside down. I build a staircase here and it becomes a hanging ladder there. Make a rescue mission where I have to build the escape route from the other side of the world.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134368454849499308",
-    "plannedVersion": "v0.36.0",
     "queuedAt": "2026-12-20T01:33:09Z",
-    "startedAt": "2026-12-21T04:32:15Z"
+    "startedAt": "2026-12-21T04:32:15Z",
+    "shippedAt": "2026-12-21T04:49:18Z",
+    "version": "v0.36.0",
+    "screenshots": [
+      { "src": "/media/v0.36.0/first-light.webp", "alt": "The first staircase preview flips into a hanging ladder leading to an oxygen ring below the crust." },
+      { "src": "/media/v0.36.0/icefall.webp", "alt": "Two climbers descend an inverted retaining wall to reach the rail below the hot rocks." },
+      { "src": "/media/v0.36.0/switchback.webp", "alt": "A zipline, rails, drop chute and hanging ladder trace the mirrored path through Switchback." },
+      { "src": "/media/v0.36.0/afterburn.webp", "alt": "The crew races to the glowing extraction pod across the six spans of Afterburn." }
+    ],
+    "video": {
+      "src": "/media/v0.36.0/rescue.mp4",
+      "poster": "/media/v0.36.0/switchback.webp",
+      "caption": "Build Switchback from the day side, then follow both climbers through two oxygen rings to the rescue pod."
+    }
   },
   {
     "id": "piano-lily-pads",

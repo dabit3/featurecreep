@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090e2a" />
-    <meta name="description" content="Re-entry Burrito: skim a planet’s atmosphere to toast the burrito taped to your nosecone. Get the core to 65°C before the tortilla burns." />
-    <title>Re-entry Burrito · FeatureCreep</title>
-    <link rel="icon" href="/src/features/burrito/art/comet.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f2efdf" />
+    <meta name="description" content="Antipode Rescue: build on the sunlit side of a planet. Your structures flip upside down to save two explorers on the other side." />
+    <title>Antipode Rescue · FeatureCreep</title>
+    <link rel="icon" href="/src/features/antipode/art/strata.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="/wormhole.css" />
     <link rel="stylesheet" href="/orbital.css" />
     <link rel="stylesheet" href="/burrito.css" />
+    <link rel="stylesheet" href="/antipode.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -51,6 +52,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=antipode-rescue" data-game="antipode-rescue">Antipode Rescue</a>
         <a href="/?game=re-entry-burrito" data-game="re-entry-burrito">Re-entry Burrito</a>
         <a href="/?game=orbital-railway" data-game="orbital-railway">Orbital Railway</a>
         <a href="/?game=dual-window-wormhole" data-game="dual-window-wormhole">Dual-Window Wormhole</a>
@@ -86,6 +88,86 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="antipode" aria-label="Antipode Rescue" hidden>
+      <header id="ap-head">
+        <a href="/" aria-label="FeatureCreep"><img src="/src/features/antipode/art/strata.svg" width="36" height="36" alt="" /><span>feature<b>creep</b></span></a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+        </button>
+      </header>
+      <section id="ap-heading">
+        <h1>
+          <svg viewBox="0 0 300 146" aria-label="Antipode Rescue" role="img">
+            <text x="0" y="68" textLength="299" lengthAdjust="spacingAndGlyphs">ANTIPODE</text>
+            <text fill="#d8421b" x="0" y="143" textLength="222" lengthAdjust="spacingAndGlyphs">RESCUE</text>
+            <path fill="#d8421b" d="M252 80h23v20h21v23h-21v20h-23v-20h-21v-23h21z"/>
+          </svg>
+        </h1>
+        <p>Build on the day side. Your route flips upside down to rescue the crew below.</p>
+      </section>
+      <section id="ap-world" aria-label="Both sides of the planet">
+        <canvas id="ap-scene" aria-label="The day side above and an inverted escape route below"></canvas>
+        <div id="ap-controls">
+          <button id="ap-mission" aria-haspopup="dialog" title="Missions">
+            <span></span><strong></strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+          </button>
+          <button id="ap-help" aria-haspopup="dialog" aria-label="How to play" title="How to play (?)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"/></svg>
+            <span>How to play</span>
+          </button>
+          <button id="ap-audio" aria-pressed="false" aria-label="Sound" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="m16 9 6 6m0-6-6 6"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          </button>
+          <button id="ap-pause" aria-label="Pause" title="Pause (Esc)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+          </button>
+        </div>
+        <div id="ap-sun" class="ap-side">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2"/></svg>
+          Day side <span>Build</span>
+        </div>
+        <div id="ap-sockets" role="group" aria-label="Numbered building sockets"></div>
+        <div id="ap-night" class="ap-side">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 16A9 9 0 0 1 8 4a9 9 0 1 0 11 12ZM18 3v6m-3-3h6"/></svg>
+          Night side <span>Rescue</span>
+        </div>
+        <div id="ap-tank" aria-label="Crew oxygen"><strong>O₂</strong><i></i><span></span></div>
+        <div id="ap-notice" role="status" hidden><strong></strong><span></span></div>
+        <p id="ap-error" hidden>The field kit didn’t load. <a href="/?game=antipode-rescue">Try again</a></p>
+      </section>
+      <section id="ap-tools" aria-label="Construction kit">
+        <div id="ap-cue" role="status">Select a part, then tap a number.</div>
+        <div id="ap-parts" role="group" aria-label="Choose a part"></div>
+        <div id="ap-edit">
+          <button id="ap-undo" title="Undo (Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10q6 0 6 6v3"/></svg>Undo</button>
+          <button id="ap-clear" title="Clear (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7"/></svg>Clear</button>
+        </div>
+        <button id="ap-send" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 8 8-8 8m9-16 8 8-8 8"/></svg>
+          <span>Launch crew</span>
+        </button>
+        <small>Suggested by <a href="https://x.com/jhahimanshu653/status/2134368454849499308" target="_blank" rel="noopener noreferrer">@jhahimanshu653</a></small>
+      </section>
+      <dialog id="ap-manual" aria-labelledby="ap-title">
+        <button id="ap-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+        <h2 id="ap-title">Field guide</h2>
+        <div id="ap-guide">
+          <p><b>Build above. Rescue below.</b> Choose a part, then tap a numbered socket. The glowing preview shows what the explorers will grab. Replace a part by building over it.</p>
+          <dl>
+            <div><dt>1 · Stairs</dt><dd>Ladder down one level</dd></div>
+            <div><dt>2 · Bridge</dt><dd>Rail straight across</dd></div>
+            <div><dt>3 · Ramp</dt><dd>Zip up one level</dd></div>
+            <div><dt>4 · Wall</dt><dd>Chute down two levels</dd></div>
+          </dl>
+          <p>Route the line through blue <b>O₂ rings</b> for three extra seconds each. Avoid hot rocks. Match the green pod’s height at the last joint.</p>
+          <p><b>Launch crew</b> starts the oxygen clock. Both climbers must get inside. You can still fix parts ahead of them.</p>
+          <p>Use <b>1–4</b> to select, <b>← →</b> to aim, <b>Enter</b> to build and <b>Space</b> to launch. <b>Z</b> undoes, <b>C</b> clears, <b>R</b> recalls the crew, <b>Esc</b> pauses and <b>M</b> toggles sound.</p>
+          <small>Suggested by <a href="https://x.com/jhahimanshu653/status/2134368454849499308" target="_blank" rel="noopener noreferrer">@jhahimanshu653</a></small>
+        </div>
+        <div id="ap-levels"></div>
+        <button id="ap-back">Back to the planet</button>
+      </dialog>
+    </main>
     <main id="burrito" aria-label="Re-entry Burrito" data-view="title" hidden>
       <canvas id="rb-sky" aria-label="A foil-wrapped burrito duct-taped to the nose of a spaceplane skimming the atmosphere"></canvas>
       <header id="rb-header">

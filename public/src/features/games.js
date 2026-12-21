@@ -1,4 +1,8 @@
 export const gamePages = {
+  'antipode-rescue': {
+    title: 'Antipode Rescue', section: '#antipode', fallback: '#ap-error',
+    icon: './antipode/art/strata.svg',
+  },
   're-entry-burrito': {
     title: 'Re-entry Burrito', section: '#burrito', fallback: '#rb-error',
     icon: './burrito/art/comet.svg',
@@ -135,5 +139,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 're-entry-burrito';
+  return Object.hasOwn(gamePages, game) ? game : 'antipode-rescue';
 }
