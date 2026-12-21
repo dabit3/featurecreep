@@ -86,8 +86,9 @@ export function orchestra() {
     if (length) source.stop(start + length + .18);
   }
 
-  function cue({ exhibit, phase, time, act }) {
-    const { root, duration, notes } = exhibit;
+  function cue({ exhibit, phase, time, act, finale }) {
+    if (!enabled) return;
+    const { root, notes } = exhibit;
     const pitch = n => 2 ** ((root + n - 3) / 12);
     if (phase === 'playing') {
       const { open } = bounds(exhibit);
@@ -102,18 +103,22 @@ export function orchestra() {
     } else if (phase === 'swap' && !ending) {
       stop();
       ending = true;
-      if (!act.missed) play('rustle', .36, .68);
-      if (act.fell) play('stand', .69, 1.15, .4);
-      if (act.saved) play('glass', .58, .98, .92);
-      else play('splash', .85, .87, 1.08);
+      // On unmute, schedule only the part of the handoff still to come.
+      function at(ms, name, volume, rate, length, pan) {
+        if (ms >= finale) play(name, volume, rate, (ms - finale) / 1000, length, pan);
+      }
+      if (!act.missed) at(0, 'rustle', .36, .68);
+      if (act.fell) at(400, 'stand', .69, 1.15);
+      if (act.saved) at(920, 'glass', .58, .98);
+      else at(1080, 'splash', .85, .87);
       if (act.finished) {
-        play('violin', .31, pitch(7), .64, .28, .32);
-        play('violin', .36, pitch(12), .94, .84, .32);
-        play('violin', .2, pitch(0), .94, .84, .32);
-      } else play('discord', .28, .86, .73);
+        at(640, 'violin', .31, pitch(7), .28, .32);
+        at(940, 'violin', .36, pitch(12), .84, .32);
+        at(940, 'violin', .2, pitch(0), .84, .32);
+      } else at(730, 'discord', .28, .86);
       act.cheers.forEach((p, i) => {
-        play(p.cheer, .86, p.seat === 'cat' ? 1.18 : 1.05, 2.1 + i * .32);
-        play('clap', .73, i ? .93 : 1.1, 2.32 + i * .17, undefined, positions.get(p.seat));
+        at(2100 + i * 320, p.cheer, .86, p.seat === 'cat' ? 1.18 : 1.05);
+        at(2320 + i * 170, 'clap', .73, i ? .93 : 1.1, undefined, positions.get(p.seat));
       });
     }
   }
