@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Teapot Lighthouse (v0.47.0)
+## One Battery (v0.48.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=teapot-lighthouse`. No keys, install or build needed.
+`/?game=one-battery`. No keys, install or build needed.
+
+- Drag the cell to another chassis, tap its socket or choose a target with
+  **Q/E** and throw with **Space**. The empty body stays where you left it.
+- Move with **A/D** or **←/→**. Park a heavy chassis on the stripes and
+  throw the cell back to Devin. **W** or **↑** jumps onto the Loader or
+  Crawler. Walk underneath the Bulwark instead of jumping into the cutter.
+- In the fifth bay, walk onto the spring. Drag to the far socket or hold
+  **Space** or **Throw** and release when the arc turns cyan. The spring
+  launches your empty body to catch the cell on the far side.
+- **Esc** pauses, **R** retries the current bay and **M** toggles sound.
+
+Canvas 2D layers original rainy scrapyards and moving chassis (fal.ai)
+with dynamic lighting, wet reflections, a physical battery arc and solid
+folding rigs. Web Audio synthesizes the machinery. Rajdhani and DM Mono
+are bundled under the SIL Open Font License.
+
+## Teapot Lighthouse (v0.47.0)
+
+Open `/?game=teapot-lighthouse`.
 
 - Hold a ship or its valve and drag between sails. **↑/↓** rotate the spout,
   **Space** opens it, and holding **1**, **2** or **3** steams a specific

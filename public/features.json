@@ -1495,15 +1495,43 @@
   },
   {
     "id": "one-battery",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "One Battery",
     "description": "Throw your only battery from robot to robot to cross a scrapyard. Leave each body where you’ll need a bridge, shield or stepping stone. For the last gap, throw the battery into yourself.",
     "prompt": "Devin has one battery and a scrapyard full of dead robots. Throw your battery into another bot to become it. Your old body collapses wherever you left it Use your abandoned bodies as bridges shields and stepping stones. The last gap requires you to throw the battery into yourself",
     "author": "@shijasee",
     "sourceUrl": "https://x.com/shijasee/status/2134503637003215322",
-    "plannedVersion": "v0.48.0",
     "queuedAt": "2026-12-20T04:33:00Z",
-    "startedAt": "2026-12-21T16:06:01Z"
+    "startedAt": "2026-12-21T16:06:01Z",
+    "shippedAt": "2026-12-21T16:58:35Z",
+    "version": "v0.48.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.48.0/loader.webp",
+        "alt": "Devin balances on the roof of the collapsed yellow Loader, one jump below the first gate."
+      },
+      {
+        "src": "/media/v0.48.0/truss.webp",
+        "alt": "Devin crosses the flooded spillway on a steel bridge extended from the empty Crawler."
+      },
+      {
+        "src": "/media/v0.48.0/shield.webp",
+        "alt": "Sparks scatter as the red Bulwark catches the cutter beam on its armored back."
+      },
+      {
+        "src": "/media/v0.48.0/relay.webp",
+        "alt": "From the middle of the Crawler bridge, Devin lines up a throw into the Bulwark’s open socket."
+      },
+      {
+        "src": "/media/v0.48.0/self-catch.webp",
+        "alt": "Devin’s empty shell flies over the last gap just below its glowing battery."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.48.0/escape.mp4",
+      "poster": "/media/v0.48.0/relay.webp",
+      "caption": "One battery powers the Loader, Crawler and Bulwark. At the last gap, Devin launches an empty shell to catch the same cell on the other side."
+    }
   },
   {
     "id": "punctured-moon",
