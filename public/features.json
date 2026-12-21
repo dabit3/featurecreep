@@ -1043,14 +1043,15 @@
   },
   {
     "id": "peekaboo-planet",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Peekaboo Planet",
     "description": "Land using mirrors and peripheral vision. Look straight at the planet and it disappears. Even a glance at the landing pad makes it vanish.",
     "prompt": "peekaboo planet. look straight at it and it's gone, so you have to land using only mirrors and your peripheral vision, and every time you glance at the landing pad it politely stops existing",
     "author": "@Lotus30114691",
     "sourceUrl": "https://x.com/Lotus30114691/status/2134439979153760532",
     "plannedVersion": "v0.32.0",
-    "queuedAt": "2026-12-20T00:31:37Z"
+    "queuedAt": "2026-12-20T00:31:37Z",
+    "startedAt": "2026-12-21T01:38:21Z"
   },
   {
     "id": "dual-window-wormhole",
