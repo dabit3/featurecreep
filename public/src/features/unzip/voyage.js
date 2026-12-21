@@ -57,6 +57,7 @@ export class Voyage {
         this.missed = this.offset < 0;
       }
     }
+    if (!direction) this.speed = 0;
     this.drive = direction;
   }
 

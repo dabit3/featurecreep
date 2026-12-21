@@ -88,6 +88,22 @@ test('a wide opening strands the boat, including when the remaining crossing cos
   assert.equal(open.phase, 'drained');
 });
 
+test('releasing at the top of the safe band brakes on that tooth before sailing', () => {
+  for (const index of moons.keys()) {
+    const run = hook(index);
+    run.steer(1);
+    for (let i = 0; i < 900 && run.limit - run.turn > .005; i++) run.step(1 / 120);
+    assert.ok(run.clear);
+    const gap = run.gap;
+    run.steer(0);
+    run.step(.1);
+    assert.equal(run.gap, gap);
+    run.launch();
+    run.step(3);
+    assert.equal(run.phase, 'escaped');
+  }
+});
+
 test('pausing brakes the tug and freezes the spill and crossing', () => {
   const run = hook();
   fly(run, 4.8);
