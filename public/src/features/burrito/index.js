@@ -93,7 +93,6 @@ export async function mountBurrito(section) {
   }
 
   function launch(level = 0) {
-    if (!audio.enabled && sound.getAttribute('aria-pressed') === 'true') audio.toggle();
     if (!art) {
       queued = true;
       start.querySelector('span').textContent = 'Fueling…';
@@ -170,8 +169,7 @@ export async function mountBurrito(section) {
   get('reset').onclick = () => { guide.close(); launch(run.level); };
   get('exit').onclick = () => { guide.close(); screen('title'); };
   sound.onclick = () => {
-    const enable = sound.getAttribute('aria-pressed') !== 'true';
-    if (audio.enabled !== enable) audio.toggle();
+    audio.toggle();
     sound.setAttribute('aria-pressed', String(audio.enabled));
   };
 

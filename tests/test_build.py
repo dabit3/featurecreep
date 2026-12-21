@@ -85,6 +85,7 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'href="{prefix}/wormhole.css"', html)
             self.assertIn(f'href="{prefix}/orbital.css"', html)
             self.assertIn(f'href="{prefix}/burrito.css"', html)
+            self.assertRegex(html, r'<button id="rb-sound"[^>]*aria-pressed="false"')
             self.assertIn(f'href="{prefix}/src/features/burrito/art/comet.svg"', html)
             self.assertIn(f'src="{prefix}/src/features/burrito/art/badge.webp"', html)
             for image in ["ship", "ice", "toast", "char", "shock", "tempest", "sky", "dawn", "frost", "golden", "burnt"]:

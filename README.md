@@ -15,8 +15,8 @@ the center to **65°C** before the crust reaches **230°C**.
 - Tap **→ / D** to boost or **← / A** to brake. Speed raises the altitude
   at which you can cook. Too slow for too long and you fall out of orbit.
   On touch, hold the pitch and throttle buttons with separate thumbs.
-- **R** retries, **Esc** pauses, **?** opens the guide and **M** toggles
-  sound. Get the microwave ding on Azul, Paprika and Sorbet.
+- **R** retries, **Esc** pauses and **?** opens the guide. Sound starts off.
+  Tap the speaker or press **M** to hear the engine and microwave ding.
 
 Canvas 2D layers original fal.ai art with rotating clouds, a plasma wake
 and thermal overlays. The game models air density, speed-dependent heating,
