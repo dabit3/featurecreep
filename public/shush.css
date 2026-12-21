@@ -1,0 +1,433 @@
+@font-face {
+  font-family: 'Radio Canada';
+  src: url('./fonts/radiocanada.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Staatliches;
+  src: url('./fonts/staatliches.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Ranchers;
+  src: url('./fonts/ranchers.woff2') format('woff2');
+  font-display: swap;
+}
+body:has(#shush:not([hidden])) {
+  --display: Staatliches, Impact, sans-serif;
+  --sans: 'Radio Canada', sans-serif;
+  --ink: #fff4dc;
+  --amber: #ffcf73;
+  --accent: #ffdf93;
+  --signal: #ff6546;
+  --muted: #d7cdbe;
+  --night: #0d1321;
+  --edge: clamp(16px, 2.8vw, 60px);
+  background: #070a13;
+  overflow: hidden;
+}
+#shush, #shush * { -webkit-user-select: none; user-select: none; }
+#shush {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  touch-action: none;
+  line-height: 1.2;
+  background: #080b14;
+  overflow: hidden;
+  --gold: #ffd47b;
+  --screen-end: 49%;
+}
+#shush [hidden], #shush[hidden] { display: none; }
+.hush-reader { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#hush-hall, #hush-stage { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#hush-hall { z-index: -2; }
+#hush-stage { z-index: -1; }
+#hush-head, #hush-lobby, #hush-controls, #hush-controls button, #hush-brand, #hush-hud, #hush-strikes {
+  display: flex;
+  align-items: center;
+}
+#hush-head {
+  position: absolute;
+  z-index: 2;
+  inset: max(env(safe-area-inset-top), 0px) var(--edge) auto;
+  height: var(--head, 72px);
+  justify-content: space-between;
+  text-shadow: 0 2px 5px #02050b;
+  pointer-events: none;
+}
+#hush-head :is(a,button) { pointer-events: auto; }
+#hush-brand {
+  font: 400 clamp(20px, 2vw, 33px)/1 Ranchers, sans-serif;
+  transform: skewX(-7deg);
+  letter-spacing: .015em;
+  color: var(--ink);
+  text-decoration: none;
+  text-shadow: 1px 2px #a63021, 2px 3px #551821;
+}
+#hush-brand img { width: 1.56em; margin-right: .34em; transform: skewX(7deg); }
+#hush-controls { gap: clamp(2px, .6vw, 12px); }
+#hush-controls button, #shush .games-button {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  font: 600 clamp(15px, 1.2vw, 19px)/1 var(--sans);
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--ink);
+  text-shadow: inherit;
+  gap: 6px;
+}
+#shush .games-button::before { margin: 0 clamp(8px, 1.1vw, 18px) 0 clamp(14px, 1.7vw, 26px); }
+#hush-controls svg {
+  width: clamp(23px, 1.7vw, 30px);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 3px #000);
+}
+#hush-controls svg:not([stroke-width]) { stroke-width: 1.9; }
+#hush-controls #hush-help { padding-inline: 6px; }
+#hush-sound[aria-pressed=true] .hush-off, #hush-sound[aria-pressed=false] .hush-on,
+#shush[data-view=play] #hush-help { display: none; }
+#hush-controls button:hover, #shush .games-button:hover { color: var(--gold); }
+#hush-admit, #hush-action {
+  position: absolute;
+  top: var(--screen-end);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: min(96%, 820px);
+  text-shadow: 0 1px 4px black, 0 2px 16px black;
+}
+#hush-admit { pointer-events: none; }
+#hush-admit p {
+  margin: clamp(8px, 1.9vh, 24px) auto clamp(10px, 1.8vh, 24px);
+  font-size: clamp(16px, min(1.45vw, 2.45vh), 26px);
+  font-weight: 500;
+}
+#hush-admit strong { font-weight: 700; }
+#shush .hush-ticket {
+  position: relative;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  gap: .36em;
+  font: 400 clamp(27px, 4.2vh, 43px)/1 var(--display);
+  color: #201421;
+  text-shadow: 0 1px #ffeba6;
+  text-transform: uppercase;
+  letter-spacing: .022em;
+  padding: .42em .95em;
+  border: none;
+  border-radius: 4px;
+  background: linear-gradient(102deg, #ffd365, #ffe09a 40%, #ffc050);
+  outline-offset: 6px;
+  box-shadow: inset 0 1px 0 #fff6bf;
+  filter: drop-shadow(0 3px #cd5723) drop-shadow(0 6px 9px #0009);
+  transition: transform .14s ease;
+}
+#shush .hush-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #7947228c;
+  border-radius: 2px;
+}
+#shush .hush-ticket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 0 50%, #150f1a 0 .17em, transparent .19em),
+    radial-gradient(circle at 100% 50%, #150f1a 0 .17em, transparent .19em);
+}
+#shush .hush-ticket svg { width: .58em; fill: currentColor; }
+#shush .hush-ticket small {
+  font: 700 .35em/1.04 var(--sans);
+  letter-spacing: .08em;
+  padding: 1.58em 1.2em 1.58em 1em;
+  border-left: 2px dashed #684220a8;
+  margin-left: .65em;
+}
+#shush #hush-play { padding: 0 0 0 .9em; transform: rotate(-1.4deg); }
+#shush .hush-ticket:disabled { cursor: wait; }
+@media (hover: hover) {
+  #shush .hush-ticket:hover, #shush #hush-play:hover { transform: rotate(1deg) scale(1.045); }
+}
+#shush .hush-ticket:active, #shush #hush-play:active { transform: scale(.97); }
+#hush-hud { gap: clamp(24px, 4vw, 84px); }
+#hush-hud span { display: block; }
+#hush-level, #hush-strikes span {
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-size: clamp(11px, .96vw, 15px);
+}
+#hush-goal { width: clamp(165px, 17vw, 290px); }
+#hush-goal > div:first-of-type {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font: 400 clamp(20px, min(2.35vw, 3.35vh), 38px)/1.25 var(--display);
+  letter-spacing: .03em;
+}
+#hush-percent { font: 700 .75em var(--sans); }
+.hush-track {
+  height: clamp(4px, .67vh, 8px);
+  margin-top: 4px;
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #fff2d936;
+  box-shadow: 0 0 4px #060810;
+}
+.hush-track i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--gold); }
+#shush[data-level="1"] #hush-goal .hush-track::after {
+  content: "";
+  position: absolute;
+  background: white;
+  top: 0; bottom: 0; left: 85%;
+  width: 2px;
+}
+#hush-strikes { gap: 6px; height: clamp(34px, 4.85vh, 56px); }
+#hush-strikes span { margin-right: .6em; }
+#hush-strikes i {
+  position: relative;
+  font: 400 clamp(17px, 2.3vh, 25px)/1.24 var(--display);
+  padding: 0 .55em;
+  color: #ebe8dfc7;
+  border-radius: 50%;
+  outline: 1px solid #f7ebd3a6;
+  text-align: center;
+  background: #101420;
+}
+#hush-strikes i::after {
+  content: "";
+  position: absolute;
+  bottom: -.2em;
+  left: .31em;
+  border: .2em solid transparent;
+  border-top-color: #eae1ca;
+  transform: rotate(25deg);
+}
+#hush-strikes i.used, #hush-anger { background: var(--signal); }
+#hush-strikes i.used { color: #180915; outline-color: var(--signal); text-shadow: none; }
+#hush-strikes i.used::after { border-top-color: var(--signal); }
+#hush-action {
+  top: calc(var(--screen-end) + clamp(7px, 1.6vh, 20px));
+  background: transparent;
+  border: none;
+  line-height: 1.12;
+  padding: 0;
+  color: var(--ink);
+  touch-action: none;
+}
+#hush-action strong {
+  display: block;
+  font: 400 clamp(29px, 5.3vh, 66px)/1.1 var(--display);
+  letter-spacing: .035em;
+  color: var(--cue, var(--ink));
+  text-shadow: 0 3px #0e0c17, 0 0 16px black, 0 1px 6px black;
+}
+#hush-action[data-tone=go] { --cue: #a0ffdc; }
+#hush-action[data-tone=danger] { --cue: #ff7659; }
+#hush-action[data-tone=bait] { --cue: #ffcc63; }
+#hush-action[data-tone=cover] { --cue: #8aeeff; }
+#hush-action:is([data-tone=go],[data-tone=bait],[data-tone=cover]) strong::before,
+#hush-action:is([data-tone=go],[data-tone=bait],[data-tone=cover]) strong::after {
+  display: inline-block;
+  margin-inline: .34em;
+  content: "";
+  vertical-align: .18em;
+  background: currentColor;
+  width: .72em;
+  height: .4em;
+  clip-path: polygon(0 0,100% 37%,100% 63%,0 100%);
+}
+#hush-action strong::after { transform: rotate(180deg); }
+#hush-action span { font-size: clamp(15px, 2.25vh, 25px); font-weight: 600; }
+#hush-program, #hush-response {
+  color: #151825;
+  background: radial-gradient(ellipse at top, #fff4db, #eed5a6);
+  width: min(455px, 92vw);
+  padding: clamp(22px, 3.5vmin, 38px);
+  border: 0;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 6px #eedab9, inset 0 0 0 8px #342027, 0 12px 70px #000a;
+  max-height: 94dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  line-height: 1.4;
+}
+#hush-program::backdrop { background: #040815a6; }
+#hush-close {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  background: none;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+}
+#hush-stub {
+  margin-right: 30px;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  font: 400 17px/1 var(--display);
+  border-bottom: 2px dashed #63241170;
+  letter-spacing: .04em;
+}
+#hush-program h2, #hush-response h2 {
+  font: 400 clamp(40px, 7.5vmin, 65px)/1 var(--display);
+  color: #c23424;
+  margin: .3em 0 .1em;
+}
+#hush-program ol { padding-left: 20px; margin: 12px 0; }
+#hush-program li { margin-bottom: 10px; }
+#hush-program li::marker { font-weight: 700; color: #ae291b; }
+#hush-keys { font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+#hush-program button:focus-visible, #hush-response button:focus-visible { outline-color: #b3331d; }
+#hush-quit, #hush-other, #hush-back, #hush-late {
+  display: block;
+  margin: 12px auto -6px;
+  border: 0;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 10px;
+  background: none;
+}
+#hush-late {
+  pointer-events: auto;
+  margin: 8px auto 0;
+  color: var(--gold);
+  background: #080b14dd;
+  border-radius: 4px;
+}
+#hush-response {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%) rotate(-1.3deg);
+  text-align: center;
+  max-height: 76%;
+}
+#hush-result {
+  font: 400 20px/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  border-bottom: 2px dashed #63241170;
+  padding-bottom: 16px;
+  margin: 0;
+}
+#hush-reason { margin: 14px 0 24px; font-size: 18px; font-weight: 600; }
+#hush-other, #hush-back { display: inline-block; }
+#hush-error { position: absolute; inset: 45% 0 auto; padding: 24px; text-align: center; background: #090d19; }
+#hush-error a { color: var(--gold); }
+body:has(#shush:not([hidden])) #games-menu {
+  background: #101829;
+  max-height: min(520px, 72dvh);
+  padding: 8px;
+  border: 1px solid #edc47e80;
+  border-radius: 3px;
+  width: min(275px, 94vw);
+}
+body:has(#shush:not([hidden])) #games-menu a {
+  border-bottom: 1px dotted #edc47e38;
+  border-radius: 0;
+  font-size: 16px;
+}
+body:has(#shush:not([hidden])) #games-menu a[aria-current]::after { content: "★"; background: none; height: auto; width: auto; }
+body:has(#shush:not([hidden])) .site-footer { bottom: max(5px, env(safe-area-inset-bottom)); color: #f0e3d3; }
+body:has(#shush:not([hidden])) .version { color: #ffe0a3; }
+body:has(#shush:not([hidden])) #history-title { letter-spacing: .02em; font-weight: 400; }
+@media (max-width: 820px) {
+  #hush-help span { display: none; }
+  #hush-controls { gap: 0; }
+  #hush-head { --edge: 14px; }
+  #hush-action span { font-size: clamp(14px, 3.6vw, 18px); }
+}
+@media (max-aspect-ratio: 19/20) {
+  #hush-head { height: 62px; }
+  #hush-hud { flex: 1; justify-content: space-between; gap: 8px; }
+  #hush-goal { width: min(43vw, 250px); }
+  #hush-goal > div:first-of-type { font-size: clamp(18px, 4.6vw, 26px); }
+  #hush-strikes { gap: 6px; justify-content: flex-end; }
+  #hush-warnings { min-width: 30%; }
+  #shush[data-view=play] #hush-head { align-items: flex-start; padding-top: 12px; }
+  #shush[data-view=play] #hush-controls { position: absolute; top: 70px; right: 0; }
+  #hush-admit p { font-size: clamp(16px, 3.9vw, 21px); line-height: 1.3; margin: 2.3vh 0; }
+  #hush-admit strong { display: block; }
+  #hush-action { top: calc(var(--screen-end) + 3.4vh); }
+  #hush-action strong { font-size: clamp(30px, 8.2vw, 50px); }
+  #hush-admit .hush-ticket small { font-size: .36em; }
+  #shush .hush-ticket { font-size: clamp(26px, 7.4vw, 38px); }
+}
+@media (max-width: 560px) {
+  #hush-strikes span { font-size: 10px; margin-right: 0; }
+  #hush-brand { font-size: clamp(16px, 5.1vw, 23px); }
+  #hush-brand img { margin-right: .24em; }
+  #shush .games-button { font-size: 14px; gap: 2px; }
+  #shush .games-button::before { margin: 0 6px 0 10px; }
+  #hush-program { font-size: 15px; }
+  #hush-keys { display: none; }
+  #hush-stub { font-size: 15px; }
+  body:has(#shush:not([hidden])) .devin-credit { font-size: 0; gap: 0; }
+  body:has(#shush:not([hidden])) .version { padding-right: 9px; margin-right: 0; }
+}
+@media (max-width: 360px) {
+  #hush-strikes span { display: none; }
+  #hush-head { --edge: 8px; }
+  #hush-controls button { min-width: 38px; }
+  #hush-brand { font-size: 16px; }
+  #hush-admit p { margin-block: 10px; font-size: 15px; }
+}
+@media (max-height: 655px) and (min-aspect-ratio: 19/20) {
+  #hush-head { --edge: 16px; }
+  #hush-goal > div:first-of-type { font-size: 19px; }
+  #hush-level { font-size: 10px; }
+  #hush-strikes i { font-size: 15px; }
+  #hush-strikes { height: 29px; }
+  #hush-admit p { font-size: 15px; margin-block: 7px; }
+  #shush .hush-ticket { font-size: 24px; }
+  #hush-action strong { font-size: 27px; }
+  #hush-action span { font-size: 14px; }
+  #hush-response { padding: 20px; }
+  #hush-response h2 { margin: .14em 0; font-size: 38px; }
+  #hush-reason { margin: 6px 0 13px; font-size: 15px; }
+  #hush-result { font-size: 16px; padding-bottom: 6px; }
+  #hush-other, #hush-back { margin: 8px 0 0; padding: 6px; }
+  body:has(#shush:not([hidden])) .site-footer { bottom: 0; --edge: 14px; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  #hush-goal { width: 140px; }
+  #hush-hud { gap: 20px; }
+  #hush-goal > div:first-of-type { font-size: 17px; }
+  #hush-strikes span, #hush-level { font-size: 10px; }
+  #hush-strikes { height: 26px; }
+  #hush-strikes i { font-size: 14px; }
+  .hush-track { height: 3px; margin-top: 2px; }
+  #hush-action { top: calc(var(--screen-end) + 5px); }
+  #hush-action strong { font-size: 24px; }
+  #hush-action span, #hush-admit p { font-size: 13px; }
+  #hush-admit p { margin: 5px 0 6px; }
+  #shush .hush-ticket { font-size: 22px; }
+  #hush-program { font-size: 14px; }
+  #hush-keys { display: none; }
+  body:has(#shush:not([hidden])) .devin-credit { font-size: 0; }
+  body:has(#shush:not([hidden])) .history-trigger { gap: 4px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #shush .hush-ticket { transition: none; }
+}

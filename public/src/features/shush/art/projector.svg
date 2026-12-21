@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 55">
+  <defs>
+    <g id="reel">
+      <circle r="12" fill="#ffd481"/>
+      <path d="M-6 0h.1M6 0h.1M0-6h.1M0 6h.1" fill="none" stroke-width="5.5" stroke="#261626" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#reel" x="14" y="14"/>
+  <use href="#reel" x="39" y="14"/>
+  <path fill="#ff5035" d="M9 23h35q4 0 4 4v18q0 4-4 4H9a4 4 0 0 1-4-4V27a4 4 0 0 1 4-4"/>
+  <path fill="#fff0cb" d="M50 31l13-7v23l-13-6zM26 24l3.4 8.2 9.3 1-7 5.3 2 8.4-7.7-4.6-7.6 4.6 2-8.4-7.1-5.3 9.4-1z"/>
+  <path fill="#ffd481" d="M10 49h10v4H9zm23 0h10l1 4H33z"/>
+</svg>

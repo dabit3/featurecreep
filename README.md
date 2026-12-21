@@ -3,11 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Record Skater (v0.42.0)
+## Three Shushes (v0.43.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=record-skater`. No keys, install or build needed.
+`/?game=three-shushes`. No keys, install or build needed.
+
+- Hold the screen, mouse or **Space** to tug when the film is loud.
+  Release when it goes quiet. Watch the red annoyance bar.
+- At 85%, keep tugging to provoke the second shush. Release and
+  grab again while its blue sound wave covers the final rip.
+- Wait for noise, hold to reach in, release, then hold to crunch and
+  chew one chip. A third shush gets you thrown out.
+- **Esc** pauses, **R** retries, **M** toggles opt-in sound. Beat the regular
+  show to unlock a late show with shorter loud scenes on the results
+  and title screens for the rest of the session.
+
+Canvas 2D projects an original six-shot thriller onto the theater screen.
+Web Audio mixes the score with original ElevenLabs sound effects. Artwork
+is original; Ranchers, Staatliches and Radio Canada are bundled under the OFL.
+
+## Record Skater (v0.42.0)
+
+Open `/?game=record-skater`.
 
 - Choose one of four concert recordings and press **Play record**.
   Tap, click or press **Space** as a red wave crosses the diamond. Each

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#160d19" />
-    <meta name="description" content="Skate a music-box ballerina across a spinning record. Carve shortcuts over the coughs and hear the needle play your edit." />
-    <title>Record Skater · FeatureCreep</title>
-    <link rel="icon" href="/src/features/skater/art/gramophone.svg" />
+    <meta name="theme-color" content="#090d19" />
+    <meta name="description" content="Open a bag of chips in a packed cinema. Hold during the loud scenes and use the second shush to hide the final rip. Three shushes and you're out." />
+    <title>Three Shushes · FeatureCreep</title>
+    <link rel="icon" href="/src/features/shush/art/projector.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="/unzip.css" />
     <link rel="stylesheet" href="/splashes.css" />
     <link rel="stylesheet" href="/skater.css" />
+    <link rel="stylesheet" href="/shush.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -58,6 +59,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=three-shushes" data-game="three-shushes">Three Shushes</a>
         <a href="/?game=record-skater" data-game="record-skater">Record Skater</a>
         <a href="/?game=two-splashes" data-game="two-splashes">Two Splashes</a>
         <a href="/?game=unzip-the-moon" data-game="unzip-the-moon">Unzip the Moon</a>
@@ -100,6 +102,87 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="shush" aria-label="Three Shushes" data-view="home" hidden>
+      <h1 class="hush-reader">Three Shushes</h1>
+      <canvas id="hush-hall" aria-hidden="true"></canvas>
+      <canvas id="hush-stage" aria-label="A packed movie theater. Hold the screen or Space while the film is loud. Release when it goes quiet."></canvas>
+      <header id="hush-head">
+        <div id="hush-lobby">
+          <a href="/" id="hush-brand" aria-label="FeatureCreep">
+            <img src="/src/features/shush/art/projector.svg" alt="" />FeatureCreep
+          </a>
+          <button type="button" class="games-button" aria-haspopup="dialog" aria-expanded="false">
+            Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </div>
+        <div id="hush-hud" hidden>
+          <div id="hush-goal">
+            <span id="hush-level">Level 1</span>
+            <div><span id="hush-task">Open the bag</span> <b id="hush-percent">0%</b></div>
+            <div class="hush-track"><i id="hush-progress"></i></div>
+          </div>
+          <div id="hush-warnings">
+            <div id="hush-strikes" aria-label="0 of 3 shushes">
+              <span>Shushes</span>
+              <i aria-hidden="true">1</i><i aria-hidden="true">2</i><i aria-hidden="true">3</i>
+            </div>
+            <div class="hush-track" role="meter" aria-label="Annoyance" aria-valuemin="0" aria-valuemax="100"><i id="hush-anger"></i></div>
+          </div>
+        </div>
+        <div id="hush-controls">
+          <button type="button" id="hush-help" aria-label="How to play" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 4.8 2.4Q12 12.5 12 14m0 3h.02"/></svg>
+            <span>How to play</span>
+          </button>
+          <button type="button" id="hush-sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/>
+              <path class="hush-on" d="M16 8q3 4 0 8m3-11q6 7 0 14"/>
+              <path class="hush-off" d="m16 9 6 6m-6 0 6-6"/>
+            </svg>
+          </button>
+          <button type="button" id="hush-restart" aria-label="Quick retry" title="Retry (R)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.5 9.5a8 8 0 1 1 .8 7"/></svg>
+          </button>
+          <button type="button" id="hush-pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (Esc)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="4"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="hush-admit">
+        <p>Open the bag. Eat one chip. <strong>Three shushes and you’re out.</strong></p>
+        <button type="button" class="hush-ticket" id="hush-play" disabled>
+          <svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1v18l15-9Z"/></svg>
+          <span>Loading…</span><small>Admit<br/>one</small>
+        </button>
+        <button type="button" id="hush-late" hidden>Late show · Shorter loud scenes</button>
+      </div>
+      <button type="button" id="hush-action" hidden aria-live="polite" aria-atomic="true">
+        <strong></strong><span></span>
+      </button>
+      <div id="hush-response" hidden aria-live="polite">
+        <p id="hush-result"></p>
+        <h2 id="hush-verdict"></h2>
+        <p id="hush-reason"></p>
+        <button type="button" id="hush-again" class="hush-ticket">Try again</button>
+        <button type="button" id="hush-other" hidden></button>
+        <button type="button" id="hush-back">Title screen</button>
+      </div>
+      <dialog id="hush-program" aria-labelledby="hush-program-title">
+        <button type="button" aria-label="Close" id="hush-close">×</button>
+        <div id="hush-stub">Three Shushes <span>Row G · Seat 13</span></div>
+        <h2 id="hush-program-title">How to play</h2>
+        <ol>
+          <li><b>Open the bag.</b> Hold anywhere or press Space during the loud scenes. Let go when it’s quiet. Fill the red annoyance meter and he’ll shush you.</li>
+          <li><b>Save shush #2 for 85%.</b> At the seal, keep tugging to annoy him. As he shushes you for the second time, release and hold again to rip under cover.</li>
+          <li><b>Eat one chip.</b> Hold to reach in, release, then hold again to crunch and chew. Use loud scenes for both. Shush #3 gets you kicked out.</li>
+        </ol>
+        <p id="hush-keys">Space · Hold &nbsp; R · Retry &nbsp; Esc · Pause &nbsp; M · Sound</p>
+        <button type="button" id="hush-return" class="hush-ticket">Got it</button>
+        <button type="button" id="hush-quit">Title screen</button>
+      </dialog>
+      <p id="hush-error" hidden>The projector jammed. <a href="">Reload the show</a></p>
+    </main>
     <main id="skater" aria-label="Record Skater" data-phase="home" hidden>
       <canvas id="rs-stage" aria-label="A porcelain skater leaps between vinyl grooves. Tap, click or press Space to jump over a red wave."></canvas>
       <header id="rs-head">
