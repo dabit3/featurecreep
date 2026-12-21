@@ -175,8 +175,9 @@ export async function mountPuncture(root) {
     play.focus({ preventScroll: true });
   }
 
-  function finish() {
+  function prepareResult() {
     releaseAll();
+    display.hidden = true;
     const won = run.phase === 'won';
     const bestKey = 'punctured-moon:best:' + (run.spring ? 'spring' : 'normal');
     let result;
@@ -199,8 +200,6 @@ export async function mountPuncture(root) {
     write(get('mode'), run.spring ? 'Normal tide' : 'Spring tide');
     get('mode').hidden = !won && !run.spring;
     get('mode').title = run.spring ? 'Standard bridges and leak' : 'Faster flood, bigger leak and tighter arches';
-    page('end');
-    get('again').focus({ preventScroll: true });
   }
 
   function frame(now) {
@@ -211,8 +210,12 @@ export async function mountPuncture(root) {
       run.advance(dt);
       sound.mix(run);
       if (run.phase === 'won' || run.phase === 'lost') {
-        display.hidden = true;
-        if (end.hidden && run.finish > (run.phase === 'won' ? 1.9 : 3.1)) finish();
+        // Commit the time at launch, even if R skips the flight.
+        if (!display.hidden) prepareResult();
+        if (end.hidden && run.finish > (run.phase === 'won' ? 1.9 : 3.1)) {
+          page('end');
+          get('again').focus({ preventScroll: true });
+        }
       } else hud(run);
       scene.paint(run, reduced.matches ? 0 : time, reduced.matches);
     }
