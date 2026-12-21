@@ -3,9 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Breadcrumb Trail (v0.31.0)
+
+Open `/` or `/?game=breadcrumb-trail`. Guide the hiker home with six
+breadcrumbs on a new route each day at midnight UTC.
+
+- Tap either gold footprint to take a step. Each step drops one crumb;
+  the hiker follows the nearest. A pigeon dives at the largest.
+- Pinch the pair together, drag one onto the other or tap both. The
+  pigeon becomes a flying breadcrumb. Clap to reverse its direction.
+  Watch the arrow after each flap: the wind can turn it. Aim at the
+  hiker for at least two of three flaps or the other pigeon gets the bite.
+- Pull the brass bell at the cottage. **Space** also steps, pinches,
+  claps and rings. **M** toggles sound, **Esc** pauses and **?** opens
+  the guide, where gentle pace removes the pinch deadline and slows flaps.
+- Microphone claps are optional and processed locally. Leaving the flight,
+  pausing or hiding the tab stops listening. Best scores stay on this device.
+
+Canvas 2D layers articulated walks, wingbeats, moving foliage shadows and
+light shafts over original fal.ai miniature scenes. Portrait and landscape
+have separate paths. Reduced motion removes particles, camera flashes and
+idle movement. Alegreya and Gabarito are served locally under the OFL.
+
 ## Last Pixel (v0.30.0)
 
-Open `/` or `/?game=last-pixel`. You’re the last surviving pixel of a game
+Open `/?game=last-pixel`. You’re the last surviving pixel of a game
 being deleted. Restore all six colors before the red wave reaches you.
 
 - Choose **Start game** or press **Space**. The wave starts on your first

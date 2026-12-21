@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#030611" />
-    <meta name="description" content="You’re the last pixel in a game being deleted. Steal six colors, rebuild the missing platforms and outrun the void." />
-    <title>Last Pixel · FeatureCreep</title>
-    <link rel="icon" href="/src/features/pixel/art/signal.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#14291e" />
+    <meta name="description" content="Lead a hiker home with six breadcrumbs. Outsmart hungry pigeons, steer a flying crumb and ring the cottage bell on a new woodland trail every day." />
+    <title>Breadcrumb Trail · FeatureCreep</title>
+    <link rel="icon" href="/src/features/trail/art/loaf.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="/reflection.css" />
     <link rel="stylesheet" href="/rail.css" />
     <link rel="stylesheet" href="/pixel.css" />
+    <link rel="stylesheet" href="/trail.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -46,6 +47,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=breadcrumb-trail" data-game="breadcrumb-trail">Breadcrumb Trail</a>
         <a href="/?game=last-pixel" data-game="last-pixel">Last Pixel</a>
         <a href="/?game=the-604" data-game="the-604">The 6:04</a>
         <a href="/?game=moon-reflection" data-game="moon-reflection">Moon Reflection</a>
@@ -76,6 +78,93 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="trail" aria-label="Breadcrumb Trail" data-scene="cover" hidden>
+      <div id="bt-photo" aria-hidden="true"></div>
+      <canvas id="bt-view" tabindex="-1" aria-label="Woodland trail. Step on the glowing bootprints, pinch crumbs and clap to turn the flying crumb."></canvas>
+      <canvas id="bt-sun" aria-hidden="true"></canvas>
+      <header id="bt-bar">
+        <a id="bt-brand" href="/" aria-label="FeatureCreep">FeatureCreep</a>
+        <div id="bt-pack" hidden>
+          <span id="bt-route"></span>
+          <div><span id="bt-loaves" aria-hidden="true"></span><span id="bt-count"></span></div>
+        </div>
+        <button type="button" class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <button id="bt-book" class="bt-tool" type="button" aria-haspopup="dialog" aria-label="How to play" title="How to play (?)" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9q2-1 4 0m6 0q2-1 4 0"/></svg>
+        </button>
+        <button id="bt-sound" type="button" class="bt-tool" title="Sound (M)" aria-label="Sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="bt-muted" d="m17 10 5 5m-5 0 5-5"/><path class="bt-loud" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg>
+        </button>
+        <button id="bt-pause" type="button" class="bt-tool" title="Pause (Esc)" aria-haspopup="dialog" aria-label="Pause" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+        </button>
+      </header>
+      <section id="bt-cover" aria-label="Trailhead">
+        <h1>Breadcrumb Trail</h1>
+        <p>Six crumbs to guide him home.</p>
+        <div id="bt-post">
+          <button id="bt-begin" type="button"><span>Start hike</span></button>
+          <button id="bt-how" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9q2-1 4 0m6 0q2-1 4 0M5 13q2-1 4 0m6 0q2-1 4 0"/></svg>
+            How to play
+          </button>
+        </div>
+      </section>
+      <section id="bt-walk" aria-label="Hike controls" hidden>
+        <div id="bt-wind" hidden>
+          <h2>Feed the hiker</h2>
+          <div id="bt-feathers" aria-label="Flap count"><i></i><i></i><i></i></div>
+          <span id="bt-beat"></span>
+        </div>
+        <div id="bt-controls">
+          <p id="bt-hint" role="status"></p>
+          <button id="bt-act" type="button" class="bt-board">
+            <span></span><kbd>Space</kbd>
+          </button>
+          <button id="bt-mic" type="button" hidden aria-pressed="false" title="Optional: detect claps on this device for this flight only">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></svg>
+            <span>Use mic for claps</span>
+          </button>
+        </div>
+      </section>
+      <section id="bt-end" aria-labelledby="bt-end-title" hidden>
+        <p id="bt-end-route"></p>
+        <h2 id="bt-end-title">Home for <br>supper!</h2>
+        <p id="bt-grade"></p>
+        <p id="bt-best"></p>
+        <button id="bt-replay" type="button" class="bt-arrow">Hike again</button>
+        <button id="bt-another" type="button">Another trail →</button>
+      </section>
+      <p id="bt-error" role="alert" hidden>Couldn’t load the trail. <a href="/?game=breadcrumb-trail">Try again</a></p>
+      <dialog id="bt-guide" class="bt-page" aria-labelledby="bt-guide-title">
+        <form method="dialog">
+          <button type="submit" class="bt-close" aria-label="Close guide">×</button>
+          <span class="bt-date"></span>
+          <h2 id="bt-guide-title">Trail guide</h2>
+          <ol>
+            <li><strong>Follow the prints.</strong> Tap either gold bootprint or press <kbd>Space</kbd>. Each step drops one of six crumbs. He follows the closest.</li>
+            <li><strong>Watch the biggest crumb.</strong> A pigeon will swoop for it! Pinch two crumbs together, drag one onto the other or tap both to turn the thief into a winged crumb.</li>
+            <li><strong>Clap to turn.</strong> Aim the arrow at the hiker. The wind can turn it between flaps. Win two of three or the pigeon gets the bite.</li>
+            <li><strong>Ring the doorbell.</strong> Pull the cord at the cottage. A fresh trail opens daily at midnight UTC.</li>
+          </ol>
+          <p class="bt-keys"><kbd>Space</kbd> Step, pinch, clap or ring · <kbd>Esc</kbd> Pause · <kbd>M</kbd> Sound</p>
+          <label class="bt-pace"><input type="checkbox" id="bt-gentle"> Gentle pace <small>Unlimited pinch time &amp; slower flaps</small></label>
+          <button type="submit" class="bt-board">Got it</button>
+          <a href="https://x.com/Pipc2025/status/2134439943321931856" target="_blank" rel="noopener noreferrer">A trail by @Pipc2025 ↗</a>
+        </form>
+      </dialog>
+      <dialog id="bt-rest" class="bt-page" aria-labelledby="bt-rest-title">
+        <form method="dialog">
+          <span class="bt-date"></span>
+          <h2 id="bt-rest-title">Rest stop</h2>
+          <button type="submit" class="bt-board" autofocus>Keep hiking</button>
+          <button id="bt-restart" type="button">Restart trail</button>
+          <button id="bt-leave" type="button">Back to trailhead</button>
+        </form>
+      </dialog>
+    </main>
     <main id="pixel" aria-label="Last Pixel" data-phase="title" hidden>
       <canvas id="px-view" tabindex="-1" aria-label="Run right, take the drones’ colors and rebuild six platforms" hidden></canvas>
       <header id="px-nav">

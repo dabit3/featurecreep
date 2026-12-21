@@ -1,4 +1,8 @@
 export const gamePages = {
+  'breadcrumb-trail': {
+    title: 'Breadcrumb Trail', section: '#trail', fallback: '#bt-error',
+    icon: './trail/art/loaf.svg',
+  },
   'last-pixel': {
     title: 'Last Pixel', section: '#pixel', fallback: '#px-error',
     icon: './pixel/art/signal.svg',
@@ -115,5 +119,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'last-pixel';
+  return Object.hasOwn(gamePages, game) ? game : 'breadcrumb-trail';
 }

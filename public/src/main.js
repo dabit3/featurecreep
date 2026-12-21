@@ -73,7 +73,26 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'last-pixel') {
+  if (game === 'breadcrumb-trail') {
+    const play = section.querySelector('#bt-begin');
+    play.onclick = () => {
+      play.setAttribute('aria-busy', 'true');
+      play.querySelector('span').textContent = 'Packing…';
+    };
+    const earlyStart = event => {
+      if (event.target === document.body && ['Space', 'Enter'].includes(event.code)) {
+        event.preventDefault();
+        play.click();
+      }
+    };
+    window.addEventListener('keydown', earlyStart);
+    try {
+      const { mountTrail } = await import('./features/trail/index.js');
+      mountTrail(section, play.hasAttribute('aria-busy'));
+    } finally {
+      window.removeEventListener('keydown', earlyStart);
+    }
+  } else if (game === 'last-pixel') {
     // The title is interactive while the game module and its dependencies load.
     const play = section.querySelector('#px-play');
     let requested = false;
@@ -171,6 +190,11 @@ try {
   }
 } catch (error) {
   document.querySelector(page.fallback).hidden = false;
+  if (game === 'breadcrumb-trail') {
+    const play = section.querySelector('#bt-begin');
+    play.disabled = true;
+    play.querySelector('span').textContent = 'Unavailable';
+  }
   if (game === 'last-pixel') {
     const play = section.querySelector('#px-play');
     play.disabled = true;
