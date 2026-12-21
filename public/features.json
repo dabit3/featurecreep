@@ -1091,14 +1091,15 @@
   },
   {
     "id": "orbital-railway",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Orbital Railway",
     "description": "Keep a train on track between two orbiting moons. Direct robots to lift the rails behind it and lay them ahead before it flies off into space.",
     "prompt": "Build a railway between two orbiting moons. The moons never stop moving, so your robots must constantly dismantle tracks behind the train and rebuild them ahead. One mistake and your entire train becomes a spacecraft.",
     "author": "@shantanux",
     "sourceUrl": "https://x.com/shantanux/status/2134339413824114888",
     "plannedVersion": "v0.34.0",
-    "queuedAt": "2026-12-20T01:05:15Z"
+    "queuedAt": "2026-12-20T01:05:15Z",
+    "startedAt": "2026-12-21T03:27:48Z"
   },
   {
     "id": "re-entry-burrito",
