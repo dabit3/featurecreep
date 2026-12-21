@@ -1695,15 +1695,39 @@
   },
   {
     "id": "three-sips",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Three Sips",
     "description": "Get an ice cube out of a straw in three sips. Melt just enough to round each bend. Use the air bubble to plug gaps or take shelter inside it.",
     "prompt": "Play with an ice cube in a drinking straw. You have three sips to get out. Press to allow some ice to melt and mould around the bends. If you melt too much then you will fall through a gap and enter the glass. With each sip you move an air bubble which you can use to plug gaps – or take shelter in.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134519417815867901",
-    "plannedVersion": "v0.53.0",
     "queuedAt": "2026-12-20T05:51:36Z",
-    "startedAt": "2026-12-21T22:17:30Z"
+    "startedAt": "2026-12-21T22:17:30Z",
+    "shippedAt": "2026-12-21T22:50:50Z",
+    "version": "v0.53.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.53.0/melt.webp",
+        "alt": "The first sip pulls the ice up through the lemonade. The first bend calls for 84% or less."
+      },
+      {
+        "src": "/media/v0.53.0/warm.webp",
+        "alt": "At 70%, the melting cube fits the second elbow. A bubble rides just ahead of it."
+      },
+      {
+        "src": "/media/v0.53.0/seal.webp",
+        "alt": "A bubble plugs the crack at the glass rim so the smaller cube can pass."
+      },
+      {
+        "src": "/media/v0.53.0/insulated.webp",
+        "alt": "The last sip wraps the ice in a bubble to carry it over the final gap."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.53.0/three-sips.mp4",
+      "poster": "/media/v0.53.0/melt.webp",
+      "caption": "Skim the first two gaps, plug the third and ride a bubble over the last one. Listen for the clink as the ice pops out."
+    }
   },
   {
     "id": "elevator-treaty",
