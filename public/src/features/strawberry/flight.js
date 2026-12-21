@@ -90,11 +90,11 @@ export class ClockFlight {
     return this.motion;
   }
 
-  drop() {
+  drop(keepTarget = false) {
     const refund = this.refund;
     if (this.result || !refund || this.falling) return;
     this.drops++;
-    if (!this.input?.direction) this.input = null;
+    if (!keepTarget && !this.input?.direction) this.input = null;
     const bee = this.bee;
     bee.vx *= .16;
     bee.vy = 2.7;

@@ -122,7 +122,7 @@ export async function mountClock(root) {
   }
 
   function drop() {
-    if (phase !== 'play' || !game.drop()) return;
+    if (phase !== 'play' || !game.drop(pointer !== null)) return;
     audio.play('drop');
     hud();
     flight.focus({ preventScroll: true });

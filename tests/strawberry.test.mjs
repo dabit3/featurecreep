@@ -72,6 +72,23 @@ test('returning the last berry reverses the hand and loses height even under ful
   assert.ok(game.bee.vy < 0);
 });
 
+test('a drop resumes a held drag after the fall, but not a released tap', () => {
+  for (const held of [true, false]) {
+    const game = new ClockFlight();
+    game.input = onHand(0, START);
+    Object.assign(game.bee, game.input);
+    game.advance(.1);
+    assert.equal(game.count, 1);
+    game.drop(held);
+    game.advance(.55);
+    const fallen = game.bee.y;
+    assert.ok(fallen > .5);
+    game.advance(.35);
+    if (held) assert.ok(game.bee.y < fallen - .25);
+    else assert.ok(game.bee.y >= fallen);
+  }
+});
+
 test('the final spring jump must land strictly before 6:00, and a drop can save the run', () => {
   for (const save of [false, true]) {
     const game = new ClockFlight();
