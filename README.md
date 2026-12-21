@@ -3,9 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Peekaboo Planet (v0.32.0)
+
+Open `/` or `/?game=peekaboo-planet`. Land on a planet that disappears
+when you look straight at it. The pad is just as shy.
+
+- Choose **Begin descent**. Move the pointer or tap the window to look.
+  Use either wing mirror (**Q / E**) to look safely. **S** looks ahead.
+- Watch the lander in the left mirror. Steer with **A / D**, **← / →**
+  or the on-screen arrows to center the pad in the right mirror.
+  Your first thrust starts the drop. Release to stop drifting.
+- Save fuel until the brake signal. Hold **Space** or **Brake** to land
+  at 3 m/s or less. Watch for wind on the second approach and a moving
+  pad on the third. **Esc** pauses, **R** retries, **?** opens the flight
+  manual and **M** toggles sound.
+
+Canvas 2D projects one 120 Hz flight model into the window, side mirror
+and folded downward sight. The artwork combines original fal.ai imagery
+with local compositing and animated lighting. Reduced motion removes idle
+animation, parallax and particles. Mona Sans and Martian Mono are served
+locally under the OFL.
+
 ## Breadcrumb Trail (v0.31.0)
 
-Open `/` or `/?game=breadcrumb-trail`. Guide the hiker home with six
+Open `/?game=breadcrumb-trail`. Guide the hiker home with six
 breadcrumbs on a new route each day at midnight UTC.
 
 - Tap either gold footprint to take a step. Each step drops one crumb;

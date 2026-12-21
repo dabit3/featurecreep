@@ -47,9 +47,9 @@ function steer(run, success) {
   assert.equal(run.phase, 'eat');
 }
 
-test('the woodland is the default without losing direct routes or shared spaces', () => {
-  assert.equal(gameForUrl(new URL('https://example.org/')), 'breadcrumb-trail');
-  assert.equal(Object.keys(gamePages).length, 31);
+test('the woodland and all earlier games remain reachable alongside shared spaces', () => {
+  assert.ok(gamePages['breadcrumb-trail']);
+  assert.equal(Object.keys(gamePages).length, 32);
   for (const id of Object.keys(gamePages)) {
     assert.equal(gameForUrl(new URL('https://example.org/?game=' + id)), id);
   }
