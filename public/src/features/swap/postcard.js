@@ -105,6 +105,14 @@ export function giftShop(root, stage, bird) {
   let worst = kept;
   let saved = true;
 
+  function refreshKept() {
+    const stored = read();
+    if (!stored || (kept && stored.damage <= kept.damage)) return;
+    kept = stored;
+    saved = true;
+    if (!worst || worst.damage <= kept.damage) worst = kept;
+  }
+
   function display(card) {
     rack.hidden = !card;
     empty.hidden = !!card;
@@ -120,23 +128,28 @@ export function giftShop(root, stage, bird) {
   }
 
   keep.onclick = () => {
-    try {
-      localStorage.setItem(key, JSON.stringify(worst));
-      saved = true;
-    } catch {
-      saved = false;
+    refreshKept();
+    if (kept !== worst) {
+      try {
+        localStorage.setItem(key, JSON.stringify(worst));
+        saved = true;
+      } catch {
+        saved = false;
+      }
+      kept = worst;
     }
-    kept = worst;
     display(kept);
     download.focus();
   };
   return {
     capture(run) {
+      refreshKept();
       if (worst && worst.damage >= run.act.damage) return false;
       worst = print(run, stage.snapshot(), bird);
       return true;
     },
     open() {
+      refreshKept();
       display(worst);
       drawer.showModal();
     },
