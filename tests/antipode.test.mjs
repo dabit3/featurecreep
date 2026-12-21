@@ -84,6 +84,29 @@ test('crew lock used segments but leave a gap editable during a rescue', () => {
   assert.equal(game.phase, 'won');
 });
 
+test('undo only changes the route ahead, not the crew, oxygen or consumed rings', () => {
+  const game = new Rescue();
+  assemble(game, solutions[0]);
+  game.launch();
+  advance(game, 2.4);
+  const air = game.air;
+  const crew = structuredClone(game.crew);
+  assert.equal(game.place(2, 'ramp'), '');
+  assert.ok(game.canUndo);
+  game.undo();
+  assert.equal(game.phase, 'run');
+  assert.equal(game.air, air);
+  assert.deepEqual(game.collected, new Set([1]));
+  assert.deepEqual(game.crew, crew);
+  assert.deepEqual(game.slots, solutions[0]);
+  advance(game, 1.5);
+  assert.equal(game.canUndo, false);
+  game.undo();
+  assert.deepEqual(game.slots, solutions[0]);
+  advance(game, 4);
+  assert.equal(game.phase, 'won');
+});
+
 test('failures explain gaps, rocks, wrong height or oxygen; retry resets air, rings and crew', () => {
   for (const [level, parts, reason] of [
     [0, [], /Gap/],

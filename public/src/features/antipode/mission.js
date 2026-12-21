@@ -99,9 +99,15 @@ export class Rescue {
     return '';
   }
 
+  get canUndo() {
+    if (!this.history.length || this.phase === 'won') return false;
+    const previous = this.history.at(-1);
+    return this.slots.slice(0, this.locked).every((part, index) => previous[index] === part);
+  }
+
   undo() {
-    if (!this.history.length || this.phase === 'won') return;
-    this.reset();
+    if (!this.canUndo) return;
+    if (this.phase === 'lost') this.reset();
     this.slots = this.history.pop();
   }
 

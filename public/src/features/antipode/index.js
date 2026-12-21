@@ -99,7 +99,7 @@ export async function mountAntipode(root) {
     get('send').disabled = false;
     get('send span').textContent = won ? (last ? 'Play again' : 'Next mission')
       : lost ? 'Retry' : running ? 'Recall crew' : 'Launch crew';
-    get('undo').disabled = won || !game.history.length;
+    get('undo').disabled = !game.canUndo;
     get('clear').disabled = won || !slots.some(Boolean);
     notice.hidden = !lost && !won;
     if (lost || won) {
@@ -161,6 +161,7 @@ export async function mountAntipode(root) {
 
   function edit(action) {
     if (game.phase === 'won' && action !== 'reset') return;
+    if (action === 'undo' && !game.canUndo) return;
     game[action]();
     effect = null;
     aim = nextGap();
