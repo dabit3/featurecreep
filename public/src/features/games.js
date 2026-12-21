@@ -1,4 +1,8 @@
 export const gamePages = {
+  'unzip-the-moon': {
+    title: 'Unzip the Moon', section: '#unzip', fallback: '#um-error',
+    icon: './unzip/art/tide.svg',
+  },
   'car-window-parkour': {
     title: 'Car Window Parkour', section: '#parkour', fallback: '#cw-error',
     icon: './parkour/art/window.svg',
@@ -151,5 +155,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'car-window-parkour';
+  return Object.hasOwn(gamePages, game) ? game : 'unzip-the-moon';
 }
