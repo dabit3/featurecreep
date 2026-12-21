@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Fox on the Keys (v0.50.0)
+## Accordion penalties (v0.51.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=fox-on-the-keys`. No install or build needed.
+`/?game=accordion-penalties`. No install or build needed.
+
+- Drag either post, tap the arrows or use **A / D** for the left post
+  and **← / →** for the right. **Space** locks the opening. The accordion
+  plays a higher chord for a narrower goal, and the keeper at the other
+  end sets both posts to match.
+- Tap the orange target or use **← / ↓ / →** to dive or stay put.
+  A narrow goal buys time but leaves your striker less room. Conceding
+  a goal ends the match.
+- Tap **Shoot** or press **Space** when the moving sight turns lime.
+  Save all five penalties and score at least three to win.
+- **P / Esc** pauses, **R** restarts, **?** opens the guide and **M**
+  opts into sound or mutes it. The match pauses while Game History or Games is open.
+
+Canvas 2D combines original stadium, instrument and player art (Nano
+Banana 2 via fal.ai) with jointed player rigs, sliding rails, an animated
+net and a spinning ball. Web Audio synthesizes the reeds, kicks, whistle,
+crowd and impacts. Kanit and Funnel Sans use the SIL Open Font License.
+
+## Fox on the Keys (v0.50.0)
+
+Open `/?game=fox-on-the-keys`.
 
 - Read the seven notes on the stand from left to right. Play all six
   phrases to reach C8. A wrong note wakes the hound; retry the phrase

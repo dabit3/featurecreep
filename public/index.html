@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#301711" />
-    <meta name="description" content="Tiptoe across a grand piano as a fox. Leap over rising keys and flick your tail to finish the lullaby without waking the sleeping hound." />
-    <title>Fox on the Keys · FeatureCreep</title>
-    <link rel="icon" href="/src/features/fox/art/clef.svg" />
+    <meta name="theme-color" content="#071325" />
+    <meta name="description" content="Slide the goalposts and save five penalties. An accordion signals your goal width to the other keeper. Did you leave your striker enough room to score?" />
+    <title>Accordion penalties · FeatureCreep</title>
+    <link rel="icon" href="/src/features/accordion/art/shield.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -57,6 +57,7 @@
     <link rel="stylesheet" href="/battery.css" />
     <link rel="stylesheet" href="/puncture.css" />
     <link rel="stylesheet" href="/fox.css" />
+    <link rel="stylesheet" href="/accordion.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -66,6 +67,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=accordion-penalties" data-game="accordion-penalties">Accordion penalties</a>
         <a href="/?game=fox-on-the-keys" data-game="fox-on-the-keys">Fox on the Keys</a>
         <a href="/?game=punctured-moon" data-game="punctured-moon">Punctured Moon</a>
         <a href="/?game=one-battery" data-game="one-battery">One Battery</a>
@@ -116,6 +118,100 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="pen-match" aria-label="Accordion penalties" data-screen="title" hidden>
+      <div id="pen-photo" aria-hidden="true"></div>
+      <canvas id="pen-pitch" tabindex="-1" aria-label="Penalty area. Move the left post with A and D, the right with left and right arrows. Space locks or shoots." hidden></canvas>
+      <header id="pen-nav">
+        <div class="pen-brand">
+          <a href="/?game=accordion-penalties" aria-label="FeatureCreep — Accordion penalties title">
+            <img src="/src/features/accordion/art/shield.svg" alt="" width="40" height="44" />
+            <span>Feature<span>Creep</span></span>
+          </a>
+          <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+            Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </div>
+        <div class="pen-tools">
+          <button id="pen-audio" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/>
+              <path class="pen-muted" d="m16 9 6 6m0-6-6 6"/>
+              <path class="pen-loud" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg>
+            <span>Sound off</span>
+          </button>
+          <button id="pen-help" aria-label="How to play" title="How to play (?)" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.1"/></svg>
+          </button>
+          <button id="pen-pause" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 4h4v16H5zm10 0h4v16h-4z"/></svg>
+          </button>
+        </div>
+      </header>
+      <section id="pen-cover">
+        <div class="pen-tag"><i></i>Penalty shootout</div>
+        <h1><img src="/src/features/accordion/art/title.svg" alt="Accordion penalties" width="599" height="233" /></h1>
+        <p>Slide the posts. The other keeper copies your goal.<br />Make <b>5 saves</b> and score <b>3 goals</b> to win.</p>
+        <div class="pen-actions">
+          <button class="pen-action" id="pen-start" disabled>Kick off <svg viewBox="0 0 25 19" aria-hidden="true"><path d="M1 9.5h21m-9-8 9 8-9 8" /></svg></button>
+          <button class="pen-text" id="pen-guide" aria-haspopup="dialog">How to play</button>
+        </div>
+        <a class="pen-by" href="https://x.com/rimjhim35852/status/2134515657681101116" target="_blank" rel="noopener noreferrer">Idea by <b>@rimjhim35852</b> ↗</a>
+      </section>
+      <p id="pen-error" role="alert" hidden>The pitch couldn’t load. <a href="/?game=accordion-penalties">Try again</a></p>
+      <div id="pen-score" hidden>
+        <div class="pen-count"><span>Saves</span> <strong id="pen-saves">0</strong><span>/5</span><div id="pen-gloves" class="pen-pips" aria-hidden="true"></div></div>
+        <div class="pen-round">Round <strong id="pen-round">1</strong></div>
+        <div class="pen-count"><span>Goals</span> <strong id="pen-goals">0</strong><span id="pen-quota">/3</span><div id="pen-balls" class="pen-pips" aria-hidden="true"></div></div>
+      </div>
+      <div id="pen-meter" hidden>
+        <svg viewBox="0 0 26 16" aria-hidden="true"><path d="M2 0v16m22-16v16M3 8h20M8 4 4 8l4 4m10-8 4 4-4 4"/></svg>
+        <span id="pen-width"></span><span id="pen-pitch-note"></span>
+      </div>
+      <div id="pen-controls" hidden>
+        <div id="pen-prompt"><strong id="pen-phase"></strong><span id="pen-instruction"></span></div>
+        <div class="pen-row" id="pen-adjust">
+          <div class="pen-pair" role="group" aria-label="Left post">
+            <button data-post="left" data-nudge="-1" aria-label="Move left post left"><kbd>A</kbd><span>‹</span></button>
+            <button data-post="left" data-nudge="1" aria-label="Move left post right"><kbd>D</kbd><span>›</span></button>
+            <b>Left post</b>
+          </div>
+          <button class="pen-action" id="pen-lock">Lock posts <kbd>Space</kbd></button>
+          <div class="pen-pair" role="group" aria-label="Right post">
+            <button data-post="right" data-nudge="-1" aria-label="Move right post left"><kbd>←</kbd><span>‹</span></button>
+            <button data-post="right" data-nudge="1" aria-label="Move right post right"><kbd>→</kbd><span>›</span></button>
+            <b>Right post</b>
+          </div>
+        </div>
+        <div class="pen-row" id="pen-defend" hidden>
+          <button data-lane="-1">← Left</button>
+          <button data-lane="0">↓ Stay</button>
+          <button data-lane="1">Right →</button>
+        </div>
+        <div class="pen-row" id="pen-shoot" hidden>
+          <button class="pen-action" id="pen-strike">Shoot <kbd>Space</kbd></button>
+        </div>
+      </div>
+      <div id="pen-live" class="pen-sr" role="status" aria-atomic="true"></div>
+      <dialog id="pen-sheet" aria-labelledby="pen-sheet-title">
+        <div class="pen-tag"><i></i><span id="pen-kicker"></span></div>
+        <h2 id="pen-sheet-title"></h2>
+        <div id="pen-rules" hidden>
+          <ol>
+            <li><b>Set both goals.</b> Drag either post or use <strong>A / D</strong> for the left and <strong>← / →</strong> for the right. Lock with <strong>Space</strong>. The accordion tells their keeper to copy your goal.</li>
+            <li><b>Make the save.</b> Tap the orange target or press <strong>← / ↓ / →</strong> for left, stay or right. Dive early on wide goals. A tight goal lets you stand still.</li>
+            <li><b>Beat their keeper.</b> Tap <strong>Shoot</strong> or press <strong>Space</strong> when the sight turns lime. No gap? Take the shot and widen the posts next round.</li>
+          </ol>
+          <p>Save all five and score at least three. Concede once and it’s over.</p>
+          <small><b>P</b> Pause · <b>R</b> Restart · <b>M</b> Sound · <b>?</b> Guide</small>
+        </div>
+        <p id="pen-summary"></p>
+        <div class="pen-actions">
+          <button class="pen-action" id="pen-primary" autofocus></button>
+          <button class="pen-text" id="pen-secondary"></button>
+        </div>
+      </dialog>
+    </main>
     <main id="fox-keys" data-scene="cover" aria-label="Fox on the Keys" hidden>
       <canvas id="fk-room" aria-hidden="true"></canvas>
       <div id="fk-easel" aria-hidden="true"></div>
@@ -4246,7 +4342,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.50.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.51.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 599 233" fill-rule="evenodd">
+  <title>Accordion penalties</title>
+  <defs>
+    <path id="a" d="M0 106 14 0h37l12 106H40l-2-20H24l-2 20Zm25-38h12l-5-49h-2Z"/>
+    <path id="c" d="M14 0h30l13 13v27H34V21h-11v64h11V63h23v30l-13 13H14L0 92V14Z"/>
+    <path id="o" d="M14 0h31l14 14v78l-14 14H14L0 92V14Zm9 21v64h13V21Z"/>
+    <path id="i" d="M0 0h23v106H0Z"/>
+    <path id="n" d="M0 106V0h23l17 55V0h20v106H37L20 50v56Z"/>
+    <path id="e" d="M0 0h51v21H23v20h24v21H23v23h28v21H0Z"/>
+  </defs>
+  <g transform="translate(43 4) skewX(-10)" fill="#f8fbff">
+    <use href="#a"/>
+    <use x="68" href="#c"/>
+    <use x="132" href="#c"/>
+    <use x="196" href="#o"/>
+    <path transform="translate(262)" d="M0 0h45l13 13v40L47 64l14 42H37L25 68h-2v38H0Zm23 21v28h12V21Z"/>
+    <path transform="translate(329)" d="M0 0h43l15 15v76l-15 15H0Zm23 21v64h12V21Z"/>
+    <use x="395" href="#i"/>
+    <use x="426" href="#o"/>
+    <use x="492" href="#n"/>
+    <g transform="translate(0 114) scale(1.084 1.03)" fill="#ddff34">
+      <path d="M0 0h44l14 14v43L44 71H23v35H0Zm23 21v29h12V21Z"/>
+      <use x="65" href="#e"/>
+      <use x="123" href="#n"/>
+      <use x="188" href="#a"/>
+      <path d="M256 0h23v85h26v21h-49Z"/>
+      <path d="M296 0h59v21h-18v85h-23V21h-18Z"/>
+      <use x="362" href="#i"/>
+      <use x="393" href="#e"/>
+      <path transform="translate(451)" d="M14 0h31l13 13v20H35V20H23v15l35 25v32l-14 14H13L0 93V72h23v14h12V70L0 45V14Z"/>
+    </g>
+  </g>
+</svg>
