@@ -974,15 +974,39 @@
   },
   {
     "id": "last-pixel",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Last Pixel",
     "description": "As the last pixel in a disappearing game, steal colors from enemies and paint platforms back into place before the world vanishes.",
     "prompt": "You are the last surviving pixel of a game being deleted. Steal colors from enemies to rebuild platforms and restore the world before the deletion catches you.",
     "author": "@angelr_co",
     "sourceUrl": "https://x.com/angelr_co/status/2134406557211181397",
-    "plannedVersion": "v0.30.0",
     "queuedAt": "2026-12-20T00:00:36Z",
-    "startedAt": "2026-12-20T23:53:38Z"
+    "startedAt": "2026-12-20T23:53:38Z",
+    "shippedAt": "2026-12-21T00:19:41Z",
+    "version": "v0.30.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.30.0/first-leap.webp",
+        "alt": "The last pixel jumps from a rebuilt red bridge toward a cyan drone as the deletion wave closes in."
+      },
+      {
+        "src": "/media/v0.30.0/midair-steal.webp",
+        "alt": "Green light streams from a high drone into the airborne pixel above a broken platform."
+      },
+      {
+        "src": "/media/v0.30.0/magenta-bridge.webp",
+        "alt": "A fourth bridge lights up in magenta, exposing rows of glass subpixels below the surface."
+      },
+      {
+        "src": "/media/v0.30.0/restored.webp",
+        "alt": "All six colors shine above the last platform as sunrise returns to the restored valley."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.30.0/last-pixel.mp4",
+      "poster": "/media/v0.30.0/first-leap.webp",
+      "caption": "From the first stolen red charge to the final leap, watch one pixel rebuild six bridges ahead of the deletion wave."
+    }
   },
   {
     "id": "breadcrumb-trail",
