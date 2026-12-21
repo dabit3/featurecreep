@@ -74,8 +74,16 @@ try {
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
   if (game === 'last-pixel') {
+    // The title is interactive while the game module and its dependencies load.
+    const play = section.querySelector('#px-play');
+    let requested = false;
+    play.onclick = () => {
+      requested = true;
+      play.querySelector('span').textContent = 'Powering up…';
+    };
+    if (document.activeElement === document.body) play.focus({ preventScroll: true });
     const { mountPixel } = await import('./features/pixel/index.js');
-    await mountPixel(section);
+    await mountPixel(section, requested);
   } else if (game === 'the-604') {
     const { mountRail } = await import('./features/rail/index.js');
     await mountRail(section);
@@ -163,6 +171,12 @@ try {
   }
 } catch (error) {
   document.querySelector(page.fallback).hidden = false;
+  if (game === 'last-pixel') {
+    const play = section.querySelector('#px-play');
+    play.disabled = true;
+    play.querySelector('span').textContent = 'Unavailable';
+    play.querySelector('kbd').hidden = true;
+  }
   if (page.section === '#main') document.querySelector('#launch-label').textContent = 'WebGL unavailable';
   console.error('Game initialization failed', error);
 }

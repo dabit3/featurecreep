@@ -1009,6 +1009,15 @@
     }
   },
   {
+    "id": "last-pixel-start",
+    "status": "shipped",
+    "patch": true,
+    "version": "v0.30.1",
+    "shippedAt": "2026-12-21T00:30:42Z",
+    "title": "Last Pixel startup",
+    "description": "Tap Start once, even on a slow connection. Your run begins as soon as the world loads."
+  },
+  {
     "id": "breadcrumb-trail",
     "status": "queued",
     "title": "Breadcrumb Trail",

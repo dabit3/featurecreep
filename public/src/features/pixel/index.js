@@ -30,7 +30,7 @@ function bestTime(run) {
   }
 }
 
-export async function mountPixel(root) {
+export async function mountPixel(root, requested = false) {
   const get = id => root.querySelector('#px-' + id);
   const canvas = get('view'), panel = get('panel'), pause = get('pause');
   const pad = get('pad'), play = get('play'), hint = get('hint');
@@ -47,7 +47,7 @@ export async function mountPixel(root) {
     Space: 'jump', ArrowUp: 'jump', KeyW: 'jump', KeyE: 'pulse', KeyX: 'pulse',
   };
   let run, display, last, frame, remainder = 0, ending = 0;
-  let ready = false, requested = false;
+  let ready = false;
   const images = loadGlass();
 
   function clear() {
@@ -201,6 +201,7 @@ export async function mountPixel(root) {
     if (e.detail && run && !run.outcome) canvas.focus({ preventScroll: true });
   };
   get('help').onclick = () => help(false);
+  get('help').disabled = get('sound').disabled = false;
   pause.onclick = () => help(true);
   get('close').onclick = get('continue').onclick = () => panel.close();
   get('reset').onclick = () => { panel.close(); start(run.rush); };
@@ -258,16 +259,8 @@ export async function mountPixel(root) {
     if (run.rebuilt) run.jump();
     else run.pulse();
   });
-  let art;
-  try {
-    art = await images;
-    if (!canvas.getContext('2d', { alpha: false })) throw new Error('Canvas 2D unavailable');
-  } catch (error) {
-    play.disabled = true;
-    play.querySelector('span').textContent = 'Unavailable';
-    play.querySelector('kbd').hidden = true;
-    throw error;
-  }
+  const art = await images;
+  if (!canvas.getContext('2d', { alpha: false })) throw new Error('Canvas 2D unavailable');
   ready = true;
   play.querySelector('span').textContent = 'Start game';
   if (requested) start();

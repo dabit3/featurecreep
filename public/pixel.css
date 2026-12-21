@@ -72,6 +72,7 @@ body:has(#pixel:not([hidden])) {
 #pixel .games-button svg { width: 15px; stroke: none; }
 #px-tools { margin-left: auto; gap: 18px; }
 #px-tools button { min-width: 42px; justify-content: center; gap: 9px; }
+#px-tools button:disabled { opacity: .45; cursor: wait; }
 #px-tools svg { filter: drop-shadow(0 2px 3px #03061e); }
 #px-nav :is(button,a):hover, #px-sound[aria-pressed=true] { color: var(--accent); }
 #px-sound[aria-pressed=false] .px-on, #px-sound[aria-pressed=true] .px-off { display: none; }
