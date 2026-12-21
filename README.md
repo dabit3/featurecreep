@@ -3,11 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Octopus Mail (v0.52.0)
+## Three Sips (v0.53.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=octopus-mail`. No install or build needed.
+`/?game=three-sips`. No install or build needed.
+
+- **Sip (S)** draws the ice up the straw. Reach the top in three sips.
+  **Hold to melt (Space)** until the ice is small enough for each bend,
+  then release. If it gets too small, it falls through an open gap.
+- Each sip moves a bubble. **Plug gap (B)** seals the next slot, or
+  tap a later one to send the bubble there. **Shelter (W)** instead
+  wraps the ice through the next open gap and blocks the soda's heat.
+- **P / Esc** pauses, **R** restarts, **?** opens the guide and **A**
+  toggles synthesized sound. Game History and Games suspend the sip.
+
+The Canvas 2D scene uses a ray-traced ice cube and a refractive straw
+baked along the same curve that guides the ice and bubbles. Original
+café and soda label art generated with Nano Banana 2 via fal.ai.
+Grand Hotel, Winky Sans and Paytone One use the SIL Open Font License.
+
+## Octopus Mail (v0.52.0)
+
+Open `/?game=octopus-mail`.
 
 - Match each bubble's seal to the same symbol on the pier. Drag, tap
   both, or choose an arm (**1–8**) followed by a mailbox (**A–H**).
