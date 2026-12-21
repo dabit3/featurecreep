@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Punctured Moon (v0.49.0)
+## Fox on the Keys (v0.50.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=punctured-moon`. No keys, install or build needed.
+`/?game=fox-on-the-keys`. No install or build needed.
+
+- Read the seven notes on the stand from left to right. Play all six
+  phrases to reach C8. A wrong note wakes the hound; retry the phrase
+  from its first note. Win to unlock a different score for the encore.
+- Tap a marked white key or use **→ / S** to step one key, **↑ / D**
+  to leap two. Every paw raises the matching key one octave up. Leap
+  over the raised keys, or use **← / A** to play four keys behind you
+  with the tail. The tail lowers the keys without moving your paws.
+- Tap the score or press **H** for a hint. **Esc / P** pauses, **R**
+  restarts the whole crossing, **?** opens the guide and **M** toggles sound.
+
+Canvas 2D combines original parlor and character art (Nano Banana 2 via
+fal.ai) with a moving keyboard and jointed paws, ears and tail. Web Audio
+synthesizes the piano and the hound. EB Garamond and Fira Sans are bundled
+under the SIL Open Font License.
+
+## Punctured Moon (v0.49.0)
+
+Open `/?game=punctured-moon`.
 
 - Tap or hold the pump, **Space** or **↑** until the needle hits the green
   band. Let go to coast over the slates. Every stroke raises the water.
