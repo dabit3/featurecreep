@@ -1575,15 +1575,43 @@
   },
   {
     "id": "fox-on-the-keys",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Fox on the Keys",
     "description": "Guide a fox across a piano without waking the dog. Each pawstep raises the matching key an octave higher. Use the fox’s tail to play the notes its paws miss.",
     "prompt": "Get the fox across the piano, with the sleeping dog next to it. As each paw depresses a key, its corresponding key an octave above will rise. If you hit an incorrect sequence of keys, the dog will wake up. You can use the fox's tail to hit keys that aren't stepped on by his paws.",
     "author": "@pipipepe229222",
     "sourceUrl": "https://x.com/pipipepe229222/status/2134513189068947491",
-    "plannedVersion": "v0.50.0",
     "queuedAt": "2026-12-20T05:05:02Z",
-    "startedAt": "2026-12-21T18:21:48Z"
+    "startedAt": "2026-12-21T18:21:48Z",
+    "shippedAt": "2026-12-21T19:00:10Z",
+    "version": "v0.50.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.50.0/treble.webp",
+        "alt": "A golden arc joins the A under the fox’s paw to the rising A an octave above it."
+      },
+      {
+        "src": "/media/v0.50.0/leap.webp",
+        "alt": "The fox leaps from D towards F with three raised keys ahead and a sleeping hound below."
+      },
+      {
+        "src": "/media/v0.50.0/tail.webp",
+        "alt": "The white tip of the fox’s tail taps the skipped E behind its paws, lowering the obstacles."
+      },
+      {
+        "src": "/media/v0.50.0/awake.webp",
+        "alt": "A wrong B flashes red as the startled hound lifts its head and opens its eyes."
+      },
+      {
+        "src": "/media/v0.50.0/finish.webp",
+        "alt": "The fox reaches C8 after all 42 notes while the hound sleeps on the rug."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.50.0/lullaby.mp4",
+      "poster": "/media/v0.50.0/treble.webp",
+      "caption": "From A0 to C8, the fox leaps over rising keys and taps missed notes with its tail to finish six phrases without waking the hound."
+    }
   },
   {
     "id": "accordion-penalties",
