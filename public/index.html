@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#071820" />
-    <meta name="description" content="Land on a planet too shy to be seen. Look away, fly by the wing mirrors and touch down softly before the landing pad excuses itself." />
-    <title>Peekaboo Planet · FeatureCreep</title>
-    <link rel="icon" href="/src/features/peekaboo/art/iris.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#090817" />
+    <meta name="description" content="Drag two windows to link their portals. Fly off one edge, slip through a laser vault and smuggle three stolen crystals back to orbit." />
+    <title>Dual-Window Wormhole · FeatureCreep</title>
+    <link rel="icon" href="/src/features/wormhole/art/fold.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="/pixel.css" />
     <link rel="stylesheet" href="/trail.css" />
     <link rel="stylesheet" href="/peekaboo.css" />
+    <link rel="stylesheet" href="/wormhole.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -48,6 +49,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=dual-window-wormhole" data-game="dual-window-wormhole">Dual-Window Wormhole</a>
         <a href="/?game=peekaboo-planet" data-game="peekaboo-planet">Peekaboo Planet</a>
         <a href="/?game=breadcrumb-trail" data-game="breadcrumb-trail">Breadcrumb Trail</a>
         <a href="/?game=last-pixel" data-game="last-pixel">Last Pixel</a>
@@ -80,6 +82,111 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="wormhole" aria-label="Dual-Window Wormhole" hidden>
+      <header id="wh-nav">
+        <a id="wh-brand" href="/" aria-label="FeatureCreep">
+          <img src="/src/features/wormhole/art/fold.svg" width="42" height="33" alt="" />
+          <span>Feature<b>Creep</b></span>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <button id="wh-refocus" title="Bring the vault to the front">Show vault</button>
+        <span id="wh-armor"></span>
+        <button id="wh-help" title="How to play (?)" aria-label="How to play" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.65 2.65 0 1 1 4.1 2.2c-1.1.7-1.5 1-1.5 2.2m0 3h.01"/></svg>
+          <span>How to play</span>
+        </button>
+        <button id="wh-sound" title="Sound (M)" aria-label="Sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="wh-on" d="M16 9q2.5 3 0 6m3-9q5 6 0 12"/><path class="wh-off" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <button id="wh-pause" title="Pause (Esc)" aria-label="Pause" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.8" stroke-linecap="square"/></svg>
+        </button>
+      </header>
+      <h1 id="wh-title" aria-label="Dual-Window Wormhole">
+        <span>Dual-Window</span>
+        <img src="/src/features/wormhole/art/title.svg" width="900" height="114" alt="Wormhole" />
+      </h1>
+      <div id="wh-desk">
+        <svg id="wh-bridge" aria-hidden="true">
+          <defs>
+            <linearGradient id="wh-spectrum" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#57d9ff"/><stop offset=".48" stop-color="#f2eeff"/><stop offset="1" stop-color="#ce8dff"/>
+            </linearGradient>
+          </defs>
+          <path id="wh-cable" stroke="url(#wh-spectrum)"/>
+          <use href="#wh-cable" class="wh-stream"/>
+          <use href="#wh-cable" class="wh-glow"/>
+        </svg>
+        <section class="wh-window" id="wh-a" aria-label="Window A">
+          <button class="wh-grab" aria-label="Move Window A, Safe space" aria-describedby="wh-drag-tip">
+            <span class="wh-tag">A</span>
+            <strong>Safe space</strong>
+            <span class="wh-grip" aria-hidden="true"></span>
+            <span id="wh-hull" role="img" aria-label="Hull: 3 of 3">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5Q7 6 3.5 6.2C3.5 15 6 18 12 21.5 18 18 20.5 15 20.5 6.2Q17 6 12 2.5Z"/></svg>
+              <i></i><i></i><i></i>
+            </span>
+          </button>
+          <canvas aria-label="Orbital dock. Fly through the glowing edge and return the loot to the drop-off beacon."></canvas>
+        </section>
+        <section class="wh-window" id="wh-b" aria-label="Window B">
+          <button class="wh-grab" aria-label="Move Window B, Laser vault" aria-describedby="wh-drag-tip">
+            <span class="wh-tag">B</span>
+            <strong>Laser vault</strong>
+            <span class="wh-grip" aria-hidden="true"></span>
+            <span id="wh-loot" role="img" aria-label="Loot: 0 of 3">
+              <i></i><b>0</b><span>/ 3</span>
+            </span>
+          </button>
+          <canvas aria-label="Vault. Fly through all three gold crystals and avoid red lasers."></canvas>
+        </section>
+      </div>
+      <div id="wh-console">
+        <p id="wh-order" role="status">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v24M2 14h24M10 6l4-4 4 4M6 10l-4 4 4 4m4 4 4 4 4-4m4-4 4-4-4-4"/></svg>
+          <span>Drag either title bar to align the portals</span>
+        </p>
+        <div id="wh-actions">
+          <span id="wh-pilot"><kbd>WASD</kbd><span>or</span>
+            <svg viewBox="0 0 20 24" aria-hidden="true"><rect x="3" y="1.5" width="14" height="21" rx="7"/><path d="M10 5v4"/></svg>
+            <b>Fly</b>
+          </span>
+          <button id="wh-phase" title="Fly through lasers for a moment (Space)" aria-label="Phase through lasers">
+            <kbd>Space</kbd>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg>
+            <span>Phase</span>
+          </button>
+          <button id="wh-pop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M11 13 21 3m-7 0h7v7"/></svg>
+            <span>Pop out Vault Window</span>
+          </button>
+        </div>
+        <p id="wh-drag-tip" hidden>Drag the grip or use the arrow keys when focused. Q and E also slide the vault.</p>
+        <p id="wh-error" role="alert" hidden>Signal lost. <a href="/">Reconnect</a></p>
+      </div>
+      <dialog id="wh-sheet" aria-labelledby="wh-heading">
+        <button id="wh-dismiss" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+        <div id="wh-rank"></div>
+        <h2 id="wh-heading"></h2>
+        <section id="wh-guide">
+          <p><b>Link the windows.</b> <span id="wh-how-link">Drag a title bar until both portals line up.</span></p>
+          <p><b>Cross the edge.</b> Tap or drag to fly, or steer with WASD or arrows. Aim for the glowing portal.</p>
+          <p><b>Steal three crystals.</b> A red laser costs one hull segment. Tap Phase or press Space to slip through. It recharges in five seconds.</p>
+          <p><b>Get out.</b> The last crystal cuts power and shifts the exit. Realign the portals, fly back and land on the drop-off ring.</p>
+          <p id="wh-keys">Q / E &nbsp; Slide &nbsp; · &nbsp; R &nbsp; Retry &nbsp; · &nbsp; Esc &nbsp; Pause &nbsp; · &nbsp; M &nbsp; Sound</p>
+        </section>
+        <p id="wh-note"></p>
+        <div id="wh-tally"></div>
+        <div id="wh-choices">
+          <button id="wh-continue" autofocus>Resume</button>
+          <button id="wh-again">Retry</button>
+        </div>
+      </dialog>
+    </main>
     <main id="peekaboo" aria-label="Peekaboo Planet" data-scene="title" hidden>
       <canvas id="pp-sky" tabindex="-1" aria-label="Windows and wing mirrors of the lander. Look away from the planet and land on the glowing ring."></canvas>
       <header id="pp-nav">
