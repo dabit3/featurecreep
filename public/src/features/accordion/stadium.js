@@ -8,6 +8,7 @@ export function layout(w, h) {
   const spot = Math.max(top + 64, Math.min(h * (portrait ? .652 : compact ? .676 : .714), h - (compact ? 113 : 203)));
   const span = Math.min(w * (portrait ? .86 : .81), h * (compact ? .92 : .99), (spot - top) * 2.03);
   const goalHeight = span / 3 * (portrait ? 1.09 : 1);
+  const handleRadius = clamp(goalHeight * .085, 16, 27);
   const base = top + goalHeight;
   const board = base - goalHeight * .245;
   const unit = span / (LIMIT * 2);
@@ -15,7 +16,8 @@ export function layout(w, h) {
   const person = Math.min(h * .405, w * .52, (spot - top) * 1.05);
   return {
     w, h, compact, portrait, span, unit, top, base, board, spot, ball, person,
-    goalHeight, x: m => w / 2 + m * unit, y: m => base - m * goalHeight / BAR,
+    goalHeight, handleRadius, handleHalfWidth: handleRadius * 1.35,
+    x: m => w / 2 + m * unit, y: m => base - m * goalHeight / BAR,
   };
 }
 
@@ -250,14 +252,22 @@ export function frame(ctx, v, goal, wave = 0, hit = null) {
   pleats(ctx, right - post * 1.05 - fold, right - post * 1.05, top, post * 1.16);
 }
 
+export function postGrip(v, goal, x, y) {
+  const margin = Math.max(26, v.handleHalfWidth);
+  if (y < v.top - 17 || y > v.base + 29 || Math.abs(x - v.w / 2) > v.span / 2 + margin) return;
+  const side = x < v.x(goal.center) ? 'left' : 'right';
+  const offset = x - v.x(goal[side]);
+  return { side, offset: Math.abs(offset) <= margin ? offset : 0 };
+}
+
 export function handles(ctx, v, goal, active) {
-  const radius = clamp(v.goalHeight * .085, 16, 27);
+  const { handleRadius: radius, handleHalfWidth } = v;
   const y = v.base - v.goalHeight * .52;
   for (const which of ['left', 'right']) {
     const x = v.x(goal[which]);
     ctx.fillStyle = active === which ? 'white' : '#ddff34';
     ctx.beginPath();
-    ctx.roundRect(x - radius * 1.35, y - radius * .85, radius * 2.7, radius * 1.7, 5);
+    ctx.roundRect(x - handleHalfWidth, y - radius * .85, handleHalfWidth * 2, radius * 1.7, 5);
     ctx.fill();
     for (const dir of [-1, 1]) {
       for (const vertical of [-1, 1]) {

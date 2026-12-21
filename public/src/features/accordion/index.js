@@ -1,5 +1,6 @@
 import { GOALS, ROUNDS, Shootout, clamp, heldTravel } from './match.js';
 import { loadArt, Pitch, sight } from './pitch.js';
+import { postGrip } from './stadium.js';
 import { Terrace } from './sound.js';
 
 const movement = {
@@ -275,23 +276,16 @@ export async function mountPenalties(root) {
     update();
   }
 
-  function nearest(x, y) {
-    const v = pitch.v;
-    if (y < v.top - 17 || y > v.base + 29 || Math.abs(x - v.w / 2) > v.span / 2 + 28) return;
-    return x < v.x(m.goal.center) ? 'left' : 'right';
-  }
-
   canvas.addEventListener('pointerdown', e => {
     if (frozen() || e.button !== 0) return;
     const v = pitch.v;
     if (m.phase === 'set' && !drag) {
-      const side = nearest(e.clientX, e.clientY);
-      if (!side) return;
-      const offset = e.clientX - v.x(m.goal[side]);
-      drag = { side, id: e.pointerId, offset: Math.abs(offset) < 26 ? offset : 0 };
+      const grip = postGrip(v, m.goal, e.clientX, e.clientY);
+      if (!grip) return;
+      drag = { ...grip, id: e.pointerId };
       canvas.setPointerCapture(e.pointerId);
       canvas.style.cursor = 'grabbing';
-      if (!drag.offset) slide(side, (e.clientX - v.w / 2) / v.unit);
+      if (!drag.offset) slide(drag.side, (e.clientX - v.w / 2) / v.unit);
     } else if (m.defending && (m.phase === 'read' || m.phase === 'flight')) {
       const { x, y, radius } = sight(v, m.target);
       const near = Math.hypot(e.clientX - x, e.clientY - y) < Math.max(30, radius * 1.7);
@@ -302,7 +296,7 @@ export async function mountPenalties(root) {
 
   canvas.addEventListener('pointermove', e => {
     if (frozen() || m.phase !== 'set') return;
-    if (!drag) canvas.style.cursor = nearest(e.clientX, e.clientY) ? 'ew-resize' : '';
+    if (!drag) canvas.style.cursor = postGrip(pitch.v, m.goal, e.clientX, e.clientY) ? 'ew-resize' : '';
     if (drag?.id !== e.pointerId) return;
     const v = pitch.v;
     slide(drag.side, (e.clientX - drag.offset - v.w / 2) / v.unit);

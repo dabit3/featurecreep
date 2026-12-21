@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Shootout, tone, opening, judgeShot, heldTravel, FLIGHT, RESULT, SIGNAL, GOALS, LIMIT, MIN_WIDTH, ROUNDS }
   from '../public/src/features/accordion/match.js';
-import { layout } from '../public/src/features/accordion/stadium.js';
+import { layout, postGrip } from '../public/src/features/accordion/stadium.js';
 import { Terrace } from '../public/src/features/accordion/sound.js';
 
 test('locking a goal needs no AudioContext until sound is enabled', () => {
@@ -67,6 +67,20 @@ test('both rails stop independently, preserve the gap, and lock an exact shifted
   m.dive(m.lane);
   completeKick(m, 'save');
   assert.deepEqual(m.posts, expected);
+});
+
+test('grabbing either edge of a large handle keeps its offset, unlike a rail click', () => {
+  const v = layout(1920, 1080);
+  const y = v.base - v.goalHeight * .52;
+  for (const goal of [opening(-2.5, 2.5), opening(-LIMIT, LIMIT)]) {
+    for (const side of ['left', 'right']) {
+      for (const offset of [-31, 31]) {
+        const grip = postGrip(v, goal, v.x(goal[side]) + offset, y);
+        assert.deepEqual(grip, { side, offset });
+      }
+    }
+  }
+  assert.deepEqual(postGrip(v, opening(-2.5, 2.5), v.x(1), v.base), { side: 'right', offset: 0 });
 });
 
 test('a one-second post hold covers the same distance at every refresh rate', () => {
