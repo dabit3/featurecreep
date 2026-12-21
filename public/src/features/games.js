@@ -1,4 +1,8 @@
 export const gamePages = {
+  'accordion-penalties': {
+    title: 'Accordion penalties', section: '#pen-match', fallback: '#pen-error',
+    icon: './accordion/art/shield.svg',
+  },
   'fox-on-the-keys': {
     title: 'Fox on the Keys', section: '#fox-keys', fallback: '#fk-error',
     icon: './fox/art/clef.svg',
@@ -195,5 +199,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'fox-on-the-keys';
+  return Object.hasOwn(gamePages, game) ? game : 'accordion-penalties';
 }

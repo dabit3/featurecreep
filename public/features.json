@@ -1615,15 +1615,43 @@
   },
   {
     "id": "accordion-penalties",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Accordion penalties",
     "description": "Slide either goalpost inward to save five penalties. When the accordion sounds, the opposing keeper copies your goal’s width. Leave enough room for your team to score.",
     "prompt": "The aim of this football game is to manipulate either the left or right goal posts to reduce the size of your goal – and prevent an opponent from taking a penalty. An ‘accordion’ then sounds a note which is heard by the opposing goalkeeper. He then duplicates the size of your goal so that your team can take their next shot. Successfully save 5 penalties and create room for your own team to score.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134515657681101116",
-    "plannedVersion": "v0.51.0",
     "queuedAt": "2026-12-20T05:20:31Z",
-    "startedAt": "2026-12-21T19:23:22Z"
+    "startedAt": "2026-12-21T19:23:22Z",
+    "shippedAt": "2026-12-21T20:15:59Z",
+    "version": "v0.51.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.51.0/posts.webp",
+        "alt": "The right post slides inward on the rail, narrowing the goal to 4.24 metres as the bellows close."
+      },
+      {
+        "src": "/media/v0.51.0/echo.webp",
+        "alt": "The accordion signals C4 and the red keeper matches the 4.24-metre opening at the other end."
+      },
+      {
+        "src": "/media/v0.51.0/save.webp",
+        "alt": "The yellow keeper dives left and tips the first penalty away from the post."
+      },
+      {
+        "src": "/media/v0.51.0/strike.webp",
+        "alt": "The yellow number nine strikes the return penalty at the same narrow goal."
+      },
+      {
+        "src": "/media/v0.51.0/goal.webp",
+        "alt": "The ball beats the red keeper’s outstretched gloves on the right for the first goal."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.51.0/shootout.mp4",
+      "poster": "/media/v0.51.0/posts.webp",
+      "caption": "Two saves and two goals. Listen for the accordion’s lower note as the posts slide apart in round two."
+    }
   },
   {
     "id": "octopus-mail",
