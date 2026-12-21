@@ -1615,14 +1615,15 @@
   },
   {
     "id": "accordion-penalties",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Accordion penalties",
     "description": "Slide either goalpost inward to save five penalties. When the accordion sounds, the opposing keeper copies your goal’s width. Leave enough room for your team to score.",
     "prompt": "The aim of this football game is to manipulate either the left or right goal posts to reduce the size of your goal – and prevent an opponent from taking a penalty. An ‘accordion’ then sounds a note which is heard by the opposing goalkeeper. He then duplicates the size of your goal so that your team can take their next shot. Successfully save 5 penalties and create room for your own team to score.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134515657681101116",
     "plannedVersion": "v0.51.0",
-    "queuedAt": "2026-12-20T05:20:31Z"
+    "queuedAt": "2026-12-20T05:20:31Z",
+    "startedAt": "2026-12-21T19:23:22Z"
   },
   {
     "id": "octopus-mail",
