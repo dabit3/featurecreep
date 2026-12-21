@@ -225,9 +225,15 @@ export async function mountPixel(root) {
     if (code === 'KeyM') { sound(); return; }
     if (code === 'KeyR' && run) { start(run.rush); return; }
     if (code === 'Escape' && run && !run.outcome) { help(true); return; }
-    if ((code === 'Space' || code === 'Enter') && e.target.closest('button, a') && e.target.matches(':focus-visible')) return;
+    const activate = code === 'Space' || code === 'Enter';
+    if (activate && buttons.includes(e.target)) {
+      e.preventDefault();
+      press(code, e.target.dataset.key);
+      return;
+    }
+    if (activate && e.target.closest('button, a') && e.target.matches(':focus-visible')) return;
     if (!run || run.outcome) {
-      if ((code === 'Space' || code === 'Enter') && (!run || !get('finish').hidden)) {
+      if (activate && (!run || !get('finish').hidden)) {
         e.preventDefault();
         start(run?.rush);
       }
