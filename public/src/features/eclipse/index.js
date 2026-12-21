@@ -218,17 +218,18 @@ export async function mountEclipse(root) {
   window.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || history.open || games.open) return;
     const code = event.code;
-    if (code === 'KeyM' && !event.repeat) toggleSound();
-    if (code === 'KeyR' && flight && !event.repeat) return launch();
-    if (sheet.open && code === 'KeyP' && flight && !flight.result && !event.repeat) return resume();
+    const key = event.key.toLowerCase();
+    if (key === 'm' && !event.repeat) return toggleSound();
+    if (key === 'r' && flight && !event.repeat) return launch();
+    if (sheet.open && key === 'p' && flight && !flight.result && !event.repeat) return resume();
     if (sheet.open || event.repeat) return;
-    if (code === 'Slash' && !flight?.result) guide();
+    if ((key === '?' || key === '/') && !flight?.result) return guide();
     if (!flight) {
       if (code === 'ArrowLeft') alignment(level - 1);
       if (code === 'ArrowRight') alignment(level + 1);
       if (code === 'Enter' && event.target === document.body) launch();
     } else if (playing) {
-      if (code === 'Escape' || code === 'KeyP') {
+      if (code === 'Escape' || key === 'p') {
         event.preventDefault();
         pause();
       } else if (directions.has(code)) {
