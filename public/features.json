@@ -1535,15 +1535,43 @@
   },
   {
     "id": "punctured-moon",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Punctured Moon",
     "description": "Pump up the moon to send it rolling over the rooftops. Let out just enough air to slip under the bridge, then pump it back into the sky. Each stroke raises the water around your shop.",
     "prompt": "The moon's got a puncture.  Inflate it and send it bowling along the roofs and up into the sky. With every stroke of the pump the level rises in the road. Deflate it a little to fit under the bridge. Pump it up quick, or your shop will float off.",
     "author": "@Pipc2025",
     "sourceUrl": "https://x.com/Pipc2025/status/2134508910555828733",
-    "plannedVersion": "v0.49.0",
     "queuedAt": "2026-12-20T04:49:40Z",
-    "startedAt": "2026-12-21T17:13:50Z"
+    "startedAt": "2026-12-21T17:13:50Z",
+    "shippedAt": "2026-12-21T18:03:15Z",
+    "version": "v0.49.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.49.0/vent.webp",
+        "alt": "A jet of air escapes the moon as it bounces off a chimney on the approach to Lock Bridge."
+      },
+      {
+        "src": "/media/v0.49.0/lock.webp",
+        "alt": "At 39 psi the moon slips under the stone arch, below its 46 psi limit."
+      },
+      {
+        "src": "/media/v0.49.0/ramp.webp",
+        "alt": "The moon is up to 99 psi over the final roof as the flood reaches the bicycle shop."
+      },
+      {
+        "src": "/media/v0.49.0/launch.webp",
+        "alt": "The moon leaves the ramp in a trail of sparks above the canal."
+      },
+      {
+        "src": "/media/v0.49.0/flood.webp",
+        "alt": "After too many strokes the whole repair shop tips sideways and floats down the street."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.49.0/orbit.mp4",
+      "poster": "/media/v0.49.0/vent.webp",
+      "caption": "Pump over the chimneys, vent under three shrinking arches and launch the moon back into orbit before the tide takes the shop."
+    }
   },
   {
     "id": "fox-on-the-keys",

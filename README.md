@@ -3,11 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## One Battery (v0.48.0)
+## Punctured Moon (v0.49.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=one-battery`. No keys, install or build needed.
+`/?game=punctured-moon`. No keys, install or build needed.
+
+- Tap or hold the pump, **Space** or **↑** until the needle hits the green
+  band. Let go to coast over the slates. Every stroke raises the water.
+- Vent with **↓**, **V** or the blue valve. Get under the posted limit
+  before each bridge, but keep at least 12 psi to roll. If the moon wedges,
+  vent until it's free. Wait until it's through before pumping again.
+- Reach the last ramp with at least 90 psi before the shop floats away.
+  Win to try spring tide: tighter arches, faster flooding and a bigger leak.
+- **Esc** or **P** pauses, **R** retries, **?** opens the guide and **M** toggles sound.
+
+Canvas 2D combines original canal, workshop and moon artwork (Nano Banana 2
+via fal.ai) with a moving pump, rolling and bouncing moon, and reflections
+sampled from the live scene. Web Audio synthesizes the workshop and tide.
+Alegreya SC and Asap are bundled under the SIL Open Font License.
+
+## One Battery (v0.48.0)
+
+Open `/?game=one-battery`.
 
 - Drag the cell to another chassis, tap its socket or choose a target with
   **Q/E** and throw with **Space**. The empty body stays where you left it.
