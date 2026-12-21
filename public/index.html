@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f2efdf" />
-    <meta name="description" content="Antipode Rescue: build on the sunlit side of a planet. Your structures flip upside down to save two explorers on the other side." />
-    <title>Antipode Rescue · FeatureCreep</title>
-    <link rel="icon" href="/src/features/antipode/art/strata.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#052e30" />
+    <meta name="description" content="Play three piano keys to grow lily pads. Change chords as the frogs hop and land all four on the stone." />
+    <title>Piano lily pads · FeatureCreep</title>
+    <link rel="icon" href="/src/features/lily/art/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -43,6 +43,7 @@
     <link rel="stylesheet" href="/orbital.css" />
     <link rel="stylesheet" href="/burrito.css" />
     <link rel="stylesheet" href="/antipode.css" />
+    <link rel="stylesheet" href="/lily.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -52,6 +53,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=piano-lily-pads" data-game="piano-lily-pads">Piano lily pads</a>
         <a href="/?game=antipode-rescue" data-game="antipode-rescue">Antipode Rescue</a>
         <a href="/?game=re-entry-burrito" data-game="re-entry-burrito">Re-entry Burrito</a>
         <a href="/?game=orbital-railway" data-game="orbital-railway">Orbital Railway</a>
@@ -88,6 +90,70 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="lily" aria-label="Piano lily pads" hidden>
+      <div id="ly-water"></div>
+      <header id="ly-head">
+        <a href="/" aria-label="FeatureCreep"><img src="/src/features/lily/art/mark.svg" alt="" width="46" height="42" /><span>FeatureCreep</span></a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+        </button>
+        <div>
+          <button id="ly-help" aria-label="How to play" title="How to play (?)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a5 5 0 1 1 8 4q-3 1.4-3 3M12 19v.5"/></svg>
+          </button>
+          <button id="ly-sound" aria-pressed="true" aria-label="Sound" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path d="m16 9 6 6m0-6-6 6"/></svg>
+          </button>
+          <button id="ly-pause" title="Pause (Esc)" aria-label="Pause" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12m7-12v12" stroke-width="4"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="ly-piano">
+        <div class="ly-inlay"><span>Keys held</span><strong id="ly-held">0 / 3</strong></div>
+        <div id="ly-keys" role="group" aria-label="Piano · hold keys or tap to latch">
+          <button type="button" aria-pressed="false" aria-label="D · C major root"><span>D</span></button>
+          <button type="button" aria-pressed="false" aria-label="F · E"><span>F</span></button>
+          <button type="button" aria-pressed="false" aria-label="J · G"><span>J</span></button>
+          <button type="button" aria-pressed="false" aria-label="K · A"><span>K</span></button>
+          <i></i><i></i><i></i>
+        </div>
+        <div class="ly-inlay"><span>On stone</span><strong id="ly-landed">0 / 4</strong></div>
+      </div>
+      <canvas id="ly-scene" aria-label="Four tree frogs leap across the pond on lily pads grown by piano chords"></canvas>
+      <div id="ly-mast">
+        <h1><img src="/src/features/lily/art/title.webp" alt="Piano lily pads" /></h1>
+        <p id="ly-goal">Land all four frogs on the stone</p>
+      </div>
+      <div id="ly-call" role="status">
+        <strong id="ly-cue">Hold any 3 keys</strong>
+        <span id="ly-hint">Or click to keep a key down</span>
+        <small id="ly-counts"></small>
+        <div id="ly-countdown" hidden><i></i></div>
+      </div>
+      <div id="ly-result" role="status" hidden>
+        <strong></strong><p></p>
+        <button id="ly-retry" class="ly-action">Try again</button>
+      </div>
+      <p id="ly-error" hidden>The piano couldn’t load. <a href="/?game=piano-lily-pads">Try again</a></p>
+      <dialog id="ly-book" aria-labelledby="ly-title">
+        <button id="ly-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+        <img src="/src/features/lily/art/mark.svg" width="58" height="48" alt="" />
+        <h2 id="ly-title">How to play</h2>
+        <div id="ly-score">
+          <p><b>Grow pads.</b> Hold three of D F J K. Or tap to hold a key and tap again to lift.</p>
+          <p><b>Hold through the hop.</b> Old pads sink. Once the frogs land, lift red and play green before time runs out. A tap on green swaps both.</p>
+          <p><b>Reach the stone.</b> Landed frogs still play along. The last one takes a bow.</p>
+        </div>
+        <div id="ly-tempo" role="group" aria-label="Tempo">
+          <button>Practice</button><button>Classic</button><button>Presto</button>
+        </div>
+        <p id="ly-mode"></p>
+        <button id="ly-resume" class="ly-action">Back to the pond</button>
+        <button id="ly-restart">Start over</button>
+      </dialog>
+    </main>
+
     <main id="antipode" aria-label="Antipode Rescue" hidden>
       <header id="ap-head">
         <a href="/" aria-label="FeatureCreep"><img src="/src/features/antipode/art/strata.svg" width="36" height="36" alt="" /><span>feature<b>creep</b></span></a>

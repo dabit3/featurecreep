@@ -3,9 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Piano lily pads (v0.37.0)
+
+Open `/` or `/?game=piano-lily-pads`. Play a chord to grow lily pads.
+The frogs hop together, leaving ripples where their pads used to be.
+
+- Hold any three of **D F J K** through the hop. Once they land,
+  lift the red key and press the green key before the gold line runs out.
+- Mouse or touch: tap a key to hold it, tap again to release. Tap the
+  incoming green key to swap two notes in one motion.
+- Land all four on the stone. Arrivals keep playing accompaniment;
+  the last frog takes a bow. Play an encore for a shuffled score.
+- **Esc** pauses, **R** restarts, **M** mutes and **?** opens the guide.
+  Choose Practice for untimed changes or Presto for faster ones.
+
+Canvas 2D animates original pond art and frog poses with ripples,
+reflections, caustics and koi. Web Audio synthesizes the piano strings,
+hammer attack and final flourish. Lora and Wix Madefor Text are local OFL fonts.
+
 ## Antipode Rescue (v0.36.0)
 
-Open `/` or `/?game=antipode-rescue`. Build in daylight to bring two
+Open `/?game=antipode-rescue`. Build in daylight to bring two
 climbers home from the underside of the planet. A staircase becomes a
 hanging ladder, a bridge becomes a rail, a ramp becomes a zipline and a
 retaining wall becomes a drop chute.

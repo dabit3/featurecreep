@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#f2efdf"', html)
+            self.assertIn('<meta name="theme-color" content="#052e30"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -87,7 +87,12 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'href="{prefix}/burrito.css"', html)
             self.assertRegex(html, r'<button id="rb-sound"[^>]*aria-pressed="false"')
             self.assertIn(f'href="{prefix}/antipode.css"', html)
-            self.assertIn(f'href="{prefix}/src/features/antipode/art/strata.svg"', html)
+            self.assertIn(f'src="{prefix}/src/features/antipode/art/strata.svg"', html)
+            self.assertIn(f'href="{prefix}/lily.css"', html)
+            self.assertIn(f'href="{prefix}/src/features/lily/art/mark.svg"', html)
+            for image in ["title", "stone", "pad", "bloom", "frog", "leap", "back", "blink", "bow",
+                          "star", "pond", "pool", "light", "koi", "wood"]:
+                self.assertTrue((output / prefix.lstrip("/") / f"src/features/lily/art/{image}.webp").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/burrito/art/comet.svg").is_file())
             for image in ["vault", "ice", "forge", "pod", "rover", "shard", "stairs", "bridge", "ramp", "wall"]:
                 self.assertTrue((output / prefix.lstrip("/") / f"src/features/antipode/art/{image}.webp").is_file())
@@ -107,11 +112,11 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Antipode Rescue · FeatureCreep</title>', html)
+            self.assertIn('<title>Piano lily pads · FeatureCreep</title>', html)
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
-            self.assertEqual(menu[:10], ["antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
-            self.assertEqual(len(menu), 34)
-            self.assertEqual(len(set(menu)), 34)
+            self.assertEqual(menu[:11], ["piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
+            self.assertEqual(len(menu), 35)
+            self.assertEqual(len(set(menu)), 35)
             self.assertNotIn("irl-spaces", menu)
             self.assertNotIn("marsbound", menu)
             self.assertIn(f'href="{prefix}/styles.css"', html)
