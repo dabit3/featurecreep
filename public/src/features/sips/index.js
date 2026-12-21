@@ -237,6 +237,11 @@ export async function mountSips(root) {
   }
   melt.addEventListener('contextmenu', e => e.preventDefault());
 
+  // Keep Space on the straw after pointer clicks, before a dialog saves focus.
+  document.addEventListener('click', e => {
+    if (e.detail && !menu.open && !elsewhere()) e.target.closest?.('button')?.blur();
+  }, { capture: true });
+
   window.addEventListener('keydown', e => {
     if (elsewhere() || e.defaultPrevented) return;
     const control = e.target.closest?.('a, button');
