@@ -3,9 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Antipode Rescue (v0.36.0)
+
+Open `/` or `/?game=antipode-rescue`. Build in daylight to bring two
+climbers home from the underside of the planet. A staircase becomes a
+hanging ladder, a bridge becomes a rail, a ramp becomes a zipline and a
+retaining wall becomes a drop chute.
+
+- Pick a part, then tap a numbered socket to build or replace it.
+  On a keyboard use **1–4**, **← / →** and **Enter**. **Z** undoes
+  the last edit, including **C** to clear.
+- **Launch crew** or **Space** starts the oxygen clock. Follow blue rings
+  for three extra seconds each. Avoid hot rocks and meet the green pod
+  at the right height. You can still repair the route ahead of the crew.
+- **R** recalls the crew, **Esc** pauses, **?** opens the field guide and
+  **M** toggles sound. Use the mission selector to revisit any of six sites.
+
+Canvas 2D combines original fal.ai landscapes and machinery with articulated
+explorers, procedural joinery, lights and dust. Reduced motion keeps only
+movement needed to follow the rescue. Teko and Epilogue are local OFL fonts.
+
 ## Re-entry Burrito (v0.35.0)
 
-Open `/` or `/?game=re-entry-burrito`. One frozen burrito, one roll of
+Open `/?game=re-entry-burrito`. One frozen burrito, one roll of
 duct tape, one pass through the atmosphere. Toast the tortilla and get
 the center to **65°C** before the crust reaches **230°C**.
 
