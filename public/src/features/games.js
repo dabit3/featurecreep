@@ -1,4 +1,8 @@
 export const gamePages = {
+  'teapot-lighthouse': {
+    title: 'Teapot Lighthouse', section: '#teapot', fallback: '#tl-error',
+    icon: './teapot/art/kettle.svg',
+  },
   'one-spool': {
     title: 'One Spool', section: '#spool', fallback: '#os-error',
     icon: './spool/art/beacon.svg',
@@ -179,5 +183,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'one-spool';
+  return Object.hasOwn(gamePages, game) ? game : 'teapot-lighthouse';
 }

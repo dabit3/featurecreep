@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## One Spool (v0.46.0)
+## Teapot Lighthouse (v0.47.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=one-spool`. No keys, install or build needed.
+`/?game=teapot-lighthouse`. No keys, install or build needed.
+
+- Hold a ship or its valve and drag between sails. **↑/↓** rotate the spout,
+  **Space** opens it, and holding **1**, **2** or **3** steams a specific
+  cutter. The current starts on your first puff.
+- Steam lifts the fog and fills a sail for the turn around each reef.
+  Switch about once a second: lingering heats the deck and dissolves sugar
+  faster. Take the steam off to cool it. The red **Reef!** warning means
+  the current is about to push that ship onto the rocks.
+- Each cutter carries six lumps and must pay four whole ones at the pier.
+  A melting lump is lost immediately. Dock all three to unlock high tide.
+  **Esc** pauses, **R** retries, **?** opens the log and **M** toggles sound.
+
+Canvas 2D layers an original harbour, glazed lighthouse, articulated spout,
+cutters and shoals (Nano Banana 2 via fal.ai) with animated spray, fog,
+steam and sugar. Web Audio mixes a synthesized whistle and fizz with
+original effects made using ElevenLabs. Overpass and Vollkorn are bundled
+under the SIL Open Font License.
+
+## One Spool (v0.46.0)
+
+Open `/?game=one-spool`.
 
 - Drag the red eyelet to a gold edge, or tap both rings. **Space** picks up
   the needle, **↑/↓** select an edge, and **Space** sews. The price changes

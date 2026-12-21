@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#fffae9"', html)
+            self.assertIn('<meta name="theme-color" content="#09192d"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -109,7 +109,16 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'href="{prefix}/eclipse.css"', html)
             self.assertIn(f'src="{prefix}/src/features/eclipse/art/eclipse.svg"', html)
             self.assertIn(f'href="{prefix}/spool.css"', html)
-            self.assertIn(f'href="{prefix}/src/features/spool/art/beacon.svg"', html)
+            self.assertTrue((output / prefix.lstrip("/") / "src/features/spool/art/beacon.svg").is_file())
+            self.assertIn(f'href="{prefix}/teapot.css"', html)
+            self.assertIn(f'href="{prefix}/src/features/teapot/art/kettle.svg"', html)
+            self.assertIn(f'src="{prefix}/src/features/teapot/art/letters.webp"', html)
+            teapot = output / prefix.lstrip("/") / "src/features/teapot"
+            for image in ["headland", "phone", "letters", "trademark", "handle", "sound", "tower", "spout",
+                          "gold", "aqua", "coral", "basalt", "skerry", "customs", "vapour", "sugar", "fog", "pier"]:
+                self.assertTrue((teapot / "art" / f"{image}.webp").is_file())
+            for name in ["swell", "boil", "oak", "seal", "toll"]:
+                self.assertTrue((teapot / "audio" / f"{name}.mp3").is_file())
             self.assertIn(f'src="{prefix}/src/features/spool/art/lettering.webp"', html)
             spool = output / prefix.lstrip("/") / "src/features/spool/art"
             for image in ["town", "wall", "loft", "garden", "pier", "bay", "hero", "vertical"]:
@@ -167,11 +176,11 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>One Spool · FeatureCreep</title>', html)
+            self.assertIn('<title>Teapot Lighthouse · FeatureCreep</title>', html)
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
-            self.assertEqual(menu[:20], ["one-spool", "eclipse-smuggler", "strawberry-clock", "three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
-            self.assertEqual(len(menu), 44)
-            self.assertEqual(len(set(menu)), 44)
+            self.assertEqual(menu[:21], ["teapot-lighthouse", "one-spool", "eclipse-smuggler", "strawberry-clock", "three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
+            self.assertEqual(len(menu), 45)
+            self.assertEqual(len(set(menu)), 45)
             self.assertNotIn("irl-spaces", menu)
             self.assertNotIn("marsbound", menu)
             self.assertIn(f'href="{prefix}/styles.css"', html)

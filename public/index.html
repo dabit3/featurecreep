@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fffae9" />
-    <meta name="description" content="Sew a rooftop to a canyon wall, walk up the fold and lead a seaside town to safety. One spool of thread. Three districts drifting out to sea." />
-    <title>One Spool · FeatureCreep</title>
-    <link rel="icon" href="/src/features/spool/art/beacon.svg" />
+    <meta name="theme-color" content="#09192d" />
+    <meta name="description" content="Aim a teapot lighthouse through the fog. Steam three ships past the rocks and keep enough sugar whole to pay the harbour toll." />
+    <title>Teapot Lighthouse · FeatureCreep</title>
+    <link rel="icon" href="/src/features/teapot/art/kettle.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -53,6 +53,7 @@
     <link rel="stylesheet" href="/strawberry.css" />
     <link rel="stylesheet" href="/eclipse.css" />
     <link rel="stylesheet" href="/spool.css" />
+    <link rel="stylesheet" href="/teapot.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -62,6 +63,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=teapot-lighthouse" data-game="teapot-lighthouse">Teapot Lighthouse</a>
         <a href="/?game=one-spool" data-game="one-spool">One Spool</a>
         <a href="/?game=eclipse-smuggler" data-game="eclipse-smuggler">Eclipse Smuggler</a>
         <a href="/?game=strawberry-clock" data-game="strawberry-clock">Strawberry Clock</a>
@@ -108,6 +110,72 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="teapot" aria-label="Teapot Lighthouse" data-view="title" hidden>
+      <canvas id="tl-sea" tabindex="-1" aria-label="Aim the steam at a sailing ship. Use up and down to turn the spout and hold Space to blow steam."></canvas>
+      <header id="tl-mast">
+        <div id="tl-publisher">
+          <a href="/">
+            <img src="/src/features/teapot/art/kettle.svg" alt="" />
+            <img src="/src/features/teapot/art/trademark.webp" alt="FeatureCreep" />
+          </a>
+          <button class="games-button" aria-haspopup="dialog" aria-expanded="false">Games
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </div>
+        <div id="tl-ledger">
+          <svg viewBox="0 0 38 40" aria-hidden="true">
+            <circle cx="19" cy="6" r="4"/><path d="M19 10v26M8 14h22M4 23q1 10 15 14 14-4 15-14m-33 6 3-6 6 3m18 0 6-3 3 6"/>
+          </svg>
+          <div><small>In port</small><b id="tl-count">0 / 3</b></div>
+          <div><small>Harbour toll</small><b><img src="/src/features/teapot/art/lump.svg" alt="" />4 whole <span>per ship</span></b></div>
+        </div>
+        <div id="tl-tools">
+          <button id="tl-guide" aria-label="How to play" title="How to play (?)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>
+            <span>How to play</span>
+          </button>
+          <button id="tl-sound" aria-label="Sound" title="Sound (M)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path d="m16 10 5 5m-5 0 5-5"/></svg>
+          </button>
+          <button id="tl-pause" aria-label="Pause" title="Pause (Esc)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.3"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="tl-cover">
+        <h1><img src="/src/features/teapot/art/letters.webp" alt="Teapot Lighthouse" /></h1>
+        <p>Guide three ships into port with steam.<br />Keep four sugar lumps whole on each.</p>
+        <button class="tl-china" id="tl-play" disabled>Lighting…</button>
+        <button id="tl-tide" hidden>Play high tide</button>
+        <p id="tl-error" role="alert" hidden>Couldn’t light the lamp. Reload to try again.</p>
+      </div>
+      <div id="tl-instruments">
+        <p id="tl-hint" role="status"></p>
+        <div id="tl-valves" role="group" aria-label="Hold a ship’s valve to send steam">
+          <button aria-pressed="false"><kbd>1</kbd><span>Honey<small></small></span><b></b></button>
+          <button aria-pressed="false"><kbd>2</kbd><span>Mint<small></small></span><b></b></button>
+          <button aria-pressed="false"><kbd>3</kbd><span>Rose<small></small></span><b></b></button>
+        </div>
+      </div>
+      <dialog id="tl-log" aria-labelledby="tl-heading">
+        <img id="tl-seal" alt="" src="/src/features/teapot/art/kettle.svg" />
+        <small id="tl-label"></small>
+        <h2 id="tl-heading"></h2>
+        <div id="tl-lessons">
+          <p><b>Fill a sail.</b> Hold a ship or its valve to blow steam. Drag between ships. Steam lifts the fog and turns the hull away from the rocks.</p>
+          <p><b>Switch every second.</b> Red means hot. Stay too long and sugar melts faster and faster. Give a ship a rest to cool it.</p>
+          <p><b>Watch for “Reef!”</b> Steam that ship before the current takes it. Each starts with six lumps and pays four at the pier. A melting lump is already lost.</p>
+          <p id="tl-keys">↑ ↓ aim · Space steam · Hold 1, 2 or 3 for a ship<br />Esc pause · R retry · M sound</p>
+        </div>
+        <p id="tl-reason"></p>
+        <div id="tl-receipt"></div>
+        <button id="tl-main" class="tl-china" autofocus></button>
+        <div id="tl-options">
+          <button id="tl-secondary"></button>
+          <button id="tl-back">Title screen</button>
+        </div>
+      </dialog>
+    </main>
     <main id="spool" aria-label="One Spool" data-view="home" hidden>
       <canvas id="os-bay" aria-label="Stitch the drifting islands together and lead the town to the lighthouse."></canvas>
       <div id="os-cover">

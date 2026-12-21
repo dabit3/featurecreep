@@ -1459,15 +1459,39 @@
   },
   {
     "id": "teapot-lighthouse",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Teapot Lighthouse",
     "description": "Guide three ships into port with steam from a teapot lighthouse. Linger too long on one ship and its sugar dissolves. Only whole lumps count toward the harbour fee.",
     "prompt": "This is a lighthouse, which acts as a teapot. Direct the plume of steam to help a ship safely into port. The longer you direct the steam at a particular ship, the more quickly its load of sugar lumps will dissolve. You need to pay a number of whole sugar lumps to enter the harbour. Can you bring 3 ships in and still have sufficient sugar to pay?",
     "author": "@Pipc2025",
     "sourceUrl": "https://x.com/Pipc2025/status/2134486459407028709",
-    "plannedVersion": "v0.47.0",
     "queuedAt": "2026-12-20T04:20:22Z",
-    "startedAt": "2026-12-21T14:52:39Z"
+    "startedAt": "2026-12-21T14:52:39Z",
+    "shippedAt": "2026-12-21T15:46:20Z",
+    "version": "v0.47.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.47.0/heat.webp",
+        "alt": "The deck of the gold cutter Honey glows orange as one sugar lump softens, leaving five whole."
+      },
+      {
+        "src": "/media/v0.47.0/plume.webp",
+        "alt": "The porcelain lighthouse turns its brass spout toward Mint’s turquoise sail as Honey cools beyond the reef."
+      },
+      {
+        "src": "/media/v0.47.0/customs.webp",
+        "alt": "Honey pays four whole lumps at the upper pier while the plume guides Mint to the customs house."
+      },
+      {
+        "src": "/media/v0.47.0/convoy.webp",
+        "alt": "All three cutters lie safely at their berths with twelve whole sugar lumps paid and five left on deck."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.47.0/crossing.mp4",
+      "poster": "/media/v0.47.0/plume.webp",
+      "caption": "Honey loses a lump to the steam. Switching between sails brings all three ships into port with five whole lumps to spare."
+    }
   },
   {
     "id": "one-battery",
