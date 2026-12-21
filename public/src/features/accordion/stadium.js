@@ -3,7 +3,7 @@ import { LIMIT, BAR, clamp, lerp } from './match.js';
 export function layout(w, h) {
   const compact = h <= 535;
   const portrait = w / h < 1.08;
-  const top = compact ? Math.max(76, h * .227)
+  const top = compact ? Math.max(w < 480 ? 125 : 76, h * .227)
     : w <= 720 ? Math.max(159, h * .277) : Math.max(116, h * .226);
   const spot = Math.max(top + 64, Math.min(h * (portrait ? .652 : compact ? .676 : .714), h - (compact ? 113 : 203)));
   const span = Math.min(w * (portrait ? .86 : .81), h * (compact ? .92 : .99), (spot - top) * 2.03);

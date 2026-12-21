@@ -177,8 +177,10 @@ test('clear chances, saves, crossbar, upright and misses include the ball radius
 });
 
 test('the posts, keeper, rail and spot fit desktop and both phone orientations', () => {
-  for (const [w, h] of [[1440, 900], [390, 844], [844, 390], [320, 568], [568, 320], [768, 1024]]) {
+  for (const [w, h] of [[1440, 900], [390, 844], [844, 390], [320, 568], [568, 320], [768, 1024],
+    [320, 480], [480, 320], [390, 500]]) {
     const v = layout(w, h);
+    if (v.compact && w < 480) assert.ok(v.top - v.goalHeight * .084 - 23 > 48 + 36);
     assert.ok(v.x(-LIMIT) > 18 && v.x(LIMIT) < w - 18);
     assert.ok(v.top > 0 && v.base > v.top && v.base + v.ball < v.spot);
     assert.ok(v.spot < h - 100 && v.person > 0);
