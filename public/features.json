@@ -1301,14 +1301,15 @@
   },
   {
     "id": "record-skater",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Record Skater",
     "description": "Time a music box ballerina’s jumps to carve shortcuts between record grooves. On the next spin, make the needle skip the coughs without missing a note.",
     "prompt": "The ballerina from a music box is ice-skating around a record. At each jump she scores a little short cut between two grooves. On the next round the needle follows this short cut and misses out a bit of her tune. Would it be possible to remove all the coughs from concert recordin https://t.co/CMGpxRrndK",
     "author": "@Pipc2025",
     "sourceUrl": "https://x.com/Pipc2025/status/2134480411149378021",
     "plannedVersion": "v0.42.0",
-    "queuedAt": "2026-12-20T03:05:02Z"
+    "queuedAt": "2026-12-20T03:05:02Z",
+    "startedAt": "2026-12-21T10:20:21Z"
   },
   {
     "id": "three-shushes",
