@@ -87,7 +87,7 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'href="{prefix}/src/features/orbital/art/insignia.svg"', html)
             self.assertIn(f'src="{prefix}/src/features/orbital/art/title.webp"', html)
             self.assertTrue((output / prefix.lstrip("/") / "src/features/wormhole/art/fold.svg").is_file())
-            for image in ["engine", "coach", "wheel", "vapor", "bot", "terminal", "frost", "ember", "poster", "space"]:
+            for image in ["engine", "coach", "wheel", "vapor", "beam", "bot", "terminal", "frost", "ember", "poster", "space"]:
                 self.assertTrue((output / prefix.lstrip("/") / f"src/features/orbital/art/{image}.webp").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/peekaboo/art/iris.svg").is_file())
             for image in ["dart", "crystal", "cobalt", "vault", "wake", "dock", "lens", "ion", "flux"]:

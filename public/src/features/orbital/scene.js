@@ -2,7 +2,7 @@ import { clamp, mix, smooth, elevation, TERMINUS } from './crossing.js';
 import { bots, glow, panel, sparks, train } from './machinery.js';
 
 export async function loadArt() {
-  const keys = ['engine', 'coach', 'bot', 'wheel', 'terminal', 'vapor', 'space', 'frost', 'ember'];
+  const keys = ['engine', 'coach', 'bot', 'wheel', 'terminal', 'vapor', 'beam', 'space', 'frost', 'ember'];
   const art = {};
   await Promise.all(keys.map(async key => {
     const image = new Image();
@@ -143,7 +143,7 @@ function recycling(c, art, bed, u, run, reduce) {
   const broken = phase === 'broken';
   const { error, aligned } = run.fit;
   const first = welds + (returning || phase === 'brake' || phase === 'docked' ? 0 : 1);
-  const snap = (run.offset || 0) * (1 - smooth(stamped / .15));
+  const snap = run.reason ? 0 : (run.offset || 0) * (1 - smooth(stamped / .15));
   for (let j = first; j < end; j++) {
     const at = p => {
       const [x, y] = bed(j + p);
@@ -159,14 +159,16 @@ function recycling(c, art, bed, u, run, reduce) {
     }, u, time, 0, reduce);
   } else {
     const lift = clamp(age / run.liftDuration);
-    const progress = lifting ? smooth((lift - .11) / .89) : returning ? 1 - smooth((age - .06) / .44) : 1;
+    const progress = lifting ? smooth((lift - .2) / .64) : returning ? 1 - smooth((age - .06) / .44) : 1;
     const arc = Math.sin(Math.PI * progress);
-    const deflection = (active || lifting ? error : run.offset || 0) * .48 * u;
+    const deflection = (active || lifting ? error : run.offset ?? .7) * .48 * u;
+    // Hoist vertically before moving forward so the carried rail clears the cab.
+    const rise = lifting ? smooth((lift - .04) / .29) * (1 - smooth((lift - .68) / .32)) : 0;
     const at = p => {
       const [fromX, fromY] = bed(welds + p);
       const [toX, toY] = bed(end - (returning ? 1 : 0) + p);
-      const angle = returning ? 0 : deflection * (1 - p) * progress;
-      const shift = returning ? u * .67 * arc : -u * .74 * arc;
+      const angle = returning ? 0 : deflection * (1 - p) * (lifting ? smooth((lift - .74) / .26) : 1);
+      const shift = returning ? u * .67 * arc : -u * .87 * rise;
       const release = flying ? smooth(age / 1.2) * u : 0;
       return [mix(fromX, toX, progress), mix(fromY, toY, progress) + shift + angle + release * (.4 + p)];
     };
@@ -187,7 +189,10 @@ function recycling(c, art, bed, u, run, reduce) {
       locator(c, x, y, Math.max(12, .084 * u), aligned);
       glow(c, ax, ay, u * .13, aligned ? '47,255,173' : '255,156,44');
     }
-    if (lifting && !reduce) sparks(c, ...at(.84), u * .57, age * 1.8);
+    if (lifting && !reduce) {
+      sparks(c, ...bed(welds + .89), u * .57, age * 1.45);
+      sparks(c, ...bed(welds + .11), u * .41, age * 1.45);
+    }
     if (broken) glow(c, ...at(0), u * .24, '255,37,18');
   }
   if (stamped < .75 && !reduce) {

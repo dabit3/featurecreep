@@ -113,7 +113,7 @@ export async function mountOrbital(section) {
       weld.setAttribute('aria-disabled', String(!aiming));
       const prompt = {
         return: [run.clean ? 'Perfect weld!' : 'Rail secured', '+' + (100 + run.streak * 50) + ' pts'],
-        lift: ['Robots recycling track', 'Lifting rails'],
+        lift: [run.welds ? 'Robots recycling track' : 'Weld when the needle enters green', 'Lifting rails'],
         aim: [touch.matches ? 'Tap in the green zone' : 'Weld when the needle is in green', 'Weld'],
         broken: ['Misaligned rail', 'Brace for launch'],
         brake: ['All rails secured', 'Arriving at Cinder'],
@@ -121,18 +121,16 @@ export async function mountOrbital(section) {
       call.textContent = prompt[phase][0];
       command.textContent = prompt[phase][1];
     }
-    if (aiming) {
+    if (aiming || phase === 'lift') {
       zone.style.left = (1 + fit.target - fit.tolerance) * 50 + '%';
       zone.style.width = fit.tolerance * 100 + '%';
       needle.style.left = (1 + fit.needle) * 50 + '%';
+    }
+    if (aiming) {
       if (aligned && weld.dataset.fit !== 'aligned') sound.play(784, .07, .24);
       const hint = run.end - position < .34 ? 'Last chance! Weld in green' :
         touch.matches ? 'Tap in the green zone' : 'Weld when the needle is in green';
       if (call.textContent !== hint) call.textContent = hint;
-    } else if (phase === 'lift') {
-      zone.style.left = (1 + fit.target - fit.tolerance) * 50 + '%';
-      zone.style.width = fit.tolerance * 100 + '%';
-      needle.style.left = (1 + fit.needle) * 50 + '%';
     }
     const state = aligned ? 'aligned' : 'open';
     if (weld.dataset.fit !== state) weld.dataset.fit = state;

@@ -66,6 +66,7 @@ export function panel(c, at, unit, time) {
   }
   rail(-5, '#1d2a32', 6);
   rail(-8, '#9aaeb6', 2);
+  rail(-6, '#604532', 1);
   rail(5, '#151e26', 9);
   rail(6, '#796456', 2);
   const [x, y] = pts[0], [endX, endY] = pts[12];
@@ -148,16 +149,10 @@ function drivers(c, wheel, travel) {
 
 function engine(c, art, run, reduce) {
   const flying = run.phase === 'flight';
-  const beam = c.createLinearGradient(875, 0, 1960, 0);
-  beam.addColorStop(0, '#ffdaa890');
-  beam.addColorStop(1, '#ffd79500');
-  c.fillStyle = beam;
-  c.beginPath();
-  c.moveTo(865, 88);
-  c.lineTo(1960, -108);
-  c.lineTo(1960, 329);
-  c.lineTo(865, 124);
-  c.fill();
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  c.drawImage(art.beam, 865, -167, 1530, 550);
+  c.restore();
   if (!reduce) steam(c, art.vapor, 784, -7, run.time, 1090, .9);
   c.drawImage(art.engine, 0, 0);
   drivers(c, art.wheel, 1100 * run.position + (flying ? run.age * 350 : 0));
@@ -202,7 +197,10 @@ export function train(c, art, bed, run, u, reduce) {
     c.rotate(spin);
     c.translate(-b[0], -b[1]);
   } else {
-    stroke(c, '#03050588', .044 * u, [a, b, d]);
+    stroke(c, '#030505ad', .052 * u, [a, b, d]);
+    if (!reduce && (run.position < 3.8 || run.phase === 'brake')) {
+      steam(c, art.vapor, a[0], a[1] + u * .09, run.time, u * 1.48, .56);
+    }
   }
   car(c, a, b, 650, 326, () => {
     if (flying) {
