@@ -1351,14 +1351,15 @@
   },
   {
     "id": "strawberry-clock",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Strawberry Clock",
     "description": "Fly up to a giant clock’s minute hand and pick all 12 strawberries before the shop closes at six. Each berry you pluck makes the lighter hand jump ahead. Drop one back to buy time at the cost of altitude.",
     "prompt": "Fly up to the minute hand of a huge clock and pluck strawberries off it. Each strawberry plucked causes the hand to be lighter and jump ahead. The shop shuts at 6 o'clock.  Will you manage to collect all 12 in time? You can drop a strawberry onto the hand to gain more time, but lose height.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134485588761878993",
     "plannedVersion": "v0.44.0",
-    "queuedAt": "2026-12-20T03:35:58Z"
+    "queuedAt": "2026-12-20T03:35:58Z",
+    "startedAt": "2026-12-21T12:03:10Z"
   },
   {
     "id": "eclipse-smuggler",
