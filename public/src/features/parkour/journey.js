@@ -107,6 +107,7 @@ export class Journey {
   get approaching() { return this.house.center - this.distance - runner; }
   get cue() {
     if (this.phase !== 'running' || this.air) return false;
+    if (this.route.charge && (this.hold === null || this.power < 1)) return false;
     return Math.abs(this.approaching - span / 2) <= 78;
   }
 
@@ -139,7 +140,7 @@ export class Journey {
     const power = this.power;
     this.hold = null;
     this.reserve = 0;
-    if (this.phase === 'running' && (power > .2 || this.cue)) this.launch(power);
+    if (this.phase === 'running' && power > .2) this.launch(power);
   }
 
   launch(power) {

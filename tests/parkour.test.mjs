@@ -85,11 +85,32 @@ test('moon requires charging and releasing, not tapping or holding through the c
     if (variant !== 'tap') run.press();
     approach(run, variant === 'early' ? 515 : 302);
     if (variant === 'tap') run.press();
-    assert.equal(run.cue, variant !== 'early');
+    assert.equal(run.cue, variant === 'hold' || variant === 'release');
     if (variant !== 'hold') run.release();
     run.advance(5);
     assert.equal(run.phase, variant === 'release' ? 'won' : 'miss');
     assert.equal(run.score, variant === 'release' ? 1 : 0);
+  }
+});
+
+test('the moon cue only prompts a held, fully charged jump that clears the roof', () => {
+  const late = start(2);
+  approach(late, 302 + .45 * late.route.speed);
+  late.press();
+  late.advance(.45);
+  assert.equal(late.cue, false);
+  late.release();
+  late.advance(3);
+  assert.equal(late.impact.hit, 'roof');
+
+  for (const remaining of [379, 302, 225]) {
+    const run = start(2);
+    run.press();
+    approach(run, remaining);
+    assert.ok(run.cue);
+    run.release();
+    run.advance(3);
+    assert.equal(run.phase, 'won');
   }
 });
 
@@ -104,6 +125,10 @@ test('pausing freezes the run, preserves charge and ignores release until resume
   assert.deepEqual([run.distance, run.power, run.time], [distance, power, time]);
   assert.equal(run.air, null);
   run.start();
+  run.advance(.06);
+  run.release();
+  assert.equal(run.air, null);
+  assert.equal(run.power, power);
   run.press();
   approach(run);
   run.release();
