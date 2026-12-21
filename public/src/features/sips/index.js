@@ -237,14 +237,19 @@ export async function mountSips(root) {
   }
   melt.addEventListener('contextmenu', e => e.preventDefault());
 
-  // Let dialogs restore focus first. Only return Space to play for pointer input.
-  function releasePointerFocus() {
-    if (playing() && document.activeElement?.matches('button:not(:focus-visible)')) {
-      document.activeElement.blur();
-    }
+  // Escape can make a mouse-opened dialog's trigger look keyboard-focused.
+  function releasePointerFocus(e) {
+    if (!e.detail) return;
+    const button = e.target.closest('button');
+    if (!button || button.closest('dialog')) return;
+    const dialog = [menu, ...menus].find(d => d.open);
+    if (!dialog) return button.blur();
+    dialog.addEventListener('close', () => {
+      if (playing()) button.blur();
+    }, { once: true });
   }
   root.addEventListener('click', releasePointerFocus);
-  for (const dialog of [menu, ...menus]) dialog.addEventListener('close', releasePointerFocus);
+  document.getElementById('history-trigger').addEventListener('click', releasePointerFocus);
 
   window.addEventListener('keydown', e => {
     if (elsewhere() || e.defaultPrevented) return;
