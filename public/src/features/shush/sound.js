@@ -3,7 +3,7 @@ const soundtrack = { chase: 'engine', blast: 'boom', storm: 'thunder', whisper: 
 
 export class CinemaSound {
   constructor() {
-    this.enabled = true;
+    this.enabled = false;
     this.clips = {};
     this.sources = new Set();
     this.suspended = false;

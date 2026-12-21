@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Showing, direction, seal } from '../public/src/features/shush/game.js';
+import { CinemaSound } from '../public/src/features/shush/sound.js';
+
+test('starting a show without opting in does not start Web Audio', () => {
+  const sound = new CinemaSound();
+  sound.start();
+  sound.mix(new Showing(), ['cut']);
+  assert.equal(sound.enabled, false);
+  assert.equal(sound.ctx, undefined);
+});
 
 function followCues(game, until, fps = 60) {
   const events = [];

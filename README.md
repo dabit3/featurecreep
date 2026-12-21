@@ -15,7 +15,7 @@ and open [localhost:5173](http://localhost:5173/). The permanent route is
   grab again while its blue sound wave covers the final rip.
 - Wait for noise, hold to reach in, release, then hold to crunch and
   chew one chip. A third shush gets you thrown out.
-- **Esc** pauses, **R** retries, **M** toggles sound. Beat the regular
+- **Esc** pauses, **R** retries, **M** toggles opt-in sound. Beat the regular
   show to unlock a late show with shorter loud scenes on the results
   and title screens for the rest of the session.
 
