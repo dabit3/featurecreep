@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#160d19"', html)
+            self.assertIn('<meta name="theme-color" content="#090d19"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -101,7 +101,15 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'href="{prefix}/splashes.css"', html)
             self.assertIn(f'src="{prefix}/src/features/splashes/art/fluke.svg"', html)
             self.assertIn(f'href="{prefix}/skater.css"', html)
-            self.assertIn(f'href="{prefix}/src/features/skater/art/gramophone.svg"', html)
+            self.assertIn(f'src="{prefix}/src/features/skater/art/gramophone.svg"', html)
+            self.assertIn(f'href="{prefix}/shush.css"', html)
+            self.assertIn(f'href="{prefix}/src/features/shush/art/projector.svg"', html)
+            shush = output / prefix.lstrip("/") / "src/features/shush"
+            for image in ["hall", "gallery", "title", "row0", "row1", "tiers0", "tiers1", "patron", "glare",
+                          "shush", "sealed", "open", "reach", "chip", "clock", "chase", "whisper", "storm", "stare", "blast"]:
+                self.assertTrue((shush / "art" / f"{image}.webp").is_file())
+            for sound in ["audience", "boom", "crunch", "engine", "foil", "gulp", "rip", "shh", "thunder", "whisper"]:
+                self.assertTrue((shush / "audio" / f"{sound}.mp3").is_file())
             self.assertIn(f'src="{prefix}/src/features/skater/art/lettering.webp"', html)
             art = output / prefix.lstrip("/") / "src/features/skater/art"
             for image in ["hall", "vinyl", "arm", "pivot", "glide", "dip", "leap", "swan", "moon", "lyre", "swallow"]:
@@ -143,11 +151,11 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Record Skater · FeatureCreep</title>', html)
+            self.assertIn('<title>Three Shushes · FeatureCreep</title>', html)
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
-            self.assertEqual(menu[:16], ["record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
-            self.assertEqual(len(menu), 40)
-            self.assertEqual(len(set(menu)), 40)
+            self.assertEqual(menu[:17], ["three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
+            self.assertEqual(len(menu), 41)
+            self.assertEqual(len(set(menu)), 41)
             self.assertNotIn("irl-spaces", menu)
             self.assertNotIn("marsbound", menu)
             self.assertIn(f'href="{prefix}/styles.css"', html)

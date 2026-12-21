@@ -1326,15 +1326,28 @@
   },
   {
     "id": "three-shushes",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Three Shushes",
     "description": "Tug at a bag of chips during the loud scenes in a packed cinema. Let the second shush cover the final rip. A third shush gets you kicked out.",
     "prompt": "You're in a packed cinema trying to open a bag of chips. Hold to pull during the loud bits of the movie. Three shushes and you're out.\n\nThe trick is to annoy the person behind you just enough that his second SHHHHH covers the final rip.\n\nLevel 2 is eating one.",
     "author": "@CtrlAltDwayne",
     "sourceUrl": "https://x.com/CtrlAltDwayne/status/2134478933219541457",
-    "plannedVersion": "v0.43.0",
     "queuedAt": "2026-12-20T03:20:14Z",
-    "startedAt": "2026-12-21T11:12:18Z"
+    "startedAt": "2026-12-21T11:12:18Z",
+    "shippedAt": "2026-12-21T11:38:06Z",
+    "version": "v0.43.0",
+    "screenshots": [
+      { "src": "/media/v0.43.0/car-chase.webp", "alt": "A car races a steam train while the chase masks the sound of pulling the foil seam." },
+      { "src": "/media/v0.43.0/second-shush.webp", "alt": "At 85%, the patron leans in and his second shush sends a blue wave across the sealed bag." },
+      { "src": "/media/v0.43.0/bag-open.webp", "alt": "The bag pops open to reveal ridged potato chips as Level 2 begins." },
+      { "src": "/media/v0.43.0/thunder.webp", "alt": "A bite is missing from the chip as thunder rolls over the railway bridge." },
+      { "src": "/media/v0.43.0/front-row.webp", "alt": "Portrait view of the second shush with two moviegoers turned around to glare." }
+    ],
+    "video": {
+      "src": "/media/v0.43.0/three-shushes.mp4",
+      "poster": "/media/v0.43.0/second-shush.webp",
+      "caption": "Pull during the chase, hide the rip under the second shush, then crunch one chip without getting thrown out."
+    }
   },
   {
     "id": "strawberry-clock",
