@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Shootout, tone, opening, judgeShot, FLIGHT, RESULT, SIGNAL, GOALS, LIMIT, MIN_WIDTH, ROUNDS }
+import { Shootout, tone, opening, judgeShot, heldTravel, FLIGHT, RESULT, SIGNAL, GOALS, LIMIT, MIN_WIDTH, ROUNDS }
   from '../public/src/features/accordion/match.js';
 import { layout } from '../public/src/features/accordion/stadium.js';
 import { Terrace } from '../public/src/features/accordion/sound.js';
@@ -67,6 +67,20 @@ test('both rails stop independently, preserve the gap, and lock an exact shifted
   m.dive(m.lane);
   completeKick(m, 'save');
   assert.deepEqual(m.posts, expected);
+});
+
+test('a one-second post hold covers the same distance at every refresh rate', () => {
+  assert.equal(heldTravel(.1, .07), 0);
+  for (const hz of [30, 60, 120, 144, 165, 240]) {
+    const m = new Shootout();
+    m.slide('left', m.goal.left + .12);
+    for (let frame = 0; frame < hz; frame++) {
+      m.slide('left', m.goal.left + heldTravel(m.time, 1 / hz));
+      m.tick(1 / hz);
+    }
+    assert.equal(m.goal.left, -.48);
+    assert.equal(m.goal.width, 2.98);
+  }
 });
 
 test('closing the bellows raises the reeds by two octaves', () => {

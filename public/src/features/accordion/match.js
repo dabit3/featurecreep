@@ -14,6 +14,12 @@ const cm = n => Math.round(n * 100) / 100;
 const notes = ['C3', 'D3', 'E3', 'G3', 'A3', 'C4', 'D4', 'E4', 'G4', 'A4', 'C5'];
 const midi = [48, 50, 52, 55, 57, 60, 62, 64, 67, 69, 72];
 
+export function heldTravel(elapsed, dt) {
+  // Round the total travel, not each frame's fraction of a centimetre.
+  const distance = t => cm(Math.max(0, t - .19) * 2.34);
+  return distance(elapsed + dt) - distance(elapsed);
+}
+
 export function tone(width) {
   const open = clamp((width - MIN_WIDTH) / (2 * LIMIT - MIN_WIDTH));
   const step = Math.round((1 - open) * (notes.length - 1));

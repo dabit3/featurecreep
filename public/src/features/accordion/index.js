@@ -1,4 +1,4 @@
-import { GOALS, ROUNDS, Shootout, clamp } from './match.js';
+import { GOALS, ROUNDS, Shootout, clamp, heldTravel } from './match.js';
 import { loadArt, Pitch, sight } from './pitch.js';
 import { Terrace } from './sound.js';
 
@@ -161,7 +161,8 @@ export async function mountPenalties(root) {
     const dt = clamp((now - lastFrame) / 1000, 0, .075);
     lastFrame = now;
     for (const { side, direction, start } of held.values()) {
-      if (m.time - start > .19) slide(side, m.goal[side] + dt * 2.34 * direction);
+      const travel = heldTravel(m.time - start, dt);
+      if (travel) slide(side, m.goal[side] + travel * direction);
     }
     const phase = m.phase;
     m.tick(dt);
