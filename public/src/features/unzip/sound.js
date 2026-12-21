@@ -53,7 +53,7 @@ export function makeSound() {
       if (enabled) {
         audio.resume().catch(() => {});
         tone(659, 663, .32, .08);
-      }
+      } else this.silence();
       master.gain.setTargetAtTime(enabled ? .82 : 0, audio.currentTime, .008);
       return enabled;
     },
@@ -65,7 +65,8 @@ export function makeSound() {
     update(run, prev, phase, clear) {
       if (!enabled) return;
       const now = audio.currentTime;
-      sea.setTargetAtTime(run.turn * (.105 + .035 * Math.sin(now * 4)), now, .1);
+      const flow = run.running ? run.turn : 0;
+      sea.setTargetAtTime(flow * (.105 + .035 * Math.sin(now * 4)), now, .1);
       engine.setTargetAtTime(run.drive ? .56 : 0, now, .04);
       if (Math.floor(prev * teeth) !== Math.floor(run.turn * teeth)) {
         const pitch = run.drive < 0 ? 1180 : 1570 + 100 * Math.cos(run.turn * teeth);
