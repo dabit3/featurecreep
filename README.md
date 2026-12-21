@@ -18,7 +18,8 @@ and open [localhost:5173](http://localhost:5173/). The permanent route is
 - Dock inside the moving gold ring in the shadow of Mars before the window
   closes. Choose from three alignments with progressively shorter windows.
   **Esc** pauses or resumes, **R** retries, **?** opens the guide and
-  **M** toggles opt-in sound.
+  **M** toggles opt-in sound. Steering uses physical key positions. If **R**
+  shares a steering key on your layout, pause before pressing it to retry.
 
 Canvas 2D draws the orbital chart, shadow tangents and [lit spacecraft and
 planetary art](public/src/features/eclipse/ATTRIBUTION.md). Web Audio

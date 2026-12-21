@@ -218,25 +218,27 @@ export async function mountEclipse(root) {
   window.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || history.open || games.open) return;
     const code = event.code;
+    // Flight controls take precedence over shortcuts (Colemak's physical S types R).
+    if (playing && directions.has(code)) {
+      if (code === 'Space' && event.target.closest('button, a')) return;
+      event.preventDefault();
+      if (!event.repeat) keys.add(code);
+      return;
+    }
+    if (event.repeat) return;
     const key = event.key.toLowerCase();
-    if (key === 'm' && !event.repeat) return toggleSound();
-    if (key === 'r' && flight && !event.repeat) return launch();
-    if (sheet.open && key === 'p' && flight && !flight.result && !event.repeat) return resume();
-    if (sheet.open || event.repeat) return;
+    if (key === 'm') return toggleSound();
+    if (key === 'r' && flight) return launch();
+    if (sheet.open && key === 'p' && flight && !flight.result) return resume();
+    if (sheet.open) return;
     if ((key === '?' || key === '/') && !flight?.result) return guide();
     if (!flight) {
       if (code === 'ArrowLeft') alignment(level - 1);
       if (code === 'ArrowRight') alignment(level + 1);
       if (code === 'Enter' && event.target === document.body) launch();
-    } else if (playing) {
-      if (code === 'Escape' || key === 'p') {
-        event.preventDefault();
-        pause();
-      } else if (directions.has(code)) {
-        if (code === 'Space' && event.target.closest('button, a')) return;
-        event.preventDefault();
-        keys.add(code);
-      }
+    } else if (playing && (code === 'Escape' || key === 'p')) {
+      event.preventDefault();
+      pause();
     }
   });
   window.addEventListener('keyup', event => keys.delete(event.code));
