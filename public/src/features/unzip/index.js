@@ -128,6 +128,7 @@ export async function mountUnzip(root) {
       sound.update(run, turn, phase, clear);
       if (run.phase !== shown) {
         input = null;
+        $('fly').dataset.down = $('back').dataset.down = 'false';
         display();
       }
       gauges();
@@ -218,6 +219,8 @@ export async function mountUnzip(root) {
   }
 
   for (const [button, direction] of [[$('fly'), 1], [$('back'), -1], [canvas, 1]]) {
+    // A held control can disappear under a finger. Don't synthesize a tap on the result beneath it.
+    button.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
     button.addEventListener('pointerdown', event => {
       if (event.button !== 0 || input != null) return;
       if (run.phase === 'title') { start(); return; }
