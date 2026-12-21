@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Crossing, flight, lanes, stone, takeoff } from '../public/src/features/lily/crossing.js';
+import { Crossing, flight, lanes, leap, stone, takeoff } from '../public/src/features/lily/crossing.js';
 
 function chord(game, rest = game.rest) {
   game.release(rest);
@@ -56,6 +56,23 @@ test('each change swaps one note; four separate landings end in the opening rest
       game.step(60);
       assert.equal(game.time, time);
     }
+  }
+});
+
+test('every soloist stays airborne until the final chord is scored', () => {
+  for (const soloist of lanes) {
+    const game = new Crossing();
+    for (let bar = 0; bar < 8; bar++) {
+      chord(game, bar ? game.rest : soloist);
+      if (bar < 7) game.step(flight);
+    }
+    game.step(flight - .01);
+    assert.equal(game.safe, 3);
+    assert.ok(leap(soloist, game.elapsed) < 1);
+    assert.equal(leap(soloist, flight), 1);
+    game.step(.01);
+    game.release(soloist);
+    assert.equal(game.phase, 'won');
   }
 });
 

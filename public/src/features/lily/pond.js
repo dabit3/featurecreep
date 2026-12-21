@@ -1,11 +1,10 @@
-import { lanes, stone, takeoff, flight } from './crossing.js';
+import { lanes, stone, takeoff, leap } from './crossing.js';
 
 const turn = 2 * Math.PI;
 const clamp = n => Math.max(0, Math.min(1, n));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = t => clamp(t) ** 2 * (3 - 2 * clamp(t));
 const arc = t => Math.sin(Math.PI * clamp(t));
-const leap = (i, elapsed) => clamp((elapsed - i * .042) / (flight - .13));
 
 export async function loadArt() {
   const names = ['pad', 'stone', 'bloom', 'koi', 'light', 'frog', 'blink', 'back', 'leap', 'bow', 'star'];
@@ -267,7 +266,7 @@ export class Pond {
       stretch -= .23 * smooth(game.held / takeoff);
     }
     if (flying || lost) {
-      img = jump > .91 ? art.frog : jump < .13 || jump > .81 ? art.back : art.leap;
+      img = jump < .13 || jump > .81 ? art.back : art.leap;
       if (img === art.leap) stretch *= .75 + .25 * height;
       scale = .91 + .11 * height;
     }

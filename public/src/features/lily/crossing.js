@@ -4,6 +4,12 @@ export const stone = 5;
 export const takeoff = .44;
 export const flight = .73;
 
+// Stagger takeoff but touch down together when the chord is scored.
+export function leap(i, elapsed) {
+  const delay = i * .042;
+  return Math.max(0, Math.min(1, (elapsed - delay) / (flight - delay)));
+}
+
 // A rest gives one frog a turn on a floating flower. The other three hop.
 // Five hops each, with four separate arrivals in the last four bars.
 const rests = [3, 2, 3, 2, 1, 3, 0, 1];
@@ -51,7 +57,7 @@ export class Crossing {
     const moving = i => i !== this.rest && this.steps[i] < stone;
     this.fallen = this.missing.find(moving) ?? lanes.find(moving);
     this.reason = reason;
-    this.dropAt = this.phase === 'flight' ? this.elapsed / flight : 0;
+    this.dropAt = this.phase === 'flight' ? leap(this.fallen, this.elapsed) : 0;
     this.enter('lost');
   }
 
