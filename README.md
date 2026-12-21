@@ -3,9 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Car Window Parkour · 車窓パルクール (v0.39.0)
+
+From the repo root, run `python3 -m http.server 5173 --directory public`
+and open [localhost:5173](http://localhost:5173/). The permanent route is
+`/?game=car-window-parkour`. No keys, install or build needed.
+
+- Choose a route on the car radio and press **スタート** or **Space**.
+- **昼の田園**: tap, click or press **Space** when the gold cue lights up.
+  Land both fingertips past five houses in a row, then choose **もう一回** to replay.
+- **夕暮れの海**: time two faster jumps, one per house.
+- **月夜の湖**: hold the screen, mouse or **Space** to charge, then release at **いま**.
+- Roof and wall hits break your streak. Tap to retry. **R** restarts,
+  **Esc** pauses or resumes, **M** enables sound and **?** opens the guide.
+
+Canvas 2D layers original fal.ai scenery and a jointed hand over a moving
+road. The same two fingertip positions drive the hand and collision tests.
+Web Audio synthesizes wind, tires, footsteps and chimes. Zen Maru Gothic is
+bundled locally under the SIL Open Font License.
+
 ## Last-Second Swap (v0.38.0)
 
-Open `/` or `/?game=last-second-swap`. Save the milk, finish the concert
+Open `/?game=last-second-swap`. Save the milk, finish the concert
 and get **exactly one cheer**. The music stand is expendable.
 
 - Tap the four velvet seats or press **1–4** to hear the patrons' tastes.

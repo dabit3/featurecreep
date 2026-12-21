@@ -1,4 +1,8 @@
 export const gamePages = {
+  'car-window-parkour': {
+    title: 'Car Window Parkour', section: '#parkour', fallback: '#cw-error',
+    icon: './parkour/art/window.svg',
+  },
   'last-second-swap': {
     title: 'Last-Second Swap', section: '#swap', fallback: '#lss-error',
     icon: './swap/art/mask.webp',
@@ -147,5 +151,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'last-second-swap';
+  return Object.hasOwn(gamePages, game) ? game : 'car-window-parkour';
 }

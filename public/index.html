@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#19080b" />
-    <meta name="description" content="Swap a violinist and a goalie in the final second. Save the milk, finish the concert and earn exactly one cheer." />
-    <title>Last-Second Swap · FeatureCreep</title>
-    <link rel="icon" href="/src/features/swap/art/mask.webp" />
+    <meta name="theme-color" content="#0b151b" />
+    <meta name="description" content="Car Window Parkour · 車窓パルクール — Run two fingers along a passing Japanese landscape. Jump the rooftops at the golden cue." />
+    <title>Car Window Parkour · FeatureCreep</title>
+    <link rel="icon" href="/src/features/parkour/art/window.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -45,6 +45,7 @@
     <link rel="stylesheet" href="/antipode.css" />
     <link rel="stylesheet" href="/lily.css" />
     <link rel="stylesheet" href="/swap.css" />
+    <link rel="stylesheet" href="/parkour.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -54,6 +55,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=car-window-parkour" data-game="car-window-parkour">Car Window Parkour</a>
         <a href="/?game=last-second-swap" data-game="last-second-swap">Last-Second Swap</a>
         <a href="/?game=piano-lily-pads" data-game="piano-lily-pads">Piano lily pads</a>
         <a href="/?game=antipode-rescue" data-game="antipode-rescue">Antipode Rescue</a>
@@ -92,6 +94,74 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="parkour" aria-label="Car Window Parkour" lang="ja" data-phase="loading" data-sky="day" hidden>
+      <header id="cw-header">
+        <a href="/" aria-label="FeatureCreep" lang="en">
+          <img src="/src/features/parkour/art/window.svg" alt="" />
+          <img src="/src/features/parkour/art/brand.webp" alt="FeatureCreep" />
+        </a>
+        <button class="games-button" lang="en" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+        </button>
+        <button id="cw-info" aria-label="遊び方" title="遊び方 (?)" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><path d="M9 9a3 3 0 1 1 4.4 2.7Q12 12.5 12 14M12 17v.1"/></svg>
+        </button>
+        <button id="cw-audio" aria-label="サウンド" aria-pressed="false" title="サウンド (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button id="cw-pause" aria-label="一時停止" title="一時停止 (Esc)" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+        </button>
+      </header>
+      <div id="cw-stage">
+        <canvas id="cw-window" width="1280" height="720" aria-label="車窓を走る指。金色の合図でジャンプ！"></canvas>
+        <div id="cw-postcard">
+          <h1><img src="/src/features/parkour/art/title.webp" alt="車窓パルクール" /><span lang="en">Car Window Parkour</span></h1>
+          <div id="cw-result" hidden></div>
+          <p id="cw-brief" aria-live="polite">読み込み中…</p>
+          <p id="cw-error" role="alert" hidden>読み込めませんでした。<a href="/?game=car-window-parkour">再読み込み</a></p>
+        </div>
+        <div id="cw-stats" aria-live="polite" hidden>
+          <span id="cw-mode"></span>
+          <strong><span id="cw-combo">0</span> 軒連続</strong>
+          <span>ベスト <b id="cw-best">0</b></span>
+        </div>
+        <div id="cw-cue" role="status" hidden></div>
+        <div id="cw-console">
+          <div id="cw-modes" role="group" aria-label="コースを選ぶ">
+            <button aria-pressed="true" disabled>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/></svg>
+              昼の田園
+            </button>
+            <button aria-pressed="false" disabled>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 19a8 8 0 1 1 16 0M16 3v3M5 8l2 2m18 0 2-2M2 19h28M6 24h20M11 29h10"/></svg>
+              夕暮れの海
+            </button>
+            <button aria-pressed="false" disabled>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 22A12 12 0 0 1 11 5a12 12 0 1 0 15 17ZM21 4v7m-3.5-3.5h7M27 12v4m-2-2h4"/></svg>
+              月夜の湖
+            </button>
+          </div>
+          <div id="cw-drive" hidden>
+            <div id="cw-meter"><div id="cw-fill"></div></div>
+            <span id="cw-tip"></span>
+          </div>
+          <button id="cw-action" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l11-7z"/></svg>
+            <span>スタート</span>
+          </button>
+        </div>
+      </div>
+      <dialog id="cw-guide" aria-labelledby="cw-guide-title">
+        <button aria-label="閉じる" autofocus>×</button>
+        <h2 id="cw-guide-title">遊び方</h2>
+        <p>窓の向こうに家が見えたら、<strong>金色の合図</strong>でタップ、クリック、またはスペースキーでジャンプ。</p>
+        <p>人差し指と中指が両方とも家を越えて着地すると、1点。屋根や壁に当たると連続記録はゼロに戻ります。</p>
+        <p><strong>月夜の湖</strong>では、長押しで力をためて「いま」の合図で離そう。</p>
+        <p><kbd>Esc</kbd> 一時停止　<kbd>R</kbd> やり直す　<kbd>M</kbd> 消音</p>
+        <small>原案 <a href="https://x.com/taiyo_ai_gakuse/status/2134431850991067320" target="_blank" rel="noopener noreferrer">@taiyo_ai_gakuse</a></small>
+      </dialog>
+    </main>
     <main id="swap" aria-label="Last-Second Swap" data-phase="loading" hidden>
       <header id="lss-head">
         <a href="/" aria-label="FeatureCreep"><img src="/src/features/swap/art/mask.webp" alt="" /><span>Feature<i>Creep</i></span></a>
