@@ -14,7 +14,8 @@ export async function mountTeapot(root) {
   const games = document.getElementById('games-menu');
   const audio = new Kettle();
   const harbour = new Harbour(sea, await artwork());
-  const hands = new Set();
+  // Bind by the typed character, but match releases even if Shift changed it.
+  const hands = new Map();
   const touch = matchMedia('(pointer: coarse)');
   let run, page, pointer, aim, last, frame, endAt, burst, overhead;
   let clock = 0;
@@ -242,7 +243,7 @@ export async function mountTeapot(root) {
   window.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing || history.open || games.open) return;
     const key = e.key.toLowerCase();
-    if (e.repeat && !hands.has(key)) return;
+    if (e.repeat && hands.get(e.code || key) !== key) return;
     if (key === 'm') {
       mute();
       return;
@@ -274,16 +275,15 @@ export async function mountTeapot(root) {
         if (key !== ' ') aim = { target: Number(key) - 1 };
         else if (focus) aim = { target: buttons.indexOf(focus) };
         else if (aim.target < 0 || run.ships[aim.target].docked) turn(1);
-        hands.add(key);
+        hands.set(e.code || key, key);
       }
     } else return;
     e.preventDefault();
     if (!log.open) sea.focus({ preventScroll: true });
   });
   window.addEventListener('keyup', e => {
-    const key = e.key.toLowerCase();
-    if (!hands.delete(key)) return;
-    const ship = [...hands].reverse().find(k => k !== ' ');
+    if (!hands.delete(e.code || e.key.toLowerCase())) return;
+    const ship = [...hands.values()].reverse().find(k => k !== ' ');
     if (ship) aim = { target: Number(ship) - 1 };
   });
 
