@@ -1731,14 +1731,15 @@
   },
   {
     "id": "elevator-treaty",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Elevator Treaty",
     "description": "Send test passengers to decode the dings and track the shifting weight limits. Get both elevators to open on the same floor with the diplomats still inside.",
     "prompt": "This is a peace treaty between two elevators. One speaks in dings, the other in floors. I sent test passengers to figure out what a double ding meant. Each trip changed the weight limit.  My goal was to get both doors to open on the same floor with the diplomats still inside.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134526549428965866",
     "plannedVersion": "v0.54.0",
-    "queuedAt": "2026-12-20T06:05:18Z"
+    "queuedAt": "2026-12-20T06:05:18Z",
+    "startedAt": "2026-12-21T23:52:37Z"
   },
   {
     "id": "sandcastle-forecast",
