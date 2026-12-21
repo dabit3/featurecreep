@@ -1244,8 +1244,35 @@
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134368429394235410",
     "queuedAt": "2026-12-20T02:34:59Z",
     "startedAt": "2026-12-21T08:21:56Z",
-    "shippedAt": "2026-12-21T08:36:47Z",
-    "version": "v0.40.0"
+    "shippedAt": "2026-12-21T08:55:59Z",
+    "version": "v0.40.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.40.0/hooked.webp",
+        "alt": "The orbital tug hooks the brass pull on Selene’s closed zipper."
+      },
+      {
+        "src": "/media/v0.40.0/half-lap.webp",
+        "alt": "Half a lap around Selene, water begins to stream into orbit but the sloop’s mast is still trapped."
+      },
+      {
+        "src": "/media/v0.40.0/selene.webp",
+        "alt": "The inverted sloop floats above the lower zipper teeth as the gauge reaches 9.6 metres."
+      },
+      {
+        "src": "/media/v0.40.0/clear-sailing.webp",
+        "alt": "The sloop turns right side up and sails above Selene after clearing the seam."
+      },
+      {
+        "src": "/media/v0.40.0/cinder.webp",
+        "alt": "A taller two-masted schooner waits inside the rust-coloured moon Cinder."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.40.0/unzip-the-moon.mp4",
+      "poster": "/media/v0.40.0/selene.webp",
+      "caption": "Catch Selene’s zipper, open a 9.6 m gap and sail the sloop out with 65% of the sea left."
+    }
   },
   {
     "id": "two-splashes",
