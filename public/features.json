@@ -1163,14 +1163,15 @@
   },
   {
     "id": "piano-lily-pads",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Piano lily pads",
     "description": "Hold three piano keys to keep lily pads afloat. Each pad disappears when its frog hops. Land four frogs on the stone and watch the last one take a bow.",
     "prompt": "Press keys on the piano and make lily pads appear on the water. There's one frog per key, and each will lose its lily pad as it hops. Try to keep 3 keys pressed.  Will you manage to land 4 frogs on the stone? The final frog likes to take a bow. https://t.co/HoOy3NJAQ3",
     "author": "@pipipepe229222",
     "sourceUrl": "https://x.com/pipipepe229222/status/2134460557646234020",
     "plannedVersion": "v0.37.0",
-    "queuedAt": "2026-12-20T01:49:41Z"
+    "queuedAt": "2026-12-20T01:49:41Z",
+    "startedAt": "2026-12-21T05:05:18Z"
   },
   {
     "id": "last-second-swap",
