@@ -244,6 +244,13 @@ export async function mountPeekaboo(root) {
     for (const type of ['lostpointercapture', 'pointerup', 'pointercancel']) {
       button.addEventListener(type, event => press(event.pointerId));
     }
+    button.addEventListener('click', event => {
+      if (event.detail || !flight?.active || modal()) return;
+      // Click-only activation has no corresponding release event.
+      const pulse = Symbol();
+      press(pulse, button.dataset.push);
+      setTimeout(() => press(pulse), 250);
+    });
     button.addEventListener('contextmenu', event => event.preventDefault());
   }
 
@@ -287,11 +294,12 @@ export async function mountPeekaboo(root) {
       flight.gaze(.5 * optics.w, .45 * optics.h, optics.w, optics.h);
       dirty = true;
     }
-    const key = keys[code];
+    const activate = code === 'Space' || code === 'Enter' || code === 'NumpadEnter';
+    const key = (activate && event.target.dataset.push) || keys[code];
     if (!key) return;
     if (code === 'Space' && event.target.matches('button:focus-visible:not([data-push]), a:focus-visible')) return;
     event.preventDefault();
-    if (!event.repeat) press(event.code, code === 'Space' && event.target.dataset.push || key);
+    if (!event.repeat) press(event.code, key);
   });
   window.addEventListener('keyup', event => press(event.code));
 
