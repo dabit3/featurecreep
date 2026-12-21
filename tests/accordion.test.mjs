@@ -75,8 +75,11 @@ test('grabbing either edge of a large handle keeps its offset, unlike a rail cli
   for (const goal of [opening(-2.5, 2.5), opening(-LIMIT, LIMIT)]) {
     for (const side of ['left', 'right']) {
       for (const offset of [-31, 31]) {
-        const grip = postGrip(v, goal, v.x(goal[side]) + offset, y);
-        assert.deepEqual(grip, { side, offset });
+        const x = v.x(goal[side]) + offset;
+        assert.deepEqual(postGrip(v, goal, x, y), { side, offset });
+        if (Math.abs(x - v.w / 2) <= v.span / 2) {
+          assert.deepEqual(postGrip(v, goal, x, v.base), { side, offset: 0 });
+        }
       }
     }
   }

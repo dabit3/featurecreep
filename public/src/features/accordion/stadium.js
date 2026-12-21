@@ -8,15 +8,16 @@ export function layout(w, h) {
   const spot = Math.max(top + 64, Math.min(h * (portrait ? .652 : compact ? .676 : .714), h - (compact ? 113 : 203)));
   const span = Math.min(w * (portrait ? .86 : .81), h * (compact ? .92 : .99), (spot - top) * 2.03);
   const goalHeight = span / 3 * (portrait ? 1.09 : 1);
-  const handleRadius = clamp(goalHeight * .085, 16, 27);
   const base = top + goalHeight;
+  const radius = clamp(goalHeight * .085, 16, 27);
+  const handle = { y: base - goalHeight * .52, radius, halfWidth: radius * 1.35, halfHeight: radius * .85 };
   const board = base - goalHeight * .245;
   const unit = span / (LIMIT * 2);
   const ball = Math.min(w * .078, h * .051);
   const person = Math.min(h * .405, w * .52, (spot - top) * 1.05);
   return {
     w, h, compact, portrait, span, unit, top, base, board, spot, ball, person,
-    goalHeight, handleRadius, handleHalfWidth: handleRadius * 1.35,
+    goalHeight, handle,
     x: m => w / 2 + m * unit, y: m => base - m * goalHeight / BAR,
   };
 }
@@ -253,7 +254,8 @@ export function frame(ctx, v, goal, wave = 0, hit = null) {
 }
 
 export function postGrip(v, goal, x, y) {
-  const margin = Math.max(26, v.handleHalfWidth);
+  const handle = v.handle;
+  const margin = Math.abs(y - handle.y) <= handle.halfHeight ? Math.max(26, handle.halfWidth) : 26;
   if (y < v.top - 17 || y > v.base + 29 || Math.abs(x - v.w / 2) > v.span / 2 + margin) return;
   const side = x < v.x(goal.center) ? 'left' : 'right';
   const offset = x - v.x(goal[side]);
@@ -261,13 +263,12 @@ export function postGrip(v, goal, x, y) {
 }
 
 export function handles(ctx, v, goal, active) {
-  const { handleRadius: radius, handleHalfWidth } = v;
-  const y = v.base - v.goalHeight * .52;
+  const { y, radius, halfWidth, halfHeight } = v.handle;
   for (const which of ['left', 'right']) {
     const x = v.x(goal[which]);
     ctx.fillStyle = active === which ? 'white' : '#ddff34';
     ctx.beginPath();
-    ctx.roundRect(x - handleHalfWidth, y - radius * .85, handleHalfWidth * 2, radius * 1.7, 5);
+    ctx.roundRect(x - halfWidth, y - halfHeight, halfWidth * 2, halfHeight * 2, 5);
     ctx.fill();
     for (const dir of [-1, 1]) {
       for (const vertical of [-1, 1]) {
