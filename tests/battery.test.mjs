@@ -127,6 +127,25 @@ test('relay: Devin can power a second obstruction from the first bridge without 
   assert.equal(yard.throws, 4);
 });
 
+test('the first green Bulwark position allows a drop from the longest relay bridge', () => {
+  const yard = new Yard();
+  yard.load(3);
+  park(yard, yard.crawler);
+  yard.advance(2, 1);
+  yard.jump();
+  yard.advance(1, 1);
+  transfer(yard, yard.shield);
+  yard.advance(.3, 1);
+  yard.advance(.3);
+  assert.ok(!yard.covered);
+  for (let i = 0; i < 60 && !yard.covered; i++) yard.advance(1 / 120, 1);
+  assert.ok(yard.covered);
+  transfer(yard, yard.devin);
+  yard.advance(3, 1);
+  assert.ok(yard.devin.x > yard.bay.beam);
+  assert.equal(yard.result, null);
+});
+
 test('reclaiming the bridge under Devin drops the empty shell and offers a retry', () => {
   const yard = new Yard();
   yard.load(3);

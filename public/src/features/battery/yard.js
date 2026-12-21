@@ -43,6 +43,10 @@ const GRAVITY = 22, REACH = 7.9;
 const CATCH_TIME = 1.32, LAUNCH_DELAY = .15, LAND_TIME = 1.21;
 const MAGNET = .72;
 
+function hullRadius(bot) {
+  return rigs[bot.kind].width * .45;
+}
+
 export function bodyHeight(bot) {
   const { height, folded } = rigs[bot.kind];
   return folded + (height - folded) * bot.power;
@@ -104,7 +108,12 @@ export class Yard {
   docked(bot) {
     if (bot.kind === 'loader') return this.bay.wall - bot.x <= 1.85;
     if (bot.kind === 'crawler') return bot.x + TRUSS >= this.bay.decks[1].left;
-    if (bot.kind === 'shield') return Math.abs(bot.x - this.bay.beam) <= .87;
+    if (bot.kind === 'shield') {
+      // Leave a full footprint for Devin to drop off the truss before the low roof.
+      const clearsBridge = !this.crawler ||
+        bot.x - hullRadius(bot) >= this.crawler.x + TRUSS + 2 * rigs.devin.foot;
+      return clearsBridge && Math.abs(bot.x - this.bay.beam) <= .87;
+    }
     return false;
   }
 
@@ -241,8 +250,7 @@ export class Yard {
     const surfaces = [...this.bay.decks];
     for (const b of this.bots) {
       if (b === bot || !b.grounded) continue;
-      const rig = rigs[b.kind];
-      const radius = rig.width * .45;
+      const radius = hullRadius(b);
       const right = b.x + Math.max(radius, b.bridge * TRUSS);
       const top = b.y + bodyHeight(b);
       // The bulwark's roof is solid but the open space below is a tunnel.
