@@ -1067,14 +1067,15 @@
   },
   {
     "id": "dual-window-wormhole",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Dual-Window Wormhole",
     "description": "Drag two browser windows to line up their portals. Fly your ship across the gap, dodge the vault’s lasers and smuggle the loot back to safety.",
     "prompt": "Add a Dual-Window Wormhole mode: open two browser windows—one is safe space, the other is a laser-filled vault. Fly off the edge of Window A and your ship literally crosses into Window B. Drag the windows around your desktop to align portals, dodge traps, and smuggle loot.",
     "author": "@darkness131466",
     "sourceUrl": "https://x.com/darkness131466/status/2134441803214618815",
     "plannedVersion": "v0.33.0",
-    "queuedAt": "2026-12-20T00:48:37Z"
+    "queuedAt": "2026-12-20T00:48:37Z",
+    "startedAt": "2026-12-21T02:17:38Z"
   },
   {
     "id": "orbital-railway",
