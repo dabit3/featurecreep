@@ -84,6 +84,12 @@ export function obstruction(row, x, extra = 0) {
   return row.items.find(item => Math.abs(item.x - x) < item.width / 2 + clearance + extra);
 }
 
+function nextSlope(slope, offset, bending) {
+  const turn = bending ? 1.3 : .72;
+  const target = clamp(offset / (bending ? 5 : 8), -turn, turn);
+  return slope + clamp(target - slope, -turn * .21, turn * .21);
+}
+
 export const losses = {
   calf: ['The wheat stood up', 'Turn the mill left to hurry the calf before the trench closes.'],
   shore: ['A rocky landing', 'Aim between the two red pennants to reach open water.'],
@@ -143,21 +149,35 @@ export class Crossing {
     const row = this.ahead;
     if (!row) return this.field.inlet;
     const origin = this.x(this.tip);
-    let best, score = Infinity;
-    for (let x = -39; x <= 39; x++) {
-      if (obstruction(row, x, 5)) continue;
-      const cost = Math.abs(origin - x) + Math.abs(x - this.aim) * .25 + Math.abs(x) * .25;
-      if (cost < score) {
-        score = cost;
-        best = x;
+    // A clear aim point may still take us through an obstacle on the way.
+    const clearBend = aim => {
+      let x = origin, slope = this.slope;
+      for (let z = this.tip; z < row.z; z++) {
+        slope = nextSlope(slope, aim - x, true);
+        x += slope;
+        if (Math.abs(x) > halfField) return false;
       }
+      return !obstruction(row, x);
+    };
+    let best, score = Infinity;
+    for (const margin of [5, 2, 0]) {
+      for (let x = -39; x <= 39; x++) {
+        if (obstruction(row, x, margin)) continue;
+        const cost = Math.abs(origin - x) + Math.abs(x - this.aim) * .25 + Math.abs(x) * .25;
+        if (cost < score && clearBend(x)) {
+          score = cost;
+          best = x;
+        }
+      }
+      if (best !== undefined) break;
     }
     if (best === undefined) return this.aim;
     if (Math.abs(origin - best) > 2) return best;
     const offset = origin > 0 ? -9 : 9;
     const next = this.field.rows[this.field.rows.indexOf(row) + 1];
-    const options = [best + offset, best - offset, best].filter(x =>
-      Math.abs(x) <= 39 && !obstruction(row, x, 3));
+    const options = [best + offset, best - offset].filter(x =>
+      Math.abs(x) <= 39 && !obstruction(row, x, 3) && clearBend(x));
+    options.push(best);
     return options.find(x => !next || !obstruction(next, x, 2)) ?? options[0];
   }
 
@@ -180,9 +200,7 @@ export class Crossing {
     const end = Math.min(this.field.length, Math.ceil(this.mother + lead * this.power));
     while (this.tip < end) {
       const x = this.points[this.tip];
-      const turn = this.bend > 0 ? 1.3 : .72;
-      const slope = clamp((this.aim - x) / (this.bend > 0 ? 5 : 8), -turn, turn);
-      this.slope += clamp(slope - this.slope, -turn * .21, turn * .21);
+      this.slope = nextSlope(this.slope, this.aim - x, this.bend > 0);
       this.points.push(x + this.slope);
     }
   }

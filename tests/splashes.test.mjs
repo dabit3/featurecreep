@@ -62,6 +62,18 @@ test('the mill warns while there is still uncut wheat to turn through', () => {
   assert.equal(c.threat, undefined);
 });
 
+test('Curve takes the reachable gap when approaching the Rosewater barn from the left', () => {
+  const c = new Crossing(fields[2]);
+  c.aim = -26;
+  c.step(2, true);
+  assert.equal(c.threat.kind, 'barn');
+  assert.ok(c.turn(1));
+  c.step(4, true);
+  assert.equal(c.nextRow, 1);
+  assert.equal(c.phase, 'running');
+  assert.ok(c.x(48) > -16 && c.x(48) < -10);
+});
+
 test('a lull just before a row does not resolve the obstacle on an uncut path', () => {
   const c = new Crossing(fields[0]);
   c.step(2.35, true);
