@@ -91,8 +91,8 @@ export async function mountShush(root) {
       showing.level === 1 ? 'Save his second shush for the seal at 85%. Release and grab again while he’s shushing.' :
         'He heard the ' + (showing.progress < 1.4 ? 'bag rustle' : 'crunch') + '. Save it for a loud scene.');
     label(el('again'), won ? 'Play again' : 'Try again');
-    el('other').hidden = !won && !showing.late;
-    label(el('other'), showing.late ? 'Regular show' : 'Late show · Shorter loud scenes');
+    if (won) el('late').hidden = el('other').hidden = false;
+    label(el('other'), showing.late ? 'Regular show' : el('late').textContent);
     view('result');
     el('again').focus({ preventScroll: true });
   }
@@ -135,6 +135,7 @@ export async function mountShush(root) {
   }
   root.addEventListener('contextmenu', e => { if (canPlay()) e.preventDefault(); });
   el('play').onclick = () => start();
+  el('late').onclick = () => start(true);
   el('again').onclick = el('restart').onclick = () => start(showing.late);
   el('other').onclick = () => start(!showing.late);
   el('quit').onclick = el('back').onclick = home;

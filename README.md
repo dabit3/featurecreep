@@ -16,7 +16,8 @@ and open [localhost:5173](http://localhost:5173/). The permanent route is
 - Wait for noise, hold to reach in, release, then hold to crunch and
   chew one chip. A third shush gets you thrown out.
 - **Esc** pauses, **R** retries, **M** toggles sound. Beat the regular
-  show to unlock a late show with shorter loud scenes.
+  show to unlock a late show with shorter loud scenes on the results
+  and title screens for the rest of the session.
 
 Canvas 2D projects an original six-shot thriller onto the theater screen.
 Web Audio mixes the score with original ElevenLabs sound effects. Artwork

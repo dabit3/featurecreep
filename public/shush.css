@@ -297,7 +297,7 @@ body:has(#shush:not([hidden])) {
 #hush-program li::marker { font-weight: 700; color: #ae291b; }
 #hush-keys { font-size: 13px; font-weight: 600; margin-bottom: 20px; }
 #hush-program button:focus-visible, #hush-response button:focus-visible { outline-color: #b3331d; }
-#hush-quit, #hush-other, #hush-back {
+#hush-quit, #hush-other, #hush-back, #hush-late {
   display: block;
   margin: 12px auto -6px;
   border: 0;
@@ -307,6 +307,13 @@ body:has(#shush:not([hidden])) {
   text-underline-offset: 3px;
   padding: 10px;
   background: none;
+}
+#hush-late {
+  pointer-events: auto;
+  margin: 8px auto 0;
+  color: var(--gold);
+  background: #080b14dd;
+  border-radius: 4px;
 }
 #hush-response {
   position: absolute;
