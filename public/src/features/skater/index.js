@@ -234,8 +234,13 @@ export async function mountSkater(root) {
   }
 
   function dismiss() {
-    if (panel === 'tally' || panel === 'catalog') choose(index);
-    else resume();
+    if (panel === 'tally') return choose(index);
+    if (panel === 'catalog' && !home) {
+      if (take.phase === 'result') return results();
+      close();
+      return pause();
+    }
+    resume();
   }
 
   function toggle() {
