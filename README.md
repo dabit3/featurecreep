@@ -3,11 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Typo Crane (v0.57.0)
+## Dead Heat (v0.58.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=typo-crane`. No install or build needed.
+`/?game=dead-heat`. No install or build needed.
+
+- The rockets fly themselves. Drag a tape grip left to meet a late rocket
+  (+) sooner or right to give an early one (−) farther to go. Let go on
+  red. The grip stays put while the threads relax.
+- **↑ / ↓** or **1–4** select a lane. **← / →** or **A / D** pull.
+  Set the tape before launch or in flight. **Space** starts or pauses,
+  **R** clears the heat, **M** toggles sound and **?** opens the guide.
+- Keep first and last within 45 ms in First light, 25 ms in Crosswind and
+  10 ms in Afterburn. A tie puts all four on the three-place stand. The
+  photo strip measures offsets from the first nose across. Retry a miss
+  to fine-tune the same tape, or choose another heat at the timing desk.
+
+Canvas 2D draws the woven ribbon, shock diamonds and salt spray over
+original desert, gantry and racer art made with Nano Banana 2 via fal.ai.
+Web Audio synthesizes the engines, strained threads and shutter. Bai Jamjuree,
+Changa and Quantico are served locally under the SIL Open Font License.
+
+## Typo Crane (v0.57.0)
+
+Open `/?game=typo-crane`.
 
 - **Cross** (↑ / W) or tap the traveler to reach the middle pier. Wait for
   solid ground: the crossing vanishes when the claw takes a letter.
