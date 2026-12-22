@@ -92,6 +92,24 @@ test('blue wool is cheaper, coasts further, and drifts wider than red', () => {
   assert.ok(blue.lane < red.lane && red.lane < 0);
 });
 
+test('finishing the knit keeps steering and final bend cues until the car reaches the straight', () => {
+  for (const [stage, route] of routes.entries()) {
+    const [start, end, turn] = route.bends.at(-1);
+    const s = { ...newDrive(stage), mode: 'drive', distance: start - 5, edge: route.length, speed: 15 };
+    assert.deepEqual(advice(s), ['Wedding ahead!', turn > 0 ? 'Right bend ahead' : 'Left bend ahead']);
+    s.distance = start + 3;
+    assert.deepEqual(advice(s), [turn > 0 ? 'Bend right →' : '← Bend left', 'Wedding ahead!']);
+    s.lane = -.58;
+    assert.deepEqual(advice(s), ['Steer right →', 'Wedding ahead!', true]);
+    s.distance = end;
+    s.lane = 0;
+    assert.deepEqual(advice(s), ['Wedding ahead!', 'Straight through the arch!']);
+    s.distance = route.length - 1;
+    s.lane = .58;
+    assert.equal(advice(s)[0], '← Steer left');
+  }
+});
+
 test('each route can be driven to the wedding with digital controls and early honks', () => {
   for (const [stage, route] of routes.entries()) {
     const s = newDrive(stage);

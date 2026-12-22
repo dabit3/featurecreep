@@ -8,7 +8,7 @@ const losses = {
 
 // The wheel and the needles can be a whole bend apart.
 function forecast(s, route) {
-  if (s.edge >= route.length) return 'Straight through the arch!';
+  if (s.edge >= route.length) return 'Wedding ahead!';
   const bend = route.bends.find(([, end]) => end > s.edge);
   if (bend && bend[0] - s.edge < 8) {
     return s.ice ? 'Honk for red · bend ahead' : 'Knitting red for the bend';
@@ -25,16 +25,25 @@ export function advice(s, touch) {
     return [call, s.honks ? (s.ice ? 'Blue ice on the needles' : 'Red grip on the needles')
       : s.stage ? 'Save yarn on blue straights!' : 'Race to the wedding. Mind the needles!'];
   }
-  if (s.edge >= route.length) return ['Wedding ahead!', next];
-  if ((gap < 7 && s.speed > pace(s) - 1) || (gap < 14 && s.speed > pace(s) + 2)) {
-    return ['Brake! Road’s ending', next, true];
-  }
   if (s.snag) return ['Snagged a sleeve!', 'Lost 6 extra yarn', true];
-  if (s.sleeves.length && s.time - s.sleeves.at(-1).born < 1.55) return ['Sleeve! Give it gas', 'Grandma used 14 extra yarn', true];
-  if (s.boredom > .25 || gap > 36) {
-    return [s.speed > pace(s) + 2 ? 'Catching up!' : 'Speed up!', 'Grandma’s getting bored', true];
+  if (s.edge < route.length) {
+    if ((gap < 7 && s.speed > pace(s) - 1) || (gap < 14 && s.speed > pace(s) + 2)) {
+      return ['Brake! Road’s ending', next, true];
+    }
+    if (s.sleeves.length && s.time - s.sleeves.at(-1).born < 1.55) {
+      return ['Sleeve! Give it gas', 'Grandma used 14 extra yarn', true];
+    }
+    if (s.boredom > .25 || gap > 36) {
+      return [s.speed > pace(s) + 2 ? 'Catching up!' : 'Speed up!', 'Grandma’s getting bored', true];
+    }
   }
   if (Math.abs(s.lane) > .54) return [s.lane < 0 ? 'Steer right →' : '← Steer left', next, true];
+  if (s.edge >= route.length) {
+    const [start, end, turn] = route.bends.at(-1);
+    if (s.distance >= end) return [next, 'Straight through the arch!'];
+    if (s.distance < start - 2) return [next, turn > 0 ? 'Right bend ahead' : 'Left bend ahead'];
+    return [turn > 0 ? 'Bend right →' : '← Bend left', next];
+  }
   if (s.horn > 0) return [s.ice ? 'Knitting blue ice' : 'Knitting red grip', 'Only new stitches switch'];
   const turn = curve(route, s.distance + 2);
   if (Math.abs(turn) > .48) return [turn > 0 ? 'Bend right →' : '← Bend left', next];
