@@ -164,7 +164,6 @@ export async function mountMuseum(root) {
   function stopInput() {
     held.clear();
     pointer = null;
-    game.destination = null;
     last = undefined;
   }
 
@@ -276,7 +275,11 @@ export async function mountMuseum(root) {
     game.steer(...view.position(e.clientX, e.clientY));
   });
   canvas.addEventListener('lostpointercapture', () => { pointer = null; });
-  canvas.addEventListener('pointercancel', stopInput);
+  canvas.addEventListener('pointercancel', e => {
+    if (e.pointerId !== pointer) return;
+    game.destination = null;
+    stopInput();
+  });
   // A second, quick tap after dragging can lose its synthetic click in mobile Chromium.
   root.addEventListener('touchend', e => {
     const button = e.target.closest('#mb-action,#mb-guide,#mb-colors button');
