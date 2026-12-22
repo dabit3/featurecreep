@@ -9,13 +9,17 @@ const advance = (game, seconds, steady = false) => {
 };
 const stroke = coords => coords.map(([x, y]) => ({ x, y }));
 
-test('off-center nib grabs preserve the drag offset but snap directly to the pier', () => {
-  const game = new Voyage();
-  const chart = Object.assign(Object.create(Chart.prototype), {
+function horizontalChart() {
+  return Object.assign(Object.create(Chart.prototype), {
     w: 1000, h: 480, unit: 1,
     canvas: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 1000, height: 480 }) },
     project: point => point,
   });
+}
+
+test('off-center nib grabs preserve the drag offset but snap directly to the pier', () => {
+  const game = new Voyage();
+  const chart = horizontalChart();
   const grab = (clientX, clientY, offset) => chart.coords({ clientX, clientY }, game, offset);
   assert.deepEqual(grab(208, 273, { x: 30, y: 0 }), { x: 238, y: 273 });
   game.draw(436, 273);
@@ -28,6 +32,24 @@ test('off-center nib grabs preserve the drag offset but snap directly to the pie
   advance(game, 5);
   assert.equal(game.phase, 'home');
   assert.equal(game.signatures.length, 1);
+});
+
+test('snapping from the lower edge of the landing does not count as a drawn hairpin', () => {
+  const game = new Voyage(1);
+  for (const goal of [...game.chart.drops, [743, 172], [810, 229], [813, 253]]) {
+    game.draw(...goal);
+    if (!game.ink) {
+      game.sign();
+      game.launch(signatureTrack([stroke([[50, 220], [200, 220]])]));
+      advance(game, 2);
+      game.draw(...goal);
+    }
+  }
+  const pier = horizontalChart().coords({ clientX: 819, clientY: 236 }, game, { x: -5, y: 25 });
+  assert.deepEqual(pier, { x: 841, y: 193 });
+  game.draw(pier.x, pier.y);
+  advance(game, 8);
+  assert.equal(game.phase, 'home');
 });
 
 test('only drawn distance consumes ink, and the last pool dries under a stopped boat', () => {

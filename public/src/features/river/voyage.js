@@ -128,6 +128,8 @@ export class Voyage {
     const reach = Math.min(delta, this.ink);
     const segments = Math.ceil(reach / 4);
     const [px, py] = this.chart.pier;
+    // The landing snaps the nib to the pier. That final heading is not a hand-drawn turn.
+    const docking = target.x === px && target.y === py;
     const points = this.map.points;
     for (let i = 1; i <= segments; i++) {
       const p = lerp(origin, target, reach * i / segments / delta);
@@ -135,7 +137,7 @@ export class Voyage {
       this.ink = Math.max(0, this.ink - reach / segments);
       const obstruction = this.chart.shoals.find(([u, v, r]) => Math.hypot(u - p.x, v - p.y) <= r + 9);
       if (obstruction) this.impact = obstruction[3];
-      if (this.nib.s > 35 && turn(at(points, this.nib.s - 32), at(points, this.nib.s - 16), p) < -.83) {
+      if (!docking && turn(at(points, this.nib.s - 32), at(points, this.nib.s - 16), p) < -.83) {
         this.impact = 'turn';
       }
       if (this.impact) break;
