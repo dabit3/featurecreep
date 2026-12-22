@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#071c1b" />
-    <meta name="description" content="One elevator speaks in dings, the other in floors. Decode the bells and get both diplomats to the same floor before the weight limit drops." />
-    <title>Elevator Treaty · FeatureCreep</title>
-    <link rel="icon" href="/src/features/treaty/art/crest.svg" />
+    <meta name="theme-color" content="#75c5e2" />
+    <meta name="description" content="You're a rain cloud. Water sandcastles, skim the surf and keep three flags flying through five gusts. New winds every day." />
+    <title>Sandcastle Forecast · FeatureCreep</title>
+    <link rel="icon" href="/src/features/sandcastle/art/breaker.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -61,6 +61,7 @@
     <link rel="stylesheet" href="/mail.css" />
     <link rel="stylesheet" href="/sips.css" />
     <link rel="stylesheet" href="/treaty.css" />
+    <link rel="stylesheet" href="/sandcastle.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -70,6 +71,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=sandcastle-forecast" data-game="sandcastle-forecast">Sandcastle Forecast</a>
         <a href="/?game=elevator-treaty" data-game="elevator-treaty">Elevator Treaty</a>
         <a href="/?game=three-sips" data-game="three-sips">Three Sips</a>
         <a href="/?game=octopus-mail" data-game="octopus-mail">Octopus Mail</a>
@@ -124,6 +126,108 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="sandcastle" aria-label="Sandcastle Forecast" data-view="title" hidden>
+      <canvas id="sf-beach" tabindex="-1" aria-label="Beach with three flag towers. Tap a tower to water it or steer with the left and right arrows and press Space to rain."></canvas>
+      <header id="sf-mast">
+        <a id="sf-brand" href="/?game=sandcastle-forecast" aria-label="FeatureCreep — Sandcastle Forecast">
+          <img src="/src/features/sandcastle/art/breaker.svg" width="54" height="54" alt="" />
+          <span>FeatureCreep</span>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+        </button>
+        <div id="sf-tools">
+          <button id="sf-sound" aria-label="Sound" title="Sound (M)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/>
+              <path class="sf-silent" d="m17 10 5 5m-5 0 5-5"/>
+              <path class="sf-audible" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+            </svg>
+          </button>
+          <button id="sf-help" aria-label="How to play" title="How to play (?)">?</button>
+          <button id="sf-pause" aria-label="Pause" title="Pause (P)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14M16 5v14" stroke-width="4"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section id="sf-intro">
+        <h1><img src="/src/features/sandcastle/art/letters.webp" alt="Sandcastle Forecast" /></h1>
+        <p>You’re the rain cloud. Keep three flags flying.</p>
+      </section>
+      <div id="sf-launch">
+        <button id="sf-daily" class="sf-board" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4q0-3 3-1l13 8q2 1 0 3L8 22q-3 1-3-2z"/></svg>
+          Play daily
+        </button>
+        <button id="sf-practice" class="sf-board sf-cream" disabled>
+          <svg viewBox="0 0 26 24" aria-hidden="true">
+            <path d="M3 8h10a3 3 0 1 0-3-3M1 12h20a3 3 0 1 0-3-3M4 16h11a3 3 0 1 1-3 3"/>
+          </svg>
+          Practice
+        </button>
+      </div>
+      <div id="sf-weather" hidden>
+        <ol id="sf-gusts" aria-label="Wind forecast"></ol>
+        <div><span id="sf-mode"></span> <b id="sf-countdown"></b></div>
+      </div>
+      <div id="sf-controls" hidden>
+        <button id="sf-surf" class="sf-board sf-cream" title="Fly left and dip into the surf">
+          <svg viewBox="0 0 28 24" aria-hidden="true">
+            <path d="M2 9C9 9 7 1 18 4c-8 2-3 10 8 5M2 15q3 3 8 0 4 3 8 0 4 3 8 0M2 20q3 3 8 0 4 3 8 0 4 3 8 0"/>
+          </svg>
+          Surf
+        </button>
+        <div id="sf-callout">
+          <strong id="sf-notice" role="status"></strong>
+          <span id="sf-tip"></span>
+        </div>
+        <button id="sf-rain" class="sf-board" title="Rain (Space)">
+          <svg viewBox="0 0 20 24" aria-hidden="true">
+            <path fill="currentColor" d="M10 1C8 7 2 11 2 16a8 8 0 0 0 16 0c0-5-6-9-8-15Z"/>
+            <path d="M6 15a4 4 0 0 0 4 5" stroke="#068c96"/>
+          </svg>
+          Rain <span id="sf-water">5</span>
+        </button>
+      </div>
+      <dialog id="sf-log" aria-labelledby="sf-heading">
+        <div class="sf-paper">
+          <button id="sf-close" aria-label="Close" title="Close (Esc)">×</button>
+          <svg id="sf-flags" viewBox="0 0 160 53" aria-hidden="true" hidden>
+            <g stroke="#744f31" stroke-width="2.5">
+              <path d="M28 45 20 13M68 45V4M110 45l8-32"/>
+            </g>
+            <g stroke="none">
+              <path d="M21 13q10-7 20-5t17-3Q49 21 26 31Z" fill="#fa4e32"/>
+              <path d="M69 4c19-5 26 7 44 4-8 8-22 14-44 16Z" fill="#ffb617"/>
+              <path d="M119 13q9-2 19 5t20 6q-19 9-44 6Z" fill="#2278eb"/>
+            </g>
+            <path d="M12 46q18 8 38 0t40 0 40 0 21 0" stroke="#0099a3" stroke-width="3"/>
+          </svg>
+          <small id="sf-stamp"></small>
+          <h2 id="sf-heading"></h2>
+          <div id="sf-guide" hidden>
+            <p>Keep all three flags flying through five gusts.</p>
+            <ol>
+              <li><b>Make it rain.</b> Tap a tower to fly over and water it. Or drag the sky, then press Rain. Use <kbd>←</kbd> <kbd>→</kbd> and <kbd>Space</kbd> on a keyboard.</li>
+              <li><b>Watch the rings.</b> Gold sand needs water. Blue is wet. Red means hurry! A falling tower knocks down its neighbor unless it’s wet.</li>
+              <li><b>Pause at a price.</b> Linger on bare sand and you collect one drop, but the child builds another tower there.</li>
+              <li><b>Skim the surf.</b> Fly left or tap Surf to dip and refill. A lighter cloud rises and drifts farther. Hold <kbd>↓</kbd> to sink against the wind.</li>
+            </ol>
+            <small>Pause P &nbsp; · &nbsp; Retry R &nbsp; · &nbsp; Sound M</small>
+          </div>
+          <p id="sf-report"></p>
+          <div id="sf-tally"></div>
+          <div id="sf-decisions">
+            <button id="sf-primary" class="sf-board"></button>
+            <button id="sf-secondary" class="sf-board sf-cream"></button>
+          </div>
+          <button id="sf-home">Back to the beach</button>
+        </div>
+      </dialog>
+      <p id="sf-error" role="alert" hidden>The beach couldn’t load. Reload to try again, or choose another game.</p>
+    </main>
     <main id="treaty" aria-label="Elevator Treaty" data-view="title" hidden>
       <header id="et-header">
         <a href="/?game=elevator-treaty" id="et-brand" aria-label="FeatureCreep — Elevator Treaty">
@@ -4628,7 +4732,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.54.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.55.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

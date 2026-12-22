@@ -1,4 +1,8 @@
 export const gamePages = {
+  'sandcastle-forecast': {
+    title: 'Sandcastle Forecast', section: '#sandcastle', fallback: '#sf-error',
+    icon: './sandcastle/art/breaker.svg',
+  },
   'elevator-treaty': {
     title: 'Elevator Treaty', section: '#treaty', fallback: '#et-error',
     icon: './treaty/art/crest.svg',
@@ -211,5 +215,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'elevator-treaty';
+  return Object.hasOwn(gamePages, game) ? game : 'sandcastle-forecast';
 }
