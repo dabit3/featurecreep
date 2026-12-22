@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Table Seven (v0.68.0)
+## Museum of Borrowed Colors (v0.69.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=table-seven`. No install or build needed.
+`/?game=museum-of-borrowed-colors`. No install or build needed.
+
+- Tap or drag to sneak, or use **arrows / WASD**. Approach a painting and
+  press **Borrow (Space / E)**. The nearest guard comes to inspect the gray
+  canvas. Use that distraction to slip past the patrol.
+- Tap the matching wall or move up against it. Hold your camouflage for
+  a moment to earn a check, even in the light. In later galleries, tap a
+  borrowed swatch or press **X** to change skins. Watch the red exposure ring.
+- Return to each drained painting and press **Return (Space / E)**. Hide in
+  every color, give them all back (including the one you wear), then reach
+  the lit exit before sunrise. Complete all three wings to finish the tour.
+- **U** undoes the last move, **R** retries, **?** opens help, and **P / Esc**
+  pauses for reduced motion and a full reset. Sound (**M**) starts off.
+
+Canvas 2D layers original museum artwork made with fal.ai, articulated
+characters, pigment masks and changing skylight reflections. Web Audio
+synthesizes footsteps, brush strokes, bells and the dawn chord. Playfair
+Display and Assistant are served locally under the SIL Open Font License.
+
+## Table Seven (v0.68.0)
+
+Open `/?game=table-seven` to play.
 
 - Hop upstream before the conveyor pulls you off the left edge. Tap a
   neighboring plate, swipe, or use the **arrow keys / WASD**. Hold

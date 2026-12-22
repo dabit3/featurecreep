@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0d1c31" />
-    <meta name="description" content="A salmon on a sushi conveyor. Jump upstream, watch the waiter’s shoes and catch a ride to the red exit at Table Seven." />
-    <title>Table Seven · FeatureCreep</title>
-    <link rel="icon" href="/src/features/seven/art/mark.webp" />
+    <meta name="theme-color" content="#0a211f" />
+    <meta name="description" content="A chameleon in a moonlit museum. Borrow colors from paintings, hide from the night watch and return every hue before sunrise." />
+    <title>Museum of Borrowed Colors · FeatureCreep</title>
+    <link rel="icon" href="/src/features/museum/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -75,6 +75,7 @@
     <link rel="stylesheet" href="/snow.css" />
     <link rel="stylesheet" href="/mayor.css" />
     <link rel="stylesheet" href="/seven.css" />
+    <link rel="stylesheet" href="/museum.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -84,6 +85,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=museum-of-borrowed-colors" data-game="museum-of-borrowed-colors">Museum of Borrowed Colors</a>
         <a href="/?game=table-seven" data-game="table-seven">Table Seven</a>
         <a href="/?game=the-goat-is-mayor" data-game="the-goat-is-mayor">The Goat Is Mayor</a>
         <a href="/?game=snow-globe-school-buses" data-game="snow-globe-school-buses">Snow Globe School Buses</a>
@@ -152,6 +154,87 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="museum" aria-label="Museum of Borrowed Colors" hidden>
+      <header class="mb-frieze">
+        <a class="mb-brand" href="/?game=museum-of-borrowed-colors" aria-label="FeatureCreep — Museum of Borrowed Colors">
+          <img src="/src/features/museum/art/mark.webp" width="260" height="233" alt="" />
+          <img src="/src/features/museum/art/brand.webp" width="600" height="116" alt="FeatureCreep" />
+        </a>
+        <button class="games-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <h1><img src="/src/features/museum/art/title.webp" width="1580" height="246" alt="Museum of Borrowed Colors" /></h1>
+        <div class="mb-tools">
+          <button id="mb-sound" title="Sound (M)" aria-label="Sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="mb-off" d="m17 10 5 5m0-5-5 5"/><path class="mb-on" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg>
+          </button>
+          <button id="mb-undo" title="Undo (U)" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4 3 10l7 6M4 10h9q8 0 8 9"/></svg>
+          </button>
+          <button id="mb-retry" title="Retry gallery (R)" aria-label="Retry gallery">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8.1 8.1 0 1 1 1.2 6"/></svg>
+          </button>
+          <button id="mb-pause" title="Pause (P)" aria-label="Pause" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></svg>
+          </button>
+          <button id="mb-help" title="How to play (?)" aria-label="How to play" aria-haspopup="dialog">?</button>
+        </div>
+      </header>
+      <div class="mb-hall">
+        <canvas id="mb-scene" tabindex="0" role="img" aria-describedby="mb-hint" aria-label="A green chameleon beneath the ibis. Tap to move, or use the arrow keys."></canvas>
+        <div id="mb-loading" role="status">Lighting the gallery…</div>
+        <div id="mb-error" hidden>Couldn’t open the gallery. Reload to try again.</div>
+        <aside id="mb-result" hidden aria-live="polite">
+          <small></small><h2></h2><p></p>
+        </aside>
+        <button id="mb-guide" hidden></button>
+      </div>
+      <section class="mb-plaque" aria-label="Gallery guide">
+        <div class="mb-clock">
+          <svg viewBox="0 0 116 64" aria-hidden="true">
+            <path d="M6 57a52 52 0 0 1 104 0" stroke-dasharray="1 4.1" stroke-width="5"/>
+            <path class="mb-arc" d="M12 57a46 46 0 0 1 92 0" pathLength="1"/>
+            <path d="M33 57h50m-42 4h34M46 57a12 12 0 0 1 24 0M58 31v7m-18 0 5 5m31-5-5 5M32 49l7 2m45-2-7 2"/>
+          </svg>
+          <time aria-label="Time until sunrise">1:15</time>
+          <small>Until sunrise</small>
+        </div>
+        <div class="mb-guidebook">
+          <small id="mb-number">Gallery I of III</small>
+          <h2 id="mb-name">Crimson Hall</h2>
+          <p id="mb-hint" role="status">Borrow the ibis’s red. Hide on the red wall.</p>
+        </div>
+        <div class="mb-palette">
+          <small id="mb-skin">Natural skin</small>
+          <div id="mb-colors" role="group" aria-label="Pigments by painting. Choose a borrowed color to wear it."></div>
+        </div>
+        <button id="mb-action" class="mb-gilt" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-1 5-7 9-7 13a7 7 0 1 0 14 0c0-4-6-8-7-13Z"/><path d="M8 15q0 3 3 3.4"/></svg>
+          <span>Borrow</span><kbd>Space</kbd>
+        </button>
+      </section>
+      <div class="mb-keys" aria-hidden="true">
+        <span>Tap or drag to move</span><span>WASD / ↑ ← ↓ → &nbsp; Move</span><span>Space / E &nbsp; Borrow or return</span><span>X &nbsp; Swap</span>
+      </div>
+      <dialog id="mb-dialog" aria-labelledby="mb-title">
+        <button id="mb-close" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <small>Night tour &nbsp; ◆ &nbsp; Field notes</small>
+        <h2 id="mb-title">How to play</h2>
+        <div class="mb-notes">
+          <p>You're a chameleon on a midnight tour. Leave each gallery before sunrise without keeping a single color.</p>
+          <ol>
+            <li><b>Borrow.</b> Tap a painting to approach, then press Borrow. Its canvas goes gray. The nearest guard will come to inspect it.</li>
+            <li><b>Blend.</b> Tap the matching silk wall, or move up against it. Stay a moment to earn a check. Even in a beam, matching skin makes you invisible.</li>
+            <li><b>Restore.</b> Return to the gray painting and give back its color. Hide in every color and return them all, including the one you wear. Then go to the exit.</li>
+          </ol>
+          <p>Carry several colors. Select a borrowed swatch to switch skins. A full red ring means you’ve been spotted. Lure guards away, or slip under a raised beam.</p>
+          <p class="mb-shortcuts">Move: tap, drag, arrows or WASD · Borrow / return: Space or E · Swap: X · Undo: U · Retry: R · Sound: M · Pause: P or Esc</p>
+        </div>
+        <label><input id="mb-reduce" type="checkbox"/> Reduce motion</label>
+        <button class="mb-gilt" id="mb-resume">Back to the gallery</button>
+        <div class="mb-options"><button id="mb-restart">Retry gallery</button><button id="mb-reset">Reset tour</button></div>
+      </dialog>
+    </main>
     <main id="seven" aria-label="Table Seven" hidden>
       <header class="s7-noren">
         <a class="s7-logo" href="/?game=table-seven" aria-label="FeatureCreep — Table Seven">
@@ -5859,7 +5942,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.68.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.69.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
