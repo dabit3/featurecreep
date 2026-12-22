@@ -3,11 +3,35 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Dead Heat (v0.58.0)
+## Two Cuts, One Tilt (v0.59.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=dead-heat`. No install or build needed.
+`/?game=two-cuts-one-tilt`. No install or build needed.
+
+- Drag twice to cut the cake into three pieces. A cut stops at a seam.
+  Or slide the guide with **← / →**, rotate with **↑ / ↓** and cut
+  with **Space**. **Z** undoes a cut.
+- Drag to aim the tilt. Pull farther for a steeper slope, or turn with
+  **← / →** and change the angle with **↑ / ↓**. Confirm to roll the
+  berries, then watch the numbered place cards.
+- The biggest piece gets everyone worked up. Who sees the biggest share
+  of their favorite on it: Mia (icing), Leo (berries) or Jo (cake area)?
+  That child serves first. Each passes the smallest piece left to the
+  next person in line, so the first server gets the biggest piece.
+- Meet all three minimums to win. Retry a tilt with the same cuts, or
+  **R** to start over. Choose any of four cakes from the cake sign.
+  **P / Esc** pauses, **M** toggles sound, **?** opens the rules and
+  motion setting. Reduced motion also follows the system preference.
+
+Canvas 2D projects the sliced cake, fixed-step berry collisions and
+serving animation over original birthday art made with fal.ai. Web Audio
+synthesizes the knife, rolling fruit and guests’ reactions. Coiny and
+Sour Gummy are served locally under the SIL Open Font License.
+
+## Dead Heat (v0.58.0)
+
+Open `/?game=dead-heat`.
 
 - The rockets fly themselves. Drag a tape grip left to meet a late rocket
   (+) sooner or right to give an early one (−) farther to go. Let go on

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#103e64" />
-    <meta name="description" content="Four rockets. Three places. Pull the finish tape to land a four-way tie on the salt flats." />
-    <title>Dead Heat · FeatureCreep</title>
-    <link rel="icon" href="/src/features/heat/art/speed.svg" />
+    <meta name="theme-color" content="#ffead1" />
+    <meta name="description" content="One birthday cake. Two cuts. Tilt the stand to roll the berries and get three very particular children grinning." />
+    <title>Two Cuts, One Tilt · FeatureCreep</title>
+    <link rel="icon" href="/src/features/party/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -65,6 +65,7 @@
     <link rel="stylesheet" href="/postage.css" />
     <link rel="stylesheet" href="/crane.css" />
     <link rel="stylesheet" href="/heat.css" />
+    <link rel="stylesheet" href="/party.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -74,6 +75,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=two-cuts-one-tilt" data-game="two-cuts-one-tilt">Two Cuts, One Tilt</a>
         <a href="/?game=dead-heat" data-game="dead-heat">Dead Heat</a>
         <a href="/?game=typo-crane" data-game="typo-crane">Typo Crane</a>
         <a href="/?game=postage-planet" data-game="postage-planet">Postage Planet</a>
@@ -132,6 +134,83 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="party" aria-label="Two Cuts, One Tilt" hidden>
+      <div id="pt-garden" aria-hidden="true"></div>
+      <div id="pt-linen" aria-hidden="true"></div>
+      <header id="pt-header">
+        <a href="/?game=two-cuts-one-tilt" aria-label="FeatureCreep — Two Cuts, One Tilt">
+          <img src="/src/features/party/art/mark.webp" alt="" />
+          <img src="/src/features/party/art/brand.webp" alt="FeatureCreep" />
+        </a>
+        <button class="games-button" aria-controls="games-menu" aria-expanded="false" aria-haspopup="dialog">
+          Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <div id="pt-tools">
+          <button id="pt-sound" aria-pressed="false" aria-label="Sound" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/>
+              <path d="m17 10 5 5m0-5-5 5"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+            </svg>
+          </button>
+          <button id="pt-reset" aria-label="Reset cake" title="Reset cake (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 .8 6M4 4v6h6"/></svg>
+          </button>
+          <button id="pt-help" aria-label="How to play" title="How to play (?)" aria-haspopup="dialog">?</button>
+          <button id="pt-pause" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" stroke-width="4.8"/></svg>
+          </button>
+        </div>
+      </header>
+      <h1 id="pt-title"><img src="/src/features/party/art/title.webp" alt="Two Cuts, One Tilt" /></h1>
+      <div id="pt-guests" role="group" aria-label="Wishes and serving order"></div>
+      <div id="pt-setting" aria-hidden="true"></div>
+      <canvas id="pt-table" aria-hidden="true"></canvas>
+      <div id="pt-field" tabindex="0" role="application" aria-label="Birthday cake. Drag to cut twice, then aim a tilt. Arrow keys adjust. Space confirms. Z undoes a cut." aria-describedby="pt-hint pt-reading"></div>
+      <button id="pt-select" aria-haspopup="dialog" title="Choose a cake">
+        <small id="pt-number">Cake 1 of 4</small>
+        <strong><span id="pt-name">Berry Blush</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></strong>
+        <span id="pt-stars" aria-hidden="true"></span>
+      </button>
+      <section id="pt-recipe" aria-label="Your turn">
+        <div id="pt-step"><i></i><i></i><i></i></div>
+        <h2 id="pt-phase">First cut</h2>
+        <p id="pt-hint">Drag a line across the cake.</p>
+        <div id="pt-actions">
+          <button id="pt-go" class="pt-fondant" disabled><span>Set the table…</span></button>
+          <button id="pt-undo" aria-label="Undo cut" title="Undo cut (Z)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10a6 6 0 0 1 0 12h-3M10 3 4 9l6 6"/></svg>
+          </button>
+        </div>
+        <small id="pt-keys"></small>
+      </section>
+      <div id="pt-result" role="status" hidden><h2></h2><p></p></div>
+      <div id="pt-reading" class="visually-hidden" aria-live="polite"></div>
+      <p id="pt-error" hidden>The cake couldn’t reach the table. Please reload to try again.</p>
+      <dialog id="pt-modal" aria-labelledby="pt-heading">
+        <button id="pt-close" aria-label="Close" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+        <h2 id="pt-heading">Birthday rules</h2>
+        <div id="pt-guide">
+          <p>Meet each wish: icing swirls for Mia, berries for Leo and the biggest slice for Jo. Their cards show the minimums.</p>
+          <ol>
+            <li><b>Cut twice.</b> Drag across a piece. Cuts stop at seams. Toppings go with their centers.</li>
+            <li><b>Tilt once.</b> Drag to aim the berries. Pull farther for a steeper slope, then tap <b>Tilt &amp; serve</b>.</li>
+            <li><b>Watch the biggest piece.</b> The more of their favorite it holds, the angrier they get. Half the berries beats a 45% slice! Ties favor Jo, then Mia.</li>
+            <li><b>Angriest first.</b> Each passes the smallest slice left to the next child. So 2nd gets the smallest, 3rd the middle and 1st the biggest. Put Jo first!</li>
+          </ol>
+          <p id="pt-controls"><b>← →</b> slide knife or turn tilt · <b>↑ ↓</b> rotate knife or change strength · <b>Space</b> confirm · <b>Z</b> undo · <b>R</b> reset · <b>P</b> pause · <b>M</b> sound · <b>?</b> help</p>
+        </div>
+        <div id="pt-cakes" hidden></div>
+        <div id="pt-break" hidden>
+          <p>The cake can wait.</p>
+          <button id="pt-rules">How to play</button>
+          <button id="pt-fresh">Reset cake</button>
+        </div>
+        <label id="pt-motion"><input type="checkbox" /> Reduce motion</label>
+        <button id="pt-resume" class="pt-fondant">Back to the party</button>
+      </dialog>
+    </main>
     <main id="dead-heat" aria-label="Dead Heat" hidden>
       <section id="dh-world" aria-label="Salt flats">
         <canvas id="dh-view" tabindex="0" aria-label="Rocket race. Use up or down to select a lane, left or right to pull the tape and Space to start or pause." aria-describedby="dh-tip"></canvas>
@@ -4993,7 +5072,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.58.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.59.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
