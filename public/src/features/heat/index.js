@@ -350,7 +350,7 @@ export async function mountHeat(root) {
     } else if (!race.result && !race.grip) {
       focus();
       const up = key === 'arrowup', down = key === 'arrowdown';
-      if (up || down) race.select((race.lane + (down ? 1 : 3)) % 4);
+      if (up || down) race.cycle(down ? 1 : -1);
       else if (Number(key)) race.select(Number(key) - 1);
       else if (race.grab(race.lane, key === 'arrowleft' || key === 'a' ? -1 : 1)) {
         held = event.code || key;

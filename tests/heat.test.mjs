@@ -82,6 +82,26 @@ test('a moving grip stops at the current time, and a recorded nose cannot be mov
   assert.deepEqual(race.crossing, [-160, -121, 0, 110]);
 });
 
+test('arrow navigation wraps past finished lanes and stays on the last available grip', () => {
+  const race = new Race();
+  race.launch();
+  race.advance(10001);
+  assert.deepEqual(race.crossing, [-160, null, 0, null]);
+  race.select(1);
+  race.cycle(1);
+  assert.equal(race.lane, 3);
+  race.cycle(1);
+  assert.equal(race.lane, 1);
+  race.cycle(-1);
+  assert.equal(race.lane, 3);
+  race.advance(110);
+  race.cycle(-1);
+  assert.equal(race.lane, 1);
+  race.cycle(1);
+  assert.equal(race.lane, 1);
+  assert.ok(race.grab(1, -1));
+});
+
 test('keyboard taps and holds pause briefly at zero, then wind through it', () => {
   const race = new Race();
   assert.ok(race.grab(0, 1));

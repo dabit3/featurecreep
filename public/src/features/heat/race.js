@@ -96,6 +96,14 @@ export class Race {
     this.lane = i;
   }
 
+  cycle(direction) {
+    const count = this.crossing.length;
+    for (let step = 1; step < count; step++) {
+      const i = (this.lane + step * direction + count) % count;
+      if (this.crossing[i] === null) return this.select(i);
+    }
+  }
+
   grab(i, direction = 0) {
     if (this.grip || this.result || this.crossing[i] !== null) return false;
     this.lane = i;
