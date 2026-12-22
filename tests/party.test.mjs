@@ -74,6 +74,25 @@ test('berries move across the cuts, rally a different child and reach each plate
   assert.equal(new Set(party.plan.pieces.flatMap(p => p.icing)).size, party.cake.icing.length);
 });
 
+test('half the cake ties half the berries even after polygon area summation', () => {
+  const play = offset => {
+    const party = new Party();
+    party.place(knife(90, offset));
+    party.slice();
+    party.place(knife(90, .4));
+    party.slice();
+    party.aimAt(10, 18);
+    party.tilt();
+    party.tick(0, true);
+    return party;
+  };
+  const half = play(0);
+  assert.deepEqual(half.plan.order, [2, 1, 0]);
+  assert.equal(half.win, true);
+  // A slightly smaller piece also displays as 50%, but Leo wins outright.
+  assert.deepEqual(play(-.0001).plan.order, [1, 2, 0]);
+});
+
 test('retry keeps cuts but restores fruit; the wrong tilt can spoil the same cake', () => {
   const party = new Party();
   party.slice();

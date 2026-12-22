@@ -150,7 +150,8 @@ export function serving(cake, slices, berries) {
   const biggest = pieces.at(-1);
   const heat = [biggest.icing.length / cake.icing.length, biggest.berries.length / berries.length,
     biggest.slice.area / whole.area];
-  const order = [2, 0, 1].sort((a, b) => heat[b] - heat[a]);
+  // Keep Jo, then Mia first on ties despite floating-point area summation.
+  const order = [2, 0, 1].sort((a, b) => Math.abs(heat[b] - heat[a]) < 1e-12 ? 0 : heat[b] - heat[a]);
   const turns = pieces.length < 3 ? [] : pieces.map((portion, i) => {
     const from = order[i], to = order[(i + 1) % 3];
     const amount = [portion.icing.length, portion.berries.length, portion.size][to];

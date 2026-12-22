@@ -25,7 +25,7 @@ function grudge(party) {
 function retryHint({ cake, plan }) {
   const [small, middle, big] = plan.pieces;
   if (big.size < cake.goals[2]) return 'Recut a bigger piece for Jo.';
-  if (plan.heat[0] > plan.heat[2]) return 'Recut with less icing on the biggest piece.';
+  if (plan.order.indexOf(0) < plan.order.indexOf(2)) return 'Recut with less icing on the biggest piece.';
   if (plan.order[0] === 1) return 'Roll berries off the biggest piece.';
   if (Math.max(small.icing.length, middle.icing.length) < cake.goals[0]) return 'Recut to group more icing for Mia.';
   if (plan.turns.some(t => t.to === 0 && !t.grin)) {
