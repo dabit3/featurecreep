@@ -127,8 +127,9 @@ export async function mountRiver(root) {
       const point = chart.coords(event, game);
       const boat = at(game.map.points, game.map.boat);
       // Accept a drag that starts on Pip or the pen, without backtracking.
-      pointer.start = distance(point, game.nib) < 32 || distance(point, boat) < 88;
-      if (!pointer.start) draw(point);
+      const onNib = distance(point, game.nib) < 32;
+      pointer.fromBoat = !onNib && distance(point, boat) < 88;
+      if (!onNib && !pointer.fromBoat) draw(point);
     }
     paint();
   }
@@ -143,8 +144,8 @@ export async function mountRiver(root) {
       sound.draw();
     } else if (game.canDraw) {
       const point = chart.coords(event, game);
-      if (pointer.start && point.x < game.nib.x && distance(point, game.nib) < lead() + 68) return;
-      pointer.start = false;
+      if (pointer.fromBoat && point.x < game.nib.x && distance(point, game.nib) < lead() + 68) return;
+      pointer.fromBoat = false;
       draw(point);
     }
   }
