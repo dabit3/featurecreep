@@ -7,6 +7,14 @@ const number = i => '0' + (i + 1);
 const signed = ms => (ms > 0 ? '+' : ms < 0 ? '−' : '') + Math.abs(ms);
 const recordKey = index => 'dead-heat:best:' + index;
 
+function storedBest(index) {
+  try {
+    const value = localStorage.getItem(recordKey(index));
+    if (value !== null && /^\d{1,4}$/.test(value)) return Number(value);
+  } catch { /* Private storage can be unavailable. */ }
+  return null;
+}
+
 function write(element, value) {
   if (element.textContent === value) return;
   // Keep the countdown and split text nodes stable. Replacing them every
@@ -46,13 +54,7 @@ export async function mountHeat(root) {
   const scene = new Course(canvas, course, art);
   const lanes = [0, 1, 2, 3].map(i => makeLane(el('lanes'), i));
   const label = start.querySelector('span');
-  const best = heats.map((_, i) => {
-    try {
-      const value = localStorage.getItem(recordKey(i));
-      if (value !== null && /^\d{1,4}$/.test(value)) return Number(value);
-    } catch { /* Private storage can be unavailable. */ }
-    return null;
-  });
+  const best = heats.map((_, i) => storedBest(i));
 
   let race = new Race();
   let frame = 0, last = null, clock = 0;
@@ -67,9 +69,11 @@ export async function mountHeat(root) {
 
   function record() {
     if (race.result === 'snapped') return;
-    if (best[race.index] === null || race.spread < best[race.index]) {
-      best[race.index] = race.spread;
-      try { localStorage.setItem(recordKey(race.index), race.spread); } catch { /* Keep the session best. */ }
+    const { index, spread } = race;
+    const saved = storedBest(index);
+    best[index] = Math.min(best[index] ?? Infinity, saved ?? Infinity, spread);
+    if (saved === null || best[index] < saved) {
+      try { localStorage.setItem(recordKey(index), best[index]); } catch { /* Keep the session best. */ }
     }
   }
 
