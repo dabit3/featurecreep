@@ -34,6 +34,22 @@ test('a rim drag cannot skip a thin slice but may cross the extended seam off th
   assert.ok(drag(-1.01, .7));
 });
 
+test('a tap off the rim aligns the guide without choosing a slice to enter', () => {
+  const party = new Party();
+  party.place(knife(0, -.8));
+  party.slice();
+  const outside = { x: -1.01, y: 0 };
+  party.point(outside, { x: 1, y: 0 }, true);
+  assert.equal(party.slice(), false);
+  const inside = { x: -.9, y: 0 };
+  party.point(inside, inside, false);
+  assert.equal(party.preview, null);
+  party.point(outside, outside, false);
+  assert.equal(party.cuts.length, 1);
+  assert.ok(party.slice());
+  assert.ok(party.cuts[1].seam.some(p => p.x > .99));
+});
+
 test('taps align, drags cut, arrow steps work with a reversed knife, undo restores the selection', () => {
   const party = new Party();
   const a = { x: -.4, y: .8 }, b = { x: -.4, y: -.8 };

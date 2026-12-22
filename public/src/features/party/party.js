@@ -69,7 +69,9 @@ export class Party {
       this.place(through(a, b), a);
     } else {
       const { degrees, nx, ny } = this.guide;
-      this.place(knife(degrees, a.x * nx + a.y * ny), a);
+      // A tap outside the cake only aligns the guide; it has no entry direction.
+      const target = Math.hypot(a.x, a.y) <= 1 ? a : undefined;
+      this.place(knife(degrees, a.x * nx + a.y * ny), target);
     }
   }
 
