@@ -2162,14 +2162,15 @@
   },
   {
     "id": "museum-of-borrowed-colors",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Museum of Borrowed Colors",
     "description": "Borrow a painting’s red to blend into a museum wall. The gray canvas draws a guard, and you have until sunrise to return every color, even the one you’re wearing.",
     "prompt": "Add Museum of Borrowed Colors. You’re a chameleon sneaking through a museum. Borrow the red from a painting to hide on a red wall, but the painting goes gray and a guard comes to check. Return every color before sunrise, including the one you’re wearing.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134520550785798514",
     "plannedVersion": "v0.69.0",
-    "queuedAt": "2026-12-20T09:42:00Z"
+    "queuedAt": "2026-12-20T09:42:00Z",
+    "startedAt": "2026-12-22T19:12:18Z"
   },
   {
     "id": "knitted-road",
