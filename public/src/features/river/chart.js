@@ -1,4 +1,4 @@
-import { at, clamp } from './voyage.js';
+import { at, clamp, course } from './voyage.js';
 import { fountainPen, line, oval, ripple, river, tau, trail } from './ink.js';
 
 export async function loadArt() {
@@ -156,7 +156,7 @@ export class Chart {
     if (vertical) stamp(c, vignette, w * .21, h * .14, w * .26);
     else stamp(c, vignette, w * .725, h * .88, Math.min(w * .13, h * .34));
     c.restore();
-    const waypoints = [chart.start, ...chart.drops, chart.pier].map(([x, y]) => project({ x, y }));
+    const waypoints = course(chart).map(([x, y]) => project({ x, y }));
     const route = new Path2D();
     route.moveTo(waypoints[0].x, waypoints[0].y);
     for (let i = 1; i < waypoints.length; i++) {

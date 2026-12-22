@@ -17,9 +17,11 @@ export const charts = [
     shoals: [[325, 319, 78, 'wax'], [465, 143, 72, 'shoal'],
       [605, 319, 78, 'shoal'], [747, 142, 74, 'wax']],
     drops: [[318, 176], [463, 282], [601, 176]],
+    approach: [[720, 250]],
   },
 ];
 
+export const course = chart => [chart.start, ...chart.drops, ...(chart.approach ?? []), chart.pier];
 export const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 export const distance = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
 const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });

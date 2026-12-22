@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Voyage, at, charts, distance, signatureTrack } from '../public/src/features/river/voyage.js';
+import { Voyage, at, charts, course, distance, signatureTrack } from '../public/src/features/river/voyage.js';
 import { writeName } from '../public/src/features/river/lettering.js';
 
 const advance = (game, seconds, steady = false) => {
@@ -135,8 +135,7 @@ for (const [index, chart] of charts.entries()) {
     const [x, y] = chart.start;
     const [px, py] = chart.pier;
     assert.ok(Math.hypot(px - x, py - y) - 44 > chart.capacity * (index + 1));
-    const waypoints = [...chart.drops, ...(index === 2 ? [[750, 274]] : []), chart.pier];
-    for (const goal of waypoints) {
+    for (const goal of course(chart).slice(1)) {
       game.draw(...goal);
       if (!game.ink) {
         game.sign();
@@ -150,5 +149,20 @@ for (const [index, chart] of charts.entries()) {
     assert.equal(game.gold.size, 3);
     assert.equal(game.signatures.length, index + 1);
     assert.equal(game.map.boat, game.nib.s);
+  });
+
+  test(chart.name + ' dotted curves stay clear of rocks and wax', () => {
+    const waypoints = course(chart);
+    for (let i = 1; i < waypoints.length; i++) {
+      const [x, y] = waypoints[i - 1], [u, v] = waypoints[i];
+      for (let j = 0; j <= 100; j++) {
+        const t = j / 100, s = 1 - t;
+        const px = s ** 3 * x + 3 * s * t * (x + u) / 2 + t ** 3 * u;
+        const py = s * s * (1 + 2 * t) * y + t * t * (1 + 2 * s) * v;
+        for (const [a, b, radius] of chart.shoals) {
+          assert.ok(Math.hypot(px - a, py - b) > radius + 9);
+        }
+      }
+    }
   });
 }
