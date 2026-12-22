@@ -1,4 +1,4 @@
-import { at, clamp, course } from './voyage.js';
+import { at, clamp, course, distance } from './voyage.js';
 import { fountainPen, line, oval, ripple, river, tau, trail } from './ink.js';
 
 export async function loadArt() {
@@ -131,11 +131,14 @@ export class Chart {
       x: clamp(u * 1000, 59, 942),
       y: clamp(240 + (v - .5) * this.h * 480 / this.signHeight, 86, 426),
     };
-    const [x, y] = game.chart.pier;
+    const point = this.vertical ? { x: (1 - v) * 1000 / .94, y: u * 480 } : { x: u * 1000, y: v * 480 };
     const { home, scale } = this.landing(game);
     const dx = u * this.w - home.x, dy = v * this.h - home.y;
-    if (dx >= -.13 * scale && dx < .87 * scale && dy > -.91 * scale && dy < .25 * scale) return { x, y };
-    const point = this.vertical ? { x: (1 - v) * 1000 / .94, y: u * 480 } : { x: u * 1000, y: v * 480 };
+    if (dx >= -.13 * scale && dx < .87 * scale && dy > -.91 * scale && dy < .25 * scale) {
+      const [x, y] = game.chart.pier;
+      // Outside docking range, keep strokes closer to the nib than the pier under the pen.
+      if (game.nearDock || distance(point, { x, y }) <= distance(point, game.nib)) return { x, y };
+    }
     return offset ? { x: point.x + offset.x, y: point.y + offset.y } : point;
   }
 

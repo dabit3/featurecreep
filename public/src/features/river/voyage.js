@@ -111,6 +111,10 @@ export class Voyage {
 
   get track() { return this.bend ?? this.map; }
   get nib() { return this.map.points.at(-1); }
+  get nearDock() {
+    const [x, y] = this.chart.pier;
+    return distance(this.nib, { x, y }) <= 2 * dockRadius;
+  }
   get level() { return this.ink / this.chart.capacity; }
   get ended() { return this.phase === 'wet' || this.phase === 'home'; }
   get canDraw() {
@@ -130,7 +134,7 @@ export class Voyage {
     const segments = Math.ceil(reach / 4);
     const [px, py] = this.chart.pier;
     // Allow the dock to correct the last boat length, not a turn across the chart.
-    const docking = target.x === px && target.y === py && delta <= 2 * dockRadius;
+    const docking = target.x === px && target.y === py && this.nearDock;
     const points = this.map.points;
     for (let i = 1; i <= segments; i++) {
       const p = lerp(origin, target, reach * i / segments / delta);

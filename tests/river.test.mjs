@@ -52,6 +52,22 @@ test('snapping from the lower edge of the landing does not count as a drawn hair
   assert.equal(game.phase, 'home');
 });
 
+test('a straight stroke skimming the cottage roof is not redirected back to the pier', () => {
+  const game = new Voyage();
+  const chart = horizontalChart();
+  for (const point of [[550, 273], [776, 266]]) {
+    game.draw(...point);
+    game.sign();
+    game.launch(signatureTrack([stroke([[50, 220], [200, 220]])]));
+    advance(game, 2);
+  }
+  game.draw(810, 130);
+  const target = chart.coords({ clientX: 814, clientY: 114 }, game);
+  game.draw(target.x, target.y);
+  assert.equal(game.impact, undefined);
+  assert.ok(distance(game.nib, { x: 814, y: 114 }) < .01);
+});
+
 test('tapping a distant pier cannot bypass a hairpin', () => {
   const game = new Voyage();
   game.draw(584, 273);
@@ -62,7 +78,9 @@ test('tapping a distant pier cannot bypass a hairpin', () => {
     game.draw(...point);
   }
   assert.equal(game.impact, undefined);
-  game.draw(...game.chart.pier);
+  const target = horizontalChart().coords({ clientX: 895, clientY: 206 }, game);
+  assert.deepEqual(target, { x: 836, y: 273 });
+  game.draw(target.x, target.y);
   advance(game, 8);
   assert.equal(game.impact, 'turn');
   assert.equal(game.phase, 'wet');
