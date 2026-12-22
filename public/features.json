@@ -1875,15 +1875,27 @@
   },
   {
     "id": "dead-heat",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Dead Heat",
     "description": "Pull the finish tape to get four rockets across the line in the same millisecond. Let go when the threads turn red or the tape will snap.",
     "prompt": "Four rockets compete and you have to get them all to cross a finishing line together – at the same moment. You do NOT control the rockets. To move the slowest rocket away from the others, pull on the tape. When the threads become red, stop pulling or the tape will break. The space between the rockets is measured in milliseconds. Only three positions are available on the award stand.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134529090891727008",
-    "plannedVersion": "v0.58.0",
     "queuedAt": "2026-12-20T07:05:51Z",
-    "startedAt": "2026-12-22T04:22:16Z"
+    "startedAt": "2026-12-22T04:22:16Z",
+    "shippedAt": "2026-12-22T05:12:49Z",
+    "version": "v0.58.0",
+    "screenshots": [
+      { "src": "/media/v0.58.0/first-light.webp", "alt": "Four numbered rockets streak across the salt flats toward a checkered tape, 400 ms apart." },
+      { "src": "/media/v0.58.0/red-threads.webp", "alt": "The tape glows red above and below the first grip, warning the player to release it." },
+      { "src": "/media/v0.58.0/pulling-the-tape.webp", "alt": "Pulling the second grip left brings the finish closer to the blue rocket as its gap falls to 71 ms." },
+      { "src": "/media/v0.58.0/photo-finish.webp", "alt": "The photo finish shows four noses at 0 ms and all four rockets sharing first place on a three-step stand." }
+    ],
+    "video": {
+      "src": "/media/v0.58.0/dead-heat.mp4",
+      "poster": "/media/v0.58.0/pulling-the-tape.webp",
+      "caption": "Release the red threads, then pull the tape into place for a four-way tie in First light."
+    }
   },
   {
     "id": "two-cuts-one-tilt",
