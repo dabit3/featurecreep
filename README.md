@@ -3,11 +3,33 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Two Cuts, One Tilt (v0.59.0)
+## Moon Counterweight (v0.60.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=two-cuts-one-tilt`. No install or build needed.
+`/?game=moon-counterweight`. No install or build needed.
+
+- You're the squirrel on the winch. Start with **Space** or **Begin recital**.
+  Haul on low gold notes (**↑ / W**) and pay out rope on high blue notes
+  (**↓ / S**). You can also hold the buttons or drag up or down on stage.
+  Release to brake.
+- Watch the three caster rings. If the piano lifts, let out rope before
+  the pianist jumps and knocks the moon down. Use the long white note to
+  line up the moon with the window. The final chord needs all three feet
+  on the floor and the entire moon inside the ring.
+- Choose from three scores by clicking the recital name. **Space / P**
+  pauses or resumes, **R** retries, **M** toggles sound, and **?** opens
+  the guide and reduced-motion setting. The reset arrow returns to the
+  start of the current score.
+
+Canvas 2D animates the ropes, performers and casters over original conservatory
+art made with fal.ai. A fixed-step model couples pitch to the counterweight.
+Web Audio synthesizes the piano, pulleys, rope and impacts. Baskervville is
+served locally under the SIL Open Font License.
+
+## Two Cuts, One Tilt (v0.59.0)
+
+Open `/?game=two-cuts-one-tilt`.
 
 - Drag twice to cut the cake into three pieces. A cut stops at a seam.
   Or slide the guide with **← / →**, rotate with **↑ / ↓** and cut
