@@ -1899,15 +1899,27 @@
   },
   {
     "id": "two-cuts-one-tilt",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Two Cuts, One Tilt",
     "description": "Cut the cake twice and tilt it once to roll the berries between slices. Watch the children’s faces to see who serves first, and try to get all three grinning.",
     "prompt": "One cake, two cuts. One child loves all the icing, one the berries, one just wants the biggest piece. Angriest first, they each give the next child the smallest piece left. Tilt the cake once to roll the berries across the cuts. Watch the expressions reshuffle the order. Three grinning children. New grudges to hold for another year.",
     "author": "@Pipc2025",
     "sourceUrl": "https://x.com/Pipc2025/status/2134530592146403671",
-    "plannedVersion": "v0.59.0",
     "queuedAt": "2026-12-20T07:19:43Z",
-    "startedAt": "2026-12-22T05:38:00Z"
+    "startedAt": "2026-12-22T05:38:00Z",
+    "shippedAt": "2026-12-22T06:24:50Z",
+    "version": "v0.59.0",
+    "screenshots": [
+      { "src": "/media/v0.59.0/opening.webp", "alt": "Mia, Leo and Jo wait behind a pink birthday cake topped with berries and eight icing swirls." },
+      { "src": "/media/v0.59.0/silver-blade.webp", "alt": "The silver knife draws the first cut through Berry Blush, moving Leo up to second in line." },
+      { "src": "/media/v0.59.0/tilt-14.webp", "alt": "Aiming a 14° tilt to the left shows dotted paths across both cuts while Leo is first to serve." },
+      { "src": "/media/v0.59.0/three-grins.webp", "alt": "All three children grin as Mia gets four icing swirls, Leo gets five berries and Jo gets 44% of the cake." }
+    ],
+    "video": {
+      "src": "/media/v0.59.0/two-cuts-one-tilt.mp4",
+      "poster": "/media/v0.59.0/opening.webp",
+      "caption": "Two cuts and a tilt send the berries left, put Jo first in line and get all three guests grinning."
+    }
   },
   {
     "id": "moon-counterweight",
