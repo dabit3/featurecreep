@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## The Goat Is Mayor (v0.67.0)
+## Table Seven (v0.68.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=the-goat-is-mayor`. No install or build needed.
+`/?game=table-seven`. No install or build needed.
+
+- Hop upstream before the conveyor pulls you off the left edge. Tap a
+  neighboring plate, swipe, or use the **arrow keys / WASD**. Hold
+  **Space** to keep hopping right. Switch lanes when a plate is missing.
+- Each jump leaves a blue ring. Jump onto a ring and the waiter serves
+  you to the table his shoes point to. Wait for **Table 7** by the red
+  exit, then jump back to escape. Survive all three shifts to get home.
+- **U** undoes a jump, **R** retries a shift, and **P / Esc** pauses
+  for reduced motion and a full reset. **?** opens help. **M** toggles
+  sound, off by default.
+
+Canvas 2D animates original fal.ai restaurant art, individual ceramic
+plates and a jointed waiter. Web Audio synthesizes the belt, footsteps,
+splashes, ceramic clinks, order bell and door chime. Kaisei Decol and Zen Kaku
+Gothic New are served locally under the SIL Open Font License.
+
+## The Goat Is Mayor (v0.67.0)
+
+Open `/?game=the-goat-is-mayor` to play.
 
 - The crier reads only the last word of each line. Drag the brass rule
   or press **← / →** to wrap the fixed forecast. Hold **Shift** for

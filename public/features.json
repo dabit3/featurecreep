@@ -2133,15 +2133,32 @@
   },
   {
     "id": "table-seven",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Table Seven",
     "description": "Swim upstream on a sushi conveyor belt. Avoid landing on the same plate twice until the waiter’s shoes point toward table seven, then jump back on for a ride to the red exit.",
     "prompt": "You're a salmon swimming upstream on a sushi conveyor belt. Land on the same plate twice and somebody orders you. Watch the waiter's shoes. If they're pointing toward table seven, right beside the red exit, jump back onto that plate and enjoy the ride.",
     "author": "@pipipepe229222",
     "sourceUrl": "https://x.com/pipipepe229222/status/2134568294485053594",
-    "plannedVersion": "v0.68.0",
     "queuedAt": "2026-12-20T09:27:00Z",
-    "startedAt": "2026-12-22T18:07:15Z"
+    "startedAt": "2026-12-22T18:07:15Z",
+    "version": "v0.68.0",
+    "shippedAt": "2026-12-22T18:45:58Z",
+    "screenshots": [
+      { "src": "/media/v0.68.0/01-early-seating.webp", "alt": "Early Seating begins with the salmon on a cobalt plate. The waiter’s shoes point to Table 2." },
+      { "src": "/media/v0.68.0/02-ordered.webp", "alt": "A second landing too soon earns an order slip stamped Ordered for Table 2." },
+      { "src": "/media/v0.68.0/03-upstream.webp", "alt": "The salmon leaps upstream above four wet plates marked with blue rings." },
+      { "src": "/media/v0.68.0/04-table-seven.webp", "alt": "The waiter points his shoes toward Table 7 beside the red exit. A blue ring is one jump back." },
+      { "src": "/media/v0.68.0/05-picked-up.webp", "alt": "A hand lifts the salmon’s plate off the conveyor for the ride to Table 7." },
+      { "src": "/media/v0.68.0/06-red-exit.webp", "alt": "The salmon leaps off the waiter’s tray through the open door under the red EXIT sign." },
+      { "src": "/media/v0.68.0/07-portrait.webp", "alt": "Portrait view of the salmon splashing down on a third plate above the Back, Lane and Hop controls." },
+      { "src": "/media/v0.68.0/08-last-call.webp", "alt": "At Last Call, every booth is full and gaps in the belt force the salmon to switch lanes." },
+      { "src": "/media/v0.68.0/09-freedom.webp", "alt": "After three escapes, the salmon jumps out of the river under the moon and lanterns." }
+    ],
+    "video": {
+      "src": "/media/v0.68.0/table-seven.mp4",
+      "poster": "/media/v0.68.0/04-table-seven.webp",
+      "caption": "Get ordered at Table 2, then try again. This time, follow the waiter’s shoes to Table 7 and ride a wet plate to the red door."
+    }
   },
   {
     "id": "museum-of-borrowed-colors",
