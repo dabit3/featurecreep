@@ -2218,14 +2218,15 @@
   },
   {
     "id": "hiccup-museum",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Hiccup Museum",
     "description": "Turn the giraffe before each hiccup to aim its head through open windows and miss the vases. Leaves buy time but double the next launch. Escape the glass museum in seven hiccups.",
     "prompt": "A giraffe has hiccups in a glass museum. Each hiccup launches its neck in the direction it's facing. Turn it before every hiccup so its head pops through open windows, not vases. Feed it leaves to delay one hiccup, but the next is twice as big. Get it out in seven hiccups.",
     "author": "@SivaramPg",
     "sourceUrl": "https://x.com/SivaramPg/status/2134567119677444118",
     "plannedVersion": "v0.71.0",
-    "queuedAt": "2026-12-20T10:12:00Z"
+    "queuedAt": "2026-12-20T10:12:00Z",
+    "startedAt": "2026-12-22T21:45:00Z"
   },
   {
     "id": "birthday-candle-escape",
