@@ -1767,15 +1767,39 @@
   },
   {
     "id": "sandcastle-forecast",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Sandcastle Forecast",
     "description": "Give each sand tower a drop to stop it toppling into the next. Every drop makes your cloud lighter in the wind, and every pause invites another tower. Keep all three flags flying through the last gust.",
     "prompt": "You're a rain cloud.  Pause for a moment, and a child will build a tower of sand beneath you. Every tower requires a drop, or it topples onto the next. The rain makes you lighter, harder to ground. Keep those three flags aloft through the last gust. There are new winds every day.  Try to refill, without ordering tower sixteen.",
     "author": "@Pipc2025",
     "sourceUrl": "https://x.com/Pipc2025/status/2134524851335409711",
-    "plannedVersion": "v0.55.0",
     "queuedAt": "2026-12-20T06:21:22Z",
-    "startedAt": "2026-12-22T01:16:51Z"
+    "startedAt": "2026-12-22T01:16:51Z",
+    "shippedAt": "2026-12-22T01:50:02Z",
+    "version": "v0.55.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.55.0/bucket.webp",
+        "alt": "The cloud pauses between Coral and Gold. A child packs sand into a fourth tower beneath its shadow."
+      },
+      {
+        "src": "/media/v0.55.0/rain.webp",
+        "alt": "A drop falls toward the Blue flag in the first gust. The cloud has grown lighter and has one drop left."
+      },
+      {
+        "src": "/media/v0.55.0/surf.webp",
+        "alt": "The cloud dips into sea spray. It now holds four drops, with no extra tower ordered."
+      },
+      {
+        "src": "/media/v0.55.0/topple.webp",
+        "alt": "An unwatered tower has fallen into the Coral keep. The keep tips toward the surf, taking its flag with it."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.55.0/sandcastle-forecast.mp4",
+      "poster": "/media/v0.55.0/rain.webp",
+      "caption": "A pause brings the bucket. Rain binds the new tower and all three keeps, then the cloud skims the surf to refill before the next gust."
+    }
   },
   {
     "id": "postage-planet",

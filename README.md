@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Elevator Treaty (v0.54.0)
+## Sandcastle Forecast (v0.55.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=elevator-treaty`. No install or build needed.
+`/?game=sandcastle-forecast`. No install or build needed.
+
+- Keep three flags up through five gusts. **Play daily** uses today’s UTC
+  forecast. **Practice** rolls fresh winds. The pennants show their order.
+- Tap a tower to fly over and rain. Or drag the sky and tap **Rain**.
+  **← / →** or **A / D** steer, **Space** releases a drop, and **↓ / S**
+  sinks against the wind. Lighter clouds rise and drift farther.
+- Water the gold rings and refresh blue ones before they turn red.
+  Wind dries the sand faster. A falling tower can start a chain;
+  only a tower with more than four seconds of moisture stops it.
+- **Surf** or fly left to skim the spray and refill. A pause on bare sand
+  earns one drop but sends the child racing to build another tower there.
+- **P / Esc** pauses, **R** retries the same winds, **?** opens the guide
+  and **M** toggles synthesized surf, gusts, rain and bucket sounds.
+
+Canvas 2D animates the surf, moving shadows, flags and sand over original
+beach, cloud, builder and tower art generated with Nano Banana 2 via fal.ai.
+Shrikhand and Rethink Sans use the SIL Open Font License.
+
+## Elevator Treaty (v0.54.0)
+
+Open `/?game=elevator-treaty`.
 
 - Car A speaks in bells (**A / S / D / F** for single, double, triple or
   spaced). Car B speaks in floors (**1–4**). Every rhythm means one floor.
