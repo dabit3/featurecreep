@@ -24,6 +24,7 @@ body:has(#treaty:not([hidden])) {
   --mast: clamp(50px, 8dvh, 76px);
   --foot: clamp(40px, 6dvh, 56px);
   --reed: linear-gradient(90deg, #724019, #e4bb76, #fbe3b3, #bd884c 35%, #feebab 59%, #bc814c, #fce5a8, #713a12);
+  overflow-y: auto;
   background: #061312;
   font: 550 16px/1.2 var(--sans);
 }
@@ -301,8 +302,15 @@ body:has(#treaty:not([hidden])) #history-title { font: 400 31px/1 var(--display)
 
 /* Switchboard: five bays fitted to the available height of the desk. */
 #et-hall { display: grid; grid-template-columns: minmax(0, 1fr) clamp(342px, 39%, 760px); }
-#et-bank { position: relative; overflow: hidden; background: #061314; }
-#et-cars { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+#et-bank { container-type: size; position: relative; overflow: hidden; background: #061314; }
+/* Keep both annunciators in the central 670 units of the 1080 × 870 elevation. */
+#et-cars {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100%, 165cqh);
+  height: min(100%, 147cqw);
+}
 #et-panel {
   container: panel / size;
   position: relative;
@@ -600,10 +608,16 @@ body:has(#treaty:not([hidden])) #history-title { font: 400 31px/1 var(--display)
 @media (max-width: 350px) {
   #et-brand span { display: none; }
 }
-@media (max-height: 540px) and (orientation: landscape) {
+@media (max-height: 540px) {
   body:has(#treaty:not([hidden])) { --mast: 41px; --foot: 29px; --edge: 12px; }
-  #et-hall { grid-template-columns: minmax(0, 1fr) clamp(307px, 47%, 540px); grid-template-rows: 1fr; }
   #treaty #et-tools button { width: 34px; height: 34px; }
   #treaty .games-button { min-height: 38px; }
   body:has(#treaty:not([hidden])) :is(.version,.feature-count,.history-trigger,.devin-credit) { font-size: 12px; }
+}
+@media (max-height: 540px) and ((orientation: portrait) or (width < 450px)) {
+  #treaty:not([data-view=title]) { min-height: 430px; }
+  #et-hall { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) clamp(230px, 54dvh, 280px); }
+}
+@media (max-height: 540px) and (orientation: landscape) and (min-width: 450px) {
+  #et-hall { grid-template-columns: minmax(0, 1fr) clamp(307px, 47%, 540px); grid-template-rows: 1fr; }
 }
