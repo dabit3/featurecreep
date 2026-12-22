@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Sandcastle Forecast (v0.55.0)
+## Postage Planet (v0.56.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=sandcastle-forecast`. No install or build needed.
+`/?game=postage-planet`. No install or build needed.
+
+- Pick a route with a stamp or **← / →**. **Start delivery** or **Space**
+  starts the last-pickup clock. Your best delivery times mark the stamps.
+- Tap a road or its stamp when its number turns green. **Space** stamps
+  the next road from the bottom up. Use **1–3** to pin roads out of order.
+  Other strips keep turning. Peel a miss for a two-second penalty.
+- Tap **Run** or hold **↑ / W** to cross the connected roads. Don't wait
+  for all three stamps if time is short: the letter has to land before
+  the lid shuts. **Space** also runs once the path is complete.
+- **P / Esc** pauses, **R** retries, **?** opens the guide, and **M**
+  toggles synthesized footsteps, stamps, brass hinges and chimes.
+
+Canvas 2D projects moving painted panoramas onto three latitude drums.
+The cobbled bridges, touch targets and running path share that projection.
+Original miniature scenery, lettering and sprites use Nano Banana 2 via
+fal.ai. National Park uses the SIL Open Font License; Yellowtail and
+Special Elite use the Apache License 2.0.
+
+## Sandcastle Forecast (v0.55.0)
+
+Open `/?game=sandcastle-forecast`.
 
 - Keep three flags up through five gusts. **Play daily** uses today’s UTC
   forecast. **Practice** rolls fresh winds. The pennants show their order.

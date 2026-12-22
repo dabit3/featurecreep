@@ -1803,15 +1803,39 @@
   },
   {
     "id": "postage-planet",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Postage Planet",
     "description": "Run across a spinning globe on a postcard. Pin sections of road in place with three stamps to make a path to the mailbox before it shuts.",
     "prompt": "Add Postage Planet. You’re a tiny mail carrier running across a spinning globe on a postcard. Every stamp you place pins that spot in place while the rest of the world keeps turning. Use three stamps to line up the roads and deliver the letter before the mailbox shuts.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134516518071500943",
-    "plannedVersion": "v0.56.0",
     "queuedAt": "2026-12-20T06:35:30Z",
-    "startedAt": "2026-12-22T02:17:46Z"
+    "startedAt": "2026-12-22T02:17:46Z",
+    "shippedAt": "2026-12-22T02:50:58Z",
+    "version": "v0.56.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.56.0/second-green.webp",
+        "alt": "The red plane stamp holds the first road still as Porto Sole’s second gate turns green."
+      },
+      {
+        "src": "/media/v0.56.0/running.webp",
+        "alt": "The carrier runs up two pinned cobblestone roads while the top of the globe keeps turning."
+      },
+      {
+        "src": "/media/v0.56.0/delivered.webp",
+        "alt": "Three perfect stamps and a Delivered postmark on the Porto Sole postcard."
+      },
+      {
+        "src": "/media/v0.56.0/monte-neve.webp",
+        "alt": "The third road lines up under the red mailbox on snowy Monte Neve."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.56.0/porto-sole.mp4",
+      "poster": "/media/v0.56.0/second-green.webp",
+      "caption": "Pin three moving roads and sprint across Porto Sole to deliver the letter before the lid shuts."
+    }
   },
   {
     "id": "typo-crane",
