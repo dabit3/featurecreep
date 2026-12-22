@@ -2133,14 +2133,15 @@
   },
   {
     "id": "table-seven",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Table Seven",
     "description": "Swim upstream on a sushi conveyor belt. Avoid landing on the same plate twice until the waiter’s shoes point toward table seven, then jump back on for a ride to the red exit.",
     "prompt": "You're a salmon swimming upstream on a sushi conveyor belt. Land on the same plate twice and somebody orders you. Watch the waiter's shoes. If they're pointing toward table seven, right beside the red exit, jump back onto that plate and enjoy the ride.",
     "author": "@pipipepe229222",
     "sourceUrl": "https://x.com/pipipepe229222/status/2134568294485053594",
     "plannedVersion": "v0.68.0",
-    "queuedAt": "2026-12-20T09:27:00Z"
+    "queuedAt": "2026-12-20T09:27:00Z",
+    "startedAt": "2026-12-22T18:07:15Z"
   },
   {
     "id": "museum-of-borrowed-colors",
