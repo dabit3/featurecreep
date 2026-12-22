@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Dewdrop Navigation (v0.64.0)
+## Exit Signs (v0.65.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=dewdrop-navigation`. No install or build needed.
+`/?game=exit-signs`. No install or build needed.
+
+- You're the running man on the exit sign. Tap to move, take an arrow off
+  a wall, then tap the ladder to fit a step. Or walk with **← / →** or
+  **A / D** and press **Space** to act.
+- Each arrow moves the waiting crowd left by its number of tiles (one on
+  the first floor). Push the bottom step to send visitors on the green strip
+  toward the exit before anyone crosses the stripes.
+- Finish the ladder to bring down the visitor in yellow. Turn the bottom
+  step one last time, then walk through the exit yourself.
+- **Z** undoes a move, **R** retries a floor, **?** opens help, **P / Esc**
+  pauses and **M** toggles sound (off by default). Pause to reduce motion
+  or start again from the first floor.
+
+Canvas 2D layers animated figures, reflected light and glass steps over
+original architectural artwork made with fal.ai. Web Audio synthesizes the
+signs, footsteps and chimes. Hanken Grotesk and Geist Mono are served
+locally under the SIL Open Font License.
+
+## Dewdrop Navigation (v0.64.0)
+
+Open `/?game=dewdrop-navigation` to play.
 
 - Drag and hold, use the tilt buttons or **arrows / WASD** to tip
   the leaf. The boat glides downhill and the inverted map in the drop

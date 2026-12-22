@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#09352d"', html)
+            self.assertIn('<meta name="theme-color" content="#0c1313"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Dewdrop Navigation · FeatureCreep</title>', html)
-            self.assertIn(f'href="{prefix}/src/features/dew/art/mark.webp"', html)
+            self.assertIn('<title>Exit Signs · FeatureCreep</title>', html)
+            self.assertIn(f'href="{prefix}/src/features/exit/art/mark.svg"', html)
+            self.assertIn(f'href="{prefix}/exit.css"', html)
+            self.assertRegex(html, r'<button id="ex-sound"[^>]*aria-pressed="false"')
+            gallery = output / prefix.lstrip("/") / "src/features/exit/art"
+            for floor in ["hall", "atrium", "wing"]:
+                for shape in ["", "-tall"]:
+                    self.assertEqual((gallery / f"{floor}{shape}.webp").read_bytes()[8:12], b"WEBP")
+            self.assertIn(f'src="{prefix}/src/features/dew/art/mark.webp"', html)
             self.assertIn(f'href="{prefix}/dew.css"', html)
             self.assertRegex(html, r'<button id="dew-sound"[^>]*aria-pressed="false"')
             meadow = output / prefix.lstrip("/") / "src/features/dew/art"
@@ -300,6 +307,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "exit-signs")
+            self.assertNotIn("exit-signs", menu)
             self.assertEqual(menu.pop(0), "dewdrop-navigation")
             self.assertNotIn("dewdrop-navigation", menu)
             self.assertEqual(menu.pop(0), "pelican-lost-and-found")

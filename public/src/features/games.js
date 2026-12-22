@@ -1,4 +1,8 @@
 export const gamePages = {
+  'exit-signs': {
+    title: 'Exit Signs', section: '#exit-signs', fallback: '#ex-error',
+    icon: './exit/art/mark.svg',
+  },
   'dewdrop-navigation': {
     title: 'Dewdrop Navigation', section: '#dew', fallback: '#dew-error',
     icon: './dew/art/mark.webp',
@@ -251,5 +255,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'dewdrop-navigation';
+  return Object.hasOwn(gamePages, game) ? game : 'exit-signs';
 }
