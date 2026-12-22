@@ -1875,14 +1875,15 @@
   },
   {
     "id": "dead-heat",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Dead Heat",
     "description": "Pull the finish tape to get four rockets across the line in the same millisecond. Let go when the threads turn red or the tape will snap.",
     "prompt": "Four rockets compete and you have to get them all to cross a finishing line together – at the same moment. You do NOT control the rockets. To move the slowest rocket away from the others, pull on the tape. When the threads become red, stop pulling or the tape will break. The space between the rockets is measured in milliseconds. Only three positions are available on the award stand.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134529090891727008",
     "plannedVersion": "v0.58.0",
-    "queuedAt": "2026-12-20T07:05:51Z"
+    "queuedAt": "2026-12-20T07:05:51Z",
+    "startedAt": "2026-12-22T04:22:16Z"
   },
   {
     "id": "two-cuts-one-tilt",
