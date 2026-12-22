@@ -141,7 +141,11 @@ export async function mountSnow(section) {
       case 'undo': release(); g.undo(); break;
       case 'retry': begin(g.index); break;
       case 'honk': g.honk(); break;
-      case 'blade': g.lift(); break;
+      case 'blade':
+        g.lift();
+        // A raised blade stops at the next drift even if the key is still down.
+        if (!g.raised && held.size) steer();
+        break;
       case 'flip': g.flip(reduced.checked); break;
       case 'sound': buttons.sound.setAttribute('aria-pressed', audio.toggle()); break;
       case 'next': if (g.result === 'won') begin((g.index + 1) % passes.length); break;
