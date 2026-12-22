@@ -16,12 +16,12 @@ const text = (element, value) => {
   if (element.textContent !== value) element.textContent = value;
 };
 
-function instruction(g) {
+function instruction(g, target) {
   if (g.directed) return ['exit', 'Leave through the exit', g.safe < g.total
     ? 'Follow the visitors. You’ll wait for them at the door.' : 'You’re the last one here.'];
   if (g.held !== null) return ['place', 'Fit the arrow to the ladder', g.rungs.length + 1 === g.floor.signs.length
     ? 'One last step for the visitor upstairs.' : 'Each arrow moves the crowd to the left.'];
-  if (g.nearest() === 'ladder') return ['push', 'Push the first step',
+  if (target === 'ladder') return ['push', 'Push the first step',
     'Send everyone on green toward the exit.'];
   if (g.index === 0 && !g.rungs.length) return ['take', 'Take a wall arrow', 'Build a ladder for the visitor in yellow.'];
   if (g.index && !g.rungs.length) return ['take', 'Choose a wall arrow', 'The number is how many tiles visitors walk left.'];
@@ -54,8 +54,9 @@ export async function mountExit(root) {
   };
 
   function updateStatus() {
+    const target = game.nearest();
     const status = [game.index, game.held, game.rungs.length, game.pushes, game.safe, game.canUndo,
-      game.nearest(), game.noteUntil > game.time && game.note, game.result].join('/');
+      target, game.noteUntil > game.time && game.note, game.result].join('/');
     if (lastStatus === status) return;
     lastStatus = status;
     text(el('number'), pad(game.index + 1));
@@ -67,9 +68,13 @@ export async function mountExit(root) {
     }
     Array.from(counters.children).forEach((person, i) => person.classList.toggle('ex-rescued', i < game.safe));
     el('undo').disabled = !game.canUndo;
-    const [symbol, verb, hint] = instruction(game);
+    const [symbol, verb, hint] = instruction(game, target);
     el('symbol').setAttribute('d', symbols[symbol]);
     text(el('verb'), verb);
+    const sign = game.floor.signs[target];
+    text(el('selection'), sign
+      ? `Arrow ${target + 1} from the left. Moves visitors ${sign.steps} ${sign.steps === 1 ? 'tile' : 'tiles'} left.`
+      : '');
     text(el('hint'), game.note && game.noteUntil > game.time ? game.note : hint);
     const arrows = game.floor.signs.map((s, i) => game.available(i) ? s.steps : 'empty');
     const tiles = game.people.filter(waiting).map(p => p.tile);
