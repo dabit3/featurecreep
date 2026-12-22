@@ -340,7 +340,10 @@ export async function mountMuseum(root) {
     held.delete(id);
     paint();
   });
-  window.addEventListener('blur', stopInput);
+  window.addEventListener('blur', () => {
+    if (!blocked() && game.phase === 'playing') open(false);
+    else stopInput();
+  });
   document.addEventListener('visibilitychange', () => document.hidden ? pause() : paint());
   new ResizeObserver(() => { view.resize(); paint(); }).observe(canvas);
   $('#mb-loading').hidden = true;
