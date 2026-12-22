@@ -2105,15 +2105,31 @@
   },
   {
     "id": "the-goat-is-mayor",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "The Goat Is Mayor",
     "description": "The town crier reads only the last word on each line. Slide the newspaper’s right margin between breaths to turn the forecast into THE GOAT IS MAYOR without changing a word.",
     "prompt": "The town crier reads only the last word of each line. Drag the newspaper's right margin between breaths until his weather report announces THE GOAT IS MAYOR. You can't change a word.",
     "author": "@angelr_co",
     "sourceUrl": "https://x.com/angelr_co/status/2134574535600943510",
-    "plannedVersion": "v0.67.0",
     "queuedAt": "2026-12-20T09:20:42Z",
-    "startedAt": "2026-12-22T16:27:12Z"
+    "startedAt": "2026-12-22T16:27:12Z",
+    "version": "v0.67.0",
+    "shippedAt": "2026-12-22T17:28:10Z",
+    "screenshots": [
+      { "src": "/media/v0.67.0/01-morning-forecast.webp", "alt": "A town crier and a crowned goat face the morning forecast. The first line ends in “from” instead of “the”." },
+      { "src": "/media/v0.67.0/02-brass-rule.webp", "alt": "The crier calls “THE!” as the brass rule slides into place to end the second line with “goat”." },
+      { "src": "/media/v0.67.0/03-crier-calls.webp", "alt": "“GOAT!” echoes across the square. Two green check marks hold the first two lines in place." },
+      { "src": "/media/v0.67.0/04-misprint.webp", "alt": "The crier shouts “FEET!” instead of “IS!” A red Misprint stamp appears and the goat looks horrified." },
+      { "src": "/media/v0.67.0/05-mayor.webp", "alt": "The villagers toss their hats as the crier calls “MAYOR!” and the goat gets a larger crown." },
+      { "src": "/media/v0.67.0/06-afternoon-extra.webp", "alt": "Storm clouds gather over the Afternoon Extra. The fourth line must end one word earlier, on “mayor”." },
+      { "src": "/media/v0.67.0/07-evening-edition.webp", "alt": "At dusk the final edition declares FREE HAY FOR THE GOAT." },
+      { "src": "/media/v0.67.0/08-portrait.webp", "alt": "In portrait view the crier and goat watch over the newspaper as the third line falls into place." }
+    ],
+    "video": {
+      "src": "/media/v0.67.0/the-goat-is-mayor.mp4",
+      "poster": "/media/v0.67.0/03-crier-calls.webp",
+      "caption": "Slide the brass rule between breaths and turn the morning forecast into THE GOAT IS MAYOR without changing a word."
+    }
   },
   {
     "id": "table-seven",

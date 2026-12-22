@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#0b2a37"', html)
+            self.assertIn('<meta name="theme-color" content="#092c32"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,16 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Snow Globe School Buses · FeatureCreep</title>', html)
-            self.assertIn(f'href="{prefix}/src/features/snow/art/badge.webp"', html)
+            self.assertIn('<title>The Goat Is Mayor · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/mayor/art/mark.svg"', html)
+            self.assertRegex(html, r'<button id="gm-sound"[^>]*aria-pressed="false"')
+            self.assertIn(f'src="{prefix}/src/features/snow/art/badge.webp"', html)
+            self.assertIn(f'href="{prefix}/mayor.css"', html)
+            mayor = output / prefix.lstrip("/") / "src/features/mayor/art"
+            for image in ["square", "gale", "dusk", "bell", "goat", "crier", "crowd", "paper", "ribbon", "weather"]:
+                self.assertTrue((mayor / f"{image}.webp").is_file())
+            for image in ["grip", "mark"]:
+                self.assertTrue((mayor / f"{image}.svg").is_file())
             self.assertIn(f'href="{prefix}/snow.css"', html)
             self.assertRegex(html, r'<button id="sg-sound"[^>]*aria-pressed="false"')
             globe = output / prefix.lstrip("/") / "src/features/snow/art"
@@ -315,6 +323,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "the-goat-is-mayor")
+            self.assertNotIn("the-goat-is-mayor", menu)
             self.assertEqual(menu.pop(0), "snow-globe-school-buses")
             self.assertNotIn("snow-globe-school-buses", menu)
             self.assertEqual(menu.pop(0), "exit-signs")

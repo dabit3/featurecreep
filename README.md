@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Snow Globe School Buses (v0.66.0)
+## The Goat Is Mayor (v0.67.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=snow-globe-school-buses`. No install or build needed.
+`/?game=the-goat-is-mayor`. No install or build needed.
+
+- The crier reads only the last word of each line. Drag the brass rule
+  or press **← / →** to wrap the fixed forecast. Hold **Shift** for
+  larger steps. Aim for **THE GOAT IS MAYOR** in the Morning Forecast.
+- Ring the bell (**Space**) to lock the first line. Move the rule between
+  breaths to steer the next word. Only the unread lines reflow. Press
+  **Space** to call a word early or switch **Auto** to **Manual** to
+  take your time. The afternoon and evening editions need several widths.
+- **Z** undoes one word, **R** resets the edition, **P / Esc** pauses,
+  **?** opens help and **M** toggles sound (off by default).
+
+The town square layers animated cutouts over original fal.ai artwork.
+Web Audio synthesizes the handbell, breaths, type, crowd and goat. The
+broadsheet uses local Newsreader and Pirata One fonts and respects the
+system reduced-motion setting.
+
+## Snow Globe School Buses (v0.66.0)
+
+Open `/?game=snow-globe-school-buses` to play.
 
 - Drag the red plow, tap ahead or hold **← / →** or **A / D**. Clear
   Holly Vale’s road, then honk (**Space / H**) when the bridge lights go
