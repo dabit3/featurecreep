@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#75c5e2"', html)
+            self.assertIn('<meta name="theme-color" content="#562d1b"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,17 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Sandcastle Forecast · FeatureCreep</title>', html)
-            self.assertIn(f'href="{prefix}/src/features/sandcastle/art/breaker.svg"', html)
+            self.assertIn('<title>Postage Planet · FeatureCreep</title>', html)
+            self.assertIn(f'href="{prefix}/src/features/postage/art/airmail.svg"', html)
+            self.assertIn(f'href="{prefix}/postage.css"', html)
+            self.assertIn(f'src="{prefix}/src/features/postage/art/title.webp"', html)
+            self.assertRegex(html, r'<button id="pg-sound"[^>]*aria-pressed="false"')
+            postal = output / prefix.lstrip("/") / "src/features/postage/art"
+            for image in ["title", "carrier", "postbox", "stamp1", "stamp2", "stamp3", "desk", "cotton",
+                          "coast", "hill", "alps", "winter", "dusk", "plane", "cloud", "light", "boat",
+                          "trees", "beacon", "village", "forest", "summit", "office", "canal", "cards", "press", "pen"]:
+                self.assertTrue((postal / f"{image}.webp").is_file(), image)
+            self.assertIn(f'src="{prefix}/src/features/sandcastle/art/breaker.svg"', html)
             self.assertIn(f'href="{prefix}/sandcastle.css"', html)
             beach = output / prefix.lstrip("/") / "src/features/sandcastle/art"
             for image in ["letters", "cove", "vertical", "cloud", "light", "keep", "keep-wet",
@@ -229,9 +238,9 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
-            self.assertEqual(menu[:29], ["sandcastle-forecast", "elevator-treaty", "three-sips", "octopus-mail", "accordion-penalties", "fox-on-the-keys", "punctured-moon", "one-battery", "teapot-lighthouse", "one-spool", "eclipse-smuggler", "strawberry-clock", "three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
-            self.assertEqual(len(menu), 53)
-            self.assertEqual(len(set(menu)), 53)
+            self.assertEqual(menu[:30], ["postage-planet", "sandcastle-forecast", "elevator-treaty", "three-sips", "octopus-mail", "accordion-penalties", "fox-on-the-keys", "punctured-moon", "one-battery", "teapot-lighthouse", "one-spool", "eclipse-smuggler", "strawberry-clock", "three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
+            self.assertEqual(len(menu), 54)
+            self.assertEqual(len(set(menu)), 54)
             self.assertNotIn("irl-spaces", menu)
             self.assertNotIn("marsbound", menu)
             self.assertIn(f'href="{prefix}/styles.css"', html)
