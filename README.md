@@ -3,11 +3,34 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Hiccup Museum (v0.71.0)
+## Birthday Candle Escape (v0.72.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=hiccup-museum`. No install or build needed.
+`/?game=birthday-candle-escape`. No install or build needed.
+
+- Escape the cake, cross the tea service and reach the window before
+  the last note. Walk with **← / →** or **A / D** and jump forward with
+  **↑ / W**. You stop at each edge. The sparks trace a reachable jump.
+- **Pour Wax Stair (Space / E / X)** spends 8% of your starting wax to
+  raise a step at the edge. Walk onto it and jump. Every stair shortens
+  your candle and lowers your next jump.
+- Hold **Duck (↓ / S)** under a glass dome to stop melting. The hot
+  draft can't reach you, but the air lasts just four seconds. Let go
+  to breathe. On touch, hold multiple controls with separate fingers.
+- **Z** undoes the last leap or pour. **R** retries a stage. **?** opens
+  help. **P / Esc** pauses for reduced motion or a full reset. **M**
+  enables the music box and effects. Sound starts off.
+
+The candlelight, reflections and shadows follow the wick in Canvas 2D.
+The 120 Hz physics steps and the jump preview share the same parabolic
+flight. Original artwork uses fal.ai. Web Audio synthesizes the birthday
+song and the last gust. Merienda and SUSE are served locally under the
+SIL Open Font License.
+
+## Hiccup Museum (v0.71.0)
+
+Open `/?game=hiccup-museum` to play.
 
 - Get Pippin through six windows in seven hiccups. Tap or drag across
   the gallery, hold the turn buttons or use **arrows / WASD / Q / E**.

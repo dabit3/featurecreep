@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#103f43"', html)
+            self.assertIn('<meta name="theme-color" content="#16122e"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Hiccup Museum · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/hiccup/art/mark.webp"', html)
+            self.assertIn('<title>Birthday Candle Escape · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/candle/art/mark.webp"', html)
+            self.assertRegex(html, r'<button id="ce-sound"[^>]*aria-pressed="false"')
+            self.assertIn(f'href="{prefix}/candle.css"', html)
+            candle = output / prefix.lstrip("/") / "src/features/candle/art"
+            for image in ["mark", "title", "ballroom", "room", "wick", "step", "base", "middle",
+                          "top", "cup", "sugar", "macaron", "saucer", "stand", "window"]:
+                self.assertEqual((candle / f"{image}.webp").read_bytes()[8:12], b"WEBP", image)
+            self.assertIn(f'src="{prefix}/src/features/hiccup/art/mark.webp"', html)
             self.assertRegex(html, r'<button id="hm-sound"[^>]*aria-pressed="false"')
             self.assertIn(f'href="{prefix}/hiccup.css"', html)
             hiccup = output / prefix.lstrip("/") / "src/features/hiccup/art"
@@ -352,6 +359,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "birthday-candle-escape")
+            self.assertNotIn("birthday-candle-escape", menu)
             self.assertEqual(menu.pop(0), "hiccup-museum")
             self.assertNotIn("hiccup-museum", menu)
             self.assertEqual(menu.pop(0), "knitted-road")
