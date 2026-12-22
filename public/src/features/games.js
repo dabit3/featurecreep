@@ -1,4 +1,8 @@
 export const gamePages = {
+  'shared-tuesday': {
+    title: 'Shared Tuesday', section: '#tuesday', fallback: '#st-error',
+    icon: './tuesday/art/mark.webp',
+  },
   'moon-counterweight': {
     title: 'Moon Counterweight', section: '#recital', fallback: '#mc-error',
     icon: './recital/art/mark.webp',
@@ -235,5 +239,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'moon-counterweight';
+  return Object.hasOwn(gamePages, game) ? game : 'shared-tuesday';
 }

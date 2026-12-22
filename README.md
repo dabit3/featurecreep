@@ -3,11 +3,35 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Moon Counterweight (v0.60.0)
+## Shared Tuesday (v0.61.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=moon-counterweight`. No install or build needed.
+`/?game=shared-tuesday`. No install or build needed.
+
+- Tap, drag or move **12** with **← / →** or **A / D**. Right gives
+  time to the baker; left gives it to the florist. Each notch shifts
+  fifteen minutes. **Space** or **Start Tuesday** starts the clock.
+- Heat raises the cake and dries the stems. Around 50% dew, tap the
+  bottle, flowers or **Mist**, or press **Space**. A spritz restores
+  moisture but takes 22°C out of the oven. A cold cake stops rising.
+- Follow the gold marks on both gauges. Every flower must open within
+  the order’s tolerance of the cake's last rise, all in the gold end
+  of the timeline. Tap the couple's names to choose a different wedding.
+- **P / Esc** pauses and resumes. **R** retries the current order;
+  the reset arrow returns to setup. **?** opens instructions and the
+  reduced-motion setting, which follows the system preference by default.
+  **M** or the speaker turns on sound.
+
+Canvas 2D layers the sponge, stems, petals and water over original atelier
+art made with fal.ai. A fixed-step simulation tracks temperature, dew and
+the twelve opening times. Web Audio synthesizes the oven, spritz, clock
+and bells. Petrona and Be Vietnam Pro are served locally under the SIL
+Open Font License.
+
+## Moon Counterweight (v0.60.0)
+
+Open `/?game=moon-counterweight`.
 
 - You're the squirrel on the winch. Tap the speaker or press **M** to
   enable sound. Start with **Space** or **Begin recital**.
