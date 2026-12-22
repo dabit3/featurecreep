@@ -2077,15 +2077,31 @@
   },
   {
     "id": "snow-globe-school-buses",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Snow Globe School Buses",
     "description": "Flip the globe and the snow you plowed lands on the other village’s road. Get both buses home by sheltering one under a bridge and saving the snowbank that holds up the other bridge.",
     "prompt": "Two villages share a snow globe. Plow a road for one school bus, flip the globe and your snow buries the other road. Honk to stop the first bus under a bridge. Get both buses home without clearing the snowbank that supports the second bridge.",
     "author": "@pipipepe229222",
     "sourceUrl": "https://x.com/pipipepe229222/status/2134571162554241175",
-    "plannedVersion": "v0.66.0",
     "queuedAt": "2026-12-20T09:04:54Z",
-    "startedAt": "2026-12-22T14:54:22Z"
+    "startedAt": "2026-12-22T14:54:22Z",
+    "version": "v0.66.0",
+    "shippedAt": "2026-12-22T15:46:20Z",
+    "screenshots": [
+      { "src": "/media/v0.66.0/01-twin-pine-pass.webp", "alt": "Two snowy villages share a glass globe. A red plow and a yellow bus wait at the foot of Twin Pine Pass." },
+      { "src": "/media/v0.66.0/02-green-honk-cue.webp", "alt": "Green lamps on the timber bridge signal when to honk as the first bus approaches the shelter." },
+      { "src": "/media/v0.66.0/03-snow-in-flight.webp", "alt": "Snow tumbles across the turning globe while the bus stays safe under the bridge." },
+      { "src": "/media/v0.66.0/04-lifting-over-the-bank.webp", "alt": "The plow raises its blade over a striped snowbank supporting the Pine Ridge trestle." },
+      { "src": "/media/v0.66.0/05-both-buses-home.webp", "alt": "Both school buses are home in four cuts, with the striped bank and bridge still standing." },
+      { "src": "/media/v0.66.0/06-timber-trestle.webp", "alt": "At sunset on Timber Trestle the lower road has two striped banks to protect." },
+      { "src": "/media/v0.66.0/07-high-ridge.webp", "alt": "A lit pine overlooks the sheltered bus at High Ridge. Packed snow fills the gap between the two banks below." },
+      { "src": "/media/v0.66.0/08-portrait.webp", "alt": "In portrait view the Honk, Flip and Lift Blade controls sit below the globe and its walnut base." }
+    ],
+    "video": {
+      "src": "/media/v0.66.0/snow-globe-school-buses.mp4",
+      "poster": "/media/v0.66.0/02-green-honk-cue.webp",
+      "caption": "Honk under the bridge, flip the globe and lift the blade over the striped bank to get both buses home on Twin Pine Pass."
+    }
   },
   {
     "id": "the-goat-is-mayor",

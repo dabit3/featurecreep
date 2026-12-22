@@ -1,4 +1,8 @@
 export const gamePages = {
+  'snow-globe-school-buses': {
+    title: 'Snow Globe School Buses', section: '#snow-globe', fallback: '#sg-error',
+    icon: './snow/art/badge.webp',
+  },
   'exit-signs': {
     title: 'Exit Signs', section: '#exit-signs', fallback: '#ex-error',
     icon: './exit/art/mark.svg',
@@ -255,5 +259,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'exit-signs';
+  return Object.hasOwn(gamePages, game) ? game : 'snow-globe-school-buses';
 }

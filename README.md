@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Exit Signs (v0.65.0)
+## Snow Globe School Buses (v0.66.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=exit-signs`. No install or build needed.
+`/?game=snow-globe-school-buses`. No install or build needed.
+
+- Drag the red plow, tap ahead or hold **← / →** or **A / D**. Clear
+  Holly Vale’s road, then honk (**Space / H**) when the bridge lights go
+  green to brake under cover. Honked early? Honk again to roll on.
+- Flip (**F**) to drop all that snow on Pine Ridge. Lift the blade (**L**)
+  to cross each striped bank, then lower it on the far side. The banks
+  hold up the trestle. At High Ridge, sweep back over the packed center.
+- Get Pine Ridge’s bus home, flip back, clear the way out and honk to
+  release the sheltered bus. Try all three passes in as few cuts as possible.
+- **Z** undoes, **R** retries and **?** opens help. Pause with **P / Esc**
+  to change pass, reset the trip or turn on reduced motion and untimed
+  stops. **M** toggles sound, off by default.
+
+Canvas 2D layers original fal.ai miniature art with a glass lens, moving
+snow and lit vehicles. Web Audio synthesizes the motor, horn, scrape,
+avalanche and bells. Sofia Sans Condensed, Nunito Sans and Lobster Two
+are served locally under the SIL Open Font License.
+
+## Exit Signs (v0.65.0)
+
+Open `/?game=exit-signs` to play.
 
 - You're the running man on the exit sign. Tap to move, take an arrow off
   a wall, then tap the ladder to fit a step. Or walk with **← / →** or
