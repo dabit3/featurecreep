@@ -1,4 +1,8 @@
 export const gamePages = {
+  'hiccup-museum': {
+    title: 'Hiccup Museum', section: '#hiccup', fallback: '#hm-error',
+    icon: './hiccup/art/mark.webp',
+  },
   'knitted-road': {
     title: 'Knitted Road', section: '#knit', fallback: '#kr-error',
     icon: './knit/art/mark.webp',
@@ -275,5 +279,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'knitted-road';
+  return Object.hasOwn(gamePages, game) ? game : 'hiccup-museum';
 }

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fff0ce" />
-    <meta name="description" content="Grandma knits the road as you drive to the wedding. Honk for red grip or blue ice, dodge her sleeves and beat the last stitch." />
-    <title>Knitted Road · FeatureCreep</title>
-    <link rel="icon" href="/src/features/knit/art/mark.webp" />
+    <meta name="theme-color" content="#103f43" />
+    <meta name="description" content="One giraffe. Six open windows. Seven hiccups. Turn before each hiccup, dodge priceless vases and feed Pippin acacia leaves to double the next launch." />
+    <title>Hiccup Museum · FeatureCreep</title>
+    <link rel="icon" href="/src/features/hiccup/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -77,6 +77,7 @@
     <link rel="stylesheet" href="/seven.css" />
     <link rel="stylesheet" href="/museum.css" />
     <link rel="stylesheet" href="/knit.css" />
+    <link rel="stylesheet" href="/hiccup.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -86,6 +87,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=hiccup-museum" data-game="hiccup-museum">Hiccup Museum</a>
         <a href="/?game=knitted-road" data-game="knitted-road">Knitted Road</a>
         <a href="/?game=museum-of-borrowed-colors" data-game="museum-of-borrowed-colors">Museum of Borrowed Colors</a>
         <a href="/?game=table-seven" data-game="table-seven">Table Seven</a>
@@ -156,6 +158,101 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="hiccup" aria-label="Hiccup Museum" hidden>
+      <header class="hm-rail">
+        <a class="hm-brand" href="/?game=hiccup-museum" aria-label="FeatureCreep — Hiccup Museum">
+          <img src="/src/features/hiccup/art/mark.webp" alt="" width="216" height="247" />
+          <span>Feature<b>Creep</b></span>
+        </a>
+        <button class="games-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <div class="hm-tools">
+          <button id="hm-sound" type="button" aria-label="Sound" title="Sound (M)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="hm-muted" d="m16 10 5 5m0-5-5 5"/><path class="hm-audible" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+          </button>
+          <button id="hm-undo" type="button" aria-label="Undo" title="Undo last hiccup (Z)" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 6 6 6M4 10h11a5 5 0 0 1 0 10h-4"/></svg>
+          </button>
+          <button id="hm-help" type="button" aria-label="Help" title="Help (?)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.3 2.7Q12 12.3 12 14m0 2.5v.1"/></svg><span>Help</span>
+          </button>
+          <button id="hm-pause" type="button" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14m7-14v14" stroke-width="4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="hm-hall">
+        <canvas id="hm-scene" tabindex="0" aria-label="Turn Pippin to face the open window. Tap or drag to aim, or use arrow keys. Space feeds leaves."></canvas>
+        <h1 class="hm-sign"><img src="/src/features/hiccup/art/sign.webp" alt="Hiccup Museum" width="810" height="474" /></h1>
+        <div class="hm-tour hm-tablet">
+          <span class="hm-label" id="hm-gallery">Gallery I of III</span>
+          <strong id="hm-name">Sunlit Conservatory</strong>
+          <div id="hm-arches" role="img" aria-label="0 of 6 windows cleared">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="hm-stock hm-tablet">
+          <span class="hm-label">Hiccups left</span>
+          <strong id="hm-left">7</strong>
+          <div id="hm-beads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div id="hm-guide" role="status">Opening the conservatory…</div>
+        <div id="hm-error" role="alert" hidden>We couldn’t open the museum. <a href="/?game=hiccup-museum">Try again</a></div>
+        <section id="hm-result" class="hm-ticket" aria-labelledby="hm-verdict" hidden>
+          <span class="hm-label" id="hm-stamp"></span>
+          <h2 id="hm-verdict" tabindex="-1"></h2>
+          <p id="hm-story"></p>
+          <div class="hm-options">
+            <button type="button" class="hm-primary" id="hm-retry">Retry</button>
+            <button type="button" id="hm-again">Undo</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="hm-console">
+        <div class="hm-turn">
+          <button id="hm-leftward" type="button" aria-label="Turn left" title="Turn left (←, A or Q)">
+            <svg viewBox="0 0 44 27" aria-hidden="true"><path d="m15 2-13 10 13 10v-6c13 0 21 1 27 9C40 11 30 7 15 7Z"/></svg>
+            <span>Left</span>
+          </button>
+          <button id="hm-rightward" type="button" aria-label="Turn right" title="Turn right (→, D or E)">
+            <svg viewBox="0 0 44 27" aria-hidden="true"><path d="m29 2 13 10-13 10v-6C16 16 8 17 2 25 4 11 14 7 29 7Z"/></svg>
+            <span>Right</span>
+          </button>
+        </div>
+        <div class="hm-clock" role="timer" aria-label="Next hiccup">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="44"/>
+            <circle cx="50" cy="50" r="44" id="hm-dial" pathLength="100"/>
+          </svg>
+          <span class="hm-label" id="hm-next">Next hic</span>
+          <strong id="hm-seconds">4.8</strong>
+        </div>
+        <button type="button" id="hm-feed" title="Feed leaves (Space, F or L)">
+          <img src="/src/features/hiccup/art/bowl.webp" alt="" width="648" height="376" draggable="false" />
+          <span><b id="hm-action">Feed Leaves</b><small id="hm-effect">+2.4s · 2× reach</small></span>
+        </button>
+      </div>
+
+      <dialog id="hm-book" class="hm-ticket" aria-labelledby="hm-heading">
+        <span class="hm-label">Hiccup Museum</span>
+        <h2 id="hm-heading">Tour paused</h2>
+        <div id="hm-instructions">
+          <p>Get Pippin through <b>six windows in seven hiccups.</b> His neck shoots out at zero. Leave the vases in one piece!</p>
+          <p><b>Turn.</b> Tap a window, drag across the hall or hold the arrows. Keep the green check in the gap as the shutters slide.</p>
+          <p><b>Feed Leaves.</b> One mouthful buys 2.4 seconds and doubles the next launch. You need it at <b>FAR</b> windows. Watch out: distant vases are now in reach too.</p>
+          <p class="hm-keys">Turn: arrows, WASD, Q / E · Feed: Space, F, L<br>Undo: Z · Retry: R · Pause: P · Sound: M</p>
+        </div>
+        <label class="hm-motion"><input type="checkbox" id="hm-motion" /> Reduce motion</label>
+        <div class="hm-options">
+          <button id="hm-resume" class="hm-primary" type="button" autofocus>Resume</button>
+          <button id="hm-restart" type="button">Retry</button>
+          <button id="hm-reset" type="button" title="Start over and restore settings">Reset</button>
+        </div>
+      </dialog>
+    </main>
     <main id="knit" aria-label="Knitted Road" hidden>
       <div class="kr-country">
         <canvas id="kr-road" aria-label="Drive across the wool road to the wedding. Hold Gas or the up arrow to start."></canvas>
@@ -6050,7 +6147,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.70.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.71.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
