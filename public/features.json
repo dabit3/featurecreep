@@ -2050,15 +2050,30 @@
   },
   {
     "id": "exit-signs",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Exit Signs",
     "description": "Build a ladder from exit arrows to rescue a stranded visitor. Each arrow you take sends the crowd left. Push the first rung to redirect everyone, then get yourself out too.",
     "prompt": "I’ll be the ‘little man’ at the exit and take arrows off the walls to create a ladder which will help a stuck visitor. For every arrow that is removed people move to the left. Push the first step of my ladder to re-direct them. Everyone must leave – including me.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134542094119395733",
-    "plannedVersion": "v0.65.0",
     "queuedAt": "2026-12-20T08:51:18Z",
-    "startedAt": "2026-12-22T13:11:42Z"
+    "startedAt": "2026-12-22T13:11:42Z",
+    "version": "v0.65.0",
+    "shippedAt": "2026-12-22T14:24:00Z",
+    "screenshots": [
+      { "src": "/media/v0.65.0/01-mezzanine.webp", "alt": "The green runner waits in the exit sign. A visitor in yellow waves from the mezzanine above an empty ladder." },
+      { "src": "/media/v0.65.0/02-arrow-in-hand.webp", "alt": "The runner lifts the rightmost wall arrow overhead as the crowd steps one tile left." },
+      { "src": "/media/v0.65.0/03-bottom-step.webp", "alt": "Two visitors stand on the green strip. The runner kneels beside the bottom step, ready to push." },
+      { "src": "/media/v0.65.0/04-descent.webp", "alt": "The stranded visitor climbs down three glass arrows. The bottom one points right toward the exit." },
+      { "src": "/media/v0.65.0/05-split-atrium.webp", "alt": "Split Atrium has a one-tile landing and four numbered arrows that move visitors one or two tiles." },
+      { "src": "/media/v0.65.0/06-emergency-wing.webp", "alt": "Red alarm lamps light the Emergency Wing, where five people wait below signs numbered 3, 1, 2, 1 and 1." },
+      { "src": "/media/v0.65.0/07-portrait.webp", "alt": "In portrait view, the runner holds the first arrow and the lowest ladder slot lights up." }
+    ],
+    "video": {
+      "src": "/media/v0.65.0/mezzanine-evacuation.mp4",
+      "poster": "/media/v0.65.0/02-arrow-in-hand.webp",
+      "caption": "Build the ladder, turn the crowd with two pushes and leave Mezzanine Gallery after all four visitors."
+    }
   },
   {
     "id": "snow-globe-school-buses",
