@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#301a13"', html)
+            self.assertIn('<meta name="theme-color" content="#12637a"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,16 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Signature River · FeatureCreep</title>', html)
-            self.assertIn(f'href="{prefix}/src/features/river/art/mark.svg"', html)
+            self.assertIn('<title>Pelican Lost and Found · FeatureCreep</title>', html)
+            self.assertIn(f'href="{prefix}/src/features/pelican/art/mark.svg"', html)
+            self.assertIn(f'href="{prefix}/pelican.css"', html)
+            self.assertRegex(html, r'<button id="pl-sound"[^>]*aria-pressed="false"')
+            booth = output / prefix.lstrip("/") / "src/features/pelican/art"
+            for image in ["bay", "board", "counter", "photos", "pier", "rope", "title", "tray",
+                          "pelican", "pupil", "lid", "laugh", "glove", "glove-press", "keys", "glasses",
+                          "shell", "watch", "sandal", "camera", "tin", "crab", "duck"]:
+                self.assertEqual((booth / f"{image}.webp").read_bytes()[8:12], b"WEBP", image)
+            self.assertIn(f'src="{prefix}/src/features/river/art/mark.svg"', html)
             self.assertIn(f'href="{prefix}/river.css"', html)
             self.assertRegex(html, r'<button id="sr-sound"[^>]*aria-pressed="false"')
             river = output / prefix.lstrip("/") / "src/features/river/art"
@@ -285,6 +293,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "pelican-lost-and-found")
+            self.assertNotIn("pelican-lost-and-found", menu)
             self.assertEqual(menu.pop(0), "signature-river")
             self.assertNotIn("signature-river", menu)
             self.assertEqual(menu[:35], ["shared-tuesday", "moon-counterweight", "two-cuts-one-tilt", "dead-heat", "typo-crane", "postage-planet", "sandcastle-forecast", "elevator-treaty", "three-sips", "octopus-mail", "accordion-penalties", "fox-on-the-keys", "punctured-moon", "one-battery", "teapot-lighthouse", "one-spool", "eclipse-smuggler", "strawberry-clock", "three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])

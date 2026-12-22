@@ -3,11 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Signature River (v0.62.0)
+## Pelican Lost and Found (v0.63.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=signature-river`. No install or build needed.
+`/?game=pelican-lost-and-found`. No install or build needed.
+
+- Hold a lump in the pelican’s pouch to feel its shape. Match the clue
+  to a pinned photo, then slide the item right toward the bill tip.
+  Leave anything not pictured in the pouch.
+- Release the moment the bill shakes. Let the tickle meter cool, then
+  pick up where you left off. If he laughs the whole tray goes overboard.
+  Return three items per day for three days. Red freckles tickle more.
+- Use mouse or touch, or move with **arrows / WASD**, hop between lumps
+  with **Q / E** and hold **Space** to feel and nudge. **P / Esc** pauses,
+  **R** retries with shuffled contents, **M** toggles sound (off by default)
+  and **?** opens help, reduced motion and reset.
+
+Canvas 2D layers the moving crest, bill and eye over the pier, with
+spring-driven lumps beneath the skin. The original art was made with
+fal.ai. Web Audio synthesizes each clue; captions work without sound.
+Alan Sans, Pacifico and Kalam are served locally under the SIL Open Font License.
+
+## Signature River (v0.62.0)
+
+Open `/?game=signature-river` to play.
 
 - Drag from the gold nib, tap ahead or steer with **arrow keys / WASD**.
   Draw an ink river to the cottage without hitting rocks or wax seals.

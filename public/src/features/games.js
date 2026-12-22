@@ -1,4 +1,8 @@
 export const gamePages = {
+  'pelican-lost-and-found': {
+    title: 'Pelican Lost and Found', section: '#pelican', fallback: '#pl-error',
+    icon: './pelican/art/mark.svg',
+  },
   'signature-river': {
     title: 'Signature River', section: '#river', fallback: '#sr-error',
     icon: './river/art/mark.svg',
@@ -243,5 +247,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'signature-river';
+  return Object.hasOwn(gamePages, game) ? game : 'pelican-lost-and-found';
 }
