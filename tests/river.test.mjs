@@ -52,6 +52,22 @@ test('snapping from the lower edge of the landing does not count as a drawn hair
   assert.equal(game.phase, 'home');
 });
 
+test('tapping a distant pier cannot bypass a hairpin', () => {
+  const game = new Voyage();
+  game.draw(584, 273);
+  game.sign();
+  game.launch(signatureTrack([stroke([[50, 220], [200, 220]])]));
+  advance(game, 2);
+  for (const point of [[617, 219], [637, 198], [674, 204], [674, 273], [639, 273]]) {
+    game.draw(...point);
+  }
+  assert.equal(game.impact, undefined);
+  game.draw(...game.chart.pier);
+  advance(game, 8);
+  assert.equal(game.impact, 'turn');
+  assert.equal(game.phase, 'wet');
+});
+
 test('only drawn distance consumes ink, and the last pool dries under a stopped boat', () => {
   const game = new Voyage();
   const initial = game.map.boat;

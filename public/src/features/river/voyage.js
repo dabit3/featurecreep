@@ -26,6 +26,7 @@ export const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 export const distance = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
 const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
 const refillTime = .75;
+const dockRadius = 44;
 
 // Always travel by distance along the stroke, never by proximity to the nib.
 // At an intersection the boat has to go all the way round the loop.
@@ -128,8 +129,8 @@ export class Voyage {
     const reach = Math.min(delta, this.ink);
     const segments = Math.ceil(reach / 4);
     const [px, py] = this.chart.pier;
-    // The landing snaps the nib to the pier. That final heading is not a hand-drawn turn.
-    const docking = target.x === px && target.y === py;
+    // Allow the dock to correct the last boat length, not a turn across the chart.
+    const docking = target.x === px && target.y === py && delta <= 2 * dockRadius;
     const points = this.map.points;
     for (let i = 1; i <= segments; i++) {
       const p = lerp(origin, target, reach * i / segments / delta);
@@ -141,7 +142,7 @@ export class Voyage {
         this.impact = 'turn';
       }
       if (this.impact) break;
-      if (Math.hypot(px - p.x, py - p.y) <= 44) {
+      if (Math.hypot(px - p.x, py - p.y) <= dockRadius) {
         this.landed = true;
         append(points, { x: px, y: py });
         break;
