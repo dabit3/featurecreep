@@ -2024,14 +2024,15 @@
   },
   {
     "id": "dewdrop-navigation",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Dewdrop Navigation",
     "description": "Tilt a leaf to glimpse islands in a dewdrop and glide a ladybug’s boat downhill. Ride a butterfly’s breeze uphill to reach the daisy before the drop slips off.",
     "prompt": "A ladybug is sailing a little boat on a leaf. An ‘upside-down’ picture of some islands appears in a droplet of dew. By tilting the leaf you can view further islands in this droplet. Tilting also causes the boat to glide down the leaf. To sail up the leaf use the wind created by a butterfly’s wings. Make it to the daisy before the dew drop slides off the leaf.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134541971049873476",
     "plannedVersion": "v0.64.0",
-    "queuedAt": "2026-12-20T08:36:55Z"
+    "queuedAt": "2026-12-20T08:36:55Z",
+    "startedAt": "2026-12-22T11:55:34Z"
   },
   {
     "id": "exit-signs",
