@@ -348,13 +348,16 @@ export async function mountHeat(root) {
     else if (key === 'p' || key === 'escape') {
       if (race.running) panel('pause');
     } else if (!race.result && !race.grip) {
-      focus();
+      const slider = lanes.findIndex(({ grip }) => grip === event.target);
+      if (slider !== -1) race.select(slider);
+      else focus();
       const up = key === 'arrowup', down = key === 'arrowdown';
       if (up || down) race.cycle(down ? 1 : -1);
       else if (Number(key)) race.select(Number(key) - 1);
       else if (race.grab(race.lane, key === 'arrowleft' || key === 'a' ? -1 : 1)) {
         held = event.code || key;
       }
+      if (slider !== -1 && race.lane !== slider) lanes[race.lane].grip.focus({ preventScroll: true });
     }
     request();
   });
