@@ -3,11 +3,34 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Shared Tuesday (v0.61.0)
+## Signature River (v0.62.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=shared-tuesday`. No install or build needed.
+`/?game=signature-river`. No install or build needed.
+
+- Drag from the gold nib, tap ahead or steer with **arrow keys / WASD**.
+  Draw an ink river to the cottage without hitting rocks or wax seals.
+  Swing wide on turns, and collect three optional gold drops.
+- Ink dries behind Pip. If he runs aground or the pen runs low, select
+  **Sign & refill** or press **Space**. Write a flourish on the chart or
+  type a nickname (A–Z). The signature stays in memory for this voyage only.
+- **Set sail / Enter** fills the pen. Pip must sail every stroke before
+  you can draw again. Hold **Space**, the chart or **Hold steady** through
+  red turns and crossings. Release on gentle stretches for more speed.
+- Select the chart name to choose one of three voyages. **P / Esc**
+  pauses, **R** retries, **M** toggles sound (off by default) and **?**
+  opens the guide and reduced-motion setting.
+
+Canvas 2D draws the wet channel, moving reflections and dry stain over
+original cartography and miniature artwork made with fal.ai. The boat
+follows distance along a stroke, including at self-intersections. Web Audio
+synthesizes pen, water and arrival sounds. Crimson Pro and Red Hat Text
+are served locally under the SIL Open Font License.
+
+## Shared Tuesday (v0.61.0)
+
+Open `/?game=shared-tuesday`.
 
 - Tap, drag or move **12** with **← / →** or **A / D**. Right gives
   time to the baker; left gives it to the florist. Each notch shifts

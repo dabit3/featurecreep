@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#123e3e" />
-    <meta name="description" content="Share Tuesday between a wedding baker and florist. Slide noon and mist the bouquet so all 12 flowers open just as the cake stops rising." />
-    <title>Shared Tuesday · FeatureCreep</title>
-    <link rel="icon" href="/src/features/tuesday/art/mark.webp" />
+    <meta name="theme-color" content="#301a13" />
+    <meta name="description" content="Draw a river of ink for Pip’s little boat. Sign to refill your pen, sail every loop and bring the rabbit home dry." />
+    <title>Signature River · FeatureCreep</title>
+    <link rel="icon" href="/src/features/river/art/mark.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -68,6 +68,7 @@
     <link rel="stylesheet" href="/party.css" />
     <link rel="stylesheet" href="/recital.css" />
     <link rel="stylesheet" href="/tuesday.css" />
+    <link rel="stylesheet" href="/river.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -77,6 +78,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=signature-river" data-game="signature-river">Signature River</a>
         <a href="/?game=shared-tuesday" data-game="shared-tuesday">Shared Tuesday</a>
         <a href="/?game=moon-counterweight" data-game="moon-counterweight">Moon Counterweight</a>
         <a href="/?game=two-cuts-one-tilt" data-game="two-cuts-one-tilt">Two Cuts, One Tilt</a>
@@ -138,6 +140,88 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="river" aria-label="Signature River" hidden>
+      <header class="sr-tools">
+        <a class="sr-imprint" href="/?game=signature-river" aria-label="FeatureCreep — Signature River">
+          <img src="/src/features/river/art/mark.svg" alt="" />Feature<i>Creep</i>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+        </button>
+        <button id="sr-sound" type="button" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="sr-off" d="m16 10 5 5m0-5-5 5"/><path class="sr-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+        </button>
+        <button id="sr-reset" type="button" title="Reset voyage (R)" aria-label="Reset voyage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6m-6 0a8.2 8.2 0 1 1 .8 6"/></svg>
+        </button>
+        <button id="sr-pause" type="button" title="Pause (P)" aria-label="Pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg>
+        </button>
+        <button id="sr-help" type="button" title="How to play (?)" aria-label="How to play" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>
+          <span>How to play</span>
+        </button>
+      </header>
+      <section class="sr-paper" aria-label="Nautical chart">
+        <div class="sr-pins" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="sr-mast">
+          <button id="sr-choose" type="button" aria-haspopup="dialog" title="Choose a voyage">
+            <img src="/src/features/river/art/rose.webp" alt="" />
+            <span><small id="sr-number">Voyage I / III</small>
+              <strong id="sr-place">Willow Reach</strong> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </span>
+          </button>
+          <h1><img src="/src/features/river/art/title.webp" alt="Signature River" /></h1>
+          <div id="sr-reservoir">
+            <div><small>Ink</small><b id="sr-percent">100%</b></div>
+            <div class="sr-glass" aria-hidden="true"><i id="sr-ink"></i></div>
+          </div>
+        </div>
+        <div class="sr-field">
+          <canvas id="sr-chart" tabindex="0" aria-label="River chart. Draw with the arrow keys or drag. Space signs to refill." aria-describedby="sr-instruction"></canvas>
+          <div id="sr-seal" hidden><strong></strong><span></span></div>
+          <div id="sr-write" hidden>Sign your name <small>Draw here or type below</small></div>
+          <p id="sr-error" hidden>The chart couldn’t load. Refresh the page to try again.</p>
+        </div>
+        <div class="sr-legend">
+          <div id="sr-cargo">
+            <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 29 23 8M8 24C5 12 19 3 29 3q-1 10-5 14l-6 1 3 1q-3 5-13 5Zm5-5v-6m3 3h7"/></svg><b id="sr-fur">Dry fur</b></span>
+            <span title="Gold drops collected"><i></i><i></i><i></i><b id="sr-gold">0/3</b></span>
+          </div>
+          <div id="sr-instruction" role="status">
+            <strong id="sr-cue">Draw a river to bring Pip home dry.</strong>
+            <span id="sr-tip">Drag the nib or use the arrow keys. Sign to refill.</span>
+          </div>
+          <div id="sr-edit" hidden>
+            <button id="sr-cancel" type="button">Cancel</button>
+            <button id="sr-clear" type="button">Clear</button>
+          </div>
+          <label id="sr-type" hidden>
+            <input id="sr-name" type="text" maxlength="12" aria-label="Type a nickname, A to Z" placeholder="Type a nickname (A–Z)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+            <span id="sr-note">Nothing is saved.</span>
+          </label>
+          <button id="sr-action" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22 11 13m3-8 5 5-4 8-12 3 3-12ZM13 6l4-4 5 5-4 4"/><circle cx="11" cy="13" r="2"/></svg>
+            <span id="sr-label">Sign &amp; refill</span><kbd id="sr-key">Space</kbd>
+          </button>
+        </div>
+      </section>
+      <dialog id="sr-book" aria-labelledby="sr-heading">
+        <form method="dialog"><button type="submit" aria-label="Close" autofocus>×</button></form>
+        <small>Signature River</small>
+        <h2 id="sr-heading">How to play</h2>
+        <div id="sr-guide">
+          <p><b>Draw Pip home.</b> Drag from the gold nib, tap ahead or hold the arrow keys. Steer around rocks and wax seals. Swing wide on turns. The three gold drops are optional.</p>
+          <p><b>Sign for ink.</b> Your first line dries as you draw. If Pip runs aground or you run low, press Space to refill. Write a nickname or type it. Nothing is saved.</p>
+          <p><b>Sail your name.</b> Pip follows every stroke. Hold the chart, the button or Space through red bends and crossings to keep him dry. You can sign as often as you like.</p>
+          <p class="sr-keys">Arrows / WASD · Draw &nbsp; Enter · Sail<br />P / Esc · Pause &nbsp; R · Retry &nbsp; M · Sound</p>
+          <label><input id="sr-still" type="checkbox" /> Reduce motion</label>
+          <p class="sr-by">A game suggested by <a href="https://x.com/rimjhim35852/status/2134543184789229953" target="_blank" rel="noopener noreferrer">@rimjhim35852</a></p>
+        </div>
+        <div id="sr-charts" hidden></div>
+        <button id="sr-resume" type="button" hidden>Resume voyage</button>
+      </dialog>
+    </main>
     <main id="tuesday" aria-label="Shared Tuesday" hidden>
       <header class="st-stationery">
         <div class="st-house">
@@ -5244,7 +5328,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.61.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.62.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

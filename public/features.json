@@ -1973,15 +1973,28 @@
   },
   {
     "id": "signature-river",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Signature River",
     "description": "Draw a river for a rabbit’s boat. As the ink dries behind him, sign your name to refill the river and give him a safe route home through your signature.",
     "prompt": "Draw a river under a rabbit’s boat. As the pen takes ink from your first line, the river dries behind. To re-fill it, simply sign your name. But be aware that he must pass through your ‘signature’ – can you take him safely back without getting him wet?",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134543184789229953",
-    "plannedVersion": "v0.62.0",
     "queuedAt": "2026-12-20T08:04:29Z",
-    "startedAt": "2026-12-22T08:55:00Z"
+    "startedAt": "2026-12-22T08:55:00Z",
+    "version": "v0.62.0",
+    "shippedAt": "2026-12-22T09:46:28Z",
+    "screenshots": [
+      { "src": "/media/v0.62.0/01-willow-ready.webp", "alt": "Pip waits in a wooden boat at Willow Reach. A full fountain pen points to the first bend in the blue river." },
+      { "src": "/media/v0.62.0/02-willow-midriver.webp", "alt": "The ink runs out at the second gold drop. The river has soaked into a pale blue track behind Pip." },
+      { "src": "/media/v0.62.0/03-ella-sailing.webp", "alt": "The handwritten name Ella becomes a river. Pip steers through the first loop with the crossings marked in green." },
+      { "src": "/media/v0.62.0/04-willow-home-dry.webp", "alt": "Pip reaches the lantern-lit pier dry with one signature and all three gold drops." },
+      { "src": "/media/v0.62.0/05-sealing-strait.webp", "alt": "The third chart, Sealing Strait, winds past two red wax seals and two rocky shoals." }
+    ],
+    "video": {
+      "src": "/media/v0.62.0/signature-river-ella.mp4",
+      "poster": "/media/v0.62.0/03-ella-sailing.webp",
+      "caption": "Draw through Willow Reach, sign Ella to refill the pen, and hold steady through the loops. Pip brings all three gold drops home dry."
+    }
   },
   {
     "id": "pelican-lost-and-found",
