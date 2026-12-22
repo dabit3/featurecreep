@@ -1803,14 +1803,15 @@
   },
   {
     "id": "postage-planet",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Postage Planet",
     "description": "Run across a spinning globe on a postcard. Pin sections of road in place with three stamps to make a path to the mailbox before it shuts.",
     "prompt": "Add Postage Planet. You’re a tiny mail carrier running across a spinning globe on a postcard. Every stamp you place pins that spot in place while the rest of the world keeps turning. Use three stamps to line up the roads and deliver the letter before the mailbox shuts.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134516518071500943",
     "plannedVersion": "v0.56.0",
-    "queuedAt": "2026-12-20T06:35:30Z"
+    "queuedAt": "2026-12-20T06:35:30Z",
+    "startedAt": "2026-12-22T02:17:46Z"
   },
   {
     "id": "typo-crane",
