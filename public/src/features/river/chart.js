@@ -1,6 +1,8 @@
 import { at, clamp, course, distance } from './voyage.js';
 import { fountainPen, line, oval, ripple, river, tau, trail } from './ink.js';
 
+export const nibGrabRadius = 32;
+
 export async function loadArt() {
   const names = ['rabbit', 'rabbit-wet', 'pen', 'landing', 'wax', 'shoal', 'ink', 'galleon', 'lighthouse', 'grove'];
   return Object.fromEntries(await Promise.all(names.map(async name => {
@@ -136,8 +138,10 @@ export class Chart {
     const dx = u * this.w - home.x, dy = v * this.h - home.y;
     if (dx >= -.13 * scale && dx < .87 * scale && dy > -.91 * scale && dy < .25 * scale) {
       const [x, y] = game.chart.pier;
-      // Outside docking range, keep strokes closer to the nib than the pier under the pen.
-      if (game.nearDock || distance(point, { x, y }) <= distance(point, game.nib)) return { x, y };
+      // A press targets the cottage unless grabbing the pen. A passing stroke can skim the roof.
+      const fromNib = distance(point, game.nib);
+      const assist = event.type === 'pointerdown' ? fromNib >= nibGrabRadius : game.nearDock;
+      if (assist || distance(point, { x, y }) <= fromNib) return { x, y };
     }
     return offset ? { x: point.x + offset.x, y: point.y + offset.y } : point;
   }

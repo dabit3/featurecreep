@@ -62,10 +62,31 @@ test('a straight stroke skimming the cottage roof is not redirected back to the 
     advance(game, 2);
   }
   game.draw(810, 130);
-  const target = chart.coords({ clientX: 814, clientY: 114 }, game);
+  const target = chart.coords({ type: 'pointermove', clientX: 814, clientY: 114 }, game);
   game.draw(target.x, target.y);
   assert.equal(game.impact, undefined);
   assert.ok(distance(game.nib, { x: 814, y: 114 }) < .01);
+});
+
+test('tapping the cottage roof aims at the pier while a nib grab stays put', () => {
+  const game = new Voyage();
+  const chart = horizontalChart();
+  for (const point of [[550, 273], [748, 118]]) {
+    game.draw(...point);
+    game.sign();
+    game.launch(signatureTrack([stroke([[50, 220], [200, 220]])]));
+    advance(game, 2);
+  }
+  for (const clientY of [135, 170]) {
+    const point = chart.coords({ type: 'pointermove', clientX: 825, clientY }, game);
+    game.draw(point.x, point.y);
+  }
+  const press = clientY => chart.coords({ type: 'pointerdown', clientX: 825, clientY }, game);
+  assert.ok(distance(press(170), game.nib) < .01);
+  const target = press(115);
+  game.draw(target.x, target.y);
+  advance(game, 8);
+  assert.equal(game.phase, 'home');
 });
 
 test('tapping a distant pier cannot bypass a hairpin', () => {
@@ -78,7 +99,7 @@ test('tapping a distant pier cannot bypass a hairpin', () => {
     game.draw(...point);
   }
   assert.equal(game.impact, undefined);
-  const target = horizontalChart().coords({ clientX: 895, clientY: 206 }, game);
+  const target = horizontalChart().coords({ type: 'pointerdown', clientX: 895, clientY: 206 }, game);
   assert.deepEqual(target, { x: 836, y: 273 });
   game.draw(target.x, target.y);
   advance(game, 8);

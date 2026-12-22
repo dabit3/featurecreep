@@ -1,6 +1,6 @@
 import { charts, Voyage, signatureTrack, distance, at } from './voyage.js';
 import { writeName } from './lettering.js';
-import { Chart, loadArt } from './chart.js';
+import { Chart, loadArt, nibGrabRadius } from './chart.js';
 import { legend } from './legend.js';
 import { InkSounds } from './sound.js';
 
@@ -127,7 +127,7 @@ export async function mountRiver(root) {
       const point = chart.coords(event, game);
       const boat = at(game.map.points, game.map.boat);
       // Keep the nib under the same part of the finger for the whole drag.
-      if (distance(point, game.nib) < 32) {
+      if (distance(point, game.nib) < nibGrabRadius) {
         pointer.offset = { x: game.nib.x - point.x, y: game.nib.y - point.y };
       } else if (distance(point, boat) < 88) {
         pointer.fromBoat = true;
