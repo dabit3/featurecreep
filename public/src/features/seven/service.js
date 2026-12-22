@@ -107,6 +107,11 @@ export class Service {
       if (this.order) {
         this.order.elapsed = this.time - end;
         this.time = end;
+        if (this.x < returnSlot) {
+          this.order = null;
+          this.phase = 'lost';
+          return 'lost';
+        }
         this.phase = 'ride';
         return 'order';
       }

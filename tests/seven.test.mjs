@@ -72,8 +72,8 @@ test('missing ceramics leave a continuous path through both rushes', () => {
 function swimUntil(shift, time) {
   const game = new Service(shift);
   const pitchTime = 1 / game.course.speed;
-  while (game.time + pitchTime <= time) {
-    const next = game.time + pitchTime;
+  // Stay a half-pitch ahead so the previous plate survives a Last Call hop.
+  for (let next = pitchTime / 2; next <= time; next += pitchTime) {
     if (!hasPlate(shift, game.column + 1, game.lane)) {
       game.jump('switch');
       game.advance(.32);
@@ -84,6 +84,29 @@ function swimUntil(shift, time) {
   game.advance(time - game.time);
   return game;
 }
+
+test('a wet plate must still be on the belt at touchdown, not at takeoff or the next frame', () => {
+  for (const [hops, table] of [[1, 4], [4, 7]]) {
+    for (const [distance, result] of [[.2, 'lost'], [.33, 'order']]) {
+      const game = new Service();
+      for (let i = 0; i < hops; i++) {
+        game.jump('hop');
+        game.advance(1 / game.course.speed);
+      }
+      game.advance((game.x - 1 - distance) / game.course.speed);
+      assert.equal(game.shoes.table, table);
+      assert.equal(game.jump('back'), 'jump');
+      assert.equal(game.advance(hopTime + .05), result);
+      if (result === 'lost') {
+        assert.equal(game.order, null);
+        game.advance(3);
+        assert.equal(game.phase, 'lost');
+        assert.ok(game.undo());
+        assert.equal(game.phase, 'swim');
+      }
+    }
+  }
+});
 
 for (const [shift, course] of shifts.entries()) {
   test(course.name + ': all decoys serve and a wet return to Seven escapes', () => {
