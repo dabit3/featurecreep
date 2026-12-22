@@ -2162,15 +2162,32 @@
   },
   {
     "id": "museum-of-borrowed-colors",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Museum of Borrowed Colors",
     "description": "Borrow a painting’s red to blend into a museum wall. The gray canvas draws a guard, and you have until sunrise to return every color, even the one you’re wearing.",
     "prompt": "Add Museum of Borrowed Colors. You’re a chameleon sneaking through a museum. Borrow the red from a painting to hide on a red wall, but the painting goes gray and a guard comes to check. Return every color before sunrise, including the one you’re wearing.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134520550785798514",
-    "plannedVersion": "v0.69.0",
     "queuedAt": "2026-12-20T09:42:00Z",
-    "startedAt": "2026-12-22T19:12:18Z"
+    "startedAt": "2026-12-22T19:12:18Z",
+    "version": "v0.69.0",
+    "shippedAt": "2026-12-22T19:54:00Z",
+    "screenshots": [
+      { "src": "/media/v0.69.0/01-crimson-hall.webp", "alt": "A green chameleon waits beneath a scarlet ibis while a guard patrols Crimson Hall." },
+      { "src": "/media/v0.69.0/02-borrow.webp", "alt": "Red pigment streams from the gray ibis into the chameleon. A question mark appears above the guard." },
+      { "src": "/media/v0.69.0/03-camouflage.webp", "alt": "The red chameleon blends into crimson damask directly in the flashlight beam." },
+      { "src": "/media/v0.69.0/04-inspection.webp", "alt": "The guard crosses the parquet and points his lamp up at the drained painting." },
+      { "src": "/media/v0.69.0/05-triptych-wing.webp", "alt": "The chameleon borrows cobalt from the peacock as two guards patrol the Triptych Wing." },
+      { "src": "/media/v0.69.0/06-grand-rotunda.webp", "alt": "Wearing the lion’s ochre, the chameleon carries three pigments past the guards in the Grand Rotunda." },
+      { "src": "/media/v0.69.0/07-daybreak.webp", "alt": "The window fills with rose and gold as the last ten seconds of night tick away." },
+      { "src": "/media/v0.69.0/08-moonlight.webp", "alt": "Portrait view of the crimson chameleon crossing a pool of moonlight toward the red wall." },
+      { "src": "/media/v0.69.0/09-all-colors-home.webp", "alt": "All four paintings are restored and the chameleon is green again at the final exit." }
+    ],
+    "video": {
+      "src": "/media/v0.69.0/crimson-hall-win.mp4",
+      "poster": "/media/v0.69.0/03-camouflage.webp",
+      "caption": "Borrow the ibis’s red and disappear in the guard’s beam. While he inspects the gray canvas, slip back, return the red and escape Crimson Hall."
+    }
   },
   {
     "id": "knitted-road",

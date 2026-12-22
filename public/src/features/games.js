@@ -1,4 +1,8 @@
 export const gamePages = {
+  'museum-of-borrowed-colors': {
+    title: 'Museum of Borrowed Colors', section: '#museum', fallback: '#mb-error',
+    icon: './museum/art/mark.webp',
+  },
   'table-seven': {
     title: 'Table Seven', section: '#seven', fallback: '#s7-error',
     icon: './seven/art/mark.webp',
@@ -267,5 +271,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'table-seven';
+  return Object.hasOwn(gamePages, game) ? game : 'museum-of-borrowed-colors';
 }
