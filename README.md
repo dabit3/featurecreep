@@ -3,11 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Museum of Borrowed Colors (v0.69.0)
+## Knitted Road (v0.70.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=museum-of-borrowed-colors`. No install or build needed.
+`/?game=knitted-road`. No install or build needed.
+
+- Hold **Gas** to set off, release to coast, and **Brake** before you
+  catch Grandma’s needles. Fall too far behind and she’ll knit sleeves
+  that waste yarn and snag your wheels.
+- Steer with the left and right buttons, drag sideways on Gas, or drive
+  with the **arrow keys / WASD**. **Honk (Space / H)** changes the next
+  stitches, not the road already under your tires. Knit red for grip on
+  bends and blue to save yarn on straights. Reach the arch on all three routes.
+- **Z** unwinds a few seconds, **R** retries, **?** opens help and
+  **P / Esc** pauses for route selection, reduced motion or a full reset.
+  Sound starts off.
+
+Canvas 2D projects strips of knit fabric through each turn. The puppets,
+scenery and wool use original fal.ai art. Web Audio synthesizes the
+needles, tires, horn and bells. Grandstander is served locally under the
+SIL Open Font License.
+
+## Museum of Borrowed Colors (v0.69.0)
+
+Open `/?game=museum-of-borrowed-colors` to play.
 
 - Tap or drag to sneak, or use **arrows / WASD**. Approach a painting and
   press **Borrow (Space / E)**. The nearest guard comes to inspect the gray
