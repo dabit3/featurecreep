@@ -1767,14 +1767,15 @@
   },
   {
     "id": "sandcastle-forecast",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Sandcastle Forecast",
     "description": "Give each sand tower a drop to stop it toppling into the next. Every drop makes your cloud lighter in the wind, and every pause invites another tower. Keep all three flags flying through the last gust.",
     "prompt": "You're a rain cloud.  Pause for a moment, and a child will build a tower of sand beneath you. Every tower requires a drop, or it topples onto the next. The rain makes you lighter, harder to ground. Keep those three flags aloft through the last gust. There are new winds every day.  Try to refill, without ordering tower sixteen.",
     "author": "@Pipc2025",
     "sourceUrl": "https://x.com/Pipc2025/status/2134524851335409711",
     "plannedVersion": "v0.55.0",
-    "queuedAt": "2026-12-20T06:21:22Z"
+    "queuedAt": "2026-12-20T06:21:22Z",
+    "startedAt": "2026-12-22T01:16:51Z"
   },
   {
     "id": "postage-planet",
