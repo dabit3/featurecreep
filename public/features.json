@@ -2191,14 +2191,15 @@
   },
   {
     "id": "knitted-road",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Knitted Road",
     "description": "Keep pace with Grandma’s knitting on the drive to the wedding. Honk to switch between grippy red wool and icy blue. Go too fast and the road ends. Too slow and she knits sleeves.",
     "prompt": "A grandmother is knitting the road you're driving on. Drive too fast and you run out of road. Too slow and she gets bored and adds sleeves. Honk to make her switch colors: red wool is grippy, blue is ice. Reach the wedding before she runs out of yarn.",
     "author": "@SivaramPg",
     "sourceUrl": "https://x.com/SivaramPg/status/2134566527810916753",
     "plannedVersion": "v0.70.0",
-    "queuedAt": "2026-12-20T09:57:00Z"
+    "queuedAt": "2026-12-20T09:57:00Z",
+    "startedAt": "2026-12-22T20:26:29Z"
   },
   {
     "id": "hiccup-museum",
