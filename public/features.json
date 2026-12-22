@@ -1839,15 +1839,39 @@
   },
   {
     "id": "typo-crane",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Typo Crane",
     "description": "Cross town in three grabs by moving letters between signs with a claw. Steal the B from BRIDGE to turn OAT into a BOAT, but you’ll lose the bridge.",
     "prompt": "Add Typo Crane. A claw machine lets you steal one letter from a sign. Take the B out of BRIDGE and the bridge vanishes. Drop it into a sign that reads OAT to make a BOAT. You get three grabs to get across town.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134524093453983980",
-    "plannedVersion": "v0.57.0",
     "queuedAt": "2026-12-20T06:51:25Z",
-    "startedAt": "2026-12-22T03:21:31Z"
+    "startedAt": "2026-12-22T03:21:31Z",
+    "shippedAt": "2026-12-22T04:01:05Z",
+    "version": "v0.57.0",
+    "screenshots": [
+      {
+        "src": "/media/v0.57.0/lantern-quay.webp",
+        "alt": "The crane hovers over BRIDGE. A traveler waits at the first pier and three brass tokens are ready."
+      },
+      {
+        "src": "/media/v0.57.0/stolen-b.webp",
+        "alt": "The claw holds the B above RIDGE. The bridge has vanished behind the traveler on the middle pier."
+      },
+      {
+        "src": "/media/v0.57.0/boat.webp",
+        "alt": "The completed BOAT sign lights up above the traveler riding a red launch to the flag."
+      },
+      {
+        "src": "/media/v0.57.0/midnight-tram.webp",
+        "alt": "At Midnight Pier the last letter of BOAT turns RAM into a TRAM for the next canal."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.57.0/lantern-quay.mp4",
+      "poster": "/media/v0.57.0/stolen-b.webp",
+      "caption": "Cross the bridge, pluck its B and drop it into OAT. The launch carries the traveler to the other side in one grab."
+    }
   },
   {
     "id": "dead-heat",

@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Postage Planet (v0.56.0)
+## Typo Crane (v0.57.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=postage-planet`. No install or build needed.
+`/?game=typo-crane`. No install or build needed.
+
+- **Cross** (↑ / W) or tap the traveler to reach the middle pier. Wait for
+  solid ground: the crossing vanishes when the claw takes a letter.
+- Tap a tile, or steer the crane with **← / →** or **A / D** and press
+  **Space**. A grab costs one brass token, even if you put the tile back.
+- Tap the other sign or steer right and press **Space** to drop your tile.
+  In Lantern Quay take the B from BRIDGE to turn OAT into BOAT. **Cross**
+  again. Market Row and Midnight Pier chain rides together; each district
+  gives you three grabs. Pick a district to see your local best times.
+- **P / Esc** pauses, **R** resets the district, **?** opens the guide and
+  **M** toggles synthesized crane sounds, footsteps and prize chimes.
+
+Canvas 2D draws the jointed crane, moving letters, rippled reflections and
+miniature street. Original scenery, props, traveler and title artwork use
+Nano Banana 2 via fal.ai. Alfa Slab One and Saira use the SIL Open Font License.
+
+## Postage Planet (v0.56.0)
+
+Open `/?game=postage-planet`.
 
 - Pick a route with a stamp or **← / →**. **Start delivery** or **Space**
   starts the last-pickup clock. Your best delivery times mark the stamps.

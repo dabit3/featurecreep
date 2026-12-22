@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#562d1b" />
-    <meta name="description" content="Three stamps, one tiny mail carrier. Pin the spinning roads on a postcard planet and race the last pickup." />
-    <title>Postage Planet · FeatureCreep</title>
-    <link rel="icon" href="/src/features/postage/art/airmail.svg" />
+    <meta name="theme-color" content="#112637" />
+    <meta name="description" content="Steal a letter with the claw. Turn OAT into a BOAT and cross a miniature canal town in three grabs." />
+    <title>Typo Crane · FeatureCreep</title>
+    <link rel="icon" href="/src/features/crane/art/grip.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -63,6 +63,7 @@
     <link rel="stylesheet" href="/treaty.css" />
     <link rel="stylesheet" href="/sandcastle.css" />
     <link rel="stylesheet" href="/postage.css" />
+    <link rel="stylesheet" href="/crane.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -72,6 +73,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=typo-crane" data-game="typo-crane">Typo Crane</a>
         <a href="/?game=postage-planet" data-game="postage-planet">Postage Planet</a>
         <a href="/?game=sandcastle-forecast" data-game="sandcastle-forecast">Sandcastle Forecast</a>
         <a href="/?game=elevator-treaty" data-game="elevator-treaty">Elevator Treaty</a>
@@ -128,6 +130,89 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="crane" aria-label="Typo Crane" hidden>
+      <header id="tc-crown">
+        <div id="tc-identity">
+          <a href="/?game=typo-crane" aria-label="FeatureCreep — Typo Crane">
+            <img src="/src/features/crane/art/grip.svg" alt="" /><span>Feature<b>Creep</b></span>
+          </a>
+          <button class="games-button" aria-controls="games-menu" aria-expanded="false" aria-haspopup="dialog">
+            Games<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>
+          </button>
+        </div>
+        <h1><img src="/src/features/crane/art/title.webp" alt="Typo Crane" /></h1>
+        <div id="tc-switches">
+          <button id="tc-sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 10l5 5m0-5-5 5"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+          </button>
+          <button id="tc-guide" aria-label="How to play" title="How to play (?)">?</button>
+          <button id="tc-reset" aria-label="Reset district" title="Reset district (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4.5 10a8 8 0 1 1 .7 6"/></svg>
+          </button>
+          <button id="tc-pause" aria-label="Pause" title="Pause (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.5" d="M8 6v12m8-12v12"/></svg>
+          </button>
+        </div>
+      </header>
+      <section id="tc-window" aria-label="Canal crossing">
+        <canvas id="tc-view" tabindex="0" aria-label="Crane. Use left and right to steer, Space to grab or drop, and up to cross." aria-describedby="tc-instruction tc-state"></canvas>
+        <div class="visually-hidden" id="tc-state" aria-live="polite"></div>
+        <p id="tc-instruction" role="status">Lighting the lamps…</p>
+        <p id="tc-error" role="alert" hidden>The machine couldn’t start. Reload to try again.</p>
+        <section id="tc-outcome" aria-labelledby="tc-verdict" hidden>
+          <span id="tc-prize"></span>
+          <h2 id="tc-verdict"></h2>
+          <p id="tc-report"></p>
+          <div>
+            <button id="tc-again" class="tc-action"></button>
+            <button id="tc-replay" class="tc-action">Replay</button>
+          </div>
+        </section>
+      </section>
+      <div id="tc-deck">
+        <div id="tc-tokens">
+          <span class="tc-label">Grabs left</span>
+          <div id="tc-coins" role="img" aria-label="Three grabs left"><i></i><i></i><i></i></div>
+        </div>
+        <div id="tc-controls">
+          <div id="tc-arrows">
+            <button id="tc-left" class="tc-action" aria-label="Steer left" title="Left arrow or A">
+              <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 13 17 3v6h6v8h-6v6Z"/></svg>
+            </button>
+            <button id="tc-right" class="tc-action" aria-label="Steer right" title="Right arrow or D">
+              <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M22 13 9 3v6H3v8h6v6Z"/></svg>
+            </button>
+          </div>
+          <button id="tc-grab" class="tc-action" disabled><span>Grab</span> <kbd>Space</kbd></button>
+          <button id="tc-cross" class="tc-action" disabled><span>Cross</span> <kbd>↑ / W</kbd></button>
+        </div>
+        <button id="tc-district" aria-haspopup="dialog" aria-controls="tc-modal">
+          <span class="tc-label" id="tc-number">District 01 / 03</span>
+          <span><b id="tc-location">Lantern Quay</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></span>
+        </button>
+      </div>
+      <dialog id="tc-modal" aria-labelledby="tc-heading">
+        <button id="tc-close" aria-label="Close">×</button>
+        <h2 id="tc-heading"></h2>
+        <div id="tc-help">
+          <p>Get the traveler across town with three brass tokens per district.</p>
+          <ol>
+            <li><b>Cross first.</b> Tap Cross or press ↑ to reach the middle pier. Stealing a letter makes the crossing vanish.</li>
+            <li><b>Grab a tile.</b> Tap a letter on the left sign, or steer with ← / → and press Space. Each grab costs one token.</li>
+            <li><b>Make a ride.</b> Tap the right sign or steer right and press Space. Cross again. On longer routes, reuse a letter from your ride!</li>
+          </ol>
+          <p id="tc-example">BRIDGE − B &nbsp; → &nbsp; B + OAT = BOAT</p>
+          <p id="tc-shortcuts">A / D steer · W crosses · P pauses · R retries · M toggles sound</p>
+        </div>
+        <div id="tc-routes" hidden></div>
+        <div id="tc-options" hidden>
+          <button id="tc-retry">Retry district</button>
+          <button id="tc-change">Choose district</button>
+        </div>
+        <button class="tc-action" id="tc-continue">Resume</button>
+      </dialog>
+    </main>
+
     <main id="postage" aria-label="Postage Planet" data-view="title" hidden>
       <header id="pg-mast">
         <a id="pg-brand" href="/?game=postage-planet" aria-label="FeatureCreep — Postage Planet">
@@ -4817,7 +4902,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.56.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.57.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
