@@ -152,7 +152,8 @@ export class Beach {
     c.vx += (speed - c.vx) * (1 - Math.exp(-dt * (steer ? 19 : 27)));
     c.x = clamp(c.x + c.vx * dt, .065, .95);
     if (aim && Math.abs(aim.x - c.x) < .022 && Math.abs(c.vx) < .2) {
-      if (!aim.rain || !this.cooldown) {
+      const ready = aim.rain ? !this.cooldown : aim.x > surf || c.water === capacity;
+      if (ready) {
         this.destination = null;
         c.vx = 0;
         if (aim.rain) this.rain();

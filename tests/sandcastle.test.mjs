@@ -59,6 +59,38 @@ test('dry sand condensation costs a new order; the surf instead restores a full 
   assert.equal(b.ordered, 4);
 });
 
+test('one Surf tap holds an empty cloud against a shoreward gust until full', () => {
+  const b = new Beach('2026-12-24');
+  assert.equal(b.next.direction, 1);
+  b.steer(siteX(2));
+  b.step(b.next.start - capacity * .36);
+  for (let i = 0; i < capacity; i++) {
+    b.rain();
+    b.step(.36);
+  }
+  assert.equal(b.cloud.water, 0);
+  b.steer(.08);
+  b.step(1.5);
+  assert.ok(b.offshore);
+  b.step(2.5);
+  assert.equal(b.cloud.water, capacity);
+  assert.equal(b.refills, 1);
+  assert.equal(b.ordered, 3);
+  assert.equal(b.destination, null);
+});
+
+test('manual steering can leave the surf before filling up', () => {
+  const b = new Beach(day);
+  b.cloud.water = 0;
+  b.steer(.08);
+  b.step(1.1);
+  assert.ok(b.offshore);
+  b.step(.5, 1);
+  assert.equal(b.destination, null);
+  assert.ok(!b.offshore);
+  assert.equal(b.cloud.water, 0);
+});
+
 test('in a crowded row a drop hits the nearer bucket job instead of the finished keep', () => {
   const beach = new Beach(day);
   beach.cloud.x = siteX(3);
