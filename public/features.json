@@ -2218,15 +2218,30 @@
   },
   {
     "id": "hiccup-museum",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Hiccup Museum",
     "description": "Turn the giraffe before each hiccup to aim its head through open windows and miss the vases. Leaves buy time but double the next launch. Escape the glass museum in seven hiccups.",
     "prompt": "A giraffe has hiccups in a glass museum. Each hiccup launches its neck in the direction it's facing. Turn it before every hiccup so its head pops through open windows, not vases. Feed it leaves to delay one hiccup, but the next is twice as big. Get it out in seven hiccups.",
     "author": "@SivaramPg",
     "sourceUrl": "https://x.com/SivaramPg/status/2134567119677444118",
-    "plannedVersion": "v0.71.0",
     "queuedAt": "2026-12-20T10:12:00Z",
-    "startedAt": "2026-12-22T21:45:00Z"
+    "startedAt": "2026-12-22T21:45:00Z",
+    "version": "v0.71.0",
+    "shippedAt": "2026-12-22T22:28:00Z",
+    "screenshots": [
+      { "src": "/media/v0.71.0/01-sunlit.webp", "alt": "Pippin stands among three vases in the Sunlit Conservatory, with seven hiccups and an open window on the right." },
+      { "src": "/media/v0.71.0/02-shatter.webp", "alt": "The first hiccup sends shards of a painted amphora flying over its velvet ropes." },
+      { "src": "/media/v0.71.0/03-green.webp", "alt": "A turn to the right lines up Pippin’s nose with the green check in the open window." },
+      { "src": "/media/v0.71.0/04-through.webp", "alt": "Pippin’s neck springs across the conservatory and through the first opening." },
+      { "src": "/media/v0.71.0/05-acacia.webp", "alt": "Acacia leaves give Pippin extra time and double reach in the Porcelain Rotunda." },
+      { "src": "/media/v0.71.0/06-double.webp", "alt": "A double hiccup arcs across the Grand Glass Atrium to the far exit on the left." },
+      { "src": "/media/v0.71.0/07-courtyard.webp", "alt": "Pippin reaches the courtyard on the seventh hiccup with one vase broken." }
+    ],
+    "video": {
+      "src": "/media/v0.71.0/seven-hiccups.mp4",
+      "poster": "/media/v0.71.0/04-through.webp",
+      "caption": "One smashed amphora leaves no room for mistakes. Turn between hiccups, feed Pippin acacia for the two far windows and escape on the final beat. Countdown waits shortened."
+    }
   },
   {
     "id": "birthday-candle-escape",

@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Knitted Road (v0.70.0)
+## Hiccup Museum (v0.71.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=knitted-road`. No install or build needed.
+`/?game=hiccup-museum`. No install or build needed.
+
+- Get Pippin through six windows in seven hiccups. Tap or drag across
+  the gallery, hold the turn buttons or use **arrows / WASD / Q / E**.
+  The first turn starts the clock. When it reaches zero the neck fires.
+  Keep the green check between the shutters and avoid the vases.
+- **Feed Leaves (Space / F / L)** buys 2.4 seconds and doubles the next
+  launch. That puts far windows **and** far vases within reach.
+- **Z** undoes one hiccup, **R** retries, **?** opens help and **P / Esc**
+  pauses for reduced motion or a full reset. Sound (**M**) starts off.
+  Escape to unlock a mirrored tour.
+
+Canvas 2D bends a textured neck between the bow tie and articulated head.
+The sight, moving panes and impacts share the same aiming ray. The original
+art uses fal.ai; Web Audio synthesizes the hiccups, glass and chimes.
+Young Serif and Spline Sans are served locally under the SIL Open Font License.
+
+## Knitted Road (v0.70.0)
+
+Open `/?game=knitted-road` to play.
 
 - Hold **Gas** to set off, release to coast, and **Brake** before you
   catch Grandma’s needles. Fall too far behind and she’ll knit sleeves
