@@ -104,7 +104,7 @@ export class Delivery {
     this.cue(result);
   }
 
-  step(dt, run = false) {
+  step(dt, run = false, { betweenFrames = false } = {}) {
     if (this.result || dt <= 0) return;
     let travel = Math.min(dt, this.time);
     if (this.progress === 3 || this.connected === 3 && (run || this.target === 3)) {
@@ -117,7 +117,8 @@ export class Delivery {
     this.rings.forEach((ring, i) => {
       if (ring.stamp) return;
       ring.clock += travel;
-      ring.angle = rotation(this.route, i, ring.clock);
+      // Input advances the deadline and courier, but stamps the visible road.
+      if (!betweenFrames) ring.angle = rotation(this.route, i, ring.clock);
     });
 
     const from = this.progress;

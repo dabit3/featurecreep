@@ -117,13 +117,13 @@ export async function mountPostage(root) {
     canvas.focus({ preventScroll: true });
   }
 
-  function advance() {
+  function advance(options) {
     const now = performance.now();
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     clock += dt;
     if (game.result) after += dt;
-    else if (!title) game.step(dt, held.size > 0);
+    else if (!title) game.step(dt, held.size > 0, options);
   }
 
   function request() {
@@ -177,7 +177,7 @@ export async function mountPostage(root) {
 
   function press(i) {
     if (title || blocked() || game.result) return;
-    advance();
+    advance({ betweenFrames: true });
     game.press(i);
     refresh();
     request();
@@ -185,7 +185,7 @@ export async function mountPostage(root) {
 
   function sprint() {
     if (title || blocked() || game.result) return;
-    advance();
+    advance({ betweenFrames: true });
     game.runToMailbox();
     request();
   }
@@ -266,14 +266,14 @@ export async function mountPostage(root) {
     else if (key === ' ') press();
     else if (['1', '2', '3'].includes(key)) press(Number(key) - 1);
     else if (runKey) {
-      advance();
+      advance({ betweenFrames: true });
       held.add(event.code || key);
     }
   });
   window.addEventListener('keyup', event => {
     const id = event.code || event.key.toLowerCase();
     if (!held.has(id)) return;
-    if (!blocked()) advance();
+    if (!blocked()) advance({ betweenFrames: true });
     held.delete(id);
   });
 

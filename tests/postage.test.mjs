@@ -70,6 +70,29 @@ test('a close stamp snaps to the join, freezes only its strip and cannot be spen
   assert.equal(game.next, 1);
 });
 
+test('input uses the last visible green gate but does not stop the clock between frames', () => {
+  const game = new Delivery();
+  game.step(2.95);
+  assert.equal(game.state(0), 'ready');
+  const seen = game.rings[0].angle;
+  game.step(.014, true, { betweenFrames: true });
+  game.step(.001, false, { betweenFrames: true });
+  assert.ok(offset(rotation(game.route, 0, game.elapsed)) > game.route.tolerance);
+  game.press();
+  assert.equal(game.state(0), 'pinned');
+  near(game.rings[0].stamp.error, seen);
+  near(game.time, 32 - 2.965);
+  game.step(.005);
+  near(game.rings[1].angle, rotation(game.route, 1, 2.97));
+
+  const late = new Delivery();
+  late.step(2.95);
+  late.step(late.time, false, { betweenFrames: true });
+  late.press();
+  assert.equal(late.result, 'closed');
+  assert.equal(late.connected, 0);
+});
+
 test('peeling a miss costs two seconds, then that strip continues from its frozen position', () => {
   const game = new Delivery();
   game.press();
