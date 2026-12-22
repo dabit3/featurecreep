@@ -22,6 +22,7 @@ export class Sound {
     }
     this.enabled = !this.enabled;
     if (this.enabled) this.ctx.resume().catch(() => {});
+    else this.engine.gain.setTargetAtTime(0, this.ctx.currentTime, .018);
     this.silence(!this.enabled);
     if (this.enabled) this.note(560, 910, .12, .06);
     return this.enabled;
