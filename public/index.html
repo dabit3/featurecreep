@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a211f" />
-    <meta name="description" content="A chameleon in a moonlit museum. Borrow colors from paintings, hide from the night watch and return every hue before sunrise." />
-    <title>Museum of Borrowed Colors · FeatureCreep</title>
-    <link rel="icon" href="/src/features/museum/art/mark.webp" />
+    <meta name="theme-color" content="#fff0ce" />
+    <meta name="description" content="Grandma knits the road as you drive to the wedding. Honk for red grip or blue ice, dodge her sleeves and beat the last stitch." />
+    <title>Knitted Road · FeatureCreep</title>
+    <link rel="icon" href="/src/features/knit/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -76,6 +76,7 @@
     <link rel="stylesheet" href="/mayor.css" />
     <link rel="stylesheet" href="/seven.css" />
     <link rel="stylesheet" href="/museum.css" />
+    <link rel="stylesheet" href="/knit.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -85,6 +86,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=knitted-road" data-game="knitted-road">Knitted Road</a>
         <a href="/?game=museum-of-borrowed-colors" data-game="museum-of-borrowed-colors">Museum of Borrowed Colors</a>
         <a href="/?game=table-seven" data-game="table-seven">Table Seven</a>
         <a href="/?game=the-goat-is-mayor" data-game="the-goat-is-mayor">The Goat Is Mayor</a>
@@ -154,6 +156,112 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="knit" aria-label="Knitted Road" hidden>
+      <div class="kr-country">
+        <canvas id="kr-road" aria-label="Drive across the wool road to the wedding. Hold Gas or the up arrow to start."></canvas>
+        <header class="kr-top">
+          <a class="kr-brand" href="/?game=knitted-road" aria-label="FeatureCreep — Knitted Road">
+            <img src="/src/features/knit/art/mark.webp" alt="" width="156" height="216" />
+            <img src="/src/features/knit/art/brand.webp" alt="FeatureCreep" width="620" height="142" />
+          </a>
+          <button class="games-button kr-stitch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+            Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+          <div class="kr-tools">
+            <button id="kr-sound" class="kr-stitch" type="button" aria-label="Sound" title="Sound" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path class="kr-muted" d="m16 10 5 5m0-5-5 5"/><path class="kr-playing" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+            </button>
+            <button id="kr-undo" class="kr-stitch" type="button" aria-label="Undo" title="Undo (Z)" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 0 12h-3"/></svg>
+            </button>
+            <button id="kr-pause" class="kr-stitch" type="button" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4.5"/></svg>
+            </button>
+            <button id="kr-help" class="kr-stitch" type="button" aria-label="Help" title="Help (?)" aria-haspopup="dialog">?</button>
+          </div>
+        </header>
+        <h1 id="kr-title"><img src="/src/features/knit/art/title.webp" alt="Knitted Road" width="810" height="521" /></h1>
+        <div id="kr-speed" class="kr-tag" hidden>
+          <div class="kr-row"><b><span id="kr-velocity">0</span> m/s</b><span id="kr-surface">Red grip</span></div>
+          <div class="kr-ruler"><i id="kr-pointer"></i></div>
+          <span id="kr-gap">25 m to needles</span>
+        </div>
+        <button id="kr-route" class="kr-tag" type="button" aria-haspopup="dialog" title="Choose a route">
+          <span class="kr-row"><span id="kr-leg">Route 1 / 3</span><span id="kr-distance">222 m</span></span>
+          <strong id="kr-name">Meadow Stitch</strong>
+          <span class="kr-map">
+            <svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
+              <path id="kr-track" pathLength="100" /><path id="kr-thread" pathLength="100" /><circle id="kr-dot" r="5" cx="1" cy="16"/>
+            </svg>
+            <img src="/src/features/knit/art/chapel.webp" width="320" height="393" alt="" />
+          </span>
+          <span class="kr-yarn">
+            <img id="kr-ball" src="/src/features/knit/art/ball.webp" alt="" width="210" height="207" />
+            <span class="kr-row">Yarn <span id="kr-count">100%</span></span>
+            <span class="kr-gauge"><i id="kr-fill"></i></span>
+          </span>
+        </button>
+        <div id="kr-controls">
+          <div class="kr-steer">
+            <button type="button" data-hold="left" class="kr-key kr-stitch" aria-label="Steer left">
+              <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M34 16H6m12-12L6 16l12 12"/></svg><kbd>A</kbd>
+            </button>
+            <button type="button" data-hold="right" class="kr-key kr-stitch" aria-label="Steer right">
+              <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M6 16h28M22 4l12 12-12 12"/></svg><kbd>D</kbd>
+            </button>
+          </div>
+          <div id="kr-guide" class="kr-tag">
+            <strong id="kr-call">Hold ↑ or Gas to drive</strong>
+            <span id="kr-tip">Keep pace with Grandma’s needles!</span>
+          </div>
+          <div class="kr-pedals">
+            <button type="button" class="kr-stitch" id="kr-honk" aria-label="Honk" title="Honk to switch wool (Space or H)">
+              <img src="/src/features/knit/art/horn.webp" width="230" height="203" alt="" />
+              Honk<kbd>Space</kbd>
+            </button>
+            <button type="button" data-hold="brake" class="kr-key kr-stitch" aria-label="Brake">
+              <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3v26L8 17m12 12 12-12"/></svg>
+              <span>Brake</span><kbd>S</kbd>
+            </button>
+            <button type="button" data-hold="gas" class="kr-key kr-stitch" aria-label="Gas">
+              <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M20 29V3L8 15M20 3l12 12"/></svg>
+              <span>Gas</span><kbd>W</kbd>
+            </button>
+          </div>
+        </div>
+        <div id="kr-result" class="kr-tag" hidden>
+          <div role="status"><h2 id="kr-verdict"></h2><p id="kr-explain"></p></div>
+          <div class="kr-actions">
+            <button type="button" id="kr-back" class="kr-stitch">Undo</button>
+            <button type="button" id="kr-again" class="kr-stitch">Retry</button>
+            <button type="button" id="kr-next" class="kr-stitch kr-main">Next route</button>
+          </div>
+        </div>
+        <p id="kr-loading" class="kr-tag">Casting on…</p>
+        <p id="kr-error" class="kr-tag" role="alert" hidden>Couldn’t load the road. <a href="">Try again</a></p>
+      </div>
+      <dialog id="kr-menu" class="kr-tag" aria-labelledby="kr-heading">
+        <form method="dialog">
+          <button type="submit" class="kr-stitch" value="close" aria-label="Close" autofocus>×</button>
+          <h2 id="kr-heading">Pit stop</h2>
+          <div id="kr-rules" hidden>
+            <p>Reach the wedding before Grandma runs out of yarn.</p>
+            <p><b>Hold Gas</b> to start. Ease off to coast. Get ahead of the needles and you’ll run out of road. Lag behind and Grandma knits sleeves that waste yarn and snag your wheels.</p>
+            <p><b>Honk before the turn.</b> Only new stitches change. Red grips on bends and hills. Blue saves yarn on straights, but slides on corners.</p>
+            <p><b>Steer</b> with the buttons or drag sideways while holding Gas. Use arrows or WASD, Space or H to honk, Z to undo, P to pause and R to retry.</p>
+          </div>
+          <div id="kr-choices" hidden></div>
+          <div id="kr-options">
+            <button type="button" id="kr-motion" class="kr-stitch" aria-pressed="false">Reduced motion <span>Off</span></button>
+            <button type="button" id="kr-switch" class="kr-stitch">Choose a route</button>
+            <button type="submit" class="kr-stitch" value="retry">Retry route</button>
+            <button type="submit" class="kr-stitch" value="reset">Reset to route 1</button>
+          </div>
+          <button class="kr-stitch kr-main" id="kr-resume" value="close" type="submit">Resume</button>
+        </form>
+      </dialog>
+    </main>
+
     <main id="museum" aria-label="Museum of Borrowed Colors" hidden>
       <header class="mb-frieze">
         <a class="mb-brand" href="/?game=museum-of-borrowed-colors" aria-label="FeatureCreep — Museum of Borrowed Colors">
@@ -5942,7 +6050,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.69.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.70.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
