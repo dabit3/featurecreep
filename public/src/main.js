@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'pelican-lost-and-found') {
+  if (game === 'dewdrop-navigation') {
+    const { mountDewdrop } = await import('./features/dew/index.js');
+    await mountDewdrop(section);
+  } else if (game === 'pelican-lost-and-found') {
     const { mountPelican } = await import('./features/pelican/index.js');
     await mountPelican(section);
   } else if (game === 'signature-river') {

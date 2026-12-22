@@ -3,11 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Pelican Lost and Found (v0.63.0)
+## Dewdrop Navigation (v0.64.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=pelican-lost-and-found`. No install or build needed.
+`/?game=dewdrop-navigation`. No install or build needed.
+
+- Drag and hold, use the tilt buttons or **arrows / WASD** to tip
+  the leaf. The boat glides downhill and the inverted map in the drop
+  reveals farther islands. Release to level out and conserve dew.
+- Follow the gold through the reefs. Tap the leaf, **Gust** or **Space**
+  to catch the monarch’s wind uphill. Tap as the button refills for a
+  stronger push. Land at the daisy before the drop slides off.
+- **R** retries the current voyage, **P / Esc** pauses, **M** toggles
+  synthesized sound (off by default) and **?** opens sailing instructions,
+  reduced motion and the option to reset to the first voyage.
+
+Canvas 2D projects the same channel positions onto the leaf and into
+the inverted spherical lens. Original meadow artwork made with fal.ai;
+Brygada 1918 and Fustat are served locally under the SIL Open Font License.
+
+## Pelican Lost and Found (v0.63.0)
+
+Open `/?game=pelican-lost-and-found` to play.
 
 - Hold a lump in the pelican’s pouch to feel its shape. Match the clue
   to a pinned photo, then slide the item right toward the bill tip.

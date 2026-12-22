@@ -1,0 +1,368 @@
+@font-face {
+  font-family: Brygada;
+  src: url('./fonts/brygada1918.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fustat;
+  src: url('./fonts/fustat.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+body:has(#dew:not([hidden])) {
+  --night: #072d29;
+  --ink: #fff9df;
+  --amber: #ffda84;
+  --signal: #c8ffa8;
+  --sans: Fustat, sans-serif;
+  --display: Brygada, Georgia, serif;
+  --edge: clamp(18px, 3.2vw, 76px);
+  font-family: var(--sans);
+  background: #072623;
+  overflow-y: auto;
+}
+body:has(#dew:not([hidden])) :is(#games-menu, .history-dialog) {
+  background: linear-gradient(148deg, #103f35, var(--night) 26%);
+  border-color: #f5e4a750;
+}
+body:has(#dew:not([hidden])) #games-menu { max-height: min(68dvh, 490px); scrollbar-color: #799a79 var(--night); }
+body:has(#dew:not([hidden])) #games-menu a { border-radius: 4px 16px; }
+body:has(#dew:not([hidden])) #games-menu a[aria-current]::after { border-radius: 100% 0; width: 10px; height: 7px; }
+body:has(#dew:not([hidden])) .history-dialog h2 { text-transform: none; }
+#dew:not([hidden]) ~ .site-footer {
+  inset: auto var(--edge) max(8px, env(safe-area-inset-bottom));
+  color: #f6f4da;
+  font-weight: 600;
+}
+#dew:not([hidden]) ~ .site-footer :is(.version, .feature-count) {
+  font: 700 13px/1 var(--sans);
+  letter-spacing: .02em;
+}
+#dew:not([hidden]) ~ .site-footer :is(a, button):hover { color: var(--amber); }
+
+#dew {
+  --pond: url('./src/features/dew/art/garden.webp');
+  --brass: #f9dc91;
+  --shade: 0 2px 4px #022520, 0 1px 16px #001d18;
+  --dial: clamp(46px, 6dvh, 62px);
+  isolation: isolate;
+  height: 100dvh;
+  min-height: 350px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 24% 33% at 95% 8%, #0a351f69, transparent),
+              linear-gradient(180deg, #001e277a, transparent 28%, transparent 67%, #0029259e 84%, #011c19ed),
+              var(--pond) center / cover no-repeat;
+  user-select: none;
+}
+#dew[data-voyage="1"] { --pond: url('./src/features/dew/art/clover.webp'); }
+#dew[data-voyage="2"] { --pond: url('./src/features/dew/art/canopy.webp'); }
+.dew-leaf { position: absolute; pointer-events: none; will-change: transform; }
+#dew-field {
+  position: absolute;
+  top: 9%;
+  width: 100%;
+  height: 77%;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -4px;
+}
+#dew-field:active { cursor: grabbing; }
+#dew-field:focus { outline: none; }
+#dew-field.dew-tab:focus-visible { outline: 2px solid var(--brass); }
+#dew-field[aria-busy=true] { cursor: wait; }
+#dew button { touch-action: manipulation; }
+#dew button:focus-visible { outline-color: #ffe6a0; }
+.dew-nav, .dew-tools, .dew-logo, #dew-keys, .dew-tilt, #dew-gust, .dew-options, #dew-motion {
+  display: flex;
+  align-items: center;
+}
+.dew-nav {
+  position: absolute;
+  inset: max(2.5dvh, env(safe-area-inset-top)) var(--edge) auto;
+  gap: 10px;
+  pointer-events: none;
+}
+.dew-nav > * { pointer-events: auto; }
+.dew-logo { gap: 7px; filter: drop-shadow(0 2px 6px #011b14); }
+.dew-logo img:first-child { width: 35px; }
+.dew-logo img:last-child { width: clamp(110px, 11.5vw, 190px); }
+#dew .games-button { font-weight: 700; color: var(--ink); text-shadow: var(--shade); }
+#dew .games-button:hover { color: var(--brass); }
+.dew-tools { margin-left: auto; gap: clamp(4px, .6vw, 14px); }
+.dew-tools button, .dew-tilt button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #f9f9ca75;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #25564dcf, #022e29d9);
+  box-shadow: inset 0 1px 3px #a7e4b33d, 0 3px 9px #00281743;
+  color: var(--ink);
+}
+.dew-tools button { width: 44px; height: 44px; font: 700 23px/1 var(--display); }
+#dew :is(.dew-tools, .dew-tilt) button:is(:hover, :focus-visible) { color: #fff6bd; border-color: #fbe99d; }
+.dew-tools svg, .dew-tilt svg {
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#dew-sound[aria-pressed=true] .dew-mute, #dew-sound[aria-pressed=false] .dew-tone { display: none; }
+#dew-sound[aria-pressed=true] { background: #0d674e; border-color: #fff4a2; }
+.dew-title {
+  position: absolute;
+  top: 1.6%;
+  left: 50%;
+  width: min(27vw, 36dvh);
+  margin: 0;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 3px #09251a) drop-shadow(0 4px 16px #021710a8);
+  pointer-events: none;
+}
+.dew-title img { display: block; width: 100%; }
+.dew-voyage, .dew-balance {
+  position: absolute;
+  top: 16%;
+  color: var(--ink);
+  text-shadow: var(--shade);
+  pointer-events: none;
+}
+.dew-voyage { left: var(--edge); }
+.dew-label { color: var(--brass); font-size: clamp(11px, 1vw, 14px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+#dew-number { margin-left: 3px; }
+#dew h2 { text-transform: none; letter-spacing: -.04em; }
+#dew-course { margin-top: 5px; font: 600 clamp(24px, 2.36vw, 44px)/1.05 var(--display); }
+.dew-balance {
+  right: var(--edge);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 7px;
+  min-width: clamp(146px, 13vw, 260px);
+}
+#dew-left { font: 600 clamp(22px, 2vw, 34px)/1.1 var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+.dew-stream {
+  grid-column: 1 / -1;
+  height: 9px;
+  padding: 1px;
+  border: 1px solid #fff1bfbc;
+  border-radius: 8px 1px;
+  background: #052f2de0;
+  box-shadow: 0 1px 7px #021d18a8;
+}
+.dew-stream i {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(#f5fffd, #7ce5ff 53%, #46b9c8);
+  box-shadow: 0 0 9px #83ffedf2;
+}
+.dew-stream i::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #fffde1;
+  border-radius: 90% 0 90% 90%;
+  background: radial-gradient(circle at 60% 30%, white, #78e8fc 25%, #1e6790 67%, #c3fffe);
+  transform: rotate(-45deg);
+}
+.dew-low .dew-stream i { background: #ffb254; box-shadow: 0 0 10px #fe7d17; }
+.dew-low #dew-left { color: #ffd196; }
+.dew-helm {
+  position: absolute;
+  bottom: max(5.2%, 31px);
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: var(--shade);
+}
+#dew-hint {
+  margin: 0 auto clamp(11px, 1.55dvh, 20px);
+  padding: 0 10px;
+  text-wrap: balance;
+  font: 600 clamp(17px, 1.55vw, 26px)/1.16 var(--display);
+}
+#dew-keys { justify-content: center; gap: clamp(22px, 2.8vw, 60px); }
+#dew-keys button { pointer-events: auto; }
+.dew-tilt { gap: clamp(9px, 1.16vw, 24px); }
+.dew-tilt span { font: 600 clamp(18px, 1.4vw, 25px)/1.15 var(--display); }
+.dew-tilt small {
+  display: block;
+  color: #d2e7d1;
+  font: 600 clamp(12px, .95vw, 16px)/1.1 var(--sans);
+  margin-top: 3px;
+}
+.dew-tilt button {
+  width: var(--dial);
+  height: var(--dial);
+  border: 1px solid #e6d399;
+  background: radial-gradient(ellipse at 38% 20%, #38796a, #114639 60%, #07322d);
+  box-shadow: inset 0 0 0 3px #062f2d, inset 0 0 0 4px #f2e39e54, 0 2px 4px #011c16ab;
+}
+#dew .dew-tilt button { touch-action: none; }
+.dew-tilt button:is(.dew-held, :active) { background: #baf5b2; color: #0a402d; transform: translateY(2px); }
+.dew-tilt svg { width: 49%; }
+.dew-vertical .dew-tilt svg { transform: rotate(-90deg); }
+#dew-gust, #dew-resume {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: center;
+  gap: 12px;
+  height: calc(var(--dial) + 4px);
+  border-radius: 32px 8px;
+  border: 1px solid #fff5ae;
+  padding: 0 26px;
+  background: linear-gradient(#fff2a8, #ffd16c 53%, #e89b39);
+  color: #422905;
+  text-shadow: 0 1px #fff4a3;
+  box-shadow: inset 0 0 0 3px #eca3398c, inset 0 0 0 4px #fff8b3a3, 0 3px 0 #935616, 0 6px 16px #12251da1;
+  font: 700 clamp(20px, 1.52vw, 27px)/1 var(--display);
+}
+#dew-gust:is(:hover, .dew-beat), #dew-resume:hover { filter: brightness(1.1); box-shadow: 0 0 22px #fff88975, 0 3px 0 #ac6c1b; }
+#dew-gust:active, #dew-resume:active { transform: translateY(2px); }
+#dew-gust img { width: calc(.7 * var(--dial)); transform: rotate(-15deg); }
+#dew-gust kbd {
+  font: 700 13px/1.1 var(--sans);
+  padding: 4px 7px 3px;
+  border: 1px solid #7d4b1394;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+}
+#dew-gust::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(var(--rest, 0));
+  transform-origin: right;
+  background: #32656182;
+}
+#dew-error { position: absolute; inset: 46% 3% auto; text-align: center; text-shadow: var(--shade); }
+#dew-panel {
+  width: min(92vw, 464px);
+  max-height: 89dvh;
+  background: radial-gradient(ellipse at 80% 0, #265545, #09362f 74%);
+  border: 1px solid #e1c885;
+  border-radius: 42px 8px;
+  padding: 6px;
+  box-shadow: 0 25px 100px #001915a6;
+  color: var(--ink);
+  scrollbar-color: #a5af7d #09362f;
+}
+#dew-panel::backdrop { background: #04191585; }
+.dew-paper { border: 1px solid #c9d09248; border-radius: 36px 5px; padding: clamp(16px, 4vw, 30px); }
+#dew-heading { font: 600 clamp(28px, 5vw, 39px)/1.05 var(--display); margin: .2em 0 .42em; }
+.dew-paper p { font-size: 16px; line-height: 1.35; margin: .75em 0; }
+.dew-paper b { color: #ffdf8f; }
+#dew-motion { width: fit-content; min-height: 40px; gap: 8px; cursor: pointer; font-weight: 600; }
+#dew-motion[hidden] { display: none; }
+#dew-still { width: 18px; height: 18px; accent-color: #ffda83; margin: 0; }
+.dew-options { justify-content: space-between; margin-top: 16px; gap: 8px; }
+#dew-resume { height: 46px; padding: 0 22px; font-size: 18px; }
+#dew-reset { background: none; border: 0; min-height: 44px; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 1020px), (max-height: 650px) {
+  #dew { --dial: 46px; }
+  .dew-nav { top: 9px; gap: 5px; }
+  .dew-logo img:first-child { width: 28px; }
+  .dew-logo img:last-child { width: 101px; }
+  #dew .games-button::before { margin-right: 5px; }
+  .dew-tools { gap: 4px; }
+  .dew-tools button { width: 39px; height: 39px; }
+  .dew-title { top: 3%; width: min(27vw, 35dvh); }
+  #dew-course { font-size: 22px; }
+  #dew-hint { font-size: 16px; }
+  #dew-gust { gap: 8px; padding-inline: 19px; }
+  #dew:not([hidden]) ~ .site-footer { bottom: max(0px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 750px) {
+  .dew-nav { inset-inline: 13px; }
+  .dew-logo img:last-child { display: none; }
+  .dew-tools { gap: 2px; }
+  .dew-tools button { width: 40px; height: 40px; }
+  #dew-gust kbd { display: none; }
+  .dew-tilt { gap: 7px; }
+  #dew-keys { gap: 18px; }
+  .dew-tilt span { font-size: 17px; }
+  .dew-tilt small { font-size: 11px; }
+  #dew-gust { padding-inline: 17px; }
+  .dew-balance { min-width: 102px; column-gap: 6px; }
+  .dew-label { font-size: 10px; letter-spacing: .13em; }
+  #dew-left { font-size: 19px; }
+  #dew-course { font-size: 19px; }
+  .dew-stream { height: 7px; }
+  .dew-helm { bottom: max(44px, calc(36px + env(safe-area-inset-bottom))); }
+}
+@media (min-width: 386px) and (max-width: 750px) {
+  .dew-logo { gap: 4px; }
+  .dew-logo img:last-child { display: block; width: clamp(68px, 100vw - 318px, 120px); }
+}
+@media (max-aspect-ratio: 1/1) and (min-height: 521px) {
+  #dew-field { top: 22%; height: 59%; }
+  .dew-title { top: max(7.6%, 52px); width: min(53vw, 25dvh); }
+  .dew-voyage, .dew-balance { top: 20%; }
+  .dew-helm { bottom: max(6%, calc(44px + env(safe-area-inset-bottom))); }
+  #dew-hint { font-size: clamp(16px, 4.6vw, 23px); max-width: 98%; }
+}
+@media (max-height: 520px) {
+  #dew { --dial: 42px; }
+  #dew-field { top: 10%; height: 68%; }
+  .dew-title { top: 1%; width: min(31vw, 32dvh); }
+  .dew-nav { top: 3px; }
+  .dew-voyage, .dew-balance { top: 14%; }
+  .dew-balance { min-width: 110px; column-gap: 6px; row-gap: 4px; }
+  .dew-label { font-size: 10px; }
+  #dew-course { font-size: 17px; margin-top: 1px; }
+  #dew-left { font-size: 17px; }
+  .dew-stream { height: 7px; }
+  .dew-helm { bottom: 12px; }
+  #dew-hint { font-size: 15px; margin-bottom: 7px; }
+  #dew:not([hidden]) ~ .site-footer .devin-credit { font-size: 0; gap: 0; }
+  #dew-gust kbd { display: none; }
+  #dew-panel { width: min(94vw, 560px); max-height: 95dvh; }
+  .dew-paper { display: flex; flex-direction: column; max-height: calc(95dvh - 14px); padding: 12px 18px; }
+  #dew-guide { overflow-y: auto; }
+  .dew-paper p { font-size: 14px; line-height: 1.24; margin: .5em 0; }
+  #dew-heading { font-size: 24px; margin-block: 4px 0; }
+  .dew-options { margin-top: 6px; flex: none; }
+}
+@media (max-width: 690px) and (max-height: 520px) {
+  #dew-field { top: 18%; height: 54%; }
+  .dew-title { width: min(26vw, 26dvh); top: max(12%, 46px); }
+  .dew-helm { bottom: 44px; }
+  #dew-hint { font-size: 14px; }
+  .dew-tools button { width: 36px; height: 36px; }
+  #dew:not([hidden]) ~ .site-footer { bottom: -3px; }
+}
+@media (max-width: 380px) {
+  #dew-keys { gap: 12px; }
+  #dew { --dial: 42px; }
+  #dew-gust { padding-inline: 12px; gap: 4px; }
+  .dew-nav { inset-inline: 8px; }
+  .dew-options { flex-wrap: wrap; }
+}
+@media (max-width: 360px) and (max-height: 520px) {
+  .dew-title { top: 13%; width: 24vw; }
+  .dew-tools button { width: 33px; height: 33px; }
+  .dew-label { font-size: 9px; }
+  #dew-course { font-size: 14px; }
+  .dew-balance { min-width: 80px; }
+}
+@media (pointer: coarse) {
+  #dew-gust kbd { display: none; }
+}
+@media (max-height: 349px) {
+  #dew:not([hidden]) ~ .site-footer { position: absolute; }
+}

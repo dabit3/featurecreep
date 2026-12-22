@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#12637a" />
-    <meta name="description" content="Slip on a rubber glove and help a ticklish pelican return three beachgoers’ lost things. Let go when his bill quivers!" />
-    <title>Pelican Lost and Found · FeatureCreep</title>
-    <link rel="icon" href="/src/features/pelican/art/mark.svg" />
+    <meta name="theme-color" content="#09352d" />
+    <meta name="description" content="Tilt an emerald leaf and catch a butterfly’s breeze. Sail a ladybug to the daisy before the last drop of dew slips away." />
+    <title>Dewdrop Navigation · FeatureCreep</title>
+    <link rel="icon" href="/src/features/dew/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -70,6 +70,7 @@
     <link rel="stylesheet" href="/tuesday.css" />
     <link rel="stylesheet" href="/river.css" />
     <link rel="stylesheet" href="/pelican.css" />
+    <link rel="stylesheet" href="/dew.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -79,6 +80,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=dewdrop-navigation" data-game="dewdrop-navigation">Dewdrop Navigation</a>
         <a href="/?game=pelican-lost-and-found" data-game="pelican-lost-and-found">Pelican Lost and Found</a>
         <a href="/?game=signature-river" data-game="signature-river">Signature River</a>
         <a href="/?game=shared-tuesday" data-game="shared-tuesday">Shared Tuesday</a>
@@ -142,6 +144,80 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="dew" aria-label="Dewdrop Navigation" hidden>
+      <canvas id="dew-field" tabindex="0" role="application" aria-label="Ladybug’s sailing leaf"
+              aria-describedby="dew-hint dew-keys" aria-busy="true"></canvas>
+      <header class="dew-nav">
+        <a class="dew-logo" href="/?game=dewdrop-navigation" aria-label="FeatureCreep — Dewdrop Navigation">
+          <img src="/src/features/dew/art/mark.webp" alt="" />
+          <img src="/src/features/dew/art/name.webp" alt="FeatureCreep" />
+        </a>
+        <button class="games-button" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="games-menu">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <div class="dew-tools">
+          <button id="dew-sound" type="button" aria-label="Sound" aria-pressed="false" title="Turn sound on (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/>
+              <path class="dew-mute" d="m16 10 5 5m-5 0 5-5"/><path class="dew-tone" d="M16 8q4 4 0 8m3-11q6 7 0 14"/>
+            </svg>
+          </button>
+          <button id="dew-retry" type="button" aria-label="Retry voyage" title="Retry voyage (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg>
+          </button>
+          <button id="dew-pause" type="button" aria-label="Pause" title="Pause (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.6"/></svg>
+          </button>
+          <button id="dew-help" type="button" aria-label="How to sail" title="How to sail (?)">?</button>
+        </div>
+      </header>
+      <h1 class="dew-title"><img src="/src/features/dew/art/title.webp" alt="Dewdrop Navigation" /></h1>
+      <div class="dew-voyage">
+        <div class="dew-label">Voyage <span id="dew-number">01</span> / 03</div>
+        <h2 id="dew-course">Dewy Stem</h2>
+      </div>
+      <div class="dew-balance">
+        <span class="dew-label">Dew left</span>
+        <strong id="dew-left">100%</strong>
+        <div class="dew-stream"><i></i></div>
+      </div>
+      <div class="dew-helm">
+        <p id="dew-hint" role="status">Sail to the daisy before the dew slips off.</p>
+        <div id="dew-keys">
+          <div class="dew-tilt">
+            <button id="dew-minus" type="button" aria-label="Tilt up">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            </button>
+            <span>Tilt leaf<small id="dew-method">Drag or WASD</small></span>
+            <button id="dew-plus" type="button" aria-label="Tilt down">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+            </button>
+          </div>
+          <button id="dew-gust" type="button" aria-label="Butterfly gust" aria-keyshortcuts="Space">
+            <img src="/src/features/dew/art/butterfly.webp" alt="" />
+            <span>Gust</span><kbd>Space</kbd>
+          </button>
+        </div>
+      </div>
+      <p id="dew-error" hidden>The leaf couldn’t unfurl. Refresh to try again.</p>
+      <dialog id="dew-panel" aria-labelledby="dew-heading">
+        <div class="dew-paper">
+          <div class="dew-label" id="dew-caption">Dewdrop Navigation</div>
+          <h2 id="dew-heading">How to sail</h2>
+          <div id="dew-guide">
+            <p><b>Tilt.</b> Drag or use arrows / WASD to glide downhill. Let go to slow the drop.</p>
+            <p><b>Scout.</b> Tilt to see farther. The drop flips the islands upside down. Steer opposite the gold near your red dot.</p>
+            <p><b>Gust.</b> Tap the leaf or press Space to sail uphill. Catch the flash for extra wind. Reach the daisy before the dew falls!</p>
+          </div>
+          <p id="dew-message"></p>
+          <label id="dew-motion"><input id="dew-still" type="checkbox" /> Reduce motion</label>
+          <div class="dew-options">
+            <button id="dew-resume" type="button" autofocus>Set sail</button>
+            <button id="dew-reset" type="button">Reset voyages</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
     <main id="pelican" aria-label="Pelican Lost and Found" hidden>
       <div id="pl-scene">
         <div class="pl-counter"></div>
@@ -5400,7 +5476,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.63.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.64.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
