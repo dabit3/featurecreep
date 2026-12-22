@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#091420" />
-    <meta name="description" content="Take the squirrel’s winch. Balance a grand piano against the moon and frame it in stained glass on the last note." />
-    <title>Moon Counterweight · FeatureCreep</title>
-    <link rel="icon" href="/src/features/recital/art/mark.webp" />
+    <meta name="theme-color" content="#123e3e" />
+    <meta name="description" content="Share Tuesday between a wedding baker and florist. Slide noon and mist the bouquet so all 12 flowers open just as the cake stops rising." />
+    <title>Shared Tuesday · FeatureCreep</title>
+    <link rel="icon" href="/src/features/tuesday/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -67,6 +67,7 @@
     <link rel="stylesheet" href="/heat.css" />
     <link rel="stylesheet" href="/party.css" />
     <link rel="stylesheet" href="/recital.css" />
+    <link rel="stylesheet" href="/tuesday.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -76,6 +77,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=shared-tuesday" data-game="shared-tuesday">Shared Tuesday</a>
         <a href="/?game=moon-counterweight" data-game="moon-counterweight">Moon Counterweight</a>
         <a href="/?game=two-cuts-one-tilt" data-game="two-cuts-one-tilt">Two Cuts, One Tilt</a>
         <a href="/?game=dead-heat" data-game="dead-heat">Dead Heat</a>
@@ -136,6 +138,101 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="tuesday" aria-label="Shared Tuesday" hidden>
+      <header class="st-stationery">
+        <div class="st-house">
+          <a href="/?game=shared-tuesday" aria-label="FeatureCreep — Shared Tuesday">
+            <img src="/src/features/tuesday/art/mark.webp" alt="" />
+            <img src="/src/features/tuesday/art/brand.webp" alt="FeatureCreep" />
+          </a>
+          <button class="games-button" aria-controls="games-menu" aria-haspopup="dialog" aria-expanded="false">
+            Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <h1><img src="/src/features/tuesday/art/name.webp" alt="Shared Tuesday" /></h1>
+        <div class="st-tools">
+          <button id="st-sound" aria-pressed="false" aria-label="Sound" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="st-off" d="m16 10 5 5m0-5-5 5"/><path class="st-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          </button>
+          <button id="st-help" aria-label="How to play" aria-haspopup="dialog" title="How to play (?)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.7 2.5Q12 12.4 12 14m0 2.7v.2"/></svg>
+          </button>
+          <button id="st-reset" aria-label="Reset order" title="Reset order">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6m-6 0a8.3 8.3 0 1 1 .7 6"/></svg>
+          </button>
+          <button id="st-pause" aria-label="Pause" title="Pause (P)" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-bars" d="M8 5v14m8-14v14"/><path class="st-play" d="M7 4v16l12-8z"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="st-mantel">
+        <div class="st-meter st-baker">
+          <div><span>Cake rise</span><strong id="st-rise">0%</strong></div>
+          <div class="st-track"><i id="st-sponge"></i><b></b></div>
+          <div>
+            <span id="st-bake">Honey sponge</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13V5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0M12 8v10"/></svg><span id="st-temp">185°C</span></span>
+          </div>
+        </div>
+        <div id="st-clock">
+          <div class="st-hours">
+            <span>Baker <b id="st-left">6h</b></span>
+            <span><b id="st-right">6h</b> Florist</span>
+          </div>
+          <div class="st-rail">
+            <div class="st-division"></div>
+            <div class="st-thumb"><img src="/src/features/tuesday/art/noon.webp" alt="" /></div>
+          </div>
+          <div class="st-drag" aria-hidden="true"><span>←</span> Slide noon <span>→</span></div>
+          <input type="range" min="2" max="10" step="0.25" value="6" id="st-noon"
+            aria-label="Slide noon right for more baking time, left for more flower time" />
+        </div>
+        <div class="st-meter st-florist">
+          <div><span>Bloom <span id="st-count">0/12</span></span><strong id="st-bloom">0%</strong></div>
+          <div class="st-track"><i id="st-petals"></i><b></b></div>
+          <div>
+            <span id="st-variety">Garden roses</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 7 5 10 5 14a7 7 0 0 0 14 0c0-4-5-7-7-12ZM8.5 14q0 3 3 3.5"/></svg>Dew <span id="st-dew">78%</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="st-worktop">
+        <canvas id="st-studio" tabindex="0" aria-label="Bridal studio. Tap the mister or the flowers to spritz." aria-describedby="st-tip"></canvas>
+        <div id="st-shade" hidden>Paused</div>
+        <p id="st-error" hidden>The studio couldn’t open. Reload to try again.</p>
+        <div id="st-timeline" hidden><i></i><b></b></div>
+      </div>
+      <div class="st-slip st-stationery">
+        <button id="st-order" aria-haspopup="dialog" title="Choose a wedding order">
+          <span id="st-number">Wedding 01 / 03</span>
+          <strong><span id="st-couple">Rose &amp; Hugo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></strong>
+          <span id="st-sync">Last 4s · ±1.6s</span>
+        </button>
+        <div class="st-note">
+          <div><span id="st-time" hidden></span><strong id="st-cue" role="status">Open all 12 flowers as the cake stops rising.</strong></div>
+          <span id="st-tip">Slide 12 to share time. Mist revives flowers but cools the oven.</span>
+        </div>
+        <button id="st-action" disabled>
+          <svg class="st-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 0 1 14 0q0 4 2.5 7h-19Q5 15 5 11ZM10 21q2 2 4 0M12 4V2M3 9q0-4 3-6m12 0q3 2 3 6"/></svg>
+          <svg class="st-spray" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10V5M5 3h6M8 7h4l3-2m3-1 1-1m1 3h2m-4 2 1 1M5 11h6l2 4v4q0 2-2 2H5q-2 0-2-2v-4zM4 16h8"/></svg>
+          <span id="st-label">Start Tuesday</span><kbd>Space</kbd>
+        </button>
+      </div>
+      <dialog id="st-book" aria-labelledby="st-heading" class="st-stationery">
+        <button id="st-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <img src="/src/features/tuesday/art/mark.webp" alt="" />
+        <h2 id="st-heading">How to play</h2>
+        <div id="st-guide">
+          <p id="st-goal"></p>
+          <p><b>Share Tuesday.</b> Drag or tap the 12 o’clock rail. Slide right to give the baker more hours, left for the florist. Keep both bars near their gold pace marks.</p>
+          <p><b>Watch the dew.</b> Heat dries the buds. Tap the bottle, flowers or Mist when dew falls near 50%. Each spritz cools the oven. Too much stops the rise.</p>
+          <p><b>Listen for the bells.</b> The gold end of the timeline is your finish window. Neither the cake nor any flower can finish early.</p>
+          <p class="st-shortcuts">← → or A / D · Slide noon<br />Space · Start, mist or resume &nbsp; P · Pause<br />R · Retry &nbsp; M · Sound &nbsp; ? · Help</p>
+          <label><input id="st-still" type="checkbox" /> Reduce motion</label>
+        </div>
+        <div id="st-orders" hidden></div>
+      </dialog>
+    </main>
     <main id="recital" aria-label="Moon Counterweight" hidden>
       <div id="mc-stage">
         <canvas id="mc-scene" tabindex="0" aria-label="Winch. Hold Up or Down, or drag vertically. Release to brake." aria-describedby="mc-tip"></canvas>
@@ -5147,7 +5244,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.60.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.61.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
