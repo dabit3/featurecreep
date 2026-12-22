@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Three Sips (v0.53.0)
+## Elevator Treaty (v0.54.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=three-sips`. No install or build needed.
+`/?game=elevator-treaty`. No install or build needed.
+
+- Car A speaks in bells (**A / S / D / F** for single, double, triple or
+  spaced). Car B speaks in floors (**1–4**). Every rhythm means one floor.
+- Choose the Page (**Q**) to test a bell, the Clerk (**W**) to test a floor
+  or the Porter (**E**) to test both at once. **Space** sends them. Watch
+  the reply above the doors. Leave 92 kg for the diplomatic party.
+- **Board diplomats (B)** and translate three calls. **C** repeats the
+  current one, **N** shows your notes, and **Space** sends both cars.
+  If they split, hold the door brake (**H**) for half a second. It costs
+  6 kg and works once. Open both doors together at the final stop.
+- **P / Esc** pauses, **R** retries the same code, **?** opens the handbook
+  and **M** toggles sound. Starting a new treaty after winning changes the code.
+
+Canvas 2D animates the hoist cables, counterweights, sliding grilles and
+capacity gauge over original hotel and character art made with Nano Banana 2
+via fal.ai. Web Audio synthesizes the bells, machinery and fanfare. Federo
+and Urbanist use the SIL Open Font License.
+
+## Three Sips (v0.53.0)
+
+Open `/?game=three-sips`.
 
 - **Sip (S)** draws the ice up the straw. Reach the top in three sips.
   **Hold to melt (Space)** until the ice is small enough for each bend,
