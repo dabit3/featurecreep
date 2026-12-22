@@ -2024,15 +2024,29 @@
   },
   {
     "id": "dewdrop-navigation",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Dewdrop Navigation",
     "description": "Tilt a leaf to glimpse islands in a dewdrop and glide a ladybug’s boat downhill. Ride a butterfly’s breeze uphill to reach the daisy before the drop slips off.",
     "prompt": "A ladybug is sailing a little boat on a leaf. An ‘upside-down’ picture of some islands appears in a droplet of dew. By tilting the leaf you can view further islands in this droplet. Tilting also causes the boat to glide down the leaf. To sail up the leaf use the wind created by a butterfly’s wings. Make it to the daisy before the dew drop slides off the leaf.",
     "author": "@rimjhim35852",
     "sourceUrl": "https://x.com/rimjhim35852/status/2134541971049873476",
-    "plannedVersion": "v0.64.0",
     "queuedAt": "2026-12-20T08:36:55Z",
-    "startedAt": "2026-12-22T11:55:34Z"
+    "startedAt": "2026-12-22T11:55:34Z",
+    "version": "v0.64.0",
+    "shippedAt": "2026-12-22T12:44:16Z",
+    "screenshots": [
+      { "src": "/media/v0.64.0/01-dewy-stem-opening.webp", "alt": "A ladybug waits in a walnut boat on Dewy Stem. A monarch hovers over the drop and a daisy blooms at the far end of the leaf." },
+      { "src": "/media/v0.64.0/02-tilted-dew-lens.webp", "alt": "Tilting the leaf brings the distant daisy and red thorns into view upside down in the dew." },
+      { "src": "/media/v0.64.0/03-butterfly-gust.webp", "alt": "Golden ribbons of pollen stream from the butterfly to the petal sail as the boat glides above the first reef." },
+      { "src": "/media/v0.64.0/04-clover-channel-whirlpool.webp", "alt": "A gust carries the ladybug past the swirling water between the islands of Clover Channel." },
+      { "src": "/media/v0.64.0/05-sunlit-canopy-bloom.webp", "alt": "The final gap in Sunlit Canopy glows below the whirlpool. The dewdrop shows the daisy upside down." },
+      { "src": "/media/v0.64.0/06-portrait-in-play.webp", "alt": "Dewy Stem in portrait view. The boat steers to the left of the islands and the dewdrop slides toward the bottom tip." }
+    ],
+    "video": {
+      "src": "/media/v0.64.0/dewy-stem-gameplay.mp4",
+      "poster": "/media/v0.64.0/03-butterfly-gust.webp",
+      "caption": "Read the upside-down islands, tilt through both gaps and catch six butterfly gusts to reach the first daisy with 84% of the dew left."
+    }
   },
   {
     "id": "exit-signs",

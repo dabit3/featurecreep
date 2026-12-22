@@ -1,4 +1,8 @@
 export const gamePages = {
+  'dewdrop-navigation': {
+    title: 'Dewdrop Navigation', section: '#dew', fallback: '#dew-error',
+    icon: './dew/art/mark.webp',
+  },
   'pelican-lost-and-found': {
     title: 'Pelican Lost and Found', section: '#pelican', fallback: '#pl-error',
     icon: './pelican/art/mark.svg',
@@ -247,5 +251,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'pelican-lost-and-found';
+  return Object.hasOwn(gamePages, game) ? game : 'dewdrop-navigation';
 }
