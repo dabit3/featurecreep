@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#562d1b"', html)
+            self.assertIn('<meta name="theme-color" content="#112637"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,16 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Postage Planet · FeatureCreep</title>', html)
-            self.assertIn(f'href="{prefix}/src/features/postage/art/airmail.svg"', html)
+            self.assertIn('<title>Typo Crane · FeatureCreep</title>', html)
+            self.assertIn(f'href="{prefix}/src/features/crane/art/grip.svg"', html)
+            self.assertIn(f'href="{prefix}/crane.css"', html)
+            self.assertIn(f'src="{prefix}/src/features/crane/art/title.webp"', html)
+            crane = output / prefix.lstrip("/") / "src/features/crane/art"
+            for image in ["title", "lagoon", "market", "midnight", "tall", "bridge", "pier", "oat",
+                          "lamp", "boat", "walker", "cart", "amp", "lane", "plane", "ram", "tram",
+                          "goat", "ramp", "token"]:
+                self.assertEqual((crane / f"{image}.webp").read_bytes()[8:12], b"WEBP", image)
+            self.assertIn(f'src="{prefix}/src/features/postage/art/airmail.svg"', html)
             self.assertIn(f'href="{prefix}/postage.css"', html)
             self.assertIn(f'src="{prefix}/src/features/postage/art/title.webp"', html)
             self.assertRegex(html, r'<button id="pg-sound"[^>]*aria-pressed="false"')
@@ -238,9 +246,9 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
-            self.assertEqual(menu[:30], ["postage-planet", "sandcastle-forecast", "elevator-treaty", "three-sips", "octopus-mail", "accordion-penalties", "fox-on-the-keys", "punctured-moon", "one-battery", "teapot-lighthouse", "one-spool", "eclipse-smuggler", "strawberry-clock", "three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
-            self.assertEqual(len(menu), 54)
-            self.assertEqual(len(set(menu)), 54)
+            self.assertEqual(menu[:31], ["typo-crane", "postage-planet", "sandcastle-forecast", "elevator-treaty", "three-sips", "octopus-mail", "accordion-penalties", "fox-on-the-keys", "punctured-moon", "one-battery", "teapot-lighthouse", "one-spool", "eclipse-smuggler", "strawberry-clock", "three-shushes", "record-skater", "two-splashes", "unzip-the-moon", "car-window-parkour", "last-second-swap", "piano-lily-pads", "antipode-rescue", "re-entry-burrito", "orbital-railway", "dual-window-wormhole", "peekaboo-planet", "breadcrumb-trail", "last-pixel", "the-604", "moon-reflection", "physics-market"])
+            self.assertEqual(len(menu), 55)
+            self.assertEqual(len(set(menu)), 55)
             self.assertNotIn("irl-spaces", menu)
             self.assertNotIn("marsbound", menu)
             self.assertIn(f'href="{prefix}/styles.css"', html)

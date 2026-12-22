@@ -1,4 +1,8 @@
 export const gamePages = {
+  'typo-crane': {
+    title: 'Typo Crane', section: '#crane', fallback: '#tc-error',
+    icon: './crane/art/grip.svg',
+  },
   'postage-planet': {
     title: 'Postage Planet', section: '#postage', fallback: '#pg-error',
     icon: './postage/art/airmail.svg',
@@ -219,5 +223,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'postage-planet';
+  return Object.hasOwn(gamePages, game) ? game : 'typo-crane';
 }
