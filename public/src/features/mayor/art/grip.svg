@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="76" height="52" viewBox="0 0 76 52">
+ <defs>
+  <linearGradient id="pressGrip-heel" x2="0" y2="1">
+   <stop stop-color="#826039"/>
+   <stop offset=".45" stop-color="#c78934"/>
+   <stop offset=".8" stop-color="#673c1e"/>
+   <stop offset="1" stop-color="#381f16"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-top">
+   <stop stop-color="#fff4be"/>
+   <stop offset=".16" stop-color="#fffbe3"/>
+   <stop offset=".33" stop-color="#f4bd56"/>
+   <stop offset=".52" stop-color="#845024"/>
+   <stop offset=".74" stop-color="#f3be64"/>
+   <stop offset=".92" stop-color="#fff0ad"/>
+   <stop offset="1" stop-color="#e6a03b"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-lip">
+   <stop stop-color="#7e471d"/>
+   <stop offset=".12" stop-color="#d89636"/>
+   <stop offset=".28" stop-color="#9d581c"/>
+   <stop offset=".5" stop-color="#4a2c1a"/>
+   <stop offset=".79" stop-color="#7c461d"/>
+   <stop offset=".96" stop-color="#bb7726"/>
+   <stop offset="1" stop-color="#673712"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-cheek" x2=".25" y2=".94">
+   <stop stop-color="#b0712b"/>
+   <stop offset=".09" stop-color="#d99a38"/>
+   <stop offset=".21" stop-color="#ffdf83"/>
+   <stop offset=".29" stop-color="#fff5b8"/>
+   <stop offset=".42" stop-color="#f4c868"/>
+   <stop offset=".69" stop-color="#dc9838"/>
+   <stop offset=".81" stop-color="#e6aa47"/>
+   <stop offset=".94" stop-color="#ffdc7c"/>
+   <stop offset="1" stop-color="#be7928"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-shade">
+   <stop stop-color="#764018" stop-opacity="0"/>
+   <stop offset=".15" stop-color="#85431b" stop-opacity=".04"/>
+   <stop offset=".212" stop-color="#663615" stop-opacity=".22"/>
+   <stop offset=".239" stop-color="#301813"/>
+   <stop offset=".74" stop-color="#291911"/>
+   <stop offset=".781" stop-color="#503116" stop-opacity=".52"/>
+   <stop offset=".815" stop-color="#914c16" stop-opacity=".23"/>
+   <stop offset=".92" stop-color="#9b5713" stop-opacity=".08"/>
+   <stop offset="1" stop-color="#af6427" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-cut" x2="0" y2="1">
+   <stop stop-color="#181310"/>
+   <stop offset=".47" stop-color="#201611"/>
+   <stop offset=".51" stop-color="#251c18"/>
+   <stop offset="1" stop-color="#3d2215"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-inside" x1=".24" y1="0" x2=".68" y2=".83">
+   <stop stop-color="#f8cb5e"/>
+   <stop offset=".28" stop-color="#fff4af"/>
+   <stop offset=".46" stop-color="#bd7621"/>
+   <stop offset=".61" stop-color="#573619"/>
+   <stop offset=".74" stop-color="#263128"/>
+   <stop offset="1" stop-color="#835018"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-glare" x1="0" y1="0" x2=".3" y2="1">
+   <stop stop-color="#ad742d"/>
+   <stop offset=".22" stop-color="#d99532"/>
+   <stop offset=".45" stop-color="#ffdf83"/>
+   <stop offset=".56" stop-color="#fff6bb"/>
+   <stop offset=".72" stop-color="#ffe692"/>
+   <stop offset=".87" stop-color="#fff3b5"/>
+   <stop offset="1" stop-color="#ffdf7d"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-patina" x2=".08" y2="1">
+   <stop stop-color="#713f0f" stop-opacity=".24"/>
+   <stop offset=".11" stop-color="#df9d38" stop-opacity="0"/>
+   <stop offset=".33" stop-color="#fff9c4" stop-opacity=".03"/>
+   <stop offset=".48" stop-color="#fff2c3" stop-opacity=".2"/>
+   <stop offset=".53" stop-color="#b87821" stop-opacity=".03"/>
+   <stop offset=".61" stop-color="#643e1e" stop-opacity=".08"/>
+   <stop offset=".75" stop-color="#985327" stop-opacity=".2"/>
+   <stop offset=".82" stop-color="#bb792f" stop-opacity=".03"/>
+   <stop offset=".94" stop-color="#fce5a6" stop-opacity=".18"/>
+   <stop offset="1" stop-color="#b1712b" stop-opacity=".05"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-turn">
+   <stop stop-color="#5e3216"/>
+   <stop offset=".055" stop-color="#ab6726"/>
+   <stop offset=".13" stop-color="#f8b946"/>
+   <stop offset=".24" stop-color="#ffeba3"/>
+   <stop offset=".3" stop-color="#fffbd7"/>
+   <stop offset=".385" stop-color="#fbd273"/>
+   <stop offset=".57" stop-color="#d68e31"/>
+   <stop offset=".705" stop-color="#9e5620"/>
+   <stop offset=".8" stop-color="#553618"/>
+   <stop offset=".855" stop-color="#384234"/>
+   <stop offset=".95" stop-color="#e79d37"/>
+   <stop offset="1" stop-color="#74401d"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-ridge">
+   <stop stop-color="#8b4a19"/>
+   <stop offset=".13" stop-color="#f9b344"/>
+   <stop offset=".23" stop-color="#fff6bb"/>
+   <stop offset=".41" stop-color="#ffe894"/>
+   <stop offset=".53" stop-color="#edae47"/>
+   <stop offset=".65" stop-color="#cc862c"/>
+   <stop offset=".7" stop-color="#95521a"/>
+   <stop offset=".88" stop-color="#582614"/>
+   <stop offset="1" stop-color="#a95d21"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-flank">
+   <stop stop-color="#ffd870" stop-opacity="0"/>
+   <stop offset=".23" stop-color="#fff4b3" stop-opacity=".06"/>
+   <stop offset=".48" stop-color="#ffb94e" stop-opacity="0"/>
+   <stop offset=".79" stop-color="#582f15" stop-opacity=".34"/>
+   <stop offset=".92" stop-color="#123a3b" stop-opacity=".44"/>
+   <stop offset="1" stop-color="#ffb540" stop-opacity=".26"/>
+  </linearGradient>
+  <linearGradient id="pressGrip-flute" x2="0" y2="1">
+   <stop stop-color="#321c10" stop-opacity=".88"/>
+   <stop offset=".1" stop-color="#874217" stop-opacity=".2"/>
+   <stop offset=".28" stop-color="#fffac1" stop-opacity=".07"/>
+   <stop offset=".37" stop-color="#ffdf7e" stop-opacity="0"/>
+   <stop offset=".78" stop-color="#703413" stop-opacity=".26"/>
+   <stop offset=".89" stop-color="#eb9b35" stop-opacity=".16"/>
+   <stop offset="1" stop-color="#512711" stop-opacity=".74"/>
+  </linearGradient>
+  <radialGradient id="pressGrip-button" cx=".29" cy=".21" r=".81">
+   <stop stop-color="#fffbd3"/>
+   <stop offset=".25" stop-color="#fff2ac"/>
+   <stop offset=".58" stop-color="#e7a437"/>
+   <stop offset=".86" stop-color="#94521a"/>
+   <stop offset="1" stop-color="#572b13"/>
+  </radialGradient>
+  <radialGradient id="pressGrip-spark">
+   <stop stop-color="#ffffee"/>
+   <stop offset=".33" stop-color="#fffcda" stop-opacity=".72"/>
+   <stop offset="1" stop-color="#fff197" stop-opacity="0"/>
+  </radialGradient>
+  <g id="pressGrip-seat">
+   <circle cx=".08" cy=".29" r="2.15" fill="#ffe89a"/>
+   <circle r="2.13" fill="#703c1b"/>
+   <circle r="1.74" fill="url(#pressGrip-button)"/>
+  </g>
+  <g id="pressGrip-slot">
+   <path d="M-1.57.48H1.57" stroke="#fffbc7" stroke-width=".32"/>
+   <path d="M-1.77 0H1.77" stroke="#311c11" stroke-width=".74"/>
+  </g>
+  <path id="pressGrip-gauge" d="M12 9v1.36M14.6 9v1.36M17.2 9v2.19M19.8 9v1.36M22.4 9v1.36M25 9v2.19"/>
+  <path id="pressGrip-arrow" d="M6.55 25.85Q13.8 21.9 21.1 16l-2.98 6.9h5.46v5.9h-5.46l2.98 6.9q-7.3-5.9-14.55-9.85Z"/>
+  <g id="pressGrip-carve">
+   <use xlink:href="#pressGrip-arrow" fill="url(#pressGrip-cut)" stroke="#6c3411" stroke-width=".92"/>
+   <path fill="#100e0d" d="M6.55 25.85Q13.8 21.9 21.1 16l-1.27 2.9q-4.83 3.81-11.1 6.95l9.99 7.13Q12.7 28.95 6.55 25.85Zm11.57-2.95h5.46l-1.04 1.17h-5.32Z"/>
+   <path fill="#87441d" d="m17.35 27.88 5.19.07 1.04.85h-5.46l2.98 6.9-1.99-2.22Z" opacity=".69"/>
+  </g>
+  <g id="pressGrip-tooth">
+   <path d="M0 0 2-1.86 4 0 2 1.86Z" fill="#52230f"/>
+   <path d="M.15 0 2-1.46 3.87 0 2 1.59Z" fill="url(#pressGrip-ridge)"/>
+   <path fill="#fff7ba" d="M.15 0 2-1.46 3.87 0 2.1-.85 1.12-.28 1.81 1.3Z" opacity=".92"/>
+   <path fill="#703614" d="M2.1-.85 3.87 0 2 1.59 1.12-.28 2 .66Z" opacity=".53"/>
+   <path fill="#572610" d="M0 0 2 1.86 0 1.25ZM4 0 2 1.86 4 .81Z" opacity=".68"/>
+   <path fill="#ffdf8b" d="M0 0 2-1.86 0-.76ZM4 0 2-1.86 4-.76Z" opacity=".68"/>
+  </g>
+  <g id="pressGrip-knurl">
+   <use xlink:href="#pressGrip-tooth" y="16.7"/>
+   <use xlink:href="#pressGrip-tooth" y="20.42"/>
+   <use xlink:href="#pressGrip-tooth" y="24.14"/>
+   <use xlink:href="#pressGrip-tooth" y="27.86"/>
+   <use xlink:href="#pressGrip-tooth" y="31.58"/>
+   <use xlink:href="#pressGrip-tooth" y="35.3"/>
+  </g>
+  <g id="pressGrip-rib">
+   <path fill="url(#pressGrip-ridge)" d="M0 14.6 1.05 12.6h1.8L4 14.6v22.8l-1.15 2h-1.8L0 37.4Z"/>
+   <path fill="#ffe9a0" d="M0 14.6 1.05 12.6h1.8l1.15 2-1.34-.48H1.32Z"/>
+   <path fill="#fffee6" d="M0 14.6 1.32 14.12h1.34L1 14.86.68 20.7Z"/>
+   <path fill="#864416" d="m0 37.4 1.45.54h1.21L4 37.4l-1.15 2h-1.8Z"/>
+   <path fill="#ffd36c" d="m0 37.4 1.15-.11L3.3 37l-.64.94H1.45Z"/>
+   <path fill="#4f2710" d="m2.66 14.12 1.34.48v22.8l-.4-3.95.07-18.49Z"/>
+   <use xlink:href="#pressGrip-knurl" opacity=".57"/>
+  </g>
+ </defs>
+ <g stroke-linejoin="round">
+  <path fill="url(#pressGrip-heel)" stroke="#28190f" stroke-width="1.9" d="M1.2 16.8 9.6 8.4h56.8l8.4 8.4v18.4l-8.4 8.4H9.6l-8.4-8.4Z"/>
+  <path fill="#ca8330" d="M1.8 17.15 9.95 9h56.1l8.15 8.15v16.4l-8.15 8.15H9.95L1.8 33.55Z"/>
+  <path fill="url(#pressGrip-top)" d="M9.95 9h56.1l-1.38 2.92H11.33Z"/>
+  <path fill="#f4c75f" d="M1.8 17.15 9.95 9l1.38 2.92-6.6 6.6Z"/>
+  <path fill="#fff4b0" d="m1.8 17.15 2.93 1.37v13.65L1.8 33.55Z"/>
+  <path fill="#af671c" d="M66.05 9l8.15 8.15-2.93 1.37-6.6-6.6Z"/>
+  <path fill="url(#pressGrip-inside)" d="m74.2 17.15-2.93 1.37v13.65l2.93 1.38Z"/>
+  <path fill="#954f1b" d="m74.2 33.55-8.15 8.15-1.38-2.92 6.6-6.61Z"/>
+  <path fill="url(#pressGrip-lip)" d="M66.05 41.7H9.95l1.38-2.92h53.34Z"/>
+  <path fill="#eab557" d="m1.8 33.55 8.15 8.15 1.38-2.92-6.6-6.61Z"/>
+  <path d="M4.2 18.3l6.9-6.9h53.8l6.9 6.9v14.1l-6.9 6.9H11.1l-6.9-6.9Z" fill="url(#pressGrip-cheek)" stroke="#7f4619" stroke-width=".8"/>
+  <path d="M4.45 18.3 11.2 11.65h53.6l6.75 6.65v14.1l-6.75 6.65H11.2L4.45 32.4Z" fill="url(#pressGrip-patina)"/>
+  <path fill="#b67927" d="m5.82 18.8 5.8-5.52h11l-10.66.44ZM6.1 32l5.56 5.84h10.86l-10.6-.52Zm64.17-13.2-5.82-5.52H52.23l11.69.53Zm-.36 13.18-5.6 5.89H53.29l10.57-.65Z" opacity=".46"/>
+  <path d="M5 31.9l6.65 6.65h52.7L71 31.9V19" fill="none" stroke="#ffe699" stroke-width=".86"/>
+  <path fill="#fffde5" d="M1.87 20.7v-3.5l8.1-8.1H22l-11.89 1.08-7.36 7.35Z"/>
+  <path fill="#fffbd6" d="M11.55 12h15.6L12 13.15l-5.8 4.26Z" opacity=".85"/>
+  <path fill="#fbd579" d="m65.7 41.6 8.52-8.1-1.65.5-5.84 6.15-7.54 1.45Z" opacity=".75"/>
+  <path fill="#ffea92" d="M65.65 9.31 73.87 17.4l-3.25-2.24-2.72-3.08ZM9.95 41.7h16.6l-6.89.55-6.65-.12ZM1.73 24.64l.53-3.72.43 6.34-.43 5.79Z"/>
+  <path d="M10 43l4.08.6h9.52l-7.53-.55ZM74.28 20.86l.23 9.08-.6 2.46Z" fill="#ac631e" opacity=".6"/>
+  <g fill="none">
+   <g stroke="#ffefb1" stroke-width=".59">
+    <use xlink:href="#pressGrip-gauge" x=".4"/>
+    <use xlink:href="#pressGrip-gauge" transform="translate(76.4) scale(-1 1)"/>
+   </g>
+   <g stroke="#784719" stroke-width=".48">
+    <use xlink:href="#pressGrip-gauge"/>
+    <use xlink:href="#pressGrip-gauge" transform="translate(76) scale(-1 1)"/>
+   </g>
+  </g>
+  <path fill="#fff5be" opacity=".72" d="m8.24 15.24 2.35-2.82-.76 1.64ZM15.11 15.38l6.53-.87-3.56.81Zm-8.95 6.51 3.9-1.16-.8.46Zm-.01 6.31 1.55 2.46-1.08-1.04Zm.49 2.47 1.15 1.79-.94-.86Zm13.7.68 2.53 2.87-1.2-.96Zm1.89-13.18 1.96-1.25-1.65 1.51Zm32.05-3.64 3.33.02-2.9.34Zm10.84 6.69 3.99-1.25-2.76 1.18Zm.18 10.63 3.44-.93-1.49.71Zm-7.16 4.95 2.48-.53-1.6.77Z"/>
+  <path fill="#683c19" opacity=".47" d="m6.72 21.9 2.67-.54-.81.41Zm.7 9.06.61 1.12-.1.38Zm9.14-15.32 3.44-.31-2.59.46Zm4.89 16.96 2.78 2.11-.97-.27Zm37.97-15.64.99-1.38-.07.55Zm-.97 20.21 1.47-.47-.6.45Zm7.56-16.32 2.35-1.23-.47.68Z"/>
+  <path fill="url(#pressGrip-shade)" d="M17 9h43v33H17Z"/>
+  <path fill="#3a1f12" opacity=".24" d="M26 9h26l-1 3 1.3 3v24l2.9 3H26Z"/>
+  <g fill="url(#pressGrip-glare)" stroke="url(#pressGrip-glare)" stroke-width="1.34" transform="translate(.29 .96)">
+   <use xlink:href="#pressGrip-arrow"/>
+   <use xlink:href="#pressGrip-arrow" transform="translate(76) scale(-1 1)"/>
+  </g>
+  <use xlink:href="#pressGrip-carve"/>
+  <use xlink:href="#pressGrip-carve" transform="translate(76) scale(-1 1)"/>
+  <path fill="#ffdb75" d="m51.38 22.73-.28 5.7.99 1.65-.39-2.28Zm-27.35.54.17 5.52.51.55-.01-4.47Z" opacity=".87"/>
+  <path fill="#fffbca" d="M7 26.79q6.33 3.6 9.14 6.16l-5.02-3.02ZM57.11 35.23l9.77-6.57-7.37 5.3Z"/>
+  <ellipse fill="url(#pressGrip-spark)" cx="9.91" cy="9.94" rx="3.4" ry=".88" transform="rotate(-31 9.91 9.94)"/>
+  <path fill="#fffeee" d="M5.17 14.63 9.88 9h1.97l-1.54.76Z"/>
+  <g transform="translate(12.35 16.3)">
+   <use xlink:href="#pressGrip-seat"/>
+   <use xlink:href="#pressGrip-slot" transform="rotate(-41)"/>
+  </g>
+  <g transform="translate(12.35 34.7)">
+   <use xlink:href="#pressGrip-seat"/>
+   <use xlink:href="#pressGrip-slot" transform="rotate(24)"/>
+  </g>
+  <g transform="translate(63.65 16.3)">
+   <use xlink:href="#pressGrip-seat"/>
+   <use xlink:href="#pressGrip-slot" transform="rotate(15)"/>
+  </g>
+  <g transform="translate(63.65 34.7)">
+   <use xlink:href="#pressGrip-seat"/>
+   <use xlink:href="#pressGrip-slot" transform="rotate(-53)"/>
+  </g>
+  <path fill="#21160f" stroke="#231610" stroke-width="1.6" d="M27.1 8h21.8v36H27.1Z"/>
+  <use xlink:href="#pressGrip-rib" transform="translate(27.45) scale(.72 1)"/>
+  <use xlink:href="#pressGrip-rib" transform="translate(31.3)"/>
+  <use xlink:href="#pressGrip-rib" transform="translate(36)"/>
+  <use xlink:href="#pressGrip-rib" transform="translate(40.7)"/>
+  <use xlink:href="#pressGrip-rib" transform="translate(45.67) scale(.72 1)"/>
+  <path fill="url(#pressGrip-flank)" d="M27.4 12h21.2v28H27.4Z"/>
+  <path fill="url(#pressGrip-flute)" d="M27.4 12h21.2v28H27.4Z"/>
+  <path fill="#fffee0" opacity=".8" d="m28.1 15 .43 1.1-.49 8.35-.21-6.1Zm4.04 12.75.2-12.7.61 1.6-.24 5.6Zm4.85-12.05.46 2.36-.4 4.27Z"/>
+  <path fill="#ffcb65" opacity=".61" d="m48.48 17-.54 5.03.26 12.52.35.73-.14-11.23ZM44.6 32.17l-.37 3.56v1.36l.46-1.26Z"/>
+  <path fill="#fcda85" opacity=".72" d="M27.19 21.66v13.95l.3 2.79.06-11.63Zm3.94 7.79-.15 5.3.25 3.12.22-6.62Z"/>
+  <g stroke="#2d190e" stroke-width="1.6" fill="url(#pressGrip-turn)">
+   <path d="M29.3 6.7V2.8L31 1.1h14l1.7 1.7v3.9Z"/>
+   <path d="M29.3 45.3v3.9l1.7 1.7h14l1.7-1.7v-3.9Z"/>
+  </g>
+  <path fill="#ffde87" d="M29.9 3.05 31.36 1.7h12.58l-1.61.8-10.81-.08Z"/>
+  <path fill="#75401c" d="M29.9 48.4h16.2l-1.45 1.9h-13.3Z" opacity=".68"/>
+  <path fill="#ffe597" d="M30.2 47.5h10.7l-7 .85Z"/>
+  <g fill="url(#pressGrip-turn)" stroke="#2d190e" stroke-width="1.65">
+   <path d="M25.95 7.45 28 5.4h20l2.05 2.05v3.1L48.6 12H27.4l-1.45-1.45Z"/>
+   <path d="M25.95 44.55 28 46.6h20l2.05-2.05v-3.1L48.6 40H27.4l-1.45 1.45Z"/>
+  </g>
+  <path fill="#ffdd78" d="m26.6 7.75 1.75-1.7h19.3l1.75 1.7-2.18-.63H28.5Z"/>
+  <path fill="#8d4715" opacity=".68" d="m26.6 10.14 1.1 1.21h20.53l1.17-1.21-7.4-.21-11 .45Z"/>
+  <path fill="#fffbd1" d="M27.67 6.84h11.51l-9.58.69-2.48.84Zm-.96 35.38 1.05-1.58h18.9l-6.41.69-12.17.34Z"/>
+  <path fill="#78401b" opacity=".72" d="m26.6 44.2 1.75 1.77h19.3l1.75-1.77-4.4.38H28.5Z"/>
+  <path fill="#ffde8a" d="M27.6 44.12h12.8l-7.51.72Z"/>
+  <path fill="#593111" opacity=".7" d="M26.68 9.25h22.64v.47H26.68Zm0 34.02h22.64v.42H26.68Z"/>
+  <path fill="#fbd576" d="M26.68 9.72h22.64v.28H26.68Zm0 33.97h22.64v.32H26.68Z"/>
+  <path fill="#fffbd5" d="m27.05 9.72 12.59.02-7.92.38Zm.19 34.26 9.9-.21-3.48.35Z"/>
+  <path fill="#603513" d="M27.32 11.51h21.26l-.76.49H28.09Zm.17 34.57h20.98l-.97.52H28.19Z"/>
+  <path fill="#351c0d" d="m30 3.83 7.38.56L46 3.68v.74H30Z" opacity=".64"/>
+  <path fill="#ffefa6" d="m30.31 48.92 7.27.75h6.68l.91-.46-11.68.02Z" opacity=".72"/>
+  <ellipse fill="url(#pressGrip-spark)" cx="31.62" cy="6.93" rx="5.1" ry="1.35"/>
+  <path fill="#fffef1" d="M27.46 7.25 31 6.72l6.04.15-5.2.45-.55 1.31-.37-1.29Z"/>
+  <path fill="#ffe394" d="M26.68 7.79v1.45l.45-.61.1-1.15ZM30.23 2.71l.92-.87L41.7 2l-10.21.27ZM36.45 41l5.62-.37h4.87l-3.3.63Z"/>
+ </g>
+</svg>
