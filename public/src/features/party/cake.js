@@ -107,22 +107,29 @@ function split(slice, line) {
   return { seam, parts };
 }
 
-// Stop at the previous seam. On a crossing, cut the piece the drag
-// started in; for keyboard cuts prefer the longer available chord.
+// A drag from off the cake selects the piece it enters at the rim,
+// even when that piece is too small to split. Keyboard cuts use the longest chord.
 export function cut(slices, line, start) {
   if (slices.length >= 3) return null;
+  if (start && slices.length > 1 && Math.hypot(start.x, start.y) > 1) {
+    const chord = split(whole, line);
+    if (!chord) return null;
+    const [a, b] = chord.seam;
+    const away = p => Math.hypot(p.x - start.x, p.y - start.y);
+    const [near, far] = away(a) < away(b) ? [a, b] : [b, a];
+    // Sample just inside in case the knife enters exactly at a seam endpoint.
+    start = { x: near.x + (far.x - near.x) * 1e-9, y: near.y + (far.y - near.y) * 1e-9 };
+  }
   let best = null, longest = -1;
   for (const slice of slices) {
-    const chosen = start && contains(slice, start);
-    if (start && !chosen && Math.hypot(start.x, start.y) <= 1) continue;
+    if (start && !contains(slice, start)) continue;
     const hit = split(slice, line);
     if (!hit) continue;
     const [a, b] = hit.seam;
     const length = Math.hypot(a.x - b.x, a.y - b.y);
-    if (chosen || length > longest) {
+    if (length > longest) {
       longest = length;
       best = { line, seam: hit.seam, slices: [...slices.filter(p => p !== slice), ...hit.parts] };
-      if (chosen) return best;
     }
   }
   return best;

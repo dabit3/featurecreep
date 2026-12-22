@@ -22,6 +22,18 @@ test('a crossing knife stops at the seam on the side it entered', () => {
   assert.ok(cut(sliver.slices, knife(90, 0), { x: .9, y: 0 }));
 });
 
+test('a rim drag cannot skip a thin slice but may cross the extended seam off the cake', () => {
+  const { slices } = cut([whole], knife(0, -.8));
+  const drag = (x, y) => {
+    const start = { x, y };
+    return cut(slices, through(start, { x: -x, y }), start);
+  };
+  assert.equal(drag(-1.01, 0), null);
+  assert.ok(drag(1.01, 0));
+  // The first cut ends at y = .6; above that only the larger piece is on the knife's path.
+  assert.ok(drag(-1.01, .7));
+});
+
 test('taps align, drags cut, arrow steps work with a reversed knife, undo restores the selection', () => {
   const party = new Party();
   const a = { x: -.4, y: .8 }, b = { x: -.4, y: -.8 };
