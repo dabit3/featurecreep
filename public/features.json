@@ -2245,15 +2245,29 @@
   },
   {
     "id": "birthday-candle-escape",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Birthday Candle Escape",
     "description": "Climb to the window before the last note of the birthday song. Each wax stair makes you shorter. Duck under the cake dome to slow the melt, but stay too long and your flame dims.",
     "prompt": "You're a birthday candle escaping the cake. Your flame lights the way but melts you, and your wax is all you have to build stairs. Build too many and you're too short to reach the next ledge. Duck under the cake dome to save wax, but your flame dims as the air runs out. Climb to the window before the song ends. On the last note, everyone blows.",
     "author": "@SivaramPg",
     "sourceUrl": "https://x.com/SivaramPg/status/2134596078758723939",
-    "plannedVersion": "v0.72.0",
     "queuedAt": "2026-12-20T10:27:00Z",
-    "startedAt": "2026-12-22T22:52:00Z"
+    "startedAt": "2026-12-22T22:52:00Z",
+    "version": "v0.72.0",
+    "shippedAt": "2026-12-22T23:38:00Z",
+    "screenshots": [
+      { "src": "/media/v0.72.0/01-cake.webp", "alt": "A tall striped candle lights the piped frosting below the first glass dome." },
+      { "src": "/media/v0.72.0/02-pour.webp", "alt": "The first wax stair rises beneath the candle at the frosting wall." },
+      { "src": "/media/v0.72.0/03-air.webp", "alt": "The flame dims inside the misted dome. Air is down to 30%, but wax holds at 91%." },
+      { "src": "/media/v0.72.0/04-porcelain.webp", "alt": "Warm light reflects from a rose-painted sugar bowl as another wax step lifts the candle." },
+      { "src": "/media/v0.72.0/05-leap.webp", "alt": "A shorter candle jumps from a wax stair over the gap to a teacup." },
+      { "src": "/media/v0.72.0/06-window.webp", "alt": "With just under half its wax left, the candle reaches the moonlit window still burning." }
+    ],
+    "video": {
+      "src": "/media/v0.72.0/window-escape.mp4",
+      "poster": "/media/v0.72.0/04-porcelain.webp",
+      "caption": "Five wax stairs, one close call under glass and a leap from the macaron to the window with 23 seconds to spare."
+    }
   },
   {
     "id": "one-musical-rest",

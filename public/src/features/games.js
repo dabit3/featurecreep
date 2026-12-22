@@ -1,4 +1,8 @@
 export const gamePages = {
+  'birthday-candle-escape': {
+    title: 'Birthday Candle Escape', section: '#candle', fallback: '#ce-error',
+    icon: './candle/art/mark.webp',
+  },
   'hiccup-museum': {
     title: 'Hiccup Museum', section: '#hiccup', fallback: '#hm-error',
     icon: './hiccup/art/mark.webp',
@@ -279,5 +283,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'hiccup-museum';
+  return Object.hasOwn(gamePages, game) ? game : 'birthday-candle-escape';
 }
