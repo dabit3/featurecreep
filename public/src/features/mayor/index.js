@@ -1,4 +1,4 @@
-import { Broadsheet, editions, narrow, wide } from './press.js';
+import { Broadsheet, editions, fallbackTypeScale, narrow, wide } from './press.js';
 import { townBand } from './sound.js';
 
 export async function mountMayor(root) {
@@ -21,10 +21,13 @@ export async function mountMayor(root) {
 
   // Measure the same type used for print, once, outside the drag path.
   const font = '530 100px Newsreader, Georgia, serif';
-  await document.fonts.load(font).catch(() => {});
+  const faces = await document.fonts.load(font).catch(() => []);
   const context = document.createElement('canvas').getContext('2d');
   context.font = font;
-  const measure = word => context.measureText(word).width / 100;
+  const advance = text => context.measureText(text).width / 100;
+  const typeScale = faces.length ? 1 : fallbackTypeScale(advance);
+  lines.style.fontSize = typeScale + 'em';
+  const measure = word => advance(word) * typeScale;
 
   let sheet, issue, drag, frame, lastFrame, remaining, speaking, layout;
   let paused = false;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Broadsheet, editions, narrow, wide } from '../public/src/features/mayor/press.js';
+import { Broadsheet, editions, fallbackTypeScale, narrow, wide } from '../public/src/features/mayor/press.js';
 
 const ruler = Array.from({ length: Math.round((wide - narrow) / 0.2) + 1 }, (_, i) => narrow + i * 0.2);
 
@@ -73,6 +73,25 @@ test('each breath freezes just one line; keyboard-sized steps can set every word
     assert.equal(sheet.phase, 'ready');
     assert.equal(sheet.read(), sheet.goal.at(-1));
     assert.equal(sheet.phase, 'won');
+  }
+});
+
+test('narrow and wide fallback faces leave every call reachable, including FOR before frost', () => {
+  for (const advance of [0.38, 0.52]) {
+    const fallback = text => text.length * advance;
+    const scale = fallbackTypeScale(fallback);
+    for (const edition of editions) {
+      const sheet = new Broadsheet(edition, word => fallback(word) * scale);
+      for (const target of sheet.goal) {
+        for (const width of ruler) {
+          sheet.setWidth(width);
+          if (sheet.loose[0].call === target) break;
+        }
+        assert.equal(sheet.read(), target);
+        checkCopy(sheet);
+      }
+      assert.equal(sheet.phase, 'won');
+    }
   }
 });
 

@@ -23,6 +23,12 @@ export const editions = [
 export const narrow = 7.8;
 export const wide = 13.2;
 
+// Match Newsreader's average advance so a substitute face fits the same ruler.
+export function fallbackTypeScale(measure) {
+  const sample = editions.map(edition => edition.copy).join(' ');
+  return sample.length * 0.434 / measure(sample);
+}
+
 export class Broadsheet {
   constructor(edition, measure) {
     this.edition = edition;
