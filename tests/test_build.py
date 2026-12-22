@@ -179,6 +179,7 @@ class BuildTests(unittest.TestCase):
             self.assertIn('<title>Moon Counterweight · FeatureCreep</title>', html)
             self.assertIn(f'href="{prefix}/src/features/recital/art/mark.webp"', html)
             self.assertIn(f'href="{prefix}/recital.css"', html)
+            self.assertRegex(html, r'<button id="mc-sound"[^>]*aria-pressed="false"')
             self.assertIn(f'src="{prefix}/src/features/recital/art/lettering.webp"', html)
             recital = output / prefix.lstrip("/") / "src/features/recital/art"
             for image in ["hall", "tall", "luna", "wheel", "grand", "soloist", "leap", "bench",

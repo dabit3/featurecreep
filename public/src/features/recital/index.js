@@ -35,7 +35,7 @@ export async function mountRecital(root) {
   const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
   const held = new Map();
   let game = new Recital(), state = 'ready', control = 0;
-  let sound = window.AudioContext || window.webkitAudioContext ? audio : null;
+  let sound = null;
   let last = performance.now(), remainder = 0, phase = 0, celebration = 0;
   let lastClick = 0, drag = null;
 
@@ -218,8 +218,7 @@ export async function mountRecital(root) {
   el('close').onclick = () => book.close();
   el('restart').onclick = () => reset();
   go.onclick = pause.onclick = toggle;
-  mute.disabled = !sound;
-  mute.ariaPressed = String(!!sound);
+  mute.disabled = !(window.AudioContext || window.webkitAudioContext);
   mute.onclick = () => {
     if (mute.disabled) return;
     sound = sound ? null : audio;

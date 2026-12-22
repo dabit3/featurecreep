@@ -9,7 +9,8 @@ From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
 `/?game=moon-counterweight`. No install or build needed.
 
-- You're the squirrel on the winch. Start with **Space** or **Begin recital**.
+- You're the squirrel on the winch. Tap the speaker or press **M** to
+  enable sound. Start with **Space** or **Begin recital**.
   Haul on low gold notes (**↑ / W**) and pay out rope on high blue notes
   (**↓ / S**). You can also hold the buttons or drag up or down on stage.
   Release to brake.
@@ -18,7 +19,7 @@ and open [localhost:5173](http://localhost:5173/). The permanent route is
   line up the moon with the window. The final chord needs all three feet
   on the floor and the entire moon inside the ring.
 - Choose from three scores by clicking the recital name. **Space / P**
-  pauses or resumes, **R** retries, **M** toggles sound, and **?** opens
+  pauses or resumes, **R** retries, and **?** opens
   the guide and reduced-motion setting. The reset arrow returns to the
   start of the current score.
 
