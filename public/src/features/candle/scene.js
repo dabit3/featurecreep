@@ -1,4 +1,4 @@
-import { arc, canClear, finished, floorAt, ledges, nextStep, sheltered, SONG_TIME, STAIR_COST } from './climb.js';
+import { arc, canClear, canClearWithStair, finished, floorAt, ledges, nextStep, sheltered, SONG_TIME } from './climb.js';
 import { pose, drawCandle, drawDome, drawPour, glint, glow, oval, clamp } from './light.js';
 
 const assets = ['ballroom', 'room', 'window', 'base', 'middle', 'top', 'sugar',
@@ -228,7 +228,7 @@ function pathHints(c, s, time) {
   const floor = floorAt(s);
   const block = nextStep(s);
   const viable = canClear(s);
-  if (block && !viable && s.wax > STAIR_COST) {
+  if (block && !viable && canClearWithStair(s)) {
     c.save();
     c.setLineDash([5, 5]);
     c.lineDashOffset = -10 * time;

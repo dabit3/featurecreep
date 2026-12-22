@@ -114,6 +114,19 @@ test('the edge hints agree with actual landings at different heights, with or wi
   }
 });
 
+test('the window gap only suggests a pour if the shorter candle can clear it', () => {
+  for (const wax of [40, 41, 42]) {
+    const s = atEdge(7, wax);
+    const advice = hint(s);
+    act(s, 'pour');
+    advance(s, .6, 1);
+    assert.ok(s.onStep);
+    jump(s);
+    assert.equal(s.index === 8, wax === 42);
+    assert.match(advice, s.index === 8 ? /Pour a wax stair/ : /Too short/);
+  }
+});
+
 test('unnecessary stair spending can strand a short candle; undo restores its height', () => {
   const s = atEdge(7, 37);
   const { wax, x, y, time } = s;

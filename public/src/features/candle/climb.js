@@ -80,17 +80,16 @@ export function nextStep(s) {
   return s.onStep || stairAt(s, s.index) ? null : spot(s.index);
 }
 
-function edgeOf(s) {
-  const { right } = floorAt(s);
+function edgeOf(s, { right } = floorAt(s)) {
   return right - (ledges[s.index + 1]?.left === right ? RADIUS : 3);
 }
 
 // A tall wall stops horizontal motion until the feet rise past its lip.
 // Both the dots and the hint use the remaining flight from that point.
-function trajectory(s, x) {
+function trajectory(s, x, floor = floorAt(s), wax = s.wax) {
   const next = ledges[s.index + 1];
-  const lift = reach(s.wax);
-  const spare = lift - (next.y - floorAt(s).y);
+  const lift = reach(wax);
+  const spare = lift - (next.y - floor.y);
   if (spare < 0) return null;
   const peak = Math.sqrt(2 * lift / GRAVITY);
   const half = Math.sqrt(2 * spare / GRAVITY);
@@ -104,6 +103,16 @@ function trajectory(s, x) {
 
 export function canClear(s) {
   return !ledges[s.index + 1] || !!trajectory(s, edgeOf(s));
+}
+
+export function canClearWithStair(s) {
+  const block = nextStep(s);
+  if (!block || reach(s.wax - STAIR_COST) < STAIR_RISE) return false;
+  // Pouring at the lip lifts us to the center of the new step, not its edge.
+  const edge = edgeOf(s, block);
+  const walkTime = (edge - (block.left + block.right) / 2) / SPEED;
+  const wax = s.wax - STAIR_COST - MELT * (POUR_TIME + walkTime);
+  return !!trajectory(s, edge, block, wax);
 }
 
 export function arc(s) {
@@ -134,8 +143,7 @@ export function hint(s) {
   if (inDome(s)) return 'Hot draft! Hold Duck to save wax';
   if (!s.onStep && stairAt(s, s.index)) return 'Move right to step onto your wax';
   if (!canClear(s)) {
-    if (s.onStep || s.wax <= STAIR_COST || reach(s.wax - STAIR_COST) < STAIR_RISE)
-      return 'Too short! Undo or retry the stage';
+    if (!canClearWithStair(s)) return 'Too short! Undo or retry the stage';
     return ledges[s.index + 1].y - s.y > reach(s.wax)
       ? 'Too high · Pour a wax stair' : 'Wide gap · Pour a wax stair';
   }
@@ -189,7 +197,6 @@ export function act(s, action) {
 }
 
 function land(s, index, step, events) {
-  const old = s.index;
   s.index = index;
   s.onStep = step;
   s.y = floorAt(s).y;
@@ -205,8 +212,6 @@ function land(s, index, step, events) {
     s.checkpoint = snapshot(s);
     events.push('stage');
   } else {
-    if (old === index && !step && s.facing > 0 && !canClear(s))
-      tell(s, 'Pour a stair to reach higher');
     events.push('land');
   }
 }
