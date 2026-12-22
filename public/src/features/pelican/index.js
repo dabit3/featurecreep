@@ -185,7 +185,8 @@ export async function mountPelican(root) {
     const dt = (now - previous) / 1000;
     previous = now;
     if (blocked()) return;
-    if (keys.size && !game.ended) {
+    // Suspend held directions on a settling match; re-grabbing resumes them.
+    if (keys.size && !game.ended && !game.resting) {
       const directions = new Set(keys.values());
       const dx = directions.has('right') - directions.has('left');
       const dy = directions.has('down') - directions.has('up');
@@ -254,6 +255,7 @@ export async function mountPelican(root) {
     if (action === 'next' || action === 'previous') return game.hop(action === 'next' ? 1 : -1);
     keys.set(e.code || key, action);
     if (action === 'feel') game.press();
+    else game.resting = null;
   });
   window.addEventListener('keyup', e => {
     // Match physical releases even if Shift or a layout modifier changed the key.
@@ -262,10 +264,7 @@ export async function mountPelican(root) {
     if (!action) return;
     tick();
     keys.delete(id);
-    if (action === 'feel') {
-      if (game.held) keys.clear();
-      game.release();
-    }
+    if (action === 'feel') game.release();
   });
 
   start(0);
