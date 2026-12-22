@@ -1,4 +1,8 @@
 export const gamePages = {
+  'signature-river': {
+    title: 'Signature River', section: '#river', fallback: '#sr-error',
+    icon: './river/art/mark.svg',
+  },
   'shared-tuesday': {
     title: 'Shared Tuesday', section: '#tuesday', fallback: '#st-error',
     icon: './tuesday/art/mark.webp',
@@ -239,5 +243,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'shared-tuesday';
+  return Object.hasOwn(gamePages, game) ? game : 'signature-river';
 }
