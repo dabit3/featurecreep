@@ -1923,15 +1923,28 @@
   },
   {
     "id": "moon-counterweight",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Moon Counterweight",
     "description": "Play as a squirrel balancing the moon against a piano. Let out rope as the notes rise to keep all three piano feet on the ground and guide the moon through the decorated window on the last note.",
     "prompt": "I want to be the ‘squirrel’ who lifts the moon while a pianist plays. As the pianist plays a deep note the piano becomes heavier and the moon ascends. As the music returns to higher notes let out more rope from the piano so that the piano feet remain in position. Should you make an error the pianist begins to jump on the piano to return to earth. Pass the moon through the decorated window on the last note and ensure all three of the piano’s feet are on the ground.",
     "author": "@Pipc2025",
     "sourceUrl": "https://x.com/Pipc2025/status/2134544369520722290",
-    "plannedVersion": "v0.60.0",
     "queuedAt": "2026-12-20T07:37:47Z",
-    "startedAt": "2026-12-22T06:49:18Z"
+    "startedAt": "2026-12-22T06:49:18Z",
+    "shippedAt": "2026-12-22T07:21:44Z",
+    "version": "v0.60.0",
+    "screenshots": [
+      { "src": "/media/v0.60.0/overture.webp", "alt": "A squirrel waits at the brass winch above the grand piano as Lake Nocturne opens." },
+      { "src": "/media/v0.60.0/bass.webp", "alt": "The squirrel hauls on a low gold note, lifting the moon toward the stained-glass arch." },
+      { "src": "/media/v0.60.0/jump.webp", "alt": "All three casters leave the floor and the pianist jumps above the keys." },
+      { "src": "/media/v0.60.0/treble.webp", "alt": "Letting out rope on a high blue note keeps the three caster rings green." },
+      { "src": "/media/v0.60.0/encore.webp", "alt": "Moonlight floods the parquet on the last chord with the moon framed and all three feet down." }
+    ],
+    "video": {
+      "src": "/media/v0.60.0/moon-counterweight.mp4",
+      "poster": "/media/v0.60.0/overture.webp",
+      "caption": "The pianist jumps mid-nocturne. The squirrel lets out rope, steadies the piano and slips the moon through the arch on the last chord."
+    }
   },
   {
     "id": "shared-tuesday",
