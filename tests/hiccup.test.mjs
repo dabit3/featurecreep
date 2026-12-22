@@ -105,6 +105,23 @@ test('both tours are winnable in six, or on the seventh and final hiccup after a
   }
 });
 
+test('a reflected shot follows the moving shutters through every mirror window', () => {
+  const normal = newTour();
+  const mirror = newTour(true);
+  for (const passage of passages) {
+    for (const tour of [normal, mirror]) {
+      aim(tour, .5);
+      if (passage.depth > 1) feed(tour);
+      advance(tour, tour.remaining - .03);
+    }
+    aim(normal, opening(normal).x);
+    aim(mirror, 1 - normal.aim);
+    assert.equal(fire(normal).kind, 'window');
+    assert.equal(fire(mirror).kind, 'window');
+  }
+  assert.equal(mirror.phase, 'won');
+});
+
 test('the seventh miss ends play; undo restores the last aiming opportunity', () => {
   const s = newTour();
   aim(s, .5);

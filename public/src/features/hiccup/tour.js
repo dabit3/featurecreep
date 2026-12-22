@@ -24,7 +24,7 @@ export function opening(state) {
   const index = state.reverse ? 3 - slot : slot;
   const center = arches[index];
   const slide = swing * Math.sin(state.elapsed * (1.5 + state.room * .225));
-  return { slot: index, depth, gap, center, x: center + slide };
+  return { slot: index, depth, gap, center, x: center + (state.reverse ? -slide : slide) };
 }
 
 const pottery = ['amphora', 'porcelain', 'crystal'];
