@@ -20,10 +20,7 @@ export async function mountCrane(root) {
   const coins = byId('coins');
   const outcome = byId('outcome');
   const keys = new Map();
-  const best = districts.map((_, i) => {
-    try { return Number(localStorage.getItem(keyFor(i))) || Infinity; }
-    catch { return Infinity; }
-  });
+  const best = districts.map(() => Infinity);
   let game;
   let last = 0;
   let time = 0;
@@ -36,10 +33,19 @@ export async function mountCrane(root) {
     if (!frame && !blocked()) frame = requestAnimationFrame(paint);
   };
 
+  function bestTime(i) {
+    // A different tab may have finished a faster crossing.
+    try {
+      const saved = Number(localStorage.getItem(keyFor(i)));
+      if (saved > 0) best[i] = Math.min(best[i], saved);
+    } catch { /* Use this tab's record when storage is unavailable. */ }
+    return best[i];
+  }
+
   function finish() {
     const won = game.result === 'won';
     const next = (game.index + 1) % districts.length;
-    const record = won && game.time < best[game.index];
+    const record = won && game.time < bestTime(game.index);
     if (record) {
       best[game.index] = game.time;
       try { localStorage.setItem(keyFor(game.index), game.time); } catch { /* Keep the time in this tab. */ }
@@ -130,7 +136,8 @@ export async function mountCrane(root) {
       byId('routes').replaceChildren(...districts.map(({ name, words }, i) => {
         const choose = document.createElement('button');
         const label = document.createElement('small');
-        label.textContent = Number.isFinite(best[i]) ? 'Best ' + best[i].toFixed(1) + ' s' : words.length + ' crossings';
+        const time = bestTime(i);
+        label.textContent = Number.isFinite(time) ? 'Best ' + time.toFixed(1) + ' s' : words.length + ' crossings';
         if (i === game.index) choose.setAttribute('aria-current', 'true');
         choose.append('0' + (i + 1) + '  ' + name, label);
         choose.onclick = () => reset(i);
