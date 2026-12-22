@@ -123,7 +123,7 @@ export class Chart {
     y: this.h / 2 + (y / 480 - .5) * this.signHeight,
   });
 
-  coords(event, game) {
+  coords(event, game, offset) {
     const box = this.canvas.getBoundingClientRect();
     const u = (event.clientX - box.left) / box.width;
     const v = (event.clientY - box.top) / box.height;
@@ -135,7 +135,8 @@ export class Chart {
     const { home, scale } = this.landing(game);
     const dx = u * this.w - home.x, dy = v * this.h - home.y;
     if (dx >= -.13 * scale && dx < .87 * scale && dy > -.91 * scale && dy < .25 * scale) return { x, y };
-    return this.vertical ? { x: (1 - v) * 1000 / .94, y: u * 480 } : { x: u * 1000, y: v * 480 };
+    const point = this.vertical ? { x: (1 - v) * 1000 / .94, y: u * 480 } : { x: u * 1000, y: v * 480 };
+    return offset ? { x: point.x + offset.x, y: point.y + offset.y } : point;
   }
 
   landing(game) {

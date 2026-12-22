@@ -145,11 +145,10 @@ export async function mountRiver(root) {
       stroke.push(point);
       sound.draw();
     } else if (game.canDraw) {
-      const point = chart.coords(event, game);
+      const point = chart.coords(event, game, pointer.offset);
       if (pointer.fromBoat && point.x < game.nib.x && distance(point, game.nib) < lead() + 68) return;
       pointer.fromBoat = false;
-      const { offset } = pointer;
-      draw(offset ? { x: point.x + offset.x, y: point.y + offset.y } : point);
+      draw(point);
     }
   }
 

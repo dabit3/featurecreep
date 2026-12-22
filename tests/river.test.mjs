@@ -2,11 +2,33 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Voyage, at, charts, course, distance, signatureTrack } from '../public/src/features/river/voyage.js';
 import { writeName } from '../public/src/features/river/lettering.js';
+import { Chart } from '../public/src/features/river/chart.js';
 
 const advance = (game, seconds, steady = false) => {
   for (let frame = 0; frame < seconds * 60; frame++) game.step(1 / 60, steady);
 };
 const stroke = coords => coords.map(([x, y]) => ({ x, y }));
+
+test('off-center nib grabs preserve the drag offset but snap directly to the pier', () => {
+  const game = new Voyage();
+  const chart = Object.assign(Object.create(Chart.prototype), {
+    w: 1000, h: 480, unit: 1,
+    canvas: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 1000, height: 480 }) },
+    project: point => point,
+  });
+  const grab = (clientX, clientY, offset) => chart.coords({ clientX, clientY }, game, offset);
+  assert.deepEqual(grab(208, 273, { x: 30, y: 0 }), { x: 238, y: 273 });
+  game.draw(436, 273);
+  game.sign();
+  game.launch(signatureTrack([stroke([[50, 220], [200, 220]])]));
+  advance(game, 2);
+  const pier = grab(836, 273, { x: 0, y: 30 });
+  assert.deepEqual(pier, { x: 836, y: 273 });
+  game.draw(pier.x, pier.y);
+  advance(game, 5);
+  assert.equal(game.phase, 'home');
+  assert.equal(game.signatures.length, 1);
+});
 
 test('only drawn distance consumes ink, and the last pool dries under a stopped boat', () => {
   const game = new Voyage();
