@@ -452,7 +452,7 @@ body:has(#elevator:not([hidden])) {
   opacity: 0;
   filter: drop-shadow(0 0 .38cqw #fff092);
 }
-#elevator .lb-gate[data-fits=true] {
+#elevator .lb-gate:where([data-fits=true]) {
   color: #fffca5;
   outline: max(1px,.3cqw) solid #fff895;
   box-shadow: 0 0 1.2cqw .35cqw #ffe671;
