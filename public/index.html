@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#412412" />
-    <meta name="description" content="Guide a snail across a rainy postcard with a single stamp. Each peel costs a corner. Four crossings, no stamp left." />
-    <title>One Stamp · FeatureCreep</title>
-    <link rel="icon" href="/src/features/stamp/art/brand.webp" />
+    <meta name="theme-color" content="#fdf3d9" />
+    <meta name="description" content="Keep a tin boat afloat for five laps around the bathtub. Bail with a teaspoon or plug a leak and bail half as fast." />
+    <title>Teaspoon Regatta · FeatureCreep</title>
+    <link rel="icon" href="/src/features/regatta/art/crest.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -97,6 +97,7 @@
     <link rel="stylesheet" href="/noon.css" />
     <link rel="stylesheet" href="/oracle.css" />
     <link rel="stylesheet" href="/stamp.css" />
+    <link rel="stylesheet" href="/regatta.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -106,6 +107,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=teaspoon-regatta" data-game="teaspoon-regatta">Teaspoon Regatta</a>
         <a href="/?game=one-stamp" data-game="one-stamp">One Stamp</a>
         <a href="/?game=the-masked-oracle" data-game="the-masked-oracle">The Masked Oracle</a>
         <a href="/?game=three-minutes-to-noon" data-game="three-minutes-to-noon">Three Minutes to Noon</a>
@@ -196,6 +198,126 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="regatta" aria-label="Teaspoon Regatta" hidden>
+      <canvas id="rg-bath" aria-hidden="true"></canvas>
+      <header class="rg-head">
+        <div class="rg-mark">
+          <a href="/?game=teaspoon-regatta" aria-label="FeatureCreep">
+            <img src="/src/features/regatta/art/crest.webp" width="44" height="48" alt="" loading="lazy" />
+            <span>FeatureCreep</span>
+          </a>
+          <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+            Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <h1><img src="/src/features/regatta/art/title.webp" loading="lazy" alt="Teaspoon Regatta" /></h1>
+        <div class="rg-tools">
+          <button id="rg-sound" aria-label="Unmute" aria-pressed="false" title="Unmute (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2Z"/>
+              <path class="rg-off" d="m16 9 5 6m0-6-5 6"/>
+              <path class="rg-on" d="M16 9a5 5 0 0 1 0 6m3-10a10 10 0 0 1 0 14"/>
+            </svg>
+          </button>
+          <button data-rg="hint" aria-label="Hint" aria-haspopup="dialog" title="Hint (I)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13a7 7 0 1 1 10 0l-2 3H9Zm2 6h6m-4 3h2M10 9l2 2 2-2m-2 2v5"/></svg>
+          </button>
+          <button data-rg="help" aria-label="Help" aria-haspopup="dialog" title="Help (H)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.5" d="M7 8a5 5 0 1 1 8 4c-2 1-3 1-3 3m0 5v.1"/></svg>
+          </button>
+          <button data-rg="retry" aria-label="Retry" title="Retry (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8.2 8.2 0 1 1 2 7"/></svg>
+          </button>
+          <button data-rg="pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="5" d="M8 6v12m8-12v12"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="rg-rail">
+        <button data-rg="courses" aria-haspopup="dialog" title="Choose a regatta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V3"/><path fill="#ef3822" stroke="#b0281a" d="M5 3q4-3 9 0 5 3 8 0l-4 6 4 5q-4 3-9 0-4-3-8 0Z"/></svg>
+          <span>I. Sunday Soak</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="rg-lap">
+          <span>Lap <b id="rg-number">1</b> / 5</span>
+          <span class="rg-progress" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+      <div id="rg-boat">
+        <button id="rg-hull" aria-label="Bail from the hull" aria-describedby="rg-instructions" disabled></button>
+      </div>
+      <p id="rg-instructions" class="rg-sr">Keep water below 100% through five laps. Tap or hold to bail. Tap a numbered leak to plug or release it. Plugging halves bailing speed. Press H for help.</p>
+      <div class="rg-sr" id="rg-announce" role="status"></div>
+      <section class="rg-console" aria-label="Boat controls">
+        <div class="rg-gauge">
+          <div class="rg-reading">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#149cdf" stroke="#0464ab" d="M12 2Q4 11 4 15a8 8 0 0 0 16 0Q20 11 12 2Z"/><path stroke="white" d="M8 15q0 3 3 4"/></svg>
+            Bilge <b id="rg-water">62%</b>
+          </div>
+          <div class="rg-meter" role="meter" aria-label="Bilge water" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><i></i></div>
+          <div class="rg-flow"><span>In <b id="rg-in">12%/s</b></span><span>Bail <b id="rg-out">12%/s</b></span></div>
+        </div>
+        <div class="rg-call">
+          <strong id="rg-tide">Five laps. Five leaks.</strong>
+          <span id="rg-tip">Tap a leak to plug it. You’ll bail half as fast.</span>
+          <button id="rg-lift" title="Lift thumb (0, U or X)">Lift thumb</button>
+        </div>
+        <button id="rg-bail" aria-label="Bail" title="Tap or hold to bail (Space, Enter or B)" disabled>
+          <strong>Hold to bail</strong>
+          <span><kbd>Space</kbd> <b id="rg-speed">100% speed</b></span>
+        </button>
+      </section>
+      <section id="rg-finish" class="rg-console" aria-label="Race result" hidden>
+        <div>
+          <h2 tabindex="-1"></h2>
+          <p></p>
+        </div>
+        <div class="rg-result-actions">
+          <button data-rg="retry">Retry</button>
+          <button data-rg="next">Next race</button>
+        </div>
+      </section>
+      <p id="regatta-error" role="alert" hidden>Couldn’t launch the boat. Reload to try again.</p>
+      <dialog id="rg-courses" aria-labelledby="rg-choice">
+        <h2 id="rg-choice">Choose a regatta</h2>
+        <p>Five laps each. Switching starts a fresh race.</p>
+        <div id="rg-list"></div>
+        <button data-rg="close">Back to the tub</button>
+      </dialog>
+      <dialog id="rg-help" aria-labelledby="rg-rules">
+        <h2 id="rg-rules" tabindex="-1" autofocus>How to race</h2>
+        <p>Five laps around the tub. One new leak each lap. The boat sails itself. If the bilge hits <b>100%</b>, you sink.</p>
+        <ol>
+          <li><b>Bail.</b> Tap or hold the hull or the red button. One scoop takes out 6%. Hold for two scoops per second.</li>
+          <li><b>Plug.</b> Tap a numbered leak to stop its flow. Your thumb can cover only one. With it down, you bail at <b>half speed</b>.</li>
+          <li><b>Follow the surges.</b> Red means more than 6% per second. Switch to the strongest jet. Tap again or lift your thumb in calm water.</li>
+        </ol>
+        <details>
+          <summary>Keyboard controls</summary>
+          <dl>
+            <dt>Space / Enter / B</dt><dd>Bail</dd>
+            <dt>1 – 5</dt><dd>Plug or release a leak</dd>
+            <dt>0 / U / X</dt><dd>Lift thumb</dd>
+            <dt>P / R</dt><dd>Pause / retry</dd>
+            <dt>H / I / M</dt><dd>Help / hint / sound</dd>
+          </dl>
+        </details>
+        <label><input id="rg-still" type="checkbox" /> Reduce motion</label>
+        <button data-rg="close">Back to the tub</button>
+      </dialog>
+      <dialog id="rg-pause" aria-labelledby="rg-paused">
+        <h2 id="rg-paused">At anchor</h2>
+        <p>Race paused. No water’s coming in.</p>
+        <button data-rg="close">Resume</button>
+      </dialog>
+      <dialog id="rg-hint" aria-labelledby="rg-idea">
+        <h2 id="rg-idea">Captain’s tip</h2>
+        <p></p>
+        <p>Keep bailing. Plug red surges over 6%/s and lift in calm water to double your speed.</p>
+        <button data-rg="close">Got it</button>
+      </dialog>
+    </main>
     <main id="stamp" aria-label="One Stamp" hidden>
       <header class="stamp-head">
         <a class="stamp-brand" href="/?game=one-stamp" aria-label="FeatureCreep">
@@ -7969,7 +8091,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.90.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.91.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

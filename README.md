@@ -3,6 +3,24 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Teaspoon Regatta (v0.91.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Teaspoon Regatta](http://localhost:5173/?game=teaspoon-regatta). Choose
+Sunday Soak, Bubble Squall or Drainpipe Derby from the race flag.
+
+- The boat sails five laps. A new leak opens at each lap's start. At
+  100% bilge water you sink, even at the finish line.
+- Tap or hold the hull or **Bail** (**Space / Enter / B**). One spoonful
+  removes 6%, twice per second at full speed.
+- Tap a leak (**1–5**) to stop it. Your thumb halves the spoon rate, so
+  cover red surges above 6%/s. Tap again or use **0 / U / X** to release.
+- **I** gives a hint and a wake forecast. **R** retries, **P** pauses,
+  **H** opens Help and reduced motion, **M** toggles sound (initially muted).
+
+Canvas 2D, synthesized Web Audio, original artwork, Parkinsans and
+Titan One (SIL OFL).
+
 ## One Stamp (v0.90.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
