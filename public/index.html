@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#050911" />
-    <meta name="description" content="A dead jetpack. Six tools. Throw your gear to steer through spinning orbital debris, brake and catch the airlock handle in three orbital rescues." />
-    <title>Recoil Rescue · FeatureCreep</title>
-    <link rel="icon" href="/src/features/recoil/art/mark.svg" />
+    <meta name="theme-color" content="#fff0ce" />
+    <meta name="description" content="Turn three rooftop billboards to stitch their shadows together. Get a melting snowman across the sunlit square to Ice House Alley before noon." />
+    <title>Shade Courier · FeatureCreep</title>
+    <link rel="icon" href="/src/features/shade/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -91,6 +91,7 @@
     <link rel="stylesheet" href="/manager.css" />
     <link rel="stylesheet" href="/musicbox.css" />
     <link rel="stylesheet" href="/recoil.css" />
+    <link rel="stylesheet" href="/shade.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -100,6 +101,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=shade-courier" data-game="shade-courier">Shade Courier</a>
         <a href="/?game=recoil-rescue" data-game="recoil-rescue">Recoil Rescue</a>
         <a href="/?game=music-box-moon" data-game="music-box-moon">Music Box Moon</a>
         <a href="/?game=left-hand-line-manager" data-game="left-hand-line-manager">Left Hand, Line Manager</a>
@@ -184,6 +186,121 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="shade" aria-label="Shade Courier" hidden>
+      <header class="shade-mast">
+        <a class="shade-brand" href="/?game=shade-courier">
+          <img src="/src/features/shade/art/mark.webp" width="50" height="46" loading="lazy" alt="" />FeatureCreep
+        </a>
+        <button class="games-button" aria-controls="games-menu" aria-haspopup="dialog" aria-expanded="false">
+          Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button data-sc="sound" aria-pressed="false" aria-label="Unmute">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-5v16l-5-5H3z"/>
+            <path class="shade-off" d="m16 10 5 5m0-5-5 5"/>
+            <path class="shade-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+          </svg><span>Unmute</span>
+        </button>
+        <button data-sc="help" aria-label="Help" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8c-.9.4-1 1-1 2.1m0 3v.1"/></svg>
+          <span>Help</span>
+        </button>
+      </header>
+      <div class="shade-counter">
+        <div class="shade-cabinet">
+          <div class="shade-stage">
+            <canvas width="1320" height="702" tabindex="0" aria-label="Drag the rooftop signs sideways to shade the snowman's route to Ice House Alley." aria-describedby="shade-tip"></canvas>
+            <div class="shade-flag" role="status">Opening the square…</div>
+            <p id="shade-error" role="alert" hidden>Couldn’t open the square. Please refresh to try again.</p>
+          </div>
+          <div class="shade-gears" role="group" aria-label="Billboard angles">
+            <div class="shade-gear">
+              <label for="shade-r0"><b>1</b>Soleil</label>
+              <output for="shade-r0" aria-live="off"></output>
+              <input id="shade-r0" type="range" min="-50" max="50" step="1" aria-label="Soleil angle" />
+            </div>
+            <div class="shade-gear">
+              <label for="shade-r1"><b>2</b>Frosty</label>
+              <output for="shade-r1" aria-live="off"></output>
+              <input id="shade-r1" type="range" min="-50" max="50" step="1" aria-label="Frosty angle" />
+            </div>
+            <div class="shade-gear">
+              <label for="shade-r2"><b>3</b>Velo</label>
+              <output for="shade-r2" aria-live="off"></output>
+              <input id="shade-r2" type="range" min="-50" max="50" step="1" aria-label="Velo angle" />
+            </div>
+          </div>
+        </div>
+        <section class="shade-ticket" aria-label="Delivery controls">
+          <div class="shade-heading">
+            <h1><img src="/src/features/shade/art/word.webp" width="550" height="131" loading="lazy" alt="Shade Courier" /></h1>
+            <p>Reach Ice House Alley before noon.</p>
+          </div>
+          <div class="shade-trip">
+            <label class="shade-square">
+              <span>Square I</span>
+              <select aria-label="Town square">
+                <option>Clocktower Plaza</option>
+                <option>Fountain Crossing</option>
+                <option>High Noon Market</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
+            <div class="shade-meters">
+              <div class="shade-clock" aria-label="Solar clock">
+                <svg viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r="10"/>
+                  <path d="M18 1v4m0 26v4M1 18h4m26 0h4M6 6l3 3m18 18 3 3M6 30l3-3M27 9l3-3"/>
+                </svg>
+                <strong>11:15</strong><small>12:00 noon</small>
+              </div>
+              <div class="shade-snow">
+                <svg viewBox="0 0 36 36" aria-hidden="true">
+                  <path d="M18 2v32m-5-29 5 5 5-5M13 31l5-5 5 5M4 10l28 16M4 16l7-2-2-7m18 22-2-7 7-2M4 26l28-16M4 20l7 2-2 7M27 7l-2 7 7 2"/>
+                </svg>
+                <strong>100%</strong><small>Snow</small>
+                <meter aria-label="Snow remaining" min="0" max="100" value="100"></meter>
+              </div>
+            </div>
+          </div>
+          <div class="shade-advice">
+            <strong id="shade-status" role="status">Drag the signs to make shade.</strong>
+            <p id="shade-tip">Each turn pulls the next sign back.</p>
+          </div>
+          <div class="shade-actions">
+            <button data-sc="play" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="shade-go" d="M6 3l14 9-14 9z"/><path class="shade-stop" d="M5 4h4v16H5zM15 4h4v16h-4z"/></svg>
+              <span>Play</span>
+            </button>
+            <button data-sc="retry" title="Reset this square (R)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1 7m-1-7V4m0 6h6"/></svg>Retry
+            </button>
+            <button data-sc="hint" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zm0 3h6m-5 3h4"/></svg>Hint
+            </button>
+          </div>
+          <p class="shade-credit">Suggested by <a href="https://x.com/RajanthaR/status/2134607411394593245" target="_blank" rel="noopener noreferrer">@RajanthaR</a></p>
+        </section>
+      </div>
+      <dialog id="shade-help" aria-labelledby="shade-how">
+        <button data-sc="close" aria-label="Close help" autofocus>×</button>
+        <h2 id="shade-how">The noon delivery</h2>
+        <p>Get the snowman to Ice House Alley before 12:00. He runs on his own, but sunlight slows him down. Lose all his snow and he’s a puddle.</p>
+        <ol>
+          <li><b>Plan first.</b> Drag a billboard or its brass dial sideways. Shade his starting spot before you press Play.</li>
+          <li><b>Watch the gears.</b> Turning one sign turns the next in reverse. Velo pulls Soleil. Gold suns mark gaps; glowing checks mark stitched shadows.</li>
+          <li><b>Follow the sun.</b> Keep the path ahead cool as the shadows shrink. Use Hint for live angles, especially on the bends.</li>
+        </ol>
+        <dl>
+          <dt>1 / 2 / 3</dt><dd>Select a sign</dd>
+          <dt>← / → or A / D</dt><dd>Turn left / right</dd>
+          <dt>Q / E</dt><dd>Fine trim</dd>
+          <dt>Space / P</dt><dd>Play or pause</dd>
+          <dt>R</dt><dd>Retry</dd>
+        </dl>
+        <button data-sc="motion" aria-pressed="false">Reduced motion: off</button>
+      </dialog>
+    </main>
     <main id="recoil" aria-label="Recoil Rescue" hidden>
       <header class="eva-top">
         <a class="eva-brand" href="/?game=recoil-rescue">
@@ -7310,7 +7427,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.84.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.85.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
