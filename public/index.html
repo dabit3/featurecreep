@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#092328" />
-    <meta name="description" content="Run two laps before noon. Hurdle the clock hands together to pay only for the fastest one." />
-    <title>Three Minutes to Noon · FeatureCreep</title>
-    <link rel="icon" href="/src/features/noon/emblem.webp" />
+    <meta name="theme-color" content="#140d1b" />
+    <meta name="description" content="Find a hidden crown in three questions. The oracle points, but you won’t see the mask until you ask again." />
+    <title>The Masked Oracle · FeatureCreep</title>
+    <link rel="icon" href="/src/features/oracle/sigil.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -95,6 +95,7 @@
     <link rel="stylesheet" href="/fries.css" />
     <link rel="stylesheet" href="/lanterns.css" />
     <link rel="stylesheet" href="/noon.css" />
+    <link rel="stylesheet" href="/oracle.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -104,6 +105,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=the-masked-oracle" data-game="the-masked-oracle">The Masked Oracle</a>
         <a href="/?game=three-minutes-to-noon" data-game="three-minutes-to-noon">Three Minutes to Noon</a>
         <a href="/?game=four-lanterns" data-game="four-lanterns">Four Lanterns</a>
         <a href="/?game=five-fries" data-game="five-fries">Five Fries</a>
@@ -192,6 +194,118 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="oracle" data-chamber="atrium" aria-label="The Masked Oracle" hidden>
+      <header class="oracle-mast">
+        <a class="oracle-brand" href="/?game=the-masked-oracle" aria-label="FeatureCreep">
+          <img src="/src/features/oracle/sigil.svg" alt="" width="46" height="42" loading="lazy" />
+          <span>FeatureCreep</span>
+        </a>
+        <button class="games-button" aria-controls="games-menu" aria-haspopup="dialog" aria-expanded="false">
+          Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <button data-or="chambers" aria-haspopup="dialog" title="Change chamber">
+          <span>I. Atrium of Echoes</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <div class="oracle-tools">
+          <button data-or="audio" aria-label="Unmute" aria-pressed="false" title="Unmute">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 9h4l6-5v16l-6-5H2Z"/>
+              <path class="oracle-muted" d="m16 10 5 5m0-5-5 5"/><path class="oracle-sounding" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg>
+          </button>
+          <button data-or="help" aria-label="Help" title="How to play (?)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3q-2 1-2 2.7m0 3v.15"/></svg>
+          </button>
+          <button data-or="retry" aria-label="Reset" title="Retry this puzzle (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.5 7M4 4v6h6"/></svg>
+          </button>
+          <button data-or="pause" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.6" d="M8 5v14m8-14v14"/></svg>
+          </button>
+        </div>
+      </header>
+      <section class="oracle-court" aria-label="Sanctuary">
+        <div class="oracle-temple" aria-hidden="true">
+          <div class="oracle-figure"></div>
+          <i class="oracle-fire"></i><i class="oracle-fire"></i>
+          <div class="oracle-sparks"></div>
+          <div class="oracle-vision"></div>
+        </div>
+        <h1 class="oracle-title">
+          <img src="/src/features/oracle/title.webp" width="976" height="607" loading="lazy" alt="The Masked Oracle" />
+          <span>Find the hidden crown</span>
+        </h1>
+        <div class="oracle-slab" aria-hidden="true"></div>
+        <div class="oracle-ruler"></div>
+        <svg class="oracle-ray" preserveAspectRatio="none" aria-hidden="true" hidden>
+          <path pathLength="1" class="oracle-aura"/>
+          <path pathLength="1" class="oracle-thread"/>
+        </svg>
+        <div class="oracle-urns" role="group" aria-label="Five urns"></div>
+      </section>
+      <section class="oracle-ledger" aria-labelledby="oracle-ledger-title">
+        <h2 id="oracle-ledger-title">Oracle’s Ledger</h2>
+        <ol></ol>
+      </section>
+      <div class="oracle-legend" aria-label="What the masks mean">
+        <div><img src="/src/features/oracle/white.webp" alt="" loading="lazy" /><span><b>White</b>Closer</span></div>
+        <div><img src="/src/features/oracle/black.webp" alt="" loading="lazy" /><span><b>Black</b>Farther</span></div>
+      </div>
+      <div class="oracle-prize">
+        <img src="/src/features/oracle/crown.webp" alt="" loading="lazy" />
+        <span><small>Prize</small><strong>1,000</strong> <em>gold</em></span>
+      </div>
+      <section class="oracle-turn" aria-label="Your turn">
+        <div class="oracle-prompt" role="status" aria-atomic="true">
+          <strong></strong>
+          <span></span>
+        </div>
+        <div class="oracle-actions">
+          <button data-or="hint" title="Hint (H)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12-3 23 12Q12 27 1 12Z"/><path d="m12 7 3 5-3 5-3-5Z"/></svg>
+            Hint
+          </button>
+          <button data-or="confirm" class="oracle-gold" title="Confirm (Enter or Space)" disabled>Ask Oracle</button>
+          <button data-or="claim" title="Switch between asking and claiming (C)">Claim</button>
+          <button data-or="unveil" aria-label="Unveil last mask for 50% of the prize" title="Unveil the last mask for half the prize (M)" hidden>Unveil · 50%</button>
+          <button data-or="again" hidden>Retry</button>
+          <button data-or="new" class="oracle-gold" hidden>New puzzle</button>
+          <button data-or="next" hidden>Next chamber</button>
+        </div>
+      </section>
+      <a class="oracle-credit" href="https://x.com/GeampierMe72182/status/2134656154152407499" target="_blank" rel="noopener noreferrer">Idea by @GeampierMe72182</a>
+      <dialog id="oracle-chambers" aria-labelledby="oracle-destinations">
+        <h2 id="oracle-destinations">Choose a chamber</h2>
+        <p id="oracle-seed"></p>
+        <div class="oracle-places"></div>
+        <button data-or="fresh">New puzzle here</button>
+        <button data-or="close">Back</button>
+      </dialog>
+      <dialog id="oracle-help" aria-labelledby="oracle-rules">
+        <h2 id="oracle-rules">Find the crown</h2>
+        <p><b>Pick any two urns</b> and ask the oracle. The gold arrow points to one of them. You have three questions.</p>
+        <p><b>White</b> points to the urn closer to the crown. <b>Black</b> points farther away. Add the distances between the numbered seals. The crown’s own urn is zero away.</p>
+        <p><b>Each mask stays veiled</b> until you ask again. Question two reveals the first mask. Question three reveals the second. Check the ledger before you choose.</p>
+        <p><b>Claim</b> at any time: choose one urn, then confirm. Win the whole prize if you’re right, nothing if you miss. After three questions you can pay half the pot to see the last mask.</p>
+        <p>In the Atrium, crossed seals rule out hiding spots. You can still ask about those urns. <b>Hint</b> checks your deductions in every chamber.</p>
+        <p class="oracle-keys"><b>1–5</b> Select · <b>Enter / Space</b> Confirm · <b>C</b> Claim or ask<br/>
+          <b>M</b> Unveil · <b>H</b> Hint · <b>R</b> Retry · <b>P</b> Pause · <b>?</b> Help</p>
+        <label><input type="checkbox" id="oracle-motion" /> Reduce motion</label>
+        <button data-or="close" class="oracle-gold">Back to the oracle</button>
+      </dialog>
+      <dialog id="oracle-hint" aria-labelledby="oracle-advice">
+        <h2 id="oracle-advice"></h2>
+        <p></p>
+        <p class="oracle-possible"></p>
+        <button data-or="close" class="oracle-gold">Back to the urns</button>
+      </dialog>
+      <dialog id="oracle-pause" aria-labelledby="oracle-rest">
+        <h2 id="oracle-rest">Paused</h2>
+        <button data-or="close" class="oracle-gold">Resume</button>
+      </dialog>
+      <p id="oracle-error" role="alert" hidden>The veil won’t lift. Reload to try again.</p>
+    </main>
     <main id="noon" data-phase="ready" data-scene="station" aria-label="Three Minutes to Noon" hidden>
       <header class="noon-mast">
         <a class="noon-brand" href="/?game=three-minutes-to-noon" aria-label="FeatureCreep">
@@ -7756,7 +7870,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.88.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.89.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

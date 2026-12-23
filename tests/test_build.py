@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#092328"', html)
+            self.assertIn('<meta name="theme-color" content="#140d1b"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Three Minutes to Noon · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/noon/emblem.webp"', html)
+            self.assertIn('<title>The Masked Oracle · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/oracle/sigil.svg"', html)
+            self.assertIn(f'href="{prefix}/oracle.css"', html)
+            self.assertRegex(html, r'<button data-or="audio"[^>]*aria-pressed="false"')
+            oracle = output / prefix.lstrip("/") / "src/features/oracle"
+            for image in ["atrium", "hall", "sanctum", "travertine", "flame", "title", "white", "black",
+                          "crown", "urn-1", "urn-2", "urn-3", "urn-4", "urn-5"]:
+                self.assertTrue((oracle / f"{image}.webp").is_file())
+            self.assertIn(f'src="{prefix}/src/features/noon/emblem.webp"', html)
             self.assertIn(f'href="{prefix}/noon.css"', html)
             self.assertRegex(html, r'<button data-noon="sound"[^>]*aria-pressed="false"')
             noon = output / prefix.lstrip("/") / "src/features/noon"
@@ -487,6 +494,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "the-masked-oracle")
+            self.assertNotIn("the-masked-oracle", menu)
             self.assertEqual(menu.pop(0), "three-minutes-to-noon")
             self.assertNotIn("three-minutes-to-noon", menu)
             self.assertEqual(menu.pop(0), "four-lanterns")
