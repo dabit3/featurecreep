@@ -4,7 +4,7 @@ import {
   biteTime, canEat, choose, danger, drop, duration, eat, grab, lesson, moveTime, problem,
   raise, report, risky, rowLabel, step, submit,
 } from '../public/src/features/fries/lesson.js';
-import { flicked, lessonKeys } from '../public/src/features/fries/keys.js';
+import { flicked, lessonKeys, tapCandidate } from '../public/src/features/fries/keys.js';
 
 function sneak(run, index) {
   assert.ok(grab(run, index));
@@ -155,6 +155,15 @@ test('pause freezes the turn, and neither a spare tap nor time submits an answer
   assert.equal(run.choice, 5);
   step(run, 100);
   assert.equal(run.eaten, 0);
+});
+
+test('dragging a fry away and back cancels a tap even if released on the carton', () => {
+  const down = { clientX: 210, clientY: 490 };
+  const up = { clientX: 212, clientY: 490 };
+  assert.equal([up].reduce(tapCandidate, down), down);
+  assert.equal([{ clientX: 218, clientY: 488 }, up].reduce(tapCandidate, down), down);
+  assert.equal([{ clientX: 380, clientY: 450 }, up].reduce(tapCandidate, down), null);
+  assert.equal(tapCandidate(down, { clientX: 210, clientY: 504 }), null);
 });
 
 test('a flick is a quick upward gesture, not a sideways drag, tap or slow stroke', () => {

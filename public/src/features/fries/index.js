@@ -1,5 +1,5 @@
 import { canEat, danger, drop, eat, grab, lesson, raise, choose, step, submit } from './lesson.js';
-import { flicked, lessonKeys } from './keys.js';
+import { flicked, lessonKeys, tapCandidate } from './keys.js';
 import { classroom } from './scene.js';
 import { classroomAudio } from './sound.js';
 
@@ -31,7 +31,7 @@ export function mountFries(root) {
 
   function release() {
     if (!pointer) return;
-    const id = pointer.start.pointerId;
+    const { id } = pointer;
     pointer = null;
     if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
     ui.clearFry();
@@ -145,7 +145,8 @@ export function mountFries(root) {
   }
 
   function move(event) {
-    if (pointer?.start.pointerId !== event.pointerId) return;
+    if (pointer?.id !== event.pointerId) return;
+    pointer.tap = tapCandidate(pointer.tap, event);
     if (danger(run) && flicked(pointer.origin, event)) {
       act('raise');
       return;
@@ -175,7 +176,7 @@ export function mountFries(root) {
     stage.focus({ preventScroll: true });
     stage.setPointerCapture(event.pointerId);
     const dragging = inCarton && canEat(run);
-    pointer = { start: event, origin: event, last: event, dragging };
+    pointer = { id: event.pointerId, tap: event, origin: event, last: event, dragging };
     if (dragging) {
       const slot = fries.indexOf(event.target);
       grab(run, slot === -1 ? slots.find(i => !run.gone.has(i)) : slot);
@@ -185,19 +186,18 @@ export function mountFries(root) {
   });
   stage.addEventListener('pointermove', move);
   stage.addEventListener('pointerup', event => {
-    if (pointer?.start.pointerId !== event.pointerId) return;
+    if (pointer?.id !== event.pointerId) return;
     move(event);
     if (!pointer) return;
-    const { start, dragging } = pointer;
-    const tap = Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) < 14;
+    const { tap, dragging } = pointer;
     if (dragging && tap) bite(true);
-    else if (tap && start.target.closest('.ff-signal, .ff-raise') && danger(run)) act('raise');
+    else if (tap?.target.closest('.ff-signal, .ff-raise') && danger(run)) act('raise');
     release();
     ui.draw(run, hint, paused);
   });
   for (const type of ['pointercancel', 'lostpointercapture']) {
     stage.addEventListener(type, event => {
-      if (pointer?.start.pointerId === event.pointerId) release();
+      if (pointer?.id === event.pointerId) release();
     });
   }
   stage.addEventListener('contextmenu', event => event.preventDefault());

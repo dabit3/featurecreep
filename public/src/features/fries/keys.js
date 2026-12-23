@@ -31,6 +31,11 @@ export function lessonKeys() {
   };
 }
 
+export function tapCandidate(start, point) {
+  if (!start || Math.hypot(point.clientX - start.clientX, point.clientY - start.clientY) >= 14) return null;
+  return start;
+}
+
 export function flicked(start, end) {
   const dy = start.clientY - end.clientY;
   return dy > 24 && dy > Math.abs(start.clientX - end.clientX) * .85 &&
