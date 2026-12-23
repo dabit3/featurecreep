@@ -2516,14 +2516,15 @@
   },
   {
     "id": "left-hand-line-manager",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Left Hand, Line Manager",
     "description": "Make a sandwich before your performance review. Your left hand must approve every move your right hand makes. Rings speed up approvals, but too many and the boss won't get dirty. Clap and both hands quit.",
     "prompt": "Your left hand got promoted and now it's your boss. It has to approve everything your right hand does. Flatter it with rings and it signs faster, but too many and it won't get dirty. Clap and they both quit. Finish one sandwich before your performance review.",
     "author": "@SivaramPg",
     "sourceUrl": "https://x.com/SivaramPg/status/2134633158415171754",
     "plannedVersion": "v0.82.0",
-    "queuedAt": "2026-12-20T12:57:00Z"
+    "queuedAt": "2026-12-20T12:57:00Z",
+    "startedAt": "2026-12-23T10:32:24Z"
   },
   {
     "id": "music-box-moon",
