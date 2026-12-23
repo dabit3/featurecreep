@@ -2296,6 +2296,15 @@
     }
   },
   {
+    "id": "one-musical-rest-resize",
+    "status": "shipped",
+    "patch": true,
+    "version": "v0.73.1",
+    "shippedAt": "2026-12-23T01:21:00Z",
+    "title": "One Musical Rest: paused parade",
+    "description": "The band stays in view if you rotate your phone or resize the window with Game History, Help or Games open."
+  },
+  {
     "id": "ghost-for-sale",
     "status": "queued",
     "title": "Ghost for Sale",
