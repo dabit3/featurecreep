@@ -2464,15 +2464,29 @@
   },
   {
     "id": "woodpecker-pinball",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Woodpecker Pinball",
     "description": "You have five pecks to guide a rolling acorn into your nest. Each hole you peck in the pinball board becomes a bumper once it catches the acorn.",
     "prompt": "Add Woodpecker Pinball. You’re a woodpecker inside a pinball machine. Peck holes into the wooden board to catch a rolling acorn. Once a hole catches it, that hole becomes a bumper. Use five pecks to guide the acorn into your nest.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134572676593414308",
-    "plannedVersion": "v0.80.0",
     "queuedAt": "2026-12-20T12:27:00Z",
-    "startedAt": "2026-12-23T08:30:14Z"
+    "startedAt": "2026-12-23T08:30:14Z",
+    "version": "v0.80.0",
+    "shippedAt": "2026-12-23T09:11:15Z",
+    "screenshots": [
+      { "src": "/media/v0.80.0/desktop-opening.webp", "alt": "The woodpecker perches on the dotted launch path in The Hollow Oak, with five golden feathers left." },
+      { "src": "/media/v0.80.0/desktop-catch.webp", "alt": "The first hole holds the acorn. Green dots trace a shot off the wooden rail and into the nest." },
+      { "src": "/media/v0.80.0/table-ii-bank.webp", "alt": "A mushroom bumper puts the nest within reach around the divider in Brass Rail Ricochet." },
+      { "src": "/media/v0.80.0/table-iii-bank.webp", "alt": "The woodpecker pecks a third hole to catch the next rebound in The Grand Canopy." },
+      { "src": "/media/v0.80.0/table-iii-win.webp", "alt": "Five holes have become mushroom bumpers, two are lit, and the acorn rests in the nest." },
+      { "src": "/media/v0.80.0/portrait-opening.webp", "alt": "The Hollow Oak on a phone, with five pecks and the launch controls below the cabinet." }
+    ],
+    "video": {
+      "src": "/media/v0.80.0/brass-rail.mp4",
+      "poster": "/media/v0.80.0/table-ii-bank.webp",
+      "caption": "Peck two holes, catch the acorn twice, then bank off the first mushroom into the nest in Brass Rail Ricochet."
+    }
   },
   {
     "id": "orange-on-tiptoe",
