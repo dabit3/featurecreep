@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#091624"', html)
+            self.assertIn('<meta name="theme-color" content="#050911"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Music Box Moon · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/musicbox/art/mark.webp"', html)
+            self.assertIn('<title>Recoil Rescue · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/recoil/art/mark.svg"', html)
+            self.assertIn(f'href="{prefix}/recoil.css"', html)
+            self.assertRegex(html, r'<button data-rr="sound"[^>]*aria-pressed="false"')
+            recoil = output / prefix.lstrip("/") / "src/features/recoil/art"
+            for image in ["poster", "horizon", "walker", "dock", "module", "array", "truss", "relay", "foil",
+                          "boot", "wrench", "tank", "radio", "light", "bolt"]:
+                self.assertTrue((recoil / f"{image}.webp").is_file())
+            self.assertIn(f'src="{prefix}/src/features/musicbox/art/mark.webp"', html)
             self.assertIn(f'href="{prefix}/musicbox.css"', html)
             self.assertRegex(html, r'<button data-mb="sound"[^>]*aria-pressed="false"')
             box = output / prefix.lstrip("/") / "src/features/musicbox/art"
@@ -446,6 +453,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "recoil-rescue")
+            self.assertNotIn("recoil-rescue", menu)
             self.assertEqual(menu.pop(0), "music-box-moon")
             self.assertNotIn("music-box-moon", menu)
             self.assertEqual(menu.pop(0), "left-hand-line-manager")

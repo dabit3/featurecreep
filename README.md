@@ -3,11 +3,33 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Music Box Moon (v0.83.0)
+## Recoil Rescue (v0.84.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=music-box-moon`. No install or build needed.
+`/?game=recoil-rescue`. No install or build needed.
+
+- Pick one of six tools, then drag in space and release to throw. Or tap
+  to aim and press **Throw**. Orange shows where the tool goes; blue
+  shows the opposite kick. A heavy tool changes your speed more.
+- **Hold** freezes the field to plan the next throw. **Coast** resumes
+  your drift. Cross a panel's sweep when the metal is clear. To brake,
+  throw in the direction you're moving before reaching the yellow handle.
+- Choose Broken Array, Relay Drift or Kessler Run from the sector picker.
+  **Hint** suggests an angle and holds at the next decision.
+- **1–6** select gear, **A/D** or **←/→** aim, **F** flips the throw,
+  **Space / Enter** throws or holds to aim, and **C** coasts or holds.
+  **U / Z** undoes, **R** retries, **H** hints, **M** toggles sound (off
+  initially), **?** opens Help and **P** pauses with reset and motion options.
+
+Canvas 2D draws a 120 Hz simulation. The prediction uses the same recoil
+and rotating collision geometry as flight. Web Audio synthesizes the
+helmet and airlock sounds. Original fal.ai art, Maven Pro and Red Hat Mono
+(SIL OFL).
+
+## Music Box Moon (v0.83.0)
+
+Open `/?game=music-box-moon` to play.
 
 - Pluck or slide across the steel comb. Higher notes bring the moon closer
   and lift the tide. Aim for the green arc on the dial to move the ship.
