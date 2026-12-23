@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#10132b"', html)
+            self.assertIn('<meta name="theme-color" content="#092328"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Four Lanterns · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/lanterns/art/insignia.webp"', html)
+            self.assertIn('<title>Three Minutes to Noon · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/noon/emblem.webp"', html)
+            self.assertIn(f'href="{prefix}/noon.css"', html)
+            self.assertRegex(html, r'<button data-noon="sound"[^>]*aria-pressed="false"')
+            noon = output / prefix.lstrip("/") / "src/features/noon"
+            for image in ["station", "belfry", "observatory", "emblem", "title", "dial", "hour", "minute", "second",
+                          "movement", "courier"]:
+                self.assertTrue((noon / f"{image}.webp").is_file())
+            self.assertTrue((output / prefix.lstrip("/") / "src/features/lanterns/art/insignia.webp").is_file())
             self.assertIn(f'href="{prefix}/lanterns.css"', html)
             self.assertRegex(html, r'<button data-fl="sound"[^>]*aria-pressed="false"')
             lanterns = output / prefix.lstrip("/") / "src/features/lanterns/art"
@@ -480,6 +487,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "three-minutes-to-noon")
+            self.assertNotIn("three-minutes-to-noon", menu)
             self.assertEqual(menu.pop(0), "four-lanterns")
             self.assertNotIn("four-lanterns", menu)
             self.assertEqual(menu.pop(0), "five-fries")

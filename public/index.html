@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10132b" />
-    <meta name="description" content="Light four paper lanterns with one match. The breeze turns every five seconds and grows stronger with each flame." />
-    <title>Four Lanterns · FeatureCreep</title>
-    <link rel="icon" href="/src/features/lanterns/art/insignia.webp" />
+    <meta name="theme-color" content="#092328" />
+    <meta name="description" content="Run two laps before noon. Hurdle the clock hands together to pay only for the fastest one." />
+    <title>Three Minutes to Noon · FeatureCreep</title>
+    <link rel="icon" href="/src/features/noon/emblem.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -94,6 +94,7 @@
     <link rel="stylesheet" href="/shade.css" />
     <link rel="stylesheet" href="/fries.css" />
     <link rel="stylesheet" href="/lanterns.css" />
+    <link rel="stylesheet" href="/noon.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -103,6 +104,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=three-minutes-to-noon" data-game="three-minutes-to-noon">Three Minutes to Noon</a>
         <a href="/?game=four-lanterns" data-game="four-lanterns">Four Lanterns</a>
         <a href="/?game=five-fries" data-game="five-fries">Five Fries</a>
         <a href="/?game=shade-courier" data-game="shade-courier">Shade Courier</a>
@@ -190,6 +192,106 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="noon" data-phase="ready" data-scene="station" aria-label="Three Minutes to Noon" hidden>
+      <header class="noon-mast">
+        <a class="noon-brand" href="/?game=three-minutes-to-noon" aria-label="FeatureCreep">
+          <img src="/src/features/noon/emblem.webp" alt="" width="55" height="44" loading="lazy" />
+          <span>FeatureCreep</span>
+        </a>
+        <button class="games-button" aria-controls="games-menu" aria-haspopup="dialog" aria-expanded="false">
+          Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="noon-tools">
+          <button data-noon="sound" aria-pressed="false" aria-label="Unmute" title="Unmute (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/>
+              <path class="noon-off" d="m16 10 5 5m0-5-5 5"/><path class="noon-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg><span>Unmute</span>
+          </button>
+          <button data-noon="hint" aria-pressed="true" aria-label="Hints" title="Timing hints (H)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM9 20h6m-4 3h2M12 17v-6m-2-2 2 2 2-2"/></svg>
+            <span>Hints</span>
+          </button>
+          <button data-noon="help" aria-label="Help" title="How to play (?)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><path d="M9.25 9a2.8 2.8 0 1 1 4 2.6c-1 .5-1.25 1-1.25 2.1M12 17v.2"/></svg>
+            <span>Help</span>
+          </button>
+          <button data-noon="retry" aria-label="Retry" title="Retry (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.2 7M4 4v6h6"/></svg>
+          </button>
+          <button data-noon="pause" aria-label="Pause" title="Pause (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="noon-stop" d="M8 5v14m8-14v14"/><path class="noon-play" d="M6 4v16l13-8Z"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="noon-stage">
+        <h1 class="noon-title">
+          <img src="/src/features/noon/title.webp" alt="Three Minutes to Noon" width="1150" height="607" loading="lazy" />
+          <span>Three Minutes to Noon</span>
+        </h1>
+        <button id="noon-face" aria-label="Tap the clock to start or jump">
+          <canvas class="noon-gears" width="410" height="410" aria-hidden="true"></canvas>
+          <canvas class="noon-track" width="860" height="860" aria-hidden="true"></canvas>
+          <span id="noon-badge" aria-live="polite" hidden><b></b><strong></strong></span>
+          <span id="noon-call" hidden></span>
+        </button>
+        <button data-noon="tower" aria-haspopup="dialog" title="Choose a clock tower">
+          <span>I. Station Concourse</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="noon-meter">
+          <div><small>Lap</small><b id="noon-lap">1 / 2</b></div>
+          <time id="noon-clock">11:57:00</time>
+          <div><small>Left</small><b id="noon-left">3:00</b></div>
+        </div>
+        <div class="noon-copy" aria-live="polite" aria-atomic="true">
+          <strong>Run two laps before noon.</strong>
+          <span>Clear hands together. Pay the lowest cost.</span>
+        </div>
+        <div class="noon-tolls" aria-label="Time added per hurdle">
+          <span><i></i>Second <b>+1s</b></span>
+          <span><i></i>Minute <b>+1m</b></span>
+          <span><i></i>Hour <b>+1h</b></span>
+        </div>
+        <div class="noon-actions">
+          <button data-noon="slow" aria-pressed="false" title="Hold to slow down (Shift, ↓, S or B)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 7 5 7-5M5 13l7 5 7-5"/></svg>
+            <span>Hold slow</span><kbd>Shift</kbd>
+          </button>
+          <button data-noon="jump" title="Jump (Space, ↑ or W)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17Q9-4 21 13m-8 1 8-1-1-8M9 20h6m-3-4v4"/></svg>
+            <span>Jump</span><kbd>Space</kbd>
+          </button>
+        </div>
+      </div>
+      <a class="noon-origin" href="https://x.com/GeampierMe72182/status/2134655979979411653" target="_blank" rel="noopener noreferrer">Idea by @GeampierMe72182</a>
+      <dialog id="noon-help" aria-labelledby="noon-rules">
+        <form method="dialog">
+          <h2 id="noon-rules">Beat the bell</h2>
+          <p>It’s <b>11:57:00.</b> Tap the clock or <b>Jump</b> to start. Run two laps counterclockwise before noon. Touch a hand on foot and you trip.</p>
+          <p>Each hand you jump adds time when you land. The second hand costs <b>1 second</b>, the minute hand <b>1 minute</b>, and the hour hand <b>1 hour</b> — instant noon!</p>
+          <h3>One leap, one toll</h3>
+          <p>Hold <b>Slow</b> just before XII. The clock keeps ticking. When the red hand catches the gold one, jump both for just <b>+1s</b>. Clear all three for the same price. Release Slow as you leap.</p>
+          <p>Using one finger or a mouse? Slide from <b>Slow</b> to <b>Jump</b> and release to leap.</p>
+          <p>On the last tower, try for a triple on both laps. Switch off Hints to read the dial yourself.</p>
+          <dl>
+            <div><dt>Jump</dt><dd>Space · ↑ · W</dd></div>
+            <div><dt>Hold slow</dt><dd>Shift · ↓ · S · B</dd></div>
+            <div><dt>Retry · Pause</dt><dd>R · P</dd></div>
+            <div><dt>Hints · Sound · Help</dt><dd>H · M · ?</dd></div>
+          </dl>
+          <button autofocus>Got it</button>
+        </form>
+      </dialog>
+      <dialog id="noon-towers" aria-labelledby="noon-choose">
+        <form method="dialog">
+          <h2 id="noon-choose">Clock towers</h2>
+          <button value="0"><b>I. Station Concourse</b><span>Long leaps · Learn the timing</span></button>
+          <button value="1"><b>II. Grand Belfry</b><span>Faster hands · Shorter leaps</span></button>
+          <button value="2"><b>III. Royal Observatory</b><span>Fastest sweep · Aim for two triples</span></button>
+          <button value="cancel">Cancel</button>
+        </form>
+      </dialog>
+      <p id="noon-error" role="alert" hidden>Clock unavailable. Reload to try again.</p>
+    </main>
     <main id="lanterns" data-phase="ready" aria-label="Four Lanterns" hidden>
       <canvas id="fl-garden" tabindex="0" aria-label="Guide one match to four wicks. Tap a lantern, drag the flame, or move with WASD or arrows. Space strikes the match or cups the flame."></canvas>
       <header class="fl-nav">
@@ -7654,7 +7756,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.87.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.88.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
