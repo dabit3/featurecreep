@@ -84,7 +84,13 @@ export function controls(root, dispatch, suspend) {
   document.addEventListener('click', event => {
     if (!modal()) pointerFocus = event.detail ? event.target.closest('button') : null;
   }, true);
+  // Shift is also a modifier for Help and reverse Tab navigation.
+  function cancelShiftTap() {
+    for (const [id, action] of held) if (action === 'shiftTap') held.delete(id);
+  }
+  window.addEventListener('pointerdown', cancelShiftTap, true);
   window.addEventListener('keydown', event => {
+    if (!event.repeat) cancelShiftTap();
     if (event.key === 'Tab') pointerFocus = null;
     const action = actionFor(event);
     if (!action) return;
@@ -95,6 +101,10 @@ export function controls(root, dispatch, suspend) {
     event.preventDefault();
     const id = keyId(event);
     if (event.repeat || held.has(id)) return;
+    if (event.key === 'Shift') {
+      held.set(id, 'shiftTap');
+      return;
+    }
     held.set(id, action);
     drag = null;
     if (movement.includes(action)) {
@@ -102,7 +112,15 @@ export function controls(root, dispatch, suspend) {
       dispatch('move');
     } else dispatch(action);
   });
-  window.addEventListener('keyup', event => held.delete(keyId(event)));
+  window.addEventListener('keyup', event => {
+    const id = keyId(event);
+    const action = held.get(id);
+    held.delete(id);
+    if (action === 'shiftTap' && !modal()) {
+      drag = null;
+      dispatch('hide');
+    }
+  });
 
   // Chromium sometimes omits click for a second finger during a canvas drag.
   for (const button of [...root.querySelectorAll('button'), history, document.querySelector('#history-close')]) {

@@ -4,7 +4,7 @@ import {
   act, advance, atRisk, centre, clock, destination, finished, position, present,
   roomOf, start, step, tag, threshold, visible,
 } from '../public/src/features/ghost/estate.js';
-import { actionFor, keyId } from '../public/src/features/ghost/controls.js';
+import { actionFor, controls, keyId } from '../public/src/features/ghost/controls.js';
 
 function until(s, seconds, dx, dy) {
   const end = Math.round(seconds / step);
@@ -26,6 +26,30 @@ test('alternate layouts select by key, release by physical key and leave browser
   assert.equal(keyId({ key: 'A' }), 'a');
   for (const modifier of ['ctrlKey', 'altKey', 'metaKey']) assert.equal(actionFor({ key: 'r', [modifier]: true }), undefined);
   assert.equal(actionFor({ key: 'constructor' }), undefined);
+});
+
+test('tapping Shift hides on release, but asking for help or tabbing back never does', t => {
+  const page = new EventTarget();
+  page.querySelector = selector => selector === 'dialog[open]' ? null : page;
+  page.querySelectorAll = () => [];
+  globalThis.document = globalThis.window = page;
+  t.after(() => {
+    delete globalThis.document;
+    delete globalThis.window;
+  });
+  const actions = [];
+  controls(page, action => actions.push(action), () => {});
+  const send = (type, key, code) => page.dispatchEvent(Object.assign(new Event(type), { key, code }));
+  for (const other of ['?', 'Tab']) {
+    send('keydown', 'Shift', 'ShiftLeft');
+    send('keydown', other);
+    send('keyup', other);
+    send('keyup', 'Shift', 'ShiftLeft');
+  }
+  send('keydown', 'Shift', 'ShiftRight');
+  assert.deepEqual(actions, ['help']);
+  send('keyup', 'Shift', 'ShiftRight');
+  assert.deepEqual(actions, ['help', 'hide']);
 });
 
 test('the clock waits for input; a nearby scare starts the night and puts the ghost on film', () => {
