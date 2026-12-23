@@ -92,7 +92,6 @@ export function controls(root, isPaused, act) {
       keys.add(keyId(event));
       update();
     }
-    if (action === 'bail' || action === 'lift' || typeof action === 'number') tabFocus = false;
     act(action);
   });
   document.addEventListener('keyup', event => {

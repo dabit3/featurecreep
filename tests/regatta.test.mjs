@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { advice, bail, CAPACITY, createRace, forecast, HZ, LEAKS, plug, pressure, REGATTAS, SCOOP, step }
   from '../public/src/features/regatta/race.js';
-import { keyId, shortcut } from '../public/src/features/regatta/controls.js';
+import { controls, keyId, shortcut } from '../public/src/features/regatta/controls.js';
 
 function advance(race, seconds, held = true) {
   for (let i = 0; i < HZ * seconds; i++) step(race, held);
@@ -178,4 +178,34 @@ test('shortcuts follow the typed key, but held releases follow the physical code
   for (const [key, action] of Object.entries({ H: 'help', I: 'hint', P: 'pause', R: 'retry', M: 'sound' })) {
     assert.equal(shortcut({ key }), action);
   }
+});
+
+test('bailing, plugging and lifting leave Enter and Space for a Tab-focused button', t => {
+  const page = new EventTarget();
+  page.querySelector = () => Object.assign(new EventTarget(), { toggleAttribute() {} });
+  page.querySelectorAll = () => [];
+  page.closest = () => page;
+  globalThis.document = globalThis.window = page;
+  t.after(() => {
+    delete globalThis.document;
+    delete globalThis.window;
+  });
+  const actions = [];
+  controls(page, () => false, action => actions.push(action));
+  const press = key => {
+    const down = Object.assign(new Event('keydown', { cancelable: true }), { key });
+    page.dispatchEvent(down);
+    page.dispatchEvent(Object.assign(new Event('keyup'), { key }));
+    return down.defaultPrevented;
+  };
+  press('Tab');
+  for (const key of ['b', '1', 'u']) {
+    assert.equal(press(key), true);
+    assert.equal(press('Enter'), false);
+    assert.equal(press(' '), false);
+  }
+  assert.deepEqual(actions, ['bail', 1, 'lift']);
+  page.dispatchEvent(new Event('pointerdown'));
+  assert.equal(press(' '), true);
+  assert.equal(actions.at(-1), 'bail');
 });
