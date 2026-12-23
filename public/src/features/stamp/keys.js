@@ -13,4 +13,6 @@ export function shortcut(event) {
   if (!Object.hasOwn(keys, key)) return;
   const action = keys[key];
   if (!event.repeat || Object.hasOwn(directions, action)) return action;
+  // A focused button would otherwise click again on every repeated keydown.
+  if (key === 'enter') event.preventDefault();
 }

@@ -200,8 +200,17 @@ test('shortcuts follow printed letters, not US positions, and repeats cannot tea
     assert.equal(shortcut({ key, code, ctrlKey: true }), undefined);
   }
   assert.equal(shortcut({ key: 'ArrowRight', repeat: true }), 'right');
-  for (const key of ['r', 'p', 'z', ' ', 'Enter', 'h', 'q', 'e']) {
+  for (const key of ['r', 'p', 'z', ' ', 'h', 'q', 'e']) {
     assert.equal(shortcut({ key, repeat: true }), undefined);
   }
   assert.equal(shortcut({ key: 'w', isComposing: true }), undefined);
+});
+
+test('holding Enter cannot synthesize repeated native button clicks', () => {
+  const event = { key: 'Enter', preventDefault() { this.defaultPrevented = true; } };
+  assert.equal(shortcut(event), 'go');
+  assert.ok(!event.defaultPrevented);
+  event.repeat = true;
+  assert.equal(shortcut(event), undefined);
+  assert.equal(event.defaultPrevented, true);
 });
