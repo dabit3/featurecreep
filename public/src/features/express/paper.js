@@ -66,7 +66,7 @@ function print(art, week, day, w, h) {
   return { stock: stock.canvas, ink: ink.canvas, sheet: sheet.canvas };
 }
 
-export function calendar(art, week, w, h) {
+export function calendarLayout(w, h) {
   const tall = h > w * .87;
   const narrow = w < 620;
   const board = h * (tall ? .615 : .56);
@@ -76,17 +76,23 @@ export function calendar(art, week, w, h) {
   const pageW = Math.min(pitch * .91, row * .76);
   const pageH = Math.min(row * .9, pageW * 1.69);
   const pin = Math.min(pageW * .38, pageH * .28);
+  const pinRise = pin * .66;
+  // Staggered rows need room for the lower tacks beneath the tilted upper sheets.
+  const rowPitch = Math.max(row, pageH + pinRise + pageW * .035);
   const pages = days.map((_, i) => {
     const col = tall ? (i < 4 ? i - 1.5 : i - 5) : i - 3;
-    const mid = board * .566 + (tall ? row * (i < 4 ? -.5 : .5) : 0);
+    const mid = board * .566 + (tall ? rowPitch * (i < 4 ? -.5 : .5) : 0);
     const x = w / 2 + pitch * col;
     const y = mid - pageH / 2;
-    return {
-      x, y, w: pageW, h: pageH, pin, angle: slants[i],
-      ...print(art, week, i, pageW, pageH),
-    };
+    return { x, y, w: pageW, h: pageH, pin, hitTop: y - pinRise, angle: slants[i] };
   });
   return { pages, board, bleed, tall };
+}
+
+export function calendar(art, week, w, h) {
+  const layout = calendarLayout(w, h);
+  layout.pages.forEach((card, day) => Object.assign(card, print(art, week, day, card.w, card.h)));
+  return layout;
 }
 
 export function makeHooks(pins) {

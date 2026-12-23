@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Timetable, dropTime, weeks } from '../public/src/features/express/timetable.js';
 import { actionFor, physicalKey } from '../public/src/features/express/controls.js';
+import { calendarLayout } from '../public/src/features/express/paper.js';
 
 function run(game, seconds, axis = 0) {
   for (let i = 0; i < Math.ceil(seconds * 120); i++) game.tick(1 / 120, axis);
@@ -11,6 +12,20 @@ function drop(game, ...days) {
   for (const day of days) game.pull(day);
   run(game, .6);
 }
+
+test('lower-row pin targets clear the bottom of every upper calendar page', () => {
+  for (const [w, h] of [[390, 546], [375, 514], [430, 634], [768, 726]]) {
+    const { pages, board, tall } = calendarLayout(w, h);
+    assert.ok(tall);
+    for (const upper of pages.slice(0, 4)) {
+      assert.ok(upper.hitTop > 0);
+      for (const lower of pages.slice(4)) {
+        assert.ok(lower.hitTop > upper.y + upper.h, 'overlapping rows at ' + w + '×' + h);
+        assert.ok(lower.y + lower.h < board);
+      }
+    }
+  }
+});
 
 test('a falling day only becomes part of the floor when it lands', () => {
   const sounds = [];

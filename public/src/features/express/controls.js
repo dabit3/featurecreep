@@ -61,9 +61,9 @@ export function controls(root, dispatch, suspend) {
 
   function position(cards) {
     pins.forEach((pin, day) => {
-      const { x, y, w, h, pin: size } = cards[day];
+      const { x, y, w, h, hitTop } = cards[day];
       Object.assign(pin.style, {
-        left: (x - w / 2) + 'px', top: (y - size * .66) + 'px', width: w + 'px', height: (h + size * .66) + 'px',
+        left: (x - w / 2) + 'px', top: hitTop + 'px', width: w + 'px', height: (y + h - hitTop) + 'px',
       });
     });
   }
