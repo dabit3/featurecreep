@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Orange on Tiptoe (v0.81.0)
+## Left Hand, Line Manager (v0.82.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=orange-on-tiptoe`. No install or build needed.
+`/?game=left-hand-line-manager`. No install or build needed.
+
+- **Clock in**, then tap or drag a ring onto the boss. Tap the pink slip
+  or a food to request approval, then tap again to do the job. Holding
+  rushes the signature; release on green before the hands clap.
+- Rings cut signing from 7.2 to 2.6, 1 or 0.5 seconds. Two or more
+  block messy jobs, marked with a drop. Tap a worn ring or drag it off
+  to pry it loose in 1.5 seconds. Keep one ring for the final cut.
+- Pick any shift from the title. The Cubicle Club and Dripping Reuben
+  allow reordering fillings. The Executive Dagwood has a strict queue.
+  **1–6**, **A/D** or **←/→** select stations. **Space/Enter** requests
+  or acts. **Q/↑** adds a ring, **E/↓** removes one, **C** claps, **U**
+  undoes, **R** retries, **M** toggles sound (off initially), **?** opens
+  Help, and **P** pauses with reset and reduced-motion options.
+
+Canvas 2D layers the desk, changing expressions, signatures and sandwich.
+Web Audio synthesizes the office sounds. The game uses original fal.ai
+art, Radio Canada Big and Barlow Condensed (SIL OFL) and Ultra (Apache 2.0).
+
+## Orange on Tiptoe (v0.81.0)
+
+Open `/?game=orange-on-tiptoe` to play.
 
 - Tap a clove to cycle its length, drag it out of the orange or push it
   in. The six matching sliders work by tap or vertical drag. The stitches

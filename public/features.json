@@ -2516,15 +2516,30 @@
   },
   {
     "id": "left-hand-line-manager",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Left Hand, Line Manager",
     "description": "Make a sandwich before your performance review. Your left hand must approve every move your right hand makes. Rings speed up approvals, but too many and the boss won't get dirty. Clap and both hands quit.",
     "prompt": "Your left hand got promoted and now it's your boss. It has to approve everything your right hand does. Flatter it with rings and it signs faster, but too many and it won't get dirty. Clap and they both quit. Finish one sandwich before your performance review.",
     "author": "@SivaramPg",
     "sourceUrl": "https://x.com/SivaramPg/status/2134633158415171754",
-    "plannedVersion": "v0.82.0",
     "queuedAt": "2026-12-20T12:57:00Z",
-    "startedAt": "2026-12-23T10:32:24Z"
+    "startedAt": "2026-12-23T10:32:24Z",
+    "version": "v0.82.0",
+    "shippedAt": "2026-12-23T11:15:30Z",
+    "screenshots": [
+      { "src": "/media/v0.82.0/desktop-signing.webp", "alt": "One emerald speeds up the boss’s signature on the yellow copy of the bread slip." },
+      { "src": "/media/v0.82.0/desktop-green.webp", "alt": "The slip flashes green as the hands move toward a dangerous high five." },
+      { "src": "/media/v0.82.0/desktop-refusal.webp", "alt": "Wearing two rings, the boss refuses to hold the mustard jar despite approving the request." },
+      { "src": "/media/v0.82.0/desktop-layered.webp", "alt": "The Cubicle Club sits on the cutting board with just the slice-and-plate slip left." },
+      { "src": "/media/v0.82.0/desktop-win.webp", "alt": "Both hands grin over a sliced and plated Cubicle Club with 18.6 seconds to spare." },
+      { "src": "/media/v0.82.0/touch-390x844-bread.webp", "alt": "On a phone, the first slice is down and the next request is to open the mustard." },
+      { "src": "/media/v0.82.0/shift-3-win.webp", "alt": "The towering Executive Dagwood beats the final review by 6.8 seconds in landscape." }
+    ],
+    "video": {
+      "src": "/media/v0.82.0/cubicle-club.mp4",
+      "poster": "/media/v0.82.0/desktop-layered.webp",
+      "caption": "Give the boss an emerald, rush eight approvals and release on green to plate the Cubicle Club before review."
+    }
   },
   {
     "id": "music-box-moon",
