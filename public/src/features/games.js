@@ -1,4 +1,8 @@
 export const gamePages = {
+  'left-hand-line-manager': {
+    title: 'Left Hand, Line Manager', section: '#manager', fallback: '#lm-error',
+    icon: './manager/art/mark.svg',
+  },
   'orange-on-tiptoe': {
     title: 'Orange on Tiptoe', section: '#tiptoe', fallback: '#pom-error',
     icon: './tiptoe/art/mark.webp',
@@ -319,5 +323,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'orange-on-tiptoe';
+  return Object.hasOwn(gamePages, game) ? game : 'left-hand-line-manager';
 }

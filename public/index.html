@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#241010" />
-    <meta name="description" content="Give Grandma’s Christmas orange six clove feet. Set their lengths to step over gingerbread and slip under silver on the way to the saucer." />
-    <title>Orange on Tiptoe · FeatureCreep</title>
-    <link rel="icon" href="/src/features/tiptoe/art/mark.webp" />
+    <meta name="theme-color" content="#123737" />
+    <meta name="description" content="Your left hand got promoted. Get every layer of one sandwich approved before your performance review. Whatever you do, don’t clap." />
+    <title>Left Hand, Line Manager · FeatureCreep</title>
+    <link rel="icon" href="/src/features/manager/art/mark.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -88,6 +88,7 @@
     <link rel="stylesheet" href="/atlas.css" />
     <link rel="stylesheet" href="/woodpecker.css" />
     <link rel="stylesheet" href="/tiptoe.css" />
+    <link rel="stylesheet" href="/manager.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -97,6 +98,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=left-hand-line-manager" data-game="left-hand-line-manager">Left Hand, Line Manager</a>
         <a href="/?game=orange-on-tiptoe" data-game="orange-on-tiptoe">Orange on Tiptoe</a>
         <a href="/?game=woodpecker-pinball" data-game="woodpecker-pinball">Woodpecker Pinball</a>
         <a href="/?game=ice-cream-atlas" data-game="ice-cream-atlas">Ice Cream Atlas</a>
@@ -178,6 +180,106 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="manager" aria-label="Left Hand, Line Manager" hidden>
+      <header class="lm-head">
+        <a href="/?game=left-hand-line-manager" aria-label="FeatureCreep — Left Hand, Line Manager">
+          <img src="/src/features/manager/art/mark.svg" width="39" height="39" loading="lazy" alt="" />
+          <span>FeatureCreep</span>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button class="lm-on-duty" data-lm="shifts" aria-haspopup="dialog" title="Change shift">
+          <b></b> <span></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lm-keys">
+          <button class="lm-on-duty" data-lm="undo" aria-label="Undo" title="Undo (U)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10a6 6 0 1 1 0 12H8M9 3 3 9l6 6"/></svg>
+          </button>
+          <button data-lm="sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/>
+              <path class="lm-mute" d="m17 10 5 5m-5 0 5-5"/><path class="lm-loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+            </svg>
+          </button>
+          <button data-lm="help" aria-label="Help" aria-haspopup="dialog" title="How to play (?)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83q-1 .42-1 2.17m0 3v.12"/></svg>
+            <span>Help</span>
+          </button>
+          <button class="lm-on-duty" data-lm="pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+          </button>
+        </div>
+      </header>
+      <section class="lm-cover">
+        <div class="lm-copy">
+          <h1>Left Hand,<span>Line Manager</span></h1>
+          <p>Your left hand got promoted. Now it has to approve every move your right hand makes.</p>
+          <p>Finish one sandwich before your performance review.</p>
+          <div class="lm-punch">
+            <button data-lm="start" class="lm-gold" disabled>
+              Clock in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+            <button data-lm="shifts" aria-haspopup="dialog">
+              <b></b><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <small>Idea by <a href="https://x.com/SivaramPg/status/2134633158415171754" target="_blank" rel="noopener noreferrer">@SivaramPg</a></small>
+        </div>
+      </section>
+      <section class="lm-office" aria-label="The lunch desk" tabindex="-1" hidden>
+        <div class="lm-scene">
+          <canvas aria-label="Left Hand and Right Hand at the sandwich board"></canvas>
+          <div class="lm-clock">
+            <div aria-hidden="true"><i></i></div>
+            <span>Performance review</span><strong role="timer">0:46</strong>
+          </div>
+          <div class="lm-note" role="status"></div>
+          <div class="lm-tray" role="group" aria-label="Rings"></div>
+          <div class="lm-vanity">
+            <span>Vanity</span><i></i><i></i><i></i><strong></strong>
+          </div>
+          <button data-lm="act" class="lm-slip">
+            <span>Approval slip <b></b></span>
+            <strong></strong>
+            <span class="lm-submit"><i></i><span></span></span>
+          </button>
+          <div class="lm-stamp" aria-hidden="true">Approved</div>
+          <div class="lm-letters" hidden aria-hidden="true">
+            <span>I quit!<em>– Left</em></span><span>Me too.<em>– Right</em></span>
+          </div>
+        </div>
+        <div class="lm-tools">
+          <div class="lm-stations" role="group" aria-label="Sandwich steps"></div>
+          <button data-lm="clap" title="Clap (C) — both hands will quit!" aria-label="Clap — both hands quit">
+            <strong>Clap!</strong><span>Do not press</span>
+          </button>
+        </div>
+        <div class="lm-review" hidden>
+          <div role="status"><h2></h2><p></p></div>
+          <button data-lm="retry">Retry</button>
+          <button data-lm="next" class="lm-gold"></button>
+        </div>
+      </section>
+      <dialog id="lm-menu" aria-labelledby="lm-heading">
+        <h2 id="lm-heading"></h2>
+        <div class="lm-manual">
+          <p><b>One sandwich. Every step needs a stamp.</b> Tap the slip or a food to ask, then tap again on green. File both bread and jar before spreading. The last shift follows a strict order.</p>
+          <p><b>Want it faster?</b> Hold to rush. Release on green to do the job. Hold too long and the hands collide. A clap is a joint resignation.</p>
+          <p><b>Tap or drag rings</b> between the tray and the boss. Signing takes 7.2, 2.6, 1 or 0.5 seconds. Two or more rings? No messy jobs, including the final cut. Each removal costs 1.5 seconds.</p>
+          <p><b>1–6, ←/→ or A/D</b> select · <b>Space/Enter</b> ask or act · <b>Q/↑</b> add · <b>E/↓</b> remove · <b>C</b> clap · <b>U</b> undo · <b>R</b> retry · <b>P</b> pause · <b>M</b> sound · <b>?</b> help</p>
+        </div>
+        <div class="lm-list"></div>
+        <div class="lm-break">
+          <button data-lm="retry">Retry shift</button>
+          <button data-lm="shifts">Change shift</button>
+          <button data-lm="reset">Reset to title</button>
+        </div>
+        <button data-lm="motion" aria-pressed="false">Reduced motion <span></span></button>
+        <button data-lm="close" class="lm-gold" autofocus>Resume</button>
+      </dialog>
+      <p id="lm-error" hidden>The lunch desk didn’t load. <a href="/?game=left-hand-line-manager">Try again</a></p>
+    </main>
     <main id="tiptoe" aria-label="Orange on Tiptoe" hidden>
       <header class="pom-head">
         <a href="/?game=orange-on-tiptoe" aria-label="FeatureCreep — Orange on Tiptoe">
@@ -7016,7 +7118,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.81.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.82.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
