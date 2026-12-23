@@ -42,6 +42,14 @@ export function cellAt(point, g, state) {
     Math.abs(g.x + c.x + .5 - point[0]) <= .51 && Math.abs(g.y + c.y + .5 - point[1]) <= .51);
 }
 
+export function dropPosition(point, g, game, pose) {
+  if (pose && pose.rotation === game.state.rotation && cellAt(point, g, { ...pose, ids: game.state.ids })) {
+    return [pose.x, pose.y];
+  }
+  const { width, height } = game.piece;
+  return [point[0] - g.x - width / 2, point[1] - g.y - height / 2];
+}
+
 export function onWater([x, y], g) {
   return Math.abs(x - g.cx) <= g.w / 2 + .43 && Math.abs(y - g.cy) <= Math.max(1.66, g.h / 2 + .38);
 }

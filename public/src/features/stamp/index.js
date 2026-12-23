@@ -1,5 +1,5 @@
 import { Delivery, postcards, cornerName } from './delivery.js';
-import { center, cellAt, onWater } from './postcard.js';
+import { center, cellAt, dropPosition, onWater } from './postcard.js';
 import { loadArt, Scene } from './scene.js';
 import { directions, shortcut } from './keys.js';
 import { Rain } from './audio.js';
@@ -303,8 +303,7 @@ export async function mountStamp(root) {
 
   function drop(point) {
     const g = scene.board.gaps[game.state.step];
-    const { width, height } = game.piece;
-    game.position(point[0] - g.x - width / 2, point[1] - g.y - height / 2);
+    game.position(...dropPosition(point, g, game, hint?.pose));
     hint = null;
     sound.play('rotate');
   }

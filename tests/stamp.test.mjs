@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bridge, Delivery, place, placements, postcards, shape } from '../public/src/features/stamp/delivery.js';
 import { shortcut } from '../public/src/features/stamp/keys.js';
-import { cellAt, itinerary, layout } from '../public/src/features/stamp/postcard.js';
+import { cellAt, dropPosition, itinerary, layout } from '../public/src/features/stamp/postcard.js';
 
 // Clockwise turns from the original engraving, row, and the original corner to sacrifice.
 const solutions = [
@@ -103,6 +103,30 @@ postcards.forEach((card, i) => {
     }
     explore();
   });
+});
+
+test('every highlighted cell accepts an off-center tap without moving the hinted bridge', () => {
+  for (const [i, card] of postcards.entries()) {
+    const game = new Delivery(card);
+    for (const [step, [rotation, y, id]] of solutions[i].entries()) {
+      while (game.state.rotation !== rotation) game.rotate();
+      const { pose } = game.hint();
+      const gap = layout('portrait', card, step).gaps[step];
+      for (const cell of place(game.state.ids, pose)) {
+        for (const offset of [.15, .85]) {
+          const point = [gap.x + cell.x + .5, gap.y + cell.y + offset];
+          game.position(...dropPosition(point, gap, game, pose));
+          assert.ok(game.path);
+          assert.equal(game.state.y, y);
+        }
+      }
+      cross(game);
+      if (step < 3) {
+        game.select(id);
+        game.advance();
+      }
+    }
+  }
 });
 
 test('rotating keeps engraving identities and normalizes the surviving edge', () => {
