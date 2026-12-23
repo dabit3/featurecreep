@@ -150,6 +150,31 @@ for (const [index, tower] of towers.entries()) {
   });
 }
 
+test('a late Observatory brake still targets a triple without exact hand alignment', () => {
+  for (const at of [4.35, 4.45, 4.51]) {
+    const race = new Race(2);
+    race.jump();
+    race.advance(2.2);
+    race.jump();
+    race.advance(at - race.age);
+    if (at === 4.51) {
+      // Too late even at minimum pace: the hour and minute are the only safe pair.
+      assert.equal(race.guide(), 'jump');
+      continue;
+    }
+    assert.equal(race.guide(), 'slow');
+    race.brake = true;
+    assert.equal(race.guide(), 'wait');
+    while (race.guide() === 'wait') race.advance(1 / 60);
+    assert.equal(race.guide(), 'triple');
+    race.brake = false;
+    race.jump();
+    race.advance(race.tower.air);
+    assert.equal(race.lastJump.cost, 1);
+    assert.equal(race.triples, 1);
+  }
+});
+
 test('key labels choose the action, physical keys pair releases, holds stay independent', () => {
   assert.equal(actionFor('w'), 'jump');
   assert.equal(actionFor('Z'), null);

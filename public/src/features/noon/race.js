@@ -137,6 +137,16 @@ export class Race {
       if (lead <= air * .4 + .25) return this.slowing ? 'wait' : 'slow';
       if (first === hour) return this.slowing ? 'release' : '';
     }
+    // Even after missing exact alignment, red can still enter the far end
+    // of the jump arc before the braking courier reaches the hour hand.
+    if (first === hour && hour <= air) {
+      if (aligned) return minute <= air ? 'triple' : 'pair';
+      const slow = this.pace * brake;
+      const wait = this.approach(hands[0], slow) * (1 - air / second);
+      if (wait < this.approach(hands[2], slow) && (wait + air) * rate + 1 < this.remaining) {
+        return this.slowing ? 'wait' : 'slow';
+      }
+    }
     if (first <= air * .88 && (minute <= air || aligned)) return aligned ? 'pair' : 'jump';
     return this.slowing ? 'release' : '';
   }
