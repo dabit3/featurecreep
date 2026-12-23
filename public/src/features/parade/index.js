@@ -195,6 +195,8 @@ export async function mountParade(root) {
     town.resize();
     sheet.resize();
     update();
+    // Resizing clears the canvas even when a dialog has paused the frame loop.
+    paint(lastFrame);
   }
   const observer = new ResizeObserver(resize);
   observer.observe(part('town'));
@@ -208,6 +210,10 @@ export async function mountParade(root) {
       playBeat(now);
       due = Math.max(due + period(), now + period() * .85);
     }
+    paint(now);
+  }
+
+  function paint(now) {
     const age = Math.max(0, now - last);
     const progress = motion.checked ? 1 : Math.min(1, age / (period() * .6));
     if (finished(s) && verdict.hidden && (motion.checked || age > 540)) verdict.hidden = false;
