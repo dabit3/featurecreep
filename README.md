@@ -3,11 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Five Fries (v0.86.0)
+## Four Lanterns (v0.87.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=five-fries`. No install or build needed.
+`/?game=four-lanterns`. No install or build needed.
+
+- Tap a lantern or drag the match to its wick. With **arrows / WASD / ZQSD**,
+  let go at the wick. The ring fills after three quarters of a second.
+- Wind reverses every five seconds and strengthens with each light. Rest at
+  a wick or in the lee of a lantern. **Space** strikes, then cups the flame
+  for 1.6 seconds; tap **Cup flame** or use a second finger while dragging.
+- Pick Cedar Veranda, Koi Bridge or Moon Gate for a shorter match and a
+  different route. **H** hints, **P** pauses, **R** retries, **M** toggles
+  sound (off by default), and **?** opens Help with reset and reduced motion.
+
+Canvas 2D uses the same moving wick positions as the 120 Hz simulation.
+Web Audio synthesizes the match, ignition, gusts and chimes. Original
+fal.ai artwork with Shippori Mincho B1 and Kantumruy Pro (SIL OFL).
+
+## Five Fries (v0.86.0)
+
+Open `/?game=five-fries` to play.
 
 - Drag a fry to the mouth in your notebook, tap the carton or press
   **E / ↓ / Enter**. Start in green to finish chewing unseen.
