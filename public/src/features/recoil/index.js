@@ -28,7 +28,7 @@ export async function mountRescue(root) {
   const sound = helmet();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const caught = new Set();
-  let mission, view, drag, lastTap, lastPing, previous, shown, suspended, focusByKey;
+  let mission, view, drag, lastPing, previous, shown, suspended, focusByKey;
   let fractional = 0, clock = 0;
   let lastDraw = -Infinity;
   let reduced = motion.matches;
@@ -72,7 +72,7 @@ export async function mountRescue(root) {
 
   function clearInput() {
     keys.clear();
-    drag = lastTap = null;
+    drag = null;
   }
 
   function begin(level) {
@@ -156,7 +156,7 @@ export async function mountRescue(root) {
   }
 
   function action(command, node) {
-    drag = lastTap = null;
+    drag = null;
     if (command === 'sound') return toggleSound();
     if (command === 'motion') {
       reduced = !reduced;
@@ -281,11 +281,9 @@ export async function mountRescue(root) {
   });
   canvas.addEventListener('pointerup', event => {
     if (drag?.id !== event.pointerId) return;
-    const distance = point => Math.hypot(event.clientX - point.x, event.clientY - point.y);
-    const valid = view.pointer(event, mission.state) !== null;
-    const fire = valid && (distance(drag) > 8 || (lastTap && distance(lastTap) < 18));
+    const distance = Math.hypot(event.clientX - drag.x, event.clientY - drag.y);
+    const fire = distance > 8 && view.pointer(event, mission.state) !== null;
     aimAt(event);
-    lastTap = valid ? { x: event.clientX, y: event.clientY } : null;
     drag = null;
     if (fire) action('throw');
   });
