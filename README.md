@@ -3,11 +3,29 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Recoil Rescue (v0.84.0)
+## Shade Courier (v0.85.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=recoil-rescue`. No install or build needed.
+`/?game=shade-courier`. No install or build needed.
+
+- Drag a rooftop sign sideways or turn its brass dial. Each sign turns
+  the next one in reverse. Shade the snowman's feet before pressing **Play**.
+- Keep the dashed line in shadow until he reaches Ice House Alley. Mint
+  checks mark overlaps; sunny gaps slow him down and melt his snow.
+  **Hint** marks the next turn as the sun climbs.
+- Switch between Clocktower Plaza, Fountain Crossing and High Noon Market.
+  **1–3** select a sign, **←/→** or **A/D** rotate and **Q/E** trim.
+  **Space / P** starts or pauses, **R** retries and **?** opens Help,
+  including reduced motion. Sound starts muted.
+
+Canvas 2D draws the same sun-projected polygons that determine shade.
+Web Audio synthesizes the breeze, ratchets, footsteps, drips and alley bell.
+Original fal.ai artwork with Patua One, Yellowtail and Hanken Grotesk.
+
+## Recoil Rescue (v0.84.0)
+
+Open `/?game=recoil-rescue` to play.
 
 - Pick one of six tools, then drag in space and release to throw. Or tap
   to aim and press **Throw**. Orange shows where the tool goes; blue

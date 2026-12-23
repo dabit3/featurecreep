@@ -2615,15 +2615,27 @@
   },
   {
     "id": "shade-courier",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Shade Courier",
     "description": "Rotate three rooftop billboards to shade a melting snowman's path across the square. Each turn steals shade from the next sign. Reach the alley before the sun shifts.",
     "prompt": "Shade Courier: Noon is coming and a melting snowman has to cross the town square. Rotate three rooftop billboards to stitch their shadows into one unbroken path before the sun shifts. Turning one sign steals shade from the next. Get him to the alley before he puddles.",
     "author": "@RajanthaR",
     "sourceUrl": "https://x.com/RajanthaR/status/2134607411394593245",
-    "plannedVersion": "v0.85.0",
     "queuedAt": "2026-12-20T13:42:00Z",
-    "startedAt": "2026-12-23T13:56:07Z"
+    "startedAt": "2026-12-23T13:56:07Z",
+    "version": "v0.85.0",
+    "shippedAt": "2026-12-23T14:40:04Z",
+    "screenshots": [
+      { "src": "/media/v0.85.0/clocktower-plaza.webp", "alt": "Two mint stitches join the three billboard shadows as the snowman crosses Clocktower Plaza." },
+      { "src": "/media/v0.85.0/fountain-crossing.webp", "alt": "The courier rounds the fountain under Frosty's shade, with a gap in the sunshine behind him." },
+      { "src": "/media/v0.85.0/high-noon-market.webp", "alt": "At High Noon Market, a bend in the route leads to a sunny gap before the last billboard." },
+      { "src": "/media/v0.85.0/ice-house-alley.webp", "alt": "Portrait view of a delivery to Ice House Alley at 11:46 with 100% snow left." }
+    ],
+    "video": {
+      "src": "/media/v0.85.0/clocktower-plaza.mp4",
+      "poster": "/media/v0.85.0/clocktower-plaza.webp",
+      "caption": "Turn Soleil, Frosty and Velo in sequence to reach Ice House Alley without losing a drop. Recorded in Chromium at 1.75× playback speed."
+    }
   },
   {
     "id": "five-fries",

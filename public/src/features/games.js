@@ -1,4 +1,8 @@
 export const gamePages = {
+  'shade-courier': {
+    title: 'Shade Courier', section: '#shade', fallback: '#shade-error',
+    icon: './shade/art/mark.webp',
+  },
   'recoil-rescue': {
     title: 'Recoil Rescue', section: '#recoil', fallback: '#eva-error',
     icon: './recoil/art/mark.svg',
@@ -331,5 +335,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'recoil-rescue';
+  return Object.hasOwn(gamePages, game) ? game : 'shade-courier';
 }
