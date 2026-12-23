@@ -111,7 +111,7 @@ export async function mountNoon(root) {
     const [title, detail] = message(race, paused, cue);
     write(headline, title);
     write(tip, cue === 'wait' && brakes.pointers.size ? 'On cue, slide to Jump and release.' : detail);
-    if (!badge.hidden && (paused || ended() || cue ||
+    if (!badge.hidden && (paused || ended() ||
         race.age - race.lastJump.at > (race.lastJump.saved ? 2 : .84))) badge.hidden = true;
     const prompt = paused || ended() || cue ? title : '';
     write(call, prompt);
