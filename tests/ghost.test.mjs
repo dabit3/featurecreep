@@ -126,6 +126,22 @@ test('ignoring the first visitor loses to an offer, even with clean photos', () 
   assert.equal(s.photo.caught, false);
 });
 
+test('an offer at 11 PM retries the second showing, not the instant before losing', () => {
+  const s = start();
+  const armoire = s.lots.find(l => l.id === 'armoire');
+  for (const time of [0, 8.5, 20.5, 25.5]) {
+    until(s, time);
+    tap(s, centre(present(s)[0]));
+    until(s, time + 1.65);
+    tap(s, tag(armoire));
+  }
+  until(s, 40);
+  assert.equal(s.scared, 4);
+  assert.equal(s.phase, 'offer');
+  assert.equal(s.time, 40);
+  assert.equal(s.wave, 1);
+});
+
 test('pointer targets alone can clear all three waves, but leaving the last buyer loses', () => {
   const s = start();
   tap(s, centre(present(s)[0]));

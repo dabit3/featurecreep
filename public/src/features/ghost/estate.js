@@ -275,12 +275,13 @@ export function advance(s, dx = 0, dy = 0) {
   if (s.phase !== 'live') return;
   s.tick++;
   s.time = Math.min(midnight, s.tick / hz);
-  s.wave = Math.min(2, Math.floor(s.time / 20));
   sales(s);
   if (finished(s)) return;
   fly(s, dx, dy);
   tour(s);
   if (finished(s)) return;
+  // An offer due on the hour belongs to the showing that just ended.
+  s.wave = Math.min(2, Math.floor(s.time / 20));
   photograph(s);
   if (s.time === midnight && !finished(s)) s.phase = present(s).length ? 'late' : 'won';
 }
