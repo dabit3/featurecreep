@@ -210,7 +210,12 @@ export async function mountNoon(root) {
       reset(race.index);
     } else if (action === 'jump') {
       if (retry) reset(race.index);
-      if (race.jump()) audio.jump();
+      const starting = race.phase === 'ready';
+      if (race.jump()) {
+        if (!starting) brakes.toggle(false);
+        race.brake = brakes.active;
+        audio.jump();
+      }
     }
     render();
   }
@@ -235,8 +240,15 @@ export async function mountNoon(root) {
         updateBrake();
       }
     });
-    if (button !== slow) button.addEventListener('click', event => {
-      if (!event.detail) act('jump');
+    button.addEventListener('click', event => {
+      if (event.detail) return;
+      if (button !== slow) act('jump');
+      else if (!blocked && !paused && !ended()) {
+        // A screen reader may send a click without a pointer to hold.
+        advance();
+        brakes.toggle();
+        updateBrake();
+      }
     });
   }
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {

@@ -9,6 +9,8 @@ export function actionFor(key) {
   return Object.hasOwn(bindings, name) ? bindings[name] : null;
 }
 
+const virtualHold = Symbol('assistive activation');
+
 export class Brakes {
   keys = new Set();
   pointers = new Set();
@@ -21,6 +23,11 @@ export class Brakes {
 
   release(event) {
     this.keys.delete(event.code || event.key.toLowerCase());
+  }
+
+  toggle(pressed = !this.keys.has(virtualHold)) {
+    if (pressed) this.keys.add(virtualHold);
+    else this.keys.delete(virtualHold);
   }
 
   clear() {

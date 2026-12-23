@@ -175,6 +175,25 @@ test('a late Observatory brake still targets a triple without exact hand alignme
   }
 });
 
+test('assistive clicks toggle Slow without releasing held keys or fingers', () => {
+  const b = new Brakes();
+  b.toggle();
+  assert.equal(b.active, true);
+  b.toggle();
+  assert.equal(b.active, false);
+  b.toggle();
+  b.press({ key: 'S', code: 'KeyS' });
+  b.pointers.add(7);
+  b.toggle(false);
+  b.pointers.clear();
+  assert.equal(b.active, true);
+  b.release({ key: 's', code: 'KeyS' });
+  assert.equal(b.active, false);
+  b.toggle();
+  b.clear();
+  assert.equal(b.active, false);
+});
+
 test('key labels choose the action, physical keys pair releases, holds stay independent', () => {
   assert.equal(actionFor('w'), 'jump');
   assert.equal(actionFor('Z'), null);
