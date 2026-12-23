@@ -14,7 +14,7 @@ const lines = [
 const same = (a, b) => a.x === b.x && a.y === b.y;
 
 // Off the marked route, try real shots from the current mushroom instead.
-// Prefer a short win, then a fresh bank, then another catch.
+// Prefer a short win, then a catch that preserves the most new banks.
 function suggest(run) {
   let best = 0, angle = run.angle;
   const direct = angleTo(run.ball, run.table.nest);
@@ -24,8 +24,8 @@ function suggest(run) {
     sim.angle = candidate;
     shoot(sim);
     for (let n = 0; n < 2.5 / STEP && sim.phase === 'rolling'; n++) step(sim);
-    const score = (sim.phase === 'won' ? 12 : 0) + (sim.banks - run.banks) * 4 +
-      (sim.phase === 'caught' ? 2 : 0) - sim.ticks * STEP / 2;
+    if (sim.phase !== 'won' && sim.phase !== 'caught') continue;
+    const score = (sim.phase === 'won' ? 12 : 2 + (sim.banks - run.banks) * 4) - sim.ticks * STEP / 2;
     if (score > best) {
       best = score;
       angle = candidate;

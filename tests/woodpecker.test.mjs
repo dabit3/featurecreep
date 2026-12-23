@@ -193,6 +193,25 @@ test('custom shots still get a usable hint; the guide never silently replaces a 
   assert.equal(second.guided, false);
 });
 
+test('a freehand bank hint must lead to a catch or win, not a drain', () => {
+  const game = new Pinball(2);
+  game.strike();
+  game.launch();
+  settle(game);
+  game.placing = true;
+  assert.ok(game.strike({ x: 440, y: 382 }));
+  game.launch();
+  settle(game);
+  assert.equal(game.run.source, 1);
+  assert.equal(game.hint(), 'Peck the ring for a catch.');
+  assert.ok(game.strike());
+  game.launch();
+  settle(game);
+  assert.equal(game.run.phase, 'caught');
+  assert.equal(game.run.source, 2);
+  assert.equal(game.run.banks, 1);
+});
+
 test('a freehand second peck lines up a catch, and undo restores peck mode', () => {
   const game = new Pinball(1);
   assert.ok(game.targeting);
