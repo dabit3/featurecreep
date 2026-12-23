@@ -178,8 +178,13 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Teaspoon Regatta · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/regatta/art/crest.webp"', html)
+            self.assertIn('<title>Butter Eight · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/butter/art/mark.webp"', html)
+            self.assertIn(f'href="{prefix}/butter.css"', html)
+            self.assertRegex(html, r'<button id="be-sound"[^>]*aria-pressed="false"')
+            butter = output / prefix.lstrip("/") / "src/features/butter/art"
+            for image in ["counter", "dish", "mark", "mouse", "plate", "title", "toast", "toaster", "vellum"]:
+                self.assertTrue((butter / f"{image}.webp").is_file())
             self.assertIn(f'href="{prefix}/regatta.css"', html)
             self.assertRegex(html, r'<button id="rg-sound"[^>]*aria-pressed="false"')
             regatta = output / prefix.lstrip("/") / "src/features/regatta/art"
@@ -506,6 +511,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "butter-eight")
+            self.assertNotIn("butter-eight", menu)
             self.assertEqual(menu.pop(0), "teaspoon-regatta")
             self.assertNotIn("teaspoon-regatta", menu)
             self.assertEqual(menu.pop(0), "one-stamp")

@@ -2795,15 +2795,39 @@
   },
   {
     "id": "butter-eight",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Butter Eight",
     "description": "Help a mouse skate a figure eight on a pat of butter. Tight turns melt the track, so cross the first groove while it’s cold. When the toast pops, land on the plate.",
     "prompt": "You're a mouse skating on a pat of butter. Carve a figure eight before the toast pops. Tight turns melt the track, so cross your first groove while it's still cold. When the toaster launches you, stick the landing on the breakfast plate.",
     "author": "@zermx07",
     "sourceUrl": "https://x.com/zermx07/status/2134665940461588943",
-    "plannedVersion": "v0.92.0",
     "queuedAt": "2026-12-20T15:27:00Z",
-    "startedAt": "2026-12-23T22:39:00Z"
+    "startedAt": "2026-12-23T22:39:00Z",
+    "version": "v0.92.0",
+    "shippedAt": "2026-12-23T23:10:00Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.92.0/cold-cut.webp",
+        "alt": "A scarf-wearing mouse leans into the first loop, carving a frosty blue groove in the butter."
+      },
+      {
+        "src": "/media/v0.92.0/crossing.webp",
+        "alt": "The first groove turns amber as the mouse races back to the icy crossing with a melt warning."
+      },
+      {
+        "src": "/media/v0.92.0/second-loop.webp",
+        "alt": "Portrait layout with the second loop in progress and touch controls below the butter dish."
+      },
+      {
+        "src": "/media/v0.92.0/served.webp",
+        "alt": "The mouse celebrates a three-star landing on the blue-rimmed plate beside the finished figure eight."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.92.0/light-rye.mp4",
+      "poster": "/media/v0.92.0/cold-cut.webp",
+      "caption": "Light Rye: carve left, switch right over the cold groove, then tuck in the blue zone to land on the plate."
+    }
   },
   {
     "id": "slice",
