@@ -8,8 +8,9 @@ import { gameForUrl } from '../public/src/features/games.js';
 
 test('the new default keeps the warehouse, older games and shared scans routable', () => {
   const game = path => gameForUrl(new URL(path, 'https://www.featurecreep.fun/'));
-  assert.equal(game('/'), 'four-lanterns');
-  assert.equal(game('/?game=unknown'), 'four-lanterns');
+  assert.equal(game('/'), 'three-minutes-to-noon');
+  assert.equal(game('/?game=unknown'), 'three-minutes-to-noon');
+  assert.equal(game('/?game=three-minutes-to-noon'), 'three-minutes-to-noon');
   assert.equal(game('/?game=four-lanterns'), 'four-lanterns');
   assert.equal(game('/?game=five-fries'), 'five-fries');
   assert.equal(game('/?game=shade-courier'), 'shade-courier');
