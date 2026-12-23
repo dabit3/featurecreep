@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'crow-shift') {
+  if (game === 'ice-cream-atlas') {
+    const { mountAtlas } = await import('./features/atlas/index.js');
+    await mountAtlas(section);
+  } else if (game === 'crow-shift') {
     const { mountCrow } = await import('./features/crow/index.js');
     await mountCrow(section);
   } else if (game === 'the-last-elevator-button') {
