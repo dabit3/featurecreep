@@ -2464,14 +2464,15 @@
   },
   {
     "id": "woodpecker-pinball",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Woodpecker Pinball",
     "description": "You have five pecks to guide a rolling acorn into your nest. Each hole you peck in the pinball board becomes a bumper once it catches the acorn.",
     "prompt": "Add Woodpecker Pinball. You’re a woodpecker inside a pinball machine. Peck holes into the wooden board to catch a rolling acorn. Once a hole catches it, that hole becomes a bumper. Use five pecks to guide the acorn into your nest.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134572676593414308",
     "plannedVersion": "v0.80.0",
-    "queuedAt": "2026-12-20T12:27:00Z"
+    "queuedAt": "2026-12-20T12:27:00Z",
+    "startedAt": "2026-12-23T08:30:14Z"
   },
   {
     "id": "orange-on-tiptoe",
