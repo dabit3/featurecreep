@@ -131,6 +131,23 @@ test('keyboard steers diagonally without a speed boost, rotation preserves a liv
   assert.ok(game.lit[1]);
 });
 
+test('rotation keeps a tapped destination while the flame is still in flight', () => {
+  const game = new Match(0, 390, 844);
+  game.strike();
+  const wick = game.wick(0);
+  game.aim(wick.x, wick.y);
+  game.advance(.15, still);
+  assert.equal(game.nearest(), -1);
+  game.resize(844, 390);
+  game.advance(3, still);
+  assert.ok(game.lit[0]);
+
+  game.aim(422, 97.5);
+  game.resize(390, 844);
+  game.advance(2, still);
+  assert.deepEqual(game.tip, { x: 195, y: 211 });
+});
+
 test('all courts can be won with just digital movement and releasing the keys at each wick', () => {
   for (const index of courtyards.keys()) {
     const game = new Match(index, 1280, 720);

@@ -70,11 +70,10 @@ export class Match {
   resize(width, height) {
     const old = this.field;
     const at = this.nearest();
+    const scale = ({ x, y }) => ({ x: width * x / old.width, y: height * y / old.height });
     this.field = layout(this.court, width, height);
-    this.tip = at < 0
-      ? { x: width * this.tip.x / old.width, y: height * this.tip.y / old.height }
-      : this.wick(at);
-    this.target = null;
+    this.tip = at < 0 ? scale(this.tip) : this.wick(at);
+    if (this.target && this.target.lamp == null) this.target = scale(this.target);
   }
 
   strike() {
