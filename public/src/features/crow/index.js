@@ -59,15 +59,21 @@ export async function mountCrow(root) {
   let confirmReset = false;
   const finished = () => !['playing', 'ready'].includes(s.phase);
   function updateMotion() {
-    motion.checked = read('motion') === null ? osMotion.matches : read('motion') === 'true';
     root.toggleAttribute('data-reduce', motion.checked);
     dirty = true;
   }
-  updateMotion();
-  osMotion.addEventListener('change', updateMotion);
-  motion.addEventListener('change', () => {
-    save('motion', motion.checked);
+  function followSystemMotion() {
+    motion.checked = osMotion.matches;
     updateMotion();
+  }
+  const savedMotion = read('motion');
+  motion.checked = savedMotion === null ? osMotion.matches : savedMotion === 'true';
+  if (savedMotion === null) osMotion.addEventListener('change', followSystemMotion);
+  updateMotion();
+  motion.addEventListener('change', () => {
+    osMotion.removeEventListener('change', followSystemMotion);
+    updateMotion();
+    save('motion', motion.checked);
   });
 
   function text(id, value) {
