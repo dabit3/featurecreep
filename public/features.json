@@ -2615,14 +2615,15 @@
   },
   {
     "id": "shade-courier",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Shade Courier",
     "description": "Rotate three rooftop billboards to shade a melting snowman's path across the square. Each turn steals shade from the next sign. Reach the alley before the sun shifts.",
     "prompt": "Shade Courier: Noon is coming and a melting snowman has to cross the town square. Rotate three rooftop billboards to stitch their shadows into one unbroken path before the sun shifts. Turning one sign steals shade from the next. Get him to the alley before he puddles.",
     "author": "@RajanthaR",
     "sourceUrl": "https://x.com/RajanthaR/status/2134607411394593245",
     "plannedVersion": "v0.85.0",
-    "queuedAt": "2026-12-20T13:42:00Z"
+    "queuedAt": "2026-12-20T13:42:00Z",
+    "startedAt": "2026-12-23T13:56:07Z"
   },
   {
     "id": "five-fries",
