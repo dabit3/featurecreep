@@ -1,4 +1,8 @@
 export const gamePages = {
+  'ghost-for-sale': {
+    title: 'Ghost for Sale', section: '#ghost', fallback: '#gfs-error',
+    icon: './ghost/art/mark.webp',
+  },
   'one-musical-rest': {
     title: 'One Musical Rest', section: '#parade', fallback: '#omr-error',
     icon: './parade/art/mark.webp',
@@ -287,5 +291,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'one-musical-rest';
+  return Object.hasOwn(gamePages, game) ? game : 'ghost-for-sale';
 }

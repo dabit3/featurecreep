@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#32180f" />
-    <meta name="description" content="Slide one rest between four lines of music. Give the band a breath and steer the tuba past the shop windows." />
-    <title>One Musical Rest · FeatureCreep</title>
-    <link rel="icon" href="/src/features/parade/art/mark.webp" />
+    <meta name="theme-color" content="#100e1d" />
+    <meta name="description" content="Haunt a Victorian open house. Scare off the buyers, hide in the antiques and stay out of the listing photos until midnight." />
+    <title>Ghost for Sale · FeatureCreep</title>
+    <link rel="icon" href="/src/features/ghost/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -80,6 +80,7 @@
     <link rel="stylesheet" href="/hiccup.css" />
     <link rel="stylesheet" href="/candle.css" />
     <link rel="stylesheet" href="/parade.css" />
+    <link rel="stylesheet" href="/ghost.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -89,6 +90,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=ghost-for-sale" data-game="ghost-for-sale">Ghost for Sale</a>
         <a href="/?game=one-musical-rest" data-game="one-musical-rest">One Musical Rest</a>
         <a href="/?game=birthday-candle-escape" data-game="birthday-candle-escape">Birthday Candle Escape</a>
         <a href="/?game=hiccup-museum" data-game="hiccup-museum">Hiccup Museum</a>
@@ -162,6 +164,95 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="ghost" aria-label="Ghost for Sale" hidden>
+      <header class="gfs-top">
+        <a class="gfs-brand" href="/?game=ghost-for-sale" aria-label="FeatureCreep — Ghost for Sale">
+          <img src="/src/features/ghost/art/mark.webp" alt="" />
+          <img src="/src/features/ghost/art/lettering.webp" alt="FeatureCreep" />
+        </a>
+        <button class="games-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="gfs-tools">
+          <button id="gfs-undo" data-do="undo" aria-label="Undo three seconds" title="Undo 3s (Z)" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9l5 5M4 9h11a6 6 0 0 1 0 12h-5"/></svg><span>Undo</span>
+          </button>
+          <button id="gfs-sound" data-do="sound" aria-pressed="false" aria-label="Sound" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="gfs-speaker" d="m16 10 5 5m0-5-5 5"/></svg>
+          </button>
+          <button id="gfs-help" data-do="help" aria-label="Help" aria-haspopup="dialog" title="How to play (?)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 2.8v.2"/></svg><span>Help</span>
+          </button>
+          <button id="gfs-pause" data-do="pause" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke-width="4"/></svg><span>Pause</span>
+          </button>
+        </div>
+      </header>
+      <div class="gfs-estate">
+        <h1><img src="/src/features/ghost/art/title.webp" alt="Ghost for Sale" width="810" height="569" /></h1>
+        <p class="gfs-aim">Keep the house empty until midnight.<br />Leave no trace in the listing photos.</p>
+        <section class="gfs-ledger" aria-label="Open house">
+          <div class="gfs-hours">
+            <div class="gfs-dial" aria-hidden="true"><i id="gfs-hour"></i><i id="gfs-minute"></i></div>
+            <div><strong id="gfs-time">9:00 PM</strong><span id="gfs-wave">I · Twilight Showing</span></div>
+          </div>
+          <div class="gfs-glass">
+            <div class="gfs-label"><span>Visibility</span><strong id="gfs-percent">18%</strong></div>
+            <div class="gfs-tube"><i id="gfs-fill"></i></div>
+          </div>
+          <div class="gfs-tally">
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M18 5l4 4-4 4m-2-4h6"/><circle cx="10" cy="7" r="4"/></svg>Fled <b id="gfs-fled">0</b></div>
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>Clean <b id="gfs-clean">0</b></div>
+          </div>
+        </section>
+        <div class="gfs-stage">
+          <canvas id="gfs-house" width="1100" height="744" tabindex="0" role="img" aria-label="The open house. Tap a buyer to scare them or a tagged antique to hide. Arrow keys to glide, Space to scare, F to hide."></canvas>
+          <div id="gfs-loading">Lighting the lamps…</div>
+          <div id="gfs-error" role="alert" hidden>The house couldn’t load. Refresh to try again.</div>
+        </div>
+        <div class="gfs-actions">
+          <button id="gfs-scare" data-do="scare" aria-keyshortcuts="Space E" disabled>Scare <kbd>Space</kbd></button>
+          <button id="gfs-hide" data-do="hide" aria-keyshortcuts="Shift F Q" disabled><span id="gfs-hide-label">Hide</span> <kbd>F</kbd></button>
+        </div>
+        <div class="gfs-direction"><span id="gfs-notice" role="status">Tap a buyer to scare them. Tap a price tag to hide.</span></div>
+      </div>
+      <dialog id="gfs-book" aria-labelledby="gfs-book-title">
+        <button class="gfs-x" data-do="close" aria-label="Close" autofocus>×</button>
+        <span class="gfs-small">Ghost for Sale</span>
+        <h2 id="gfs-book-title">How to haunt</h2>
+        <div id="gfs-guide">
+          <p><b>Empty the house.</b> Scare every buyer before their offer timer runs out. Survive three showings until midnight.</p>
+          <p><b>Glide</b> by dragging, tapping a spot or using WASD / arrow keys. Fly straight through floors and walls.</p>
+          <p><b>Scare</b> with Space or E near a buyer. Or tap them to chase and scare. Each scare raises visibility. At 80% or more you must fade first.</p>
+          <p><b>Hide</b> in a nearby antique with F, Q or Shift, or tap its price tag. You’ll fade inside. Move or press Exit to leave before the movers take it out the door!</p>
+          <p><b>Dodge the flash.</b> At 30% visibility or more, hide or leave the framed room before the countdown ends. One trace in a listing photo ends the showing.</p>
+          <p>Undo 3s (Z) · Pause (P) · Retry wave (R) · Sound (M)</p>
+        </div>
+        <p id="gfs-break" hidden>The clock has stopped.</p>
+        <label class="gfs-motion"><input id="gfs-reduce" type="checkbox" /> Reduce motion and flashes</label>
+        <div class="gfs-options">
+          <button data-do="resume" id="gfs-resume">Back to the house</button>
+          <button data-do="retry">Retry wave</button>
+          <button data-do="reset">Reset night</button>
+        </div>
+      </dialog>
+      <dialog id="gfs-result" aria-labelledby="gfs-outcome">
+        <div class="gfs-print">
+          <canvas id="gfs-proof" width="600" height="380" role="img" aria-label="Listing photograph"></canvas>
+          <span id="gfs-caption"></span>
+        </div>
+        <div>
+          <span class="gfs-small" id="gfs-final-time"></span>
+          <h2 id="gfs-outcome"></h2>
+          <p id="gfs-reason"></p>
+          <div class="gfs-options">
+            <button data-do="retry" id="gfs-retry" autofocus>Retry wave</button>
+            <button data-do="undo" id="gfs-rewind">Undo 3s</button>
+            <button data-do="reset" id="gfs-reset">Reset night</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
     <main id="parade" aria-label="One Musical Rest" hidden>
       <div id="omr-street">
         <canvas id="omr-town" role="img" aria-label="Four musicians marching between glass storefronts, tuba on the left"></canvas>
@@ -6330,7 +6421,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.73.1</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.74.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
