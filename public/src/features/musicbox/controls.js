@@ -4,6 +4,7 @@ export function controls(root, sheet, act, select) {
   const keys = keyboard();
   const history = document.querySelector('#history-trigger');
   const picker = root.querySelector('.games-button');
+  const stage = root.querySelector('.mbx-case');
   const pointers = new Map();
   let pointerButton;
   const locked = () => !!document.querySelector('dialog[open]');
@@ -18,6 +19,7 @@ export function controls(root, sheet, act, select) {
     const button = event.target.closest('button');
     if (!isNote(button) || event.button || button.disabled || locked()) return;
     event.preventDefault();
+    stage.focus({ preventScroll: true });
     button.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, button);
     activate(button);
@@ -90,7 +92,7 @@ export function controls(root, sheet, act, select) {
     else act(action);
     if (!locked()) {
       pointerButton = null;
-      root.querySelector('.mbx-case').focus({ preventScroll: true });
+      stage.focus({ preventScroll: true });
     }
   });
   document.addEventListener('keyup', event => keys.release(event));
