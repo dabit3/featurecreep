@@ -1,0 +1,519 @@
+@font-face {
+  font-family: 'Maven Pro';
+  src: url('./fonts/mavenpro.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Mono';
+  src: url('./fonts/redhatmono.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+body:has(#recoil:not([hidden])) {
+  --ink: #f4f7fb;
+  --night: #080f1b;
+  --amber: #ff7945;
+  --muted: #bac9da;
+  --signal: #73edff;
+  --line: #adceef40;
+  --accent: var(--signal);
+  --sans: 'Maven Pro', system-ui, sans-serif;
+  --mono: 'Red Hat Mono', monospace;
+  --display: var(--sans);
+  --edge: clamp(15px, 3.4vw, 76px);
+  --eva-foot: clamp(36px, 6svh, 58px);
+  background: #040812;
+  color: var(--ink);
+  font: 500 16px/1.35 var(--sans);
+}
+body:has(#recoil:not([hidden])) .site-footer {
+  inset-block-end: env(safe-area-inset-bottom);
+  height: var(--eva-foot);
+  color: #c4ceda;
+}
+body:has(#recoil:not([hidden])) :is(.devin-credit, .history-trigger) { min-height: var(--eva-foot); }
+body:has(#recoil:not([hidden])) :is(.version, .feature-count) { font: 600 12px var(--mono); }
+body:has(#recoil:not([hidden])) #games-menu {
+  width: min(295px, 95vw);
+  max-height: calc(100svh - 90px);
+  background: #0d1622;
+  border: 1px solid #7594aa77;
+  border-radius: 4px;
+  padding: 6px;
+}
+body:has(#recoil:not([hidden])) #games-menu a { border-radius: 2px; }
+body:has(#recoil:not([hidden])) #games-menu a[aria-current] { background: #ff5b2517; color: var(--amber); }
+body:has(#recoil:not([hidden])) #history-title { font: 800 28px var(--sans); letter-spacing: -.04em; }
+body:has(#recoil:not([hidden])) .history-dialog { font-family: var(--sans); }
+
+#recoil:not([hidden]) {
+  --red: #ff5b25;
+  --eva-head: clamp(57px, 9svh, 94px);
+  --cut: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%);
+  display: grid;
+  grid-template-rows: var(--eva-head) minmax(0, 1fr);
+  isolation: isolate;
+  height: 100svh;
+  min-height: 340px;
+  padding-bottom: calc(var(--eva-foot) + env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: #03060b;
+  user-select: none;
+}
+#recoil [hidden] { display: none; }
+#recoil button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font: 650 15px/1.15 var(--sans);
+  touch-action: manipulation;
+}
+#recoil button:disabled { opacity: .44; cursor: default; }
+#recoil button:focus-visible { outline-offset: -3px; }
+#recoil :is(button, a):hover:not(:disabled) { color: var(--signal); }
+#recoil svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.eva-top, .eva-brand, .eva-utils, .eva-row, .eva-launch, .eva-flightbar, .eva-gauges, .eva-callout, .eva-telemetry {
+  display: flex;
+  align-items: center;
+}
+.eva-top {
+  justify-content: flex-start;
+  gap: clamp(15px, 2vw, 44px);
+  padding: 0 var(--edge);
+  z-index: 1;
+  background: linear-gradient(#040710c2, transparent);
+}
+.eva-brand {
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: clamp(20px, 1.65vw, 30px);
+  letter-spacing: -.055em;
+  font-weight: 800;
+}
+.eva-brand img { width: 1.7em; height: auto; }
+.eva-utils { gap: clamp(16px, 2vw, 44px); margin-left: auto; }
+#recoil .eva-utils button { min-width: 38px; text-shadow: 0 1px 4px black; }
+#recoil :is(.games-button, [data-rr=sectors]) svg { width: 16px; height: 16px; }
+#recoil .games-button::before { margin-right: 16px; }
+#recoil [aria-pressed=false] .eva-on, #recoil [aria-pressed=true] .eva-off { display: none; }
+#recoil [aria-pressed=true][data-rr=sound] svg { color: var(--signal); }
+
+.eva-title {
+  display: flex;
+  align-items: center;
+}
+.eva-title::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #030710;
+}
+.eva-title::after {
+  content: '';
+  position: absolute;
+  inset: 0 -4% 0 0;
+  margin: auto 0;
+  z-index: -1;
+  height: min(100%, 58vw);
+  background: linear-gradient(90deg, #030710 0%, #03071099 24%, transparent 58%),
+    url('./src/features/recoil/art/poster.webp') center 51% / cover no-repeat;
+  mask-image: linear-gradient(transparent, #000 11% 82%, transparent);
+  animation: eva-drift 18s ease-in-out infinite alternate;
+  transform-origin: 60% 45%;
+}
+@keyframes eva-drift { to { transform: scale(1.032) translateY(-.6%); } }
+.eva-copy { padding: 0 0 3svh 6.8vw; }
+.eva-kicker, .eva-telemetry, .eva-picker span, .eva-gauges, #eva-mode, #eva-counter, .eva-slot small {
+  font: 600 12px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.eva-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(11px, .95vw, 17px);
+  letter-spacing: .26em;
+  color: #d0dceb;
+}
+.eva-kicker i {
+  width: 29px;
+  height: 12px;
+  margin-left: 2px;
+  transform: skewX(-21deg);
+  background: repeating-linear-gradient(90deg, var(--red) 0 6px, transparent 6px 11px);
+}
+.eva-title h1 { margin: clamp(18px, 3svh, 35px) 0; }
+.eva-title h1 img { display: block; width: min(37vw, 75svh); height: auto; }
+.eva-copy p {
+  max-width: min(31vw, 25em);
+  font: 500 clamp(17px, 1.5vw, 26px)/1.45 var(--sans);
+  color: #d2dbe9;
+  margin: 0;
+  text-wrap: pretty;
+}
+.eva-copy p::first-line { font-weight: 700; color: #fff; }
+.eva-launch { margin-top: clamp(24px, 5svh, 64px); gap: clamp(20px, 2.3vw, 54px); }
+#recoil .eva-primary {
+  padding: 0 24px;
+  background: var(--red);
+  color: #0c0f16;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  clip-path: var(--cut);
+}
+#recoil .eva-primary:hover:not(:disabled) { background: #ff8650; color: #05070a; }
+#recoil .eva-primary:active:not(:disabled) { background: #ffbc97; }
+#recoil .eva-primary:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+#recoil .eva-launch .eva-primary {
+  height: clamp(56px, 7.4svh, 78px);
+  min-width: clamp(174px, 15.5vw, 290px);
+  font-size: clamp(15px, 1.2vw, 21px);
+  gap: 13px;
+}
+#recoil .eva-picker {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 15px;
+  text-align: left;
+  justify-items: start;
+  font-size: clamp(16px, 1.35vw, 23px);
+}
+.eva-picker span { color: #fb956d; font-size: .66em; }
+.eva-picker b { color: #a5b7cc; }
+.eva-picker svg { grid-area: 1 / 2 / 3 / 3; }
+.eva-telemetry {
+  gap: 15px;
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(var(--eva-foot) + 3svh);
+  text-shadow: 0 1px 4px #000;
+  color: #d0dfed;
+  font-size: 11px;
+}
+.eva-telemetry i { width: 75px; height: 8px; background: repeating-linear-gradient(90deg, #d0dfed 0 1px, transparent 1px 7px); }
+#eva-error { position: absolute; inset: auto 0 10%; background: #151a20; padding: 12px; text-align: center; }
+#eva-error a { color: var(--amber); }
+
+/* Flight deck */
+#recoil[data-flight] { --eva-head: clamp(50px, 7svh, 73px); }
+#recoil[data-flight]::before {
+  --earth-height: 42.4vw;
+  --earth-offset: .78;
+  content: '';
+  position: absolute;
+  inset: calc((100% - var(--earth-height)) * var(--earth-offset)) 0 auto;
+  height: var(--earth-height);
+  z-index: -1;
+  background: url('./src/features/recoil/art/horizon.webp') 65% center / cover no-repeat;
+  mask-image: linear-gradient(transparent, #000 36%, #000c 53%, transparent 98%);
+}
+.eva-play {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+}
+.eva-flightbar, .eva-console {
+  width: min(calc(100% - var(--edge) * 2), 1440px);
+  margin: 0 auto;
+}
+.eva-flightbar { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 4px; }
+#recoil .eva-flightbar button { font-size: clamp(16px, 1.4vw, 23px); }
+.eva-flightbar button span { color: var(--amber); font: 700 .9em var(--mono); }
+.eva-gauges { gap: clamp(15px, 2.5vw, 56px); color: #ccdaed; letter-spacing: .04em; }
+.eva-gauges b { font-size: 1.35em; color: #fff; }
+#eva-limit { color: var(--signal); }
+#eva-speed.eva-fast, .eva-pack { color: var(--amber); }
+.eva-pack::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 7px; background: currentColor; }
+.eva-orbit { min-height: 0; position: relative; }
+.eva-orbit canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+  cursor: crosshair;
+}
+.eva-console {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(270px, 25%, 380px);
+  gap: 10px 20px;
+  padding-bottom: 8px;
+}
+.eva-callout {
+  grid-column: 1/-1;
+  min-height: 40px;
+  padding: 7px 12px;
+  gap: 16px;
+  font-size: clamp(14px, 1.12vw, 19px);
+  background: linear-gradient(90deg, #081323ef, #07111d9e);
+  border-left: 3px solid var(--signal);
+}
+#eva-mode, #eva-counter { flex: none; color: var(--signal); }
+#eva-counter { margin-left: auto; color: #cedff2; }
+#eva-counter::after { content: ' tools'; }
+.eva-belt { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(4px, .5vw, 10px); }
+#recoil .eva-slot {
+  position: relative;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 0 11px;
+  background: linear-gradient(155deg, #243248, #0c1420 70%);
+  border: 1px solid #7086a05c;
+  font-weight: 700;
+  font-size: clamp(13px, 1.04vw, 18px);
+}
+#recoil .eva-slot[aria-pressed=true] {
+  background: linear-gradient(156deg, #553325, #1d191d 70%);
+  border-color: var(--red);
+  box-shadow: inset 0 -3px var(--red);
+}
+#recoil .eva-slot:disabled { opacity: 1; background: #080f1cbb; color: #90a4bb; }
+.eva-slot:disabled img { opacity: .25; filter: grayscale(1); }
+.eva-slot kbd, .eva-slot small { color: #c8d6e6; font: 500 clamp(11px, .86vw, 15px)/1.2 var(--mono); letter-spacing: 0; text-transform: none; }
+.eva-slot kbd { position: absolute; top: 7px; left: 8px; }
+.eva-slot img { width: 62%; height: clamp(45px, 7.2svh, 84px); object-fit: contain; filter: drop-shadow(1px 4px 3px #0008); }
+.eva-slot i {
+  position: absolute;
+  right: 7px;
+  top: 8px;
+  height: 32px;
+  width: 5px;
+  background: linear-gradient(to top, var(--signal) var(--kick), #576f8a var(--kick));
+  mask-image: repeating-linear-gradient(to top, #000 0 3px, transparent 3px 5px);
+}
+.eva-slot:disabled i { display: none; }
+.eva-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+#recoil .eva-actions button:not(.eva-primary), #recoil .eva-row button:not(.eva-primary) {
+  background: #101e2df0;
+  border: 1px solid #415163;
+}
+#recoil .eva-actions button {
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  padding: 4px;
+  font-size: 13px;
+}
+#recoil .eva-actions :is([data-rr=coast], [data-rr=throw]) {
+  grid-column: span 2;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 16px;
+}
+.eva-result, #eva-sheet {
+  color: var(--ink);
+  background: linear-gradient(145deg, #162335fc, #07111dfc 80%);
+  border: 1px solid #758ea9a8;
+  border-top: 3px solid var(--red);
+  box-shadow: 0 16px 74px #000b;
+  padding: clamp(18px, 4vw, 38px);
+  outline: none;
+}
+.eva-result {
+  position: absolute;
+  top: 50%;
+  left: 12%;
+  transform: translateY(-50%);
+  max-width: 83%;
+}
+#recoil h2 {
+  font: 900 clamp(25px, 3vw, 45px)/1.05 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: -.04em;
+  margin: 16px 0;
+}
+#recoil :is(.eva-result, #eva-sheet) p { color: #cdd7e4; margin: 12px 0 22px; line-height: 1.45; }
+.eva-row { gap: 8px; flex-wrap: wrap; }
+#recoil .eva-row button { padding-inline: 16px; }
+#eva-sheet { width: min(510px, 94vw); max-height: 92svh; }
+#eva-sheet::backdrop { background: #020711ba; }
+#eva-sheet > [data-rr=close] { position: absolute; right: 10px; top: 8px; width: 42px; font-size: 25px; }
+#eva-sheet .eva-list { display: grid; gap: 7px; }
+#eva-sheet .eva-list button {
+  gap: 12px;
+  padding: 14px;
+  justify-content: flex-start;
+  background: #131f31;
+  border: 1px solid var(--line);
+  text-align: left;
+  font-size: 16px;
+}
+#eva-sheet .eva-list button[aria-pressed=true] { border-color: var(--red); }
+#eva-sheet small { font: 500 12px var(--mono); color: var(--muted); margin-left: auto; }
+#eva-sheet b { color: var(--signal); }
+#eva-sheet kbd { color: var(--amber); font: 600 .92em var(--mono); }
+#eva-sheet [data-rr=motion] { font-size: 14px; color: var(--signal); }
+#eva-sheet [data-rr=reset] { color: var(--amber); margin-left: 15px; }
+#recoil[data-reduced] .eva-title::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .eva-title::after { animation: none; } }
+
+@media (max-width: 1050px) {
+  .eva-console { gap: 7px 12px; grid-template-columns: minmax(0, 1fr) 220px; }
+  .eva-slot kbd { left: 4px; top: 4px; }
+  .eva-slot i { right: 4px; top: 6px; }
+  #recoil .eva-actions button { font-size: 12px; }
+  .eva-copy { padding-left: 5vw; }
+  .eva-copy p { max-width: 37vw; }
+}
+@media (max-width: 830px), (max-height: 650px) {
+  body:has(#recoil:not([hidden])) { --edge: 14px; --eva-foot: 34px; }
+  #recoil:not([hidden]) { --eva-head: 48px; }
+  #recoil .games-button::before { margin-right: 6px; }
+  .eva-top { gap: 12px; }
+  .eva-utils { gap: 4px; }
+  .eva-utils span, .eva-slot kbd { display: none; }
+  .eva-gauges { font-size: 11px; }
+  .eva-gauges b { font-size: 1.12em; }
+  #recoil .eva-flightbar button { min-height: 36px; font-size: 15px; gap: 5px; }
+  .eva-flightbar { padding: 0; }
+  .eva-console { grid-template-columns: 1fr; gap: 6px; padding-bottom: 3px; }
+  .eva-actions { grid-template-columns: repeat(4, 1fr) 1.2fr 1.45fr; gap: 4px; }
+  #recoil .eva-actions button { flex-direction: row; font-size: 13px; height: 44px; }
+  #recoil .eva-actions :is([data-rr=coast], [data-rr=throw]) { grid-column: auto; font-size: 13px; }
+  #recoil .eva-slot { font-size: 13px; gap: 3px; padding: 6px 0 8px; }
+  .eva-slot img { height: clamp(35px, 7.2svh, 60px); }
+  .eva-slot small { font-size: 11px; }
+  .eva-callout { gap: 10px; font-size: 13px; min-height: 34px; padding: 5px 8px; }
+  #eva-mode, #eva-counter { font-size: 11px; }
+}
+@media (max-aspect-ratio: 6/5) and (min-height: 550px) {
+  .eva-title { align-items: end; justify-content: center; background: none; }
+  .eva-title::after {
+    inset: 0 0 auto;
+    height: 58%;
+    background-position: 82% 45%;
+    background-size: cover;
+    mask-image: linear-gradient(transparent, #000 17% 72%, transparent);
+  }
+  .eva-copy { padding: 0 0 3.5svh; text-align: center; width: 97%; }
+  .eva-kicker { justify-content: center; font-size: 11px; }
+  .eva-copy h1 { margin: 2svh auto; }
+  .eva-title h1 img { width: min(79vw, 43svh); margin: auto; }
+  .eva-copy p { max-width: 22em; margin: auto; font-size: clamp(15px, 2svh, 22px); text-wrap: balance; }
+  .eva-launch { justify-content: center; margin-top: 3.25svh; }
+  .eva-telemetry { display: none; }
+  #recoil[data-flight]::before { --earth-height: 58svh; --earth-offset: .71; }
+  .eva-result { left: 50%; top: 63%; width: max-content; transform: translate(-50%, -50%); }
+}
+@media (max-width: 600px) {
+  body:has(#recoil:not([hidden])) { --edge: 10px; }
+  body:has(#recoil:not([hidden])) .devin-credit span:not(.devin-logo) { display: none; }
+  body:has(#recoil:not([hidden])) .devin-credit { min-width: 29px; }
+  .eva-brand { font-size: 18px; gap: 4px; }
+  #recoil .games-button { font-size: 14px; gap: 3px; }
+  #recoil .games-button::before, .eva-pack { display: none; }
+  #recoil .eva-launch .eva-primary { font-size: 14px; gap: 8px; min-width: 0; padding: 0 15px; height: 51px; }
+  #recoil .eva-picker { gap: 5px 7px; font-size: 15px; }
+  .eva-launch { gap: 14px; }
+  .eva-gauges { gap: 8px; font-size: 10px; letter-spacing: 0; }
+  .eva-callout { min-height: 46px; }
+  #recoil .eva-slot { font-size: clamp(10px, 2.85vw, 13px); }
+  .eva-slot i { width: 3px; }
+  .eva-slot small { font-size: 10px; }
+  #recoil .eva-actions button { flex-direction: column; font-size: 11px; gap: 3px; height: 49px; }
+  #recoil .eva-actions :is([data-rr=coast], [data-rr=throw]) { font-size: 12px; letter-spacing: .015em; }
+  #recoil .eva-actions svg { width: 18px; height: 18px; }
+  #recoil .eva-row button { padding: 0 11px; font-size: 14px; }
+}
+@media (max-height: 650px) and (min-aspect-ratio: 6/5) {
+  .eva-copy { padding: 0 0 0 4.5vw; }
+  .eva-copy h1 { margin: 3svh 0; }
+  .eva-title h1 img { width: min(38vw, 68svh); }
+  .eva-copy p { font-size: clamp(13px, 3.7svh, 17px); max-width: 37vw; }
+  .eva-kicker { font-size: 10px; }
+  .eva-launch { margin-top: 4svh; gap: 16px; }
+  #recoil .eva-picker { gap: 4px 6px; font-size: 14px; }
+  #recoil .eva-launch .eva-primary { min-width: 0; height: 44px; font-size: 13px; padding: 0 14px; gap: 6px; }
+  .eva-telemetry { display: none; }
+}
+@media (max-height: 540px) {
+  body:has(#recoil:not([hidden])) { --eva-foot: 27px; }
+  #recoil:not([hidden]) { --eva-head: 39px; }
+  #recoil .eva-top button { min-height: 37px; }
+  #recoil .eva-flightbar button { min-height: 29px; font-size: 14px; }
+  .eva-console { gap: 3px; padding-bottom: 1px; }
+  #recoil .eva-slot { padding: 2px 0 4px; gap: 1px; font-size: 11px; }
+  .eva-slot img { height: 29px; }
+  .eva-slot i { top: 3px; height: 23px; }
+  .eva-slot small { font-size: 10px; }
+  .eva-callout { font-size: 12px; line-height: 1.18; padding: 3px 6px; min-height: 25px; }
+  #eva-mode { font-size: 10px; }
+  #recoil .eva-actions button { height: 40px; font-size: 12px; flex-direction: row; }
+  #recoil .eva-actions svg { width: 16px; height: 16px; }
+  .eva-result { padding: 12px; width: max-content; max-width: 94%; }
+  #recoil .eva-result h2 { font-size: 22px; margin: 7px 0; }
+  #recoil .eva-result p { font-size: 13px; margin: 7px 0 10px; }
+  #recoil .eva-row button { min-height: 36px; }
+  #recoil[data-flight]::before { --earth-offset: .35; }
+}
+@media (max-width: 600px), (min-aspect-ratio: 17/10) and (max-height: 540px) {
+  .eva-callout { display: grid; grid-template-columns: auto 1fr; gap: 0 9px; }
+  #eva-call { grid-row: 1/3; grid-column: 2; }
+  #eva-mode, #eva-counter { font-size: 10px; letter-spacing: 0; }
+  #eva-counter { margin-left: 0; }
+  #eva-counter::after { content: none; }
+}
+@media (min-aspect-ratio: 17/10) and (max-height: 540px) and (min-width: 615px) {
+  .eva-play { grid-template-columns: 1fr min(35%, 291px); grid-template-rows: 31px minmax(0, 1fr); }
+  .eva-flightbar { grid-column: 1/-1; }
+  .eva-console { width: auto; margin: 0 var(--edge) 0 0; gap: 5px; grid-template-rows: 42px 1fr 30%; }
+  .eva-callout { font-size: 12px; }
+  .eva-belt { grid-template-columns: repeat(3, 1fr); }
+  #recoil .eva-slot { font-size: 12px; }
+  .eva-slot img { height: clamp(21px, calc(19svh - 43px), 51px); }
+  .eva-actions { grid-template-columns: repeat(4, 1fr); }
+  #recoil .eva-actions button { height: auto; }
+  #recoil .eva-actions :is([data-rr=coast], [data-rr=throw]) { grid-column: span 2; }
+  #recoil .eva-actions svg { display: none; }
+}
+@media (max-width: 614px) and (max-height: 549px) {
+  .eva-title::after { height: 100%; background-position: 61% center; }
+  .eva-title::before {
+    z-index: 0;
+    background: linear-gradient(transparent 49%, #030914d6 86%),
+      linear-gradient(90deg, #030914 5%, #030914a1 42%, transparent 67%);
+  }
+  .eva-copy { position: relative; }
+  .eva-kicker { font-size: 9px; gap: 8px; letter-spacing: .14em; }
+  .eva-copy { padding: 0 0 0 3vw; }
+  .eva-copy h1 { margin: 14px 0; }
+  .eva-title h1 img { width: 52vw; }
+  .eva-copy p { font-size: 13px; max-width: 46vw; text-shadow: 0 1px 4px black; }
+  .eva-launch { margin-top: 18px; }
+  .eva-telemetry, #recoil .eva-actions svg { display: none; }
+  .eva-callout { min-height: 35px; }
+  .eva-result { left: 3%; }
+}
+@media (max-width: 364px) {
+  .eva-brand { font-size: 15px; }
+  .eva-top, .eva-launch { gap: 6px; }
+  .eva-utils { gap: 0; }
+  #recoil .eva-utils button { min-width: 32px; }
+  #recoil .eva-launch .eva-primary { font-size: 12px; padding: 0 10px; }
+  #recoil .eva-picker { font-size: 13px; }
+  .eva-gauges { flex-direction: column; gap: 2px; align-items: end; }
+  #recoil .eva-actions button { font-size: 10px; }
+  #recoil .eva-slot { font-size: 9px; }
+}

@@ -2579,15 +2579,39 @@
   },
   {
     "id": "recoil-rescue",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Recoil Rescue",
     "description": "Your jetpack is dead. Throw one of six tools to drift the other way. Heavier tools give you a bigger push. Dodge spinning debris and grab the airlock handle before your last throw.",
     "prompt": "Recoil Rescue: Your astronaut's jetpack is dead, leaving only 6 tools on your belt. Throw a wrench, radio, or boot into the void to kick yourself the opposite way—heavier gear pushes harder. Thread a spinning debris field and grab the airlock handle before your last throw.",
     "author": "@RajanthaR",
     "sourceUrl": "https://x.com/RajanthaR/status/2134556782442004874",
-    "plannedVersion": "v0.84.0",
     "queuedAt": "2026-12-20T13:27:00Z",
-    "startedAt": "2026-12-23T12:47:37Z"
+    "startedAt": "2026-12-23T12:47:37Z",
+    "version": "v0.84.0",
+    "shippedAt": "2026-12-23T13:29:34Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.84.0/broken-array.webp",
+        "alt": "An astronaut aims the heavy mag-boot away from the airlock. The blue recoil path crosses a spinning truss above Earth."
+      },
+      {
+        "src": "/media/v0.84.0/relay-drift.webp",
+        "alt": "The oxygen tank points up between counter-rotating panels. Its downward kick will steer the astronaut toward the hatch."
+      },
+      {
+        "src": "/media/v0.84.0/kessler-run.webp",
+        "alt": "Six tumbling wings, satellite frames and trusses guard the striped handle in Kessler Run."
+      },
+      {
+        "src": "/media/v0.84.0/handle-secured.webp",
+        "alt": "In portrait view the astronaut grips the green-lit airlock after two throws at 1.60 m/s."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.84.0/broken-array.mp4",
+      "poster": "/media/v0.84.0/broken-array.webp",
+      "caption": "Launch with the mag-boot, slip past the spinning truss and throw the radio forward to brake for the handle."
+    }
   },
   {
     "id": "shade-courier",

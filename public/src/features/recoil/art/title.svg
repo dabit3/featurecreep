@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 194" fill-rule="evenodd">
+  <defs>
+    <path id="r" d="M0 0h70l15 15v34L70 63l18 29H58L42 65H26v27H0zm26 22v22h29l4-4V26l-4-4z"/>
+    <path id="e" d="M0 0h77v22H26v13h46l-5 21H26v14h51v22H0z"/>
+    <path id="c" d="M17 0h53l16 16v18H60v-8l-4-4H31l-5 5v38l5 5h25l4-4v-8h26v18L70 92H17L0 75V17z"/>
+  </defs>
+  <g transform="translate(37) skewX(-11)" fill="#f6f8fb">
+    <g transform="scale(1.075 1)">
+      <use href="#r"/>
+      <use href="#e" x="93"/>
+      <use href="#c" x="177"/>
+      <path d="M287 0h60l17 17v58l-17 17h-60l-17-17V17zm15 22-6 6v36l6 6h30l6-6V28l-6-6z"/>
+      <circle cx="317" cy="46" r="9" fill="#ff5b25"/>
+      <path d="M372 0h27v92h-27zm35 0h27v69h48v23h-75z"/>
+    </g>
+    <g transform="translate(0 101)" fill="#ff5b25">
+      <use href="#r"/>
+      <use href="#e" x="93"/>
+      <path d="M193 0h54l14 14v14h-26v-3l-4-4h-25l-3 3v8l3 3h40l15 15v27l-15 15h-56l-14-14V63h26v5l3 3h27l3-3v-9l-3-3h-40l-15-15V16z"/>
+      <use href="#c" x="268"/>
+      <path d="M361 0h26v65l5 5h24l5-5V0h26v75l-17 17h-52l-17-17z"/>
+      <use href="#e" x="455"/>
+    </g>
+  </g>
+</svg>

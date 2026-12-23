@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'music-box-moon') {
+  if (game === 'recoil-rescue') {
+    const { mountRescue } = await import('./features/recoil/index.js');
+    await mountRescue(section);
+  } else if (game === 'music-box-moon') {
     const { mountMusicBox } = await import('./features/musicbox/index.js');
     await mountMusicBox(section);
   } else if (game === 'left-hand-line-manager') {

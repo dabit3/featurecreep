@@ -1,4 +1,8 @@
 export const gamePages = {
+  'recoil-rescue': {
+    title: 'Recoil Rescue', section: '#recoil', fallback: '#eva-error',
+    icon: './recoil/art/mark.svg',
+  },
   'music-box-moon': {
     title: 'Music Box Moon', section: '#musicbox', fallback: '#mbx-error',
     icon: './musicbox/art/mark.webp',
@@ -327,5 +331,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'music-box-moon';
+  return Object.hasOwn(gamePages, game) ? game : 'recoil-rescue';
 }
