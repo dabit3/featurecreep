@@ -1,4 +1,8 @@
 export const gamePages = {
+  'the-pin-that-holds-tuesday': {
+    title: 'The Pin That Holds Tuesday', section: '#express', fallback: '#xp-error',
+    icon: './express/art/mark.webp',
+  },
   'ghost-for-sale': {
     title: 'Ghost for Sale', section: '#ghost', fallback: '#gfs-error',
     icon: './ghost/art/mark.webp',
@@ -291,5 +295,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'ghost-for-sale';
+  return Object.hasOwn(gamePages, game) ? game : 'the-pin-that-holds-tuesday';
 }

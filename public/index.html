@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#100e1d" />
-    <meta name="description" content="Haunt a Victorian open house. Scare off the buyers, hide in the antiques and stay out of the listing photos until midnight." />
-    <title>Ghost for Sale · FeatureCreep</title>
-    <link rel="icon" href="/src/features/ghost/art/mark.webp" />
+    <meta name="theme-color" content="#123b32" />
+    <meta name="description" content="Unpin a week of calendar pages, keep Wednesday’s bridge from vanishing and walk across the days to catch the Sunday Express." />
+    <title>The Pin That Holds Tuesday · FeatureCreep</title>
+    <link rel="icon" href="/src/features/express/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -81,6 +81,7 @@
     <link rel="stylesheet" href="/candle.css" />
     <link rel="stylesheet" href="/parade.css" />
     <link rel="stylesheet" href="/ghost.css" />
+    <link rel="stylesheet" href="/express.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -90,6 +91,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=the-pin-that-holds-tuesday" data-game="the-pin-that-holds-tuesday">The Pin That Holds Tuesday</a>
         <a href="/?game=ghost-for-sale" data-game="ghost-for-sale">Ghost for Sale</a>
         <a href="/?game=one-musical-rest" data-game="one-musical-rest">One Musical Rest</a>
         <a href="/?game=birthday-candle-escape" data-game="birthday-candle-escape">Birthday Candle Escape</a>
@@ -164,6 +166,83 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="express" aria-label="The Pin That Holds Tuesday" hidden>
+      <header class="xp-fascia">
+        <div class="xp-brand">
+          <a href="/?game=the-pin-that-holds-tuesday" aria-label="FeatureCreep — The Pin That Holds Tuesday">
+            <img src="/src/features/express/art/mark.webp" alt="" width="64" height="60" />
+            <span>FeatureCreep</span>
+          </a>
+          <button class="games-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+            Games<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <h1><img src="/src/features/express/art/title.webp" alt="The Pin That Holds Tuesday" width="1440" height="284" /></h1>
+        <div class="xp-tools">
+          <button id="xp-sound" data-xp="sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="xp-off" d="m16 10 5 5m0-5-5 5"/><path class="xp-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          </button>
+          <button data-xp="help" aria-label="Help" title="How to play (?)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.1 2.4Q12 12 12 14m0 2.6v.2"/></svg><span>Help</span>
+          </button>
+          <button data-xp="pause" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg><span>Pause</span>
+          </button>
+        </div>
+      </header>
+      <div class="xp-stage">
+        <canvas id="xp-scene" tabindex="0" role="img" aria-label="Pull the calendar pins with 1 to 6. Walk with the arrows and hop with Space to reach the Sunday train." aria-describedby="xp-message"></canvas>
+        <div id="xp-hooks" role="group" aria-label="Calendar pins"></div>
+        <div id="xp-loading">Hanging the calendar…</div>
+        <div id="xp-error" hidden>Couldn’t open the station. <a href="/?game=the-pin-that-holds-tuesday">Try again</a></div>
+      </div>
+      <div class="xp-console">
+        <div class="xp-rewind">
+          <button data-xp="undo" title="Undo last pin (Z / U)" aria-label="Undo" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h11a6 6 0 0 1 0 12h-4"/></svg><span>Undo</span>
+          </button>
+          <button data-xp="retry" title="Retry week (R)" aria-label="Retry">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span>Retry</span>
+          </button>
+        </div>
+        <div class="xp-ticket" role="status" aria-atomic="true">
+          <div class="xp-week"><span>Week</span><b id="xp-roman">I</b></div>
+          <div class="xp-print"><strong id="xp-route">The Wednesday Bridge</strong><span id="xp-message">Pull Monday’s pin. Walk to the Sunday train.</span></div>
+          <span id="xp-punches" aria-label="Days crossed"></span>
+        </div>
+        <div class="xp-move">
+          <button data-dir="-1" title="Walk left (← / A)" aria-label="Move left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <button data-dir="1" title="Walk right (→ / D)" aria-label="Move right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <button data-xp="hop" title="Hop (Space / W / ↑)" aria-label="Hop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V4M5 11l7-7 7 7M6 21h12"/></svg>Hop
+          </button>
+        </div>
+      </div>
+      <dialog id="xp-slip" aria-labelledby="xp-heading">
+        <div class="xp-stub"><span>Sunday Express</span><b id="xp-number"></b></div>
+        <h2 id="xp-heading"></h2>
+        <p id="xp-detail"></p>
+        <div id="xp-guide" hidden>
+          <p><b>Pull a pin</b> to drop its whole page. Tap the paper or press <b>1–6</b> for Monday through Saturday. <b>↓ / S</b> selects a pin; <b>E</b> pulls it.</p>
+          <p><b>Follow the red thread.</b> Leave red pins in place until they turn green. Pull Tuesday too early and Wednesday’s bridge never happened. <b>Undo</b> restores the last pin.</p>
+          <p><b>Walk</b> with <b>← → / A D</b> or hold the arrows below. You stop at gaps. <b>Hop</b> forward with <b>Space / ↑ / W</b>. A missed hop puts you back on the edge.</p>
+          <p><b>Later weeks:</b> step on a day to stamp its plans. On a double-pinned day, pull one pin to unlock the next sheet. Leave the other until the work is safe.</p>
+          <p class="xp-shortcuts">Z / U &nbsp; Undo &ensp; R &nbsp; Retry &ensp; P &nbsp; Pause &ensp; M &nbsp; Sound</p>
+        </div>
+        <div id="xp-settings">
+          <label><input id="xp-motion" type="checkbox" /> Reduced motion</label>
+          <button data-xp="reset">Reset all weeks</button>
+        </div>
+        <div class="xp-actions">
+          <button id="xp-back" data-xp="back">Retry week</button>
+          <button id="xp-continue" data-xp="continue" autofocus>Resume</button>
+        </div>
+      </dialog>
+    </main>
     <main id="ghost" aria-label="Ghost for Sale" hidden>
       <header class="gfs-top">
         <a class="gfs-brand" href="/?game=ghost-for-sale" aria-label="FeatureCreep — Ghost for Sale">
@@ -6421,7 +6500,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.74.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.75.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

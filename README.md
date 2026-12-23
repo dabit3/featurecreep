@@ -3,11 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Ghost for Sale (v0.74.0)
+## The Pin That Holds Tuesday (v0.75.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=ghost-for-sale`. No install or build needed.
+`/?game=the-pin-that-holds-tuesday`. No install or build needed.
+
+- Pull the pins to drop a path to the Sunday Express. Tap a pin or
+  page, press **1–6** (Monday through Saturday) or select with **↓ / S**
+  and pull with **E**.
+- Red thread ties a job to a later day. Drop Wednesday before Tuesday
+  or the ink unwinds and the bridge disappears. In later weeks, walk
+  onto pages to stamp the plans and release double pins one at a time.
+- Hold the arrows or **← → / A D** to walk. **Hop / Space / W / ↑**
+  jumps forward. You stop at gaps; a missed hop returns you to safety.
+- **Z / U** restores the last pin and **R** retries the week. **P / Esc**
+  pauses, **?** opens Help and **M** toggles synthesized audio (off by
+  default). Pause or open Help to reduce motion or reset all three weeks.
+
+Canvas 2D layers original miniature models and fal.ai artwork with
+letterpress pages, red thread and animated ink. Besley and Roboto
+Condensed are served locally under the SIL Open Font License.
+
+## Ghost for Sale (v0.74.0)
+
+Open `/?game=ghost-for-sale` to play.
 
 - Haunt the house from 9 PM to midnight. **Drag**, tap a destination or
   glide with **WASD / arrows**. Walls stop the buyers, not the ghost.
