@@ -1,4 +1,8 @@
 export const gamePages = {
+  'the-masked-oracle': {
+    title: 'The Masked Oracle', section: '#oracle', fallback: '#oracle-error',
+    icon: './oracle/sigil.svg',
+  },
   'three-minutes-to-noon': {
     title: 'Three Minutes to Noon', section: '#noon', fallback: '#noon-error',
     icon: './noon/emblem.webp',
@@ -347,5 +351,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'three-minutes-to-noon';
+  return Object.hasOwn(gamePages, game) ? game : 'the-masked-oracle';
 }

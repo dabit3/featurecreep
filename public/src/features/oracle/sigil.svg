@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 80" fill="none">
+  <defs>
+    <linearGradient id="gold" x2=".3" y2="1">
+      <stop stop-color="#fff5cd"/>
+      <stop offset=".48" stop-color="#efb85c"/>
+      <stop offset=".72" stop-color="#fff0ac"/>
+      <stop offset="1" stop-color="#ad6225"/>
+    </linearGradient>
+    <radialGradient id="iris" cx=".35" cy=".3" r=".72">
+      <stop stop-color="#c396ff"/>
+      <stop offset=".6" stop-color="#6a3aac"/>
+      <stop offset="1" stop-color="#2a104b"/>
+    </radialGradient>
+    <path id="wing" d="M4 30Q10 31 17 27Q32 18 44 20Q56 18 71 27Q78 31 84 30Q80 36 71 40L68 48Q59 60 44 47Q29 60 20 48L17 40Q8 36 4 30Z"/>
+  </defs>
+  <path d="M44 0l4 16h-8ZM24 5l12 12-6 2Zm-14 9 15 7-5 3ZM64 5 52 17l6 2Zm14 9-15 7 5 3Z" fill="url(#gold)"/>
+  <path d="M22 54q22 28 44 0M11 43l4 6m62-6-4 6" stroke="#d8a554" stroke-width="2"/>
+  <path d="m44 60 5 9-5 11-5-11Z" fill="url(#gold)"/>
+  <use href="#wing" fill="#241234" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M9 33Q20 33 31 27L35 44Q19 44 9 33Zm70 0Q68 33 57 27L53 44Q69 44 79 33Z" fill="url(#gold)"/>
+  <path d="M18 35q9-2 14 4-8 1-14-4Zm52 0q-9-2-14 4 8 1 14-4Z" fill="#241234"/>
+  <circle cx="44" cy="37" r="17" fill="#221334" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="44" cy="37" r="12" fill="url(#iris)"/>
+  <path d="M44 22Q46 35 56 37Q46 39 44 52Q42 39 32 37Q42 35 44 22Z" fill="#fff5bc"/>
+</svg>

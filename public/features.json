@@ -2711,15 +2711,27 @@
   },
   {
     "id": "the-masked-oracle",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "The Masked Oracle",
     "description": "Find the crown among five urns in three questions. Pick your next pair before you learn whether the oracle pointed to the nearer or farther urn. Seeing the last mask costs half your prize.",
     "prompt": "Five unevenly spaced urns. One crown. Tap any two. In a white mask, the oracle points to the closer one. In black, the farther one. Trouble is, each mask stays hidden until you commit to your next pair. You get three questions. Seeing the last mask costs half your prize. Feeling",
     "author": "@GeampierMe72182",
     "sourceUrl": "https://x.com/GeampierMe72182/status/2134656154152407499",
-    "plannedVersion": "v0.89.0",
     "queuedAt": "2026-12-20T14:42:00Z",
-    "startedAt": "2026-12-23T19:19:10Z"
+    "startedAt": "2026-12-23T19:19:10Z",
+    "version": "v0.89.0",
+    "shippedAt": "2026-12-23T20:05:23Z",
+    "screenshots": [
+      { "src": "/media/v0.89.0/porcelain.webp", "alt": "The white mask reveals the first clue as the oracle points to the blue urn in the Atrium of Echoes." },
+      { "src": "/media/v0.89.0/obsidian.webp", "alt": "Portrait view of the black mask and all three clues after spending half the prize." },
+      { "src": "/media/v0.89.0/sanctum.webp", "alt": "A gilded pointer arcs toward the sun urn in the red-lit Inner Sanctum, with the first mask still veiled." },
+      { "src": "/media/v0.89.0/crown.webp", "alt": "The crown rises from the third urn for a 500-gold win." }
+    ],
+    "video": {
+      "src": "/media/v0.89.0/three-questions.mp4",
+      "poster": "/media/v0.89.0/porcelain.webp",
+      "caption": "Ask three questions, buy the last mask and claim the crown in the Atrium of Echoes."
+    }
   },
   {
     "id": "one-stamp",

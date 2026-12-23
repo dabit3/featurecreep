@@ -3,6 +3,24 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## The Masked Oracle (v0.89.0)
+
+From the repo root run `python3 -m http.server 5173 --directory public` and open
+[localhost:5173](http://localhost:5173/). Permanent route: `/?game=the-masked-oracle`.
+
+- Pick two urns (**1–5**) and ask (**Enter / Space**). White points closer
+  to the hidden crown, black farther away. Add the engraved gaps to compare
+  distances; the urn with the crown is zero away.
+- Asking reveals the *previous* mask. After three questions, claim for the
+  full prize or unveil the last mask (**M**) and play for half. **C** switches
+  to an early claim. Select one urn, then confirm.
+- Each chamber has its own daily puzzle (UTC). **R** retries the same deal;
+  choose **New puzzle** for another. The Atrium crosses out impossible urns.
+  **H** suggests a comparison using only the clues you can see.
+- **P** pauses and **?** opens Help with reduced motion. Sound is synthesized
+  with Web Audio and starts muted. Original fal.ai art, Forum and Geologica
+  (SIL OFL).
+
 ## Four Lanterns (v0.87.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
