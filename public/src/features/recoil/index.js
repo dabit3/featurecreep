@@ -156,6 +156,7 @@ export async function mountRescue(root) {
   }
 
   function action(command, node) {
+    if (typeof command === 'number' && (!mission || !available(mission.state, command))) return;
     drag = null;
     if (command === 'sound') return toggleSound();
     if (command === 'motion') {
@@ -203,7 +204,6 @@ export async function mountRescue(root) {
         sound.play('select');
       } else if (state.outcome) return;
       else if (typeof command === 'number') {
-        if (!available(state, command)) return;
         mission.aim(command, angle);
         sound.play('select');
       } else if (command === 'hint') {
