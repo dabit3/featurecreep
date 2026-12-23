@@ -2438,15 +2438,29 @@
   },
   {
     "id": "ice-cream-atlas",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Ice Cream Atlas",
     "description": "Eat scoops from an ice cream map of town to uncover tunnels. Each bite erases the streets above. Reach the birthday party with at least one scoop left.",
     "prompt": "Add Ice Cream Atlas. Your ice cream is a 3D map of the town. Eat a scoop to reveal the tunnels beneath it, but that wipes out the streets above. Find a route to the birthday party and get there with at least one scoop left.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134550798873051478",
-    "plannedVersion": "v0.79.0",
     "queuedAt": "2026-12-20T12:12:00Z",
-    "startedAt": "2026-12-23T07:08:03Z"
+    "startedAt": "2026-12-23T07:08:03Z",
+    "version": "v0.79.0",
+    "shippedAt": "2026-12-23T07:57:00Z",
+    "screenshots": [
+      { "src": "/media/v0.79.0/desktop-opening.webp", "alt": "A courier with a wrapped present sets out across the five scoops of Pistachio Plaza." },
+      { "src": "/media/v0.79.0/espresso-spoon.webp", "alt": "From Strawberry, the courier can trade any of four red-ringed scoops for a tunnel." },
+      { "src": "/media/v0.79.0/espresso-tunnel.webp", "alt": "With Espresso gone, wafer stairs lead from the courier in the tunnel up to the birthday cake." },
+      { "src": "/media/v0.79.0/town-ii-tunnels.webp", "alt": "Three scoops and three open tunnels in Neapolitan Crossings, with a new path up to the party." },
+      { "src": "/media/v0.79.0/town-iii-tilted.webp", "alt": "A tilted view of the eight flavors and disconnected streets of The Grand Sundae." },
+      { "src": "/media/v0.79.0/portrait-opening.webp", "alt": "Pistachio Plaza on a phone, with Walk and Spoon controls below the waffle bowl." }
+    ],
+    "video": {
+      "src": "/media/v0.79.0/pistachio-plaza.mp4",
+      "poster": "/media/v0.79.0/desktop-opening.webp",
+      "caption": "Cross the cobblestones, carve out Espresso and take the tunnel to the birthday party with four scoops to spare."
+    }
   },
   {
     "id": "woodpecker-pinball",

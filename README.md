@@ -3,11 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Crow Shift (v0.78.0)
+## Ice Cream Atlas (v0.79.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=crow-shift`. No install or build needed.
+`/?game=ice-cream-atlas`. No install or build needed.
+
+- Walk to a glowing stop. Select **Spoon** and tap a scoop to trade
+  its streets for the tunnels beneath. Leave at least one scoop for the
+  birthday party. Saving the maximum in a town earns three stars.
+- Drag to orbit or tilt the sundae. **[ / ]** turn it and **T** tilts.
+  Choose a stop with **WASD / arrows** and press **Space / Enter** to
+  confirm. **E** takes out the spoon or eats the selected scoop.
+- **Z / U** undo, **H** hints, **R** retries the town and **M** toggles
+  sound (off by default). **P** pauses and **?** opens Help. Both menus
+  offer reduced motion and a reset of all three towns.
+
+Canvas 2D projects the town, bridges and walking paths from one rotating
+3D map. The original gelateria miniatures use fal.ai artwork, the sounds
+are synthesized with Web Audio, and Livvic and Sansita Swashed are local
+under the SIL Open Font License. A reverse search finds the sweetest
+remaining route; the tests check it against an independent forward search.
+
+## Crow Shift (v0.78.0)
+
+Open `/?game=crow-shift` to play.
 
 - Tap a stalk or walk with **WASD / arrows**. A crow's amber gaze freezes
   you on your stake. Keep your destination or hold the key to move again
