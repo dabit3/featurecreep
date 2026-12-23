@@ -1,4 +1,8 @@
 export const gamePages = {
+  'woodpecker-pinball': {
+    title: 'Woodpecker Pinball', section: '#woodpecker', fallback: '#wp-error',
+    icon: './woodpecker/art/mark.webp',
+  },
   'ice-cream-atlas': {
     title: 'Ice Cream Atlas', section: '#atlas', fallback: '#ia-error',
     icon: './atlas/art/mark.webp',
@@ -311,5 +315,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'ice-cream-atlas';
+  return Object.hasOwn(gamePages, game) ? game : 'woodpecker-pinball';
 }

@@ -3,11 +3,35 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Ice Cream Atlas (v0.79.0)
+## Woodpecker Pinball (v0.80.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=ice-cream-atlas`. No install or build needed.
+`/?game=woodpecker-pinball`. No install or build needed.
+
+- Tap the oak to peck a hole before or during a shot. Try the ring on
+  the dotted path first. Pull the plunger or press **Launch**. **Hold**
+  stops a rolling acorn so you can peck ahead of it.
+- A hole catches the acorn. Tap or drag to aim, then **Eject** to turn
+  the hole into a mushroom bumper. You can also **Peck** a new hole
+  before ejecting. Green dots lead to the nest.
+- Tables II and III require banks off one and two different earlier
+  mushrooms. The green star kickers don't count. Select **Hint** for
+  a line through all the required banks. Each table allows five pecks.
+- Move or aim with **WASD / arrows** (hold **Shift** for precision).
+  **Space / Enter** pecks at the ring, launches or ejects. **E** switches
+  modes, **L** launches or holds, **Z / U** undoes, **R** retries, **H**
+  hints and **M** toggles sound (initially off). **P** pauses and **?**
+  opens Help. Both menus offer reduced motion and a full reset.
+
+The Canvas 2D cabinet uses original artwork. The preview and live acorn
+share a fixed-step simulation at 180 Hz. Web Audio synthesizes the taps,
+rolling and bells. Solway and Merriweather Sans are served locally under
+the SIL Open Font License.
+
+## Ice Cream Atlas (v0.79.0)
+
+Open `/?game=ice-cream-atlas` to play.
 
 - Walk to a glowing stop. Select **Spoon** and tap a scoop to trade
   its streets for the tunnels beneath. Leave at least one scoop for the
