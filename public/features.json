@@ -2579,14 +2579,15 @@
   },
   {
     "id": "recoil-rescue",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Recoil Rescue",
     "description": "Your jetpack is dead. Throw one of six tools to drift the other way. Heavier tools give you a bigger push. Dodge spinning debris and grab the airlock handle before your last throw.",
     "prompt": "Recoil Rescue: Your astronaut's jetpack is dead, leaving only 6 tools on your belt. Throw a wrench, radio, or boot into the void to kick yourself the opposite way—heavier gear pushes harder. Thread a spinning debris field and grab the airlock handle before your last throw.",
     "author": "@RajanthaR",
     "sourceUrl": "https://x.com/RajanthaR/status/2134556782442004874",
     "plannedVersion": "v0.84.0",
-    "queuedAt": "2026-12-20T13:27:00Z"
+    "queuedAt": "2026-12-20T13:27:00Z",
+    "startedAt": "2026-12-23T12:47:37Z"
   },
   {
     "id": "shade-courier",
