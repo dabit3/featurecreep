@@ -16,7 +16,7 @@ const same = (a, b) => a.x === b.x && a.y === b.y;
 // Off the marked route, try real shots from the current mushroom instead.
 // Prefer a short win, then a catch that preserves the most new banks.
 function suggest(run) {
-  let best = 0, angle = run.angle;
+  let best = null;
   const direct = angleTo(run.ball, run.table.nest);
   for (let i = 0; i < 180; i++) {
     const sim = copy(run);
@@ -25,13 +25,12 @@ function suggest(run) {
     shoot(sim);
     for (let n = 0; n < 2.5 / STEP && sim.phase === 'rolling'; n++) step(sim);
     if (sim.phase !== 'won' && sim.phase !== 'caught') continue;
-    const score = (sim.phase === 'won' ? 12 : 2 + (sim.banks - run.banks) * 4) - sim.ticks * STEP / 2;
-    if (score > best) {
-      best = score;
-      angle = candidate;
+    const rank = sim.phase === 'won' ? Infinity : sim.banks;
+    if (!best || rank > best.rank || (rank === best.rank && sim.ticks < best.ticks)) {
+      best = { rank, ticks: sim.ticks, angle: candidate };
     }
   }
-  return best ? angle : null;
+  return best?.angle ?? null;
 }
 
 export class Pinball {

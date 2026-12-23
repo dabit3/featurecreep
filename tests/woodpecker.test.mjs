@@ -212,6 +212,24 @@ test('a freehand bank hint must lead to a catch or win, not a drain', () => {
   assert.equal(game.run.banks, 1);
 });
 
+test('Hint prefers the nest to a three-bank catch in the last hole', () => {
+  const game = new Pinball(1);
+  for (const [x, y] of [[450, 235], [365, 165], [375, 465], [465, 435]]) {
+    game.placing = game.aiming;
+    assert.ok(game.strike({ x, y }));
+    game.launch();
+    settle(game);
+    assert.equal(game.run.phase, 'caught');
+  }
+  game.placing = true;
+  assert.ok(game.strike({ x: 452, y: 319 }));
+  assert.equal(game.remaining, 0);
+  game.hint();
+  game.launch();
+  settle(game);
+  assert.equal(game.run.phase, 'won');
+});
+
 test('a freehand second peck lines up a catch, and undo restores peck mode', () => {
   const game = new Pinball(1);
   assert.ok(game.targeting);
