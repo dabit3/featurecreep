@@ -420,7 +420,7 @@ body:has(#atlas:not([hidden])) .history-dialog :is(.close-button, .feature-sourc
   #atlas #ia-name { font-size: 1.12em; }
   .ia-count { font-size: .74em; }
 }
-@media (max-height: 570px) and (min-aspect-ratio: 7/5) {
+@media (max-height: 570px) and (aspect-ratio > 7/5) {
   body:has(#atlas:not([hidden])) { --ia-head: 40px; --ia-foot: 30px; }
   #atlas { background-size: 100% 100%; }
   .ia-table {
