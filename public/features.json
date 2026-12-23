@@ -2332,15 +2332,29 @@
   },
   {
     "id": "the-pin-that-holds-tuesday",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "The Pin That Holds Tuesday",
     "description": "Unpin days from a wall calendar to build a path to the Sunday train. Pull Tuesday too soon and Wednesday’s bridge vanishes under your feet.",
     "prompt": "Add The Pin That Holds Tuesday. Pull pins out of a wall calendar to drop entire days onto the floor as platforms. Walk across the week to catch the Sunday train. Pull Tuesday too early and the bridge you built on Wednesday never happened.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134552594269831346",
-    "plannedVersion": "v0.75.0",
     "queuedAt": "2026-12-20T11:12:00Z",
-    "startedAt": "2026-12-23T02:40:00Z"
+    "startedAt": "2026-12-23T02:40:00Z",
+    "version": "v0.75.0",
+    "shippedAt": "2026-12-23T03:13:00Z",
+    "screenshots": [
+      { "src": "/media/v0.75.0/01-calendar.webp", "alt": "The suitcase commuter waits beside seven pinned calendar pages and a red thread from Tuesday to Wednesday." },
+      { "src": "/media/v0.75.0/02-erased.webp", "alt": "Tuesday has fallen too soon. A red ERASED stamp replaces the bridge on Wednesday’s sheet." },
+      { "src": "/media/v0.75.0/03-drop.webp", "alt": "Wednesday’s bridge page tilts toward the floor as its pin flies free." },
+      { "src": "/media/v0.75.0/04-crossing.webp", "alt": "The commuter leaps from Thursday’s crane toward the Friday trestle across a path of folded paper." },
+      { "src": "/media/v0.75.0/05-express.webp", "alt": "The commuter climbs into the lit brass and enamel engine after crossing the week." },
+      { "src": "/media/v0.75.0/06-double.webp", "alt": "Week II introduces a double-pinned Thursday and a locked Friday." }
+    ],
+    "video": {
+      "src": "/media/v0.75.0/sunday-express.mp4",
+      "poster": "/media/v0.75.0/01-calendar.webp",
+      "caption": "Tuesday erases Wednesday’s bridge. Undo, drop the days in a new order, then hop to Friday and catch the Sunday Express."
+    }
   },
   {
     "id": "north-is-a-teaspoon",
