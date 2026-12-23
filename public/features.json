@@ -2412,15 +2412,29 @@
   },
   {
     "id": "crow-shift",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Crow Shift",
     "description": "As a scarecrow, move only when the crows look away. Tossing your hat distracts them but leaves the corn unguarded. Get all six ears into the barn before the farmer returns.",
     "prompt": "Add Crow Shift. You’re a scarecrow who can only walk when the crows look away. Throw your hat to distract them, but without it they’ll eat the corn. Get all six ears into the barn before the farmer comes back.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134524074651164835",
-    "plannedVersion": "v0.78.0",
     "queuedAt": "2026-12-20T11:57:00Z",
-    "startedAt": "2026-12-23T06:08:00Z"
+    "startedAt": "2026-12-23T06:08:00Z",
+    "version": "v0.78.0",
+    "shippedAt": "2026-12-23T06:47:00Z",
+    "screenshots": [
+      { "src": "/media/v0.78.0/01-opening.webp", "alt": "A scarecrow in a feathered hat stands between six ears of corn and a red barn at sunset." },
+      { "src": "/media/v0.78.0/02-double-freeze.webp", "alt": "The scarecrow freezes on its stake where two amber sight cones overlap." },
+      { "src": "/media/v0.78.0/03-hat-arc-preview.webp", "alt": "A dotted arc leads to a landing spot beside the left crow, which is circled as the target." },
+      { "src": "/media/v0.78.0/04-peck-warning.webp", "alt": "The left crow watches the fallen hat while a red countdown warns of a raid on the right." },
+      { "src": "/media/v0.78.0/05-full-basket.webp", "alt": "With three ears in hand, the scarecrow must deliver them to the basket at the barn doors." },
+      { "src": "/media/v0.78.0/06-portrait-ready.webp", "alt": "Portrait view of the cornfield with the farmer’s truck, both crows and the throw button in reach." }
+    ],
+    "video": {
+      "src": "/media/v0.78.0/harvest.mp4",
+      "poster": "/media/v0.78.0/02-double-freeze.webp",
+      "caption": "Throw the hat to slip past both crows, call it back to save an ear, and bring the whole harvest home in two trips."
+    }
   },
   {
     "id": "ice-cream-atlas",
