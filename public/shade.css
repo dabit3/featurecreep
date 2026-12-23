@@ -17,6 +17,7 @@
 
 body:has(#shade:not([hidden])) {
   color-scheme: light;
+  overflow-y: auto;
   --night: #fff5da;
   --paper: #ffe9b7;
   --ink: #083d44;
@@ -577,6 +578,14 @@ body:has(#shade:not([hidden])) .history-dialog { border-left: 3px solid var(--in
   .shade-counter { gap: 10px; }
   .shade-heading img { width: min(53%, 240px); }
   .shade-credit { display: none; }
+}
+@media (max-width: 930px) and (min-height: 556px) and (max-height: 675px) {
+  .shade-counter {
+    max-width: calc((100svh - 354px) * 1.7);
+    gap: 5px;
+    padding-block: 4px 8px;
+  }
+  .shade-heading p { display: none; }
 }
 @media (max-width: 640px) and (max-height: 555px) {
   body:has(#shade:not([hidden])) { --shade-top: 33px; --shade-end: 24px; }
