@@ -268,12 +268,15 @@ export function mountOracle(root) {
   root.querySelectorAll('[data-or]').forEach(button => {
     button.addEventListener('click', () => perform(button.dataset.or));
   });
-  document.addEventListener('pointerdown', () => { keyboard = false; }, true);
+  // Closing a dialog restores its trigger, so keep that trigger's input mode.
+  document.addEventListener('pointerdown', () => {
+    if (!modal()) keyboard = false;
+  }, true);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Tab') keyboard = true;
+    const open = modal();
+    if (event.key === 'Tab' && !open) keyboard = true;
     const key = shortcut(event);
     if (!key) return;
-    const open = modal();
     if (open) {
       if (open === find('#oracle-' + key)) {
         event.preventDefault();
@@ -281,12 +284,16 @@ export function mountOracle(root) {
       }
       return;
     }
-    if (key === 'confirm' && keyboard && event.target.closest('button, a')) return;
+    if (key === 'confirm' && keyboard && event.target.closest('button, a')) {
+      if (event.repeat) event.preventDefault();
+      return;
+    }
     event.preventDefault();
     if (event.repeat) return;
-    keyboard = false;
-    if (typeof key === 'number') select(key);
-    else perform(key);
+    if (typeof key === 'number') {
+      keyboard = false;
+      select(key);
+    } else perform(key);
   });
 
   function pauseEffects() {
