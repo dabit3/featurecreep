@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## The Last Elevator Button (v0.77.0)
+## Crow Shift (v0.78.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=the-last-elevator-button`. No install or build needed.
+`/?game=crow-shift`. No install or build needed.
+
+- Tap a stalk or walk with **WASD / arrows**. A crow's amber gaze freezes
+  you on your stake. Keep your destination or hold the key to move again
+  when it looks away.
+- Press **Space / E** or tap **Throw hat** to distract the watching crow.
+  Drag the button to aim. Land between both crows to distract both at once.
+  Walk over your hat or call it back before the red peck ring runs out.
+- Take up to three ears through the barn doors at a time. Store all six
+  before the truck arrives in 60 seconds. Try to beat the 20-second par.
+- **M** toggles sound (off by default). **R** retries, **P / Esc** pauses
+  and **?** shows instructions. Both menus offer reduced motion and a reset
+  that clears your local best time.
+
+Canvas 2D layers original fal.ai miniatures over the cornfield. The same
+moving sectors drive the crows' sight and the freeze test. Web Audio
+synthesizes the soundscape. Arvo and Fira Sans Condensed are served locally
+under the SIL Open Font License.
+
+## The Last Elevator Button (v0.77.0)
+
+Open `/?game=the-last-elevator-button` to play.
 
 - Pick up one thing on the current floor, then press a brass button.
   The floor you leave disappears, along with anything you didn't save.
