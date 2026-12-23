@@ -3,6 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Butter Eight (v0.92.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Butter Eight](http://localhost:5173/?game=butter-eight). Pick Light Rye,
+Brioche Melt or Sourdough Pop from the breakfast service menu.
+
+- Hold left around **1**, then switch to right at the crossing for **2**.
+  Use **A / D**, the arrow keys or either side of the butter.
+- Tight turns heat the groove. Ease off briefly to glide wider and cross
+  before Track Chill hits zero. Slide up or use **W / ↑** for a faster,
+  wider arc. Slide down or use **S / ↓** to slow down and turn tighter.
+- Finish the eight before the toast pops. Tap or press **Space / Enter**
+  when the needle hits blue to land on the plate.
+- **R** retries, **P** pauses, **I** gives a hint, **H** opens Help and
+  reduced motion, and **M** toggles sound (initially muted).
+
+Canvas 2D, synthesized Web Audio, original artwork, Lily Script One and
+Podkova (SIL OFL).
+
 ## Teaspoon Regatta (v0.91.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

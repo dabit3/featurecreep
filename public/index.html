@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fdf3d9" />
-    <meta name="description" content="Keep a tin boat afloat for five laps around the bathtub. Bail with a teaspoon or plug a leak and bail half as fast." />
-    <title>Teaspoon Regatta · FeatureCreep</title>
-    <link rel="icon" href="/src/features/regatta/art/crest.webp" />
+    <meta name="description" content="Skate a figure eight on cold butter before the toast pops, then stick the landing on the breakfast plate." />
+    <title>Butter Eight · FeatureCreep</title>
+    <link rel="icon" href="/src/features/butter/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -98,6 +98,7 @@
     <link rel="stylesheet" href="/oracle.css" />
     <link rel="stylesheet" href="/stamp.css" />
     <link rel="stylesheet" href="/regatta.css" />
+    <link rel="stylesheet" href="/butter.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -107,6 +108,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=butter-eight" data-game="butter-eight">Butter Eight</a>
         <a href="/?game=teaspoon-regatta" data-game="teaspoon-regatta">Teaspoon Regatta</a>
         <a href="/?game=one-stamp" data-game="one-stamp">One Stamp</a>
         <a href="/?game=the-masked-oracle" data-game="the-masked-oracle">The Masked Oracle</a>
@@ -198,6 +200,109 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="butter" aria-label="Butter Eight" hidden>
+      <header class="be-bar">
+        <a href="/?game=butter-eight" aria-label="FeatureCreep">
+          <img src="/src/features/butter/art/mark.webp" width="46" height="46" alt="" loading="lazy" />
+          <span>FeatureCreep</span>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="be-tools">
+          <button id="be-sound" aria-label="Unmute" title="Unmute (M)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/>
+              <path class="be-off" d="m17 10 4 4m0-4-4 4"/>
+              <path class="be-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+            </svg>
+          </button>
+          <button id="be-hint" aria-label="Hint" aria-haspopup="dialog" title="Hint (I)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9Zm1 4h4m-2-4v-6l-2-2m2 2 2-2"/></svg>
+            <span>Hint</span>
+          </button>
+          <button id="be-info" aria-label="Help" aria-haspopup="dialog" title="Help (H)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.7 1-2 1.5-2 2.4m0 3v.1"/></svg>
+            <span>Help</span>
+          </button>
+          <button id="be-retry" aria-label="Retry" title="Retry (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6m-6 0a8 8 0 1 1 2.6 7"/></svg>
+            <span>Retry</span>
+          </button>
+          <button id="be-break" aria-label="Pause" aria-haspopup="dialog" title="Pause (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="5" d="M7 5v14M17 5v14"/></svg>
+          </button>
+        </div>
+      </header>
+      <button id="be-order" aria-haspopup="dialog" aria-label="Breakfast service: I. Light Rye">
+        <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M6 23V13C-7 2 19-1 21 8q1 3-2 5v10Zm13 0h7V13c7-6-1-11-10-10H10"/></svg>
+        <span>I. Light Rye</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="be-stage">
+        <h1><img src="/src/features/butter/art/title.webp" loading="lazy" alt="Butter Eight" /></h1>
+        <div class="be-gauges">
+          <div id="be-chill">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 1v30M3 8l26 16M3 24 29 8M11 4l5 4 5-4m0 24-5-4-5 4M3 14l6-2-1-6m16 20-1-6 6-2M3 18l6 2-1 6m16-20-1 6 6 2"/>
+            </svg>
+            <span>Track Chill</span><strong>100%</strong><div><i></i></div>
+          </div>
+          <div id="be-time">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="18" r="12"/><path d="M13 2h6m-3 1v3m10 4 2-3m-2-2 4 4M16 10v8l5 3"/>
+            </svg>
+            <span>Toast Timer</span><strong>14.0s</strong><div><i></i></div>
+          </div>
+        </div>
+        <div class="be-dish"></div>
+        <div class="be-toaster"></div>
+        <div class="be-plate"></div>
+        <canvas id="be-ice" aria-label="Butter rink. Hold left around 1, then right around 2. Tuck in the blue zone." tabindex="0"></canvas>
+        <div class="be-hands">
+          <button data-lean="-1" aria-label="Hold left" aria-pressed="false">
+            <svg viewBox="0 0 36 28" aria-hidden="true"><path d="M33 14H4m11-11L4 14l11 11"/></svg>
+            <span>Left</span><kbd>A</kbd>
+          </button>
+          <div class="be-ticket">
+            <strong id="be-call" role="status">Hold left to start</strong>
+            <span id="be-tip">Carve an 8 before the toast pops!</span>
+            <div id="be-timing" hidden><i></i><b></b></div>
+          </div>
+          <button data-lean="1" aria-label="Hold right" aria-pressed="false">
+            <svg viewBox="0 0 36 28" aria-hidden="true"><path d="M3 14h29M21 3l11 11-11 11"/></svg>
+            <span>Right</span><kbd>D</kbd>
+          </button>
+          <button id="be-jump" hidden><span>Pop!</span><kbd>Space</kbd></button>
+          <button id="be-again" hidden>Retry</button>
+          <button id="be-next" hidden>Next service</button>
+        </div>
+        <p id="butter-error" role="alert" hidden>The kitchen didn’t load. Reload to try again.</p>
+      </div>
+      <dialog id="be-orders" aria-labelledby="be-orders-title">
+        <h2 id="be-orders-title">Breakfast service</h2>
+        <p>Pick a slice. Each round gets hotter and faster.</p>
+        <div id="be-list"></div>
+        <form method="dialog"><button>Back</button></form>
+      </dialog>
+      <dialog id="be-guide" aria-labelledby="be-guide-title">
+        <h2 id="be-guide-title">How to skate</h2>
+        <ol>
+          <li><b>Lean into the bend.</b> Hold left around 1. Switch to right as you cross the middle, then finish the 8. Use A / D, the arrow keys, or hold either side of the butter.</li>
+          <li><b>Keep your groove cold.</b> Ease off briefly to glide wider. Tight turns melt the blue cut to amber. Cross at zero chill and you’ll sink!</li>
+          <li><b>Fine-tune the turn.</b> Slide up or press W / ↑ to go faster and wider. Slide down or press S / ↓ for a tighter, hotter cut.</li>
+          <li><b>Stick the landing.</b> The toast pops after both loops. Tap or press Space / Enter when the needle hits blue. Land, carve smoothly and tuck dead center for three stars.</li>
+        </ol>
+        <p>R retry · P pause · I hint · H help · M sound</p>
+        <label><input type="checkbox" id="be-still" /> Reduce motion</label>
+        <form method="dialog"><button>Got it</button></form>
+      </dialog>
+      <dialog id="be-note" aria-labelledby="be-note-title">
+        <h2 id="be-note-title">Paused</h2>
+        <p></p>
+        <form method="dialog"><button>Resume</button></form>
+      </dialog>
+    </main>
     <main id="regatta" aria-label="Teaspoon Regatta" hidden>
       <canvas id="rg-bath" aria-hidden="true"></canvas>
       <header class="rg-head">
@@ -8091,7 +8196,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.91.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.92.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
