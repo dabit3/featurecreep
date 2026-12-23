@@ -2438,14 +2438,15 @@
   },
   {
     "id": "ice-cream-atlas",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Ice Cream Atlas",
     "description": "Eat scoops from an ice cream map of town to uncover tunnels. Each bite erases the streets above. Reach the birthday party with at least one scoop left.",
     "prompt": "Add Ice Cream Atlas. Your ice cream is a 3D map of the town. Eat a scoop to reveal the tunnels beneath it, but that wipes out the streets above. Find a route to the birthday party and get there with at least one scoop left.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134550798873051478",
     "plannedVersion": "v0.79.0",
-    "queuedAt": "2026-12-20T12:12:00Z"
+    "queuedAt": "2026-12-20T12:12:00Z",
+    "startedAt": "2026-12-23T07:08:03Z"
   },
   {
     "id": "woodpecker-pinball",
