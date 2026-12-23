@@ -140,7 +140,7 @@ export function bindControls(root, actions) {
     button.addEventListener('click', e => {
       if (e.detail && performance.now() - touched < 600 &&
           (e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents)) return;
-      activate(e.detail > 0);
+      activate(e.detail > 0 || button.dataset.act === 'hint');
     });
   }
   suspend();
