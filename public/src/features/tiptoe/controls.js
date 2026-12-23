@@ -173,7 +173,11 @@ export function controls(root, scene, current, act, refresh) {
     end(false);
     if (typeof action === 'number') act('select', action);
     else act(action);
-    if (!blocked()) canvas.focus({ preventScroll: true });
+    if (!blocked()) {
+      const slider = rack.children[current().selected];
+      const target = rack.contains(event.target) && !slider.disabled ? slider : canvas;
+      target.focus({ preventScroll: true });
+    }
   });
   document.addEventListener('keyup', event => keys.release(event));
   return () => {
