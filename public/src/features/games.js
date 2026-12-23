@@ -1,4 +1,8 @@
 export const gamePages = {
+  'orange-on-tiptoe': {
+    title: 'Orange on Tiptoe', section: '#tiptoe', fallback: '#pom-error',
+    icon: './tiptoe/art/mark.webp',
+  },
   'woodpecker-pinball': {
     title: 'Woodpecker Pinball', section: '#woodpecker', fallback: '#wp-error',
     icon: './woodpecker/art/mark.webp',
@@ -315,5 +319,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'woodpecker-pinball';
+  return Object.hasOwn(gamePages, game) ? game : 'orange-on-tiptoe';
 }

@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#13261a"', html)
+            self.assertIn('<meta name="theme-color" content="#241010"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,17 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Woodpecker Pinball · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/woodpecker/art/mark.webp"', html)
+            self.assertIn('<title>Orange on Tiptoe · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/tiptoe/art/mark.webp"', html)
+            self.assertIn(f'href="{prefix}/tiptoe.css"', html)
+            self.assertIn(f'src="{prefix}/src/features/tiptoe/art/title.webp"', html)
+            self.assertRegex(html, r'<button data-ot="sound"[^>]*aria-pressed="false"')
+            tiptoe = output / prefix.lstrip("/") / "src/features/tiptoe/art"
+            for image in ["table", "spread", "feast", "portrait", "title", "mark", "plaque", "valencia",
+                          "portrait-spread", "portrait-feast", "ring-front", "ring-back", "clove",
+                          "saucer", "crumb", "glazed", "runner"]:
+                self.assertTrue((tiptoe / f"{image}.webp").is_file())
+            self.assertIn(f'src="{prefix}/src/features/woodpecker/art/mark.webp"', html)
             self.assertIn(f'href="{prefix}/woodpecker.css"', html)
             self.assertIn(f'src="{prefix}/src/features/woodpecker/art/title.webp"', html)
             self.assertRegex(html, r'<button id="wp-audio"[^>]*aria-pressed="false"')
@@ -423,6 +432,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "orange-on-tiptoe")
+            self.assertNotIn("orange-on-tiptoe", menu)
             self.assertEqual(menu.pop(0), "woodpecker-pinball")
             self.assertNotIn("woodpecker-pinball", menu)
             self.assertEqual(menu.pop(0), "ice-cream-atlas")

@@ -3,11 +3,33 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Woodpecker Pinball (v0.80.0)
+## Orange on Tiptoe (v0.81.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=woodpecker-pinball`. No install or build needed.
+`/?game=orange-on-tiptoe`. No install or build needed.
+
+- Tap a clove to cycle its length, drag it out of the orange or push it
+  in. The six matching sliders work by tap or vertical drag. The stitches
+  show where each foot lands. After six steps the pattern repeats.
+- **Roll** to the saucer. Long cloves lift the peel over gingerbread. A
+  silver ring needs room for both the foot and the opposite clove. If
+  you catch, watch for the contact mark, adjust and try again. Choose
+  a course from the title or finish one to advance to the next table.
+- Select with **1–6**, **A/D** or **←/→**, change length with **W/S**
+  or **↑/↓**. **Space / Enter** rolls or stops, **Z / U** undoes, **R**
+  retries, **H** hints, **M** toggles sound (initially off) and **?** opens
+  Help. **P** pauses and offers reduced motion.
+
+Canvas 2D layers the orange between the two halves of a silver ring.
+The six tips share a repeating pivot cycle, sampled at fixed angles for
+collision checks and hints. Tests cover all 729 settings per course.
+The artwork includes original fal.ai stills, Web Audio synthesizes the
+table sounds, and Spectral and Afacad Flux are local SIL Open Font License fonts.
+
+## Woodpecker Pinball (v0.80.0)
+
+Open `/?game=woodpecker-pinball` to play.
 
 - Tap the oak to peck a hole before or during a shot. Try the ring on
   the dotted path first. Pull the plunger or press **Launch**. **Hold**
