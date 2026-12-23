@@ -349,7 +349,7 @@ body:has(#recoil:not([hidden])) .history-dialog { font-family: var(--sans); }
 #recoil .eva-row button { padding-inline: 16px; }
 #eva-sheet { width: min(510px, 94vw); max-height: 92svh; }
 #eva-sheet::backdrop { background: #020711ba; }
-#eva-sheet [data-rr=close] { position: absolute; right: 10px; top: 8px; width: 42px; font-size: 25px; }
+#eva-sheet > [data-rr=close] { position: absolute; right: 10px; top: 8px; width: 42px; font-size: 25px; }
 #eva-sheet .eva-list { display: grid; gap: 7px; }
 #eva-sheet .eva-list button {
   gap: 12px;
