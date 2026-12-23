@@ -2385,14 +2385,15 @@
   },
   {
     "id": "the-last-elevator-button",
-    "status": "queued",
+    "status": "in_progress",
     "title": "The Last Elevator Button",
     "description": "Each elevator stop erases the floor you just left. Save a staircase, a window, or a very confused janitor at each stop and use what you saved to get everyone to the roof.",
     "prompt": "Add The Last Elevator Button. Every time the elevator stops, the floor you just left disappears. You can carry one thing out with you: a staircase, a window, or a very confused janitor. Get everyone to the roof using only what you saved.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134520518518903270",
     "plannedVersion": "v0.77.0",
-    "queuedAt": "2026-12-20T11:42:00Z"
+    "queuedAt": "2026-12-20T11:42:00Z",
+    "startedAt": "2026-12-23T04:59:31Z"
   },
   {
     "id": "crow-shift",
