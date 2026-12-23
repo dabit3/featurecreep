@@ -3,11 +3,33 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## North Is a Teaspoon (v0.76.0)
+## The Last Elevator Button (v0.77.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=north-is-a-teaspoon`. No install or build needed.
+`/?game=the-last-elevator-button`. No install or build needed.
+
+- Pick up one thing on the current floor, then press a brass button.
+  The floor you leave disappears, along with anything you didn't save.
+- Tap a glowing exit to send everyone there upstairs. A staircase can
+  bridge a missing story. A window opens onto a ledge two floors up.
+  The janitor mops up and unlocks a service door. Get him and the
+  four tenants to the roof, then take the cab to **6**.
+- Select with **1–6**, **↑ / ↓** or **W / S**, then ride with **Enter**
+  or **Space**. **Q / E** take or swap the first or last item; **E** fits
+  matching cargo. **Tab** selects individual controls.
+- **H** rings for a hint, **Z / U** undoes an action and **R** restarts
+  the building. **M** toggles synthesized audio (off by default). **P /
+  Esc** pauses and **?** opens Help. Both menus offer reduced motion
+  and a reset to Building I.
+
+The Art Deco cutaway layers original fal.ai miniatures with the Web
+Animations API. Josefin Sans and Libre Franklin are served locally
+under the SIL Open Font License.
+
+## North Is a Teaspoon (v0.76.0)
+
+Open `/?game=north-is-a-teaspoon` to play.
 
 - Tap the silverware or drag it along the stitched arrows. The compass
   points to the nearest spoon. Gravity follows the red needle as it swings.

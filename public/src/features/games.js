@@ -1,4 +1,8 @@
 export const gamePages = {
+  'the-last-elevator-button': {
+    title: 'The Last Elevator Button', section: '#elevator', fallback: '#lb-error',
+    icon: './elevator/art/mark.webp',
+  },
   'north-is-a-teaspoon': {
     title: 'North Is a Teaspoon', section: '#teaspoon', fallback: '#nt-error',
     icon: './teaspoon/art/mark.webp',
@@ -299,5 +303,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'north-is-a-teaspoon';
+  return Object.hasOwn(gamePages, game) ? game : 'the-last-elevator-button';
 }
