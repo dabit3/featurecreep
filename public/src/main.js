@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'north-is-a-teaspoon') {
+  if (game === 'the-last-elevator-button') {
+    const { mountElevator } = await import('./features/elevator/index.js');
+    await mountElevator(section);
+  } else if (game === 'north-is-a-teaspoon') {
     const { mountTeaspoon } = await import('./features/teaspoon/index.js');
     await mountTeaspoon(section);
   } else if (game === 'the-pin-that-holds-tuesday') {

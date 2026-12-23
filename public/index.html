@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#faf3e2" />
-    <meta name="description" content="Slide the silverware to steer gravity and roll a blueberry home. Save the big spoon for last or breakfast goes sideways." />
-    <title>North Is a Teaspoon · FeatureCreep</title>
-    <link rel="icon" href="/src/features/teaspoon/art/mark.webp" />
+    <meta name="theme-color" content="#103238" />
+    <meta name="description" content="Every elevator stop erases the floor you left. Save a staircase, a window or a confused janitor and get everyone to the roof." />
+    <title>The Last Elevator Button · FeatureCreep</title>
+    <link rel="icon" href="/src/features/elevator/art/mark.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -83,6 +83,7 @@
     <link rel="stylesheet" href="/ghost.css" />
     <link rel="stylesheet" href="/express.css" />
     <link rel="stylesheet" href="/teaspoon.css" />
+    <link rel="stylesheet" href="/elevator.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -92,6 +93,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=the-last-elevator-button" data-game="the-last-elevator-button">The Last Elevator Button</a>
         <a href="/?game=north-is-a-teaspoon" data-game="north-is-a-teaspoon">North Is a Teaspoon</a>
         <a href="/?game=the-pin-that-holds-tuesday" data-game="the-pin-that-holds-tuesday">The Pin That Holds Tuesday</a>
         <a href="/?game=ghost-for-sale" data-game="ghost-for-sale">Ghost for Sale</a>
@@ -168,6 +170,86 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="elevator" aria-label="The Last Elevator Button" hidden>
+      <header class="lb-header">
+        <a class="lb-brand" href="/?game=the-last-elevator-button" aria-label="FeatureCreep — The Last Elevator Button">
+          <img src="/src/features/elevator/art/mark.webp" alt="" width="240" height="261" />
+          <span>FeatureCreep</span>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <button id="lb-sound" data-lb="sound" aria-label="Sound" title="Sound (M)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="lb-muted" d="m16 10 5 5m0-5-5 5"/><path class="lb-audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+        </button>
+        <button data-lb="help" aria-label="Help" aria-haspopup="dialog" title="How to play (?)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.6 2.6Q12 12.5 12 14m0 2.8v.1"/></svg><span>Help</span>
+        </button>
+        <button data-lb="pause" aria-label="Pause" aria-haspopup="dialog" title="Pause (P)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg><span>Pause</span>
+        </button>
+      </header>
+      <div class="lb-station">
+        <h1><img src="/src/features/elevator/art/title.webp" alt="The Last Elevator Button" width="930" height="619" /></h1>
+        <section id="lb-tower" tabindex="-1" aria-label="Elevator and floors" aria-describedby="lb-notice">
+          <div class="lb-shaft"></div>
+          <div id="lb-floors"></div>
+          <div id="lb-car" aria-hidden="true"></div>
+          <div id="lb-terrace">Roof Terrace <span id="lb-count">0 / 5</span></div>
+          <p id="lb-error" hidden>The lift is out of service. <a href="/?game=the-last-elevator-button">Try again</a></p>
+        </section>
+        <section class="lb-report" aria-live="polite" aria-atomic="true">
+          <div>
+            <h2><span id="lb-building"></span><span id="lb-name"></span></h2>
+            <p id="lb-notice">Calling the elevator…</p>
+          </div>
+          <button data-lb="next" hidden>Next building</button>
+        </section>
+        <section class="lb-panel" aria-label="Elevator controls">
+          <div class="lb-dial" aria-hidden="true">
+            <svg viewBox="0 0 300 120">
+              <g id="lb-scale"></g>
+              <g id="lb-needle"><path d="M144 96 150 44 156 96Z"/><circle cx="150" cy="96" r="8"/></g>
+            </svg>
+          </div>
+          <div id="lb-inventory"><span>In cab</span><strong id="lb-cargo">Empty</strong></div>
+          <div id="lb-buttons" role="group" aria-label="Ride to a floor"></div>
+          <div class="lb-tools">
+            <button data-lb="undo" title="Undo (Z or U)" aria-label="Undo" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 6 6 6M3 10h11a6 6 0 0 1 0 12h-3"/></svg>Undo
+            </button>
+            <button data-lb="retry" title="Retry building (R)" aria-label="Retry">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.2 7"/></svg>Retry
+            </button>
+            <button data-lb="hint" title="Ring for a hint (H)" aria-label="Hint">
+              <img src="/src/features/elevator/art/bell.webp" alt="" width="160" height="131" />Hint
+            </button>
+          </div>
+        </section>
+      </div>
+      <dialog id="lb-menu" aria-labelledby="lb-heading">
+        <div class="lb-kicker">The Last Elevator Button</div>
+        <h2 id="lb-heading"></h2>
+        <p id="lb-summary"></p>
+        <div id="lb-guide">
+          <p>Get everyone to the roof. Tap one thing on your floor to carry it or swap it. Press a numbered button to ride. <b>The floor you leave disappears</b> with everything on it.</p>
+          <p>Tap the glowing exit to send everyone on that floor up. Match the signs:</p>
+          <dl>
+            <dt>Staircase</dt><dd>Climb to the next standing floor, even across one missing story.</dd>
+            <dt>Window</dt><dd>Slip past a sealed wall onto the ledge two floors up.</dd>
+            <dt>Janitor</dt><dd>He mops spills and unlocks the hatch one floor up. He has to get out, too!</dd>
+          </dl>
+          <p>Leave no one behind. When everyone is safe, press <b>6</b> for your own ride to the terrace.</p>
+          <p class="lb-keys"><b>1–6 / ↑ ↓ / W S</b> select a stop · <b>Enter / Space</b> confirm · <b>Q / E</b> take, swap or fit · <b>Tab</b> focus a control · <b>Z / U</b> undo · <b>R</b> retry · <b>H</b> hint · <b>M</b> sound · <b>P</b> pause</p>
+        </div>
+        <label id="lb-motion-label"><input type="checkbox" id="lb-motion" /> Reduce motion</label>
+        <div class="lb-actions">
+          <button data-lb="resume">Resume</button>
+          <button data-lb="reset">Reset game</button>
+        </div>
+        <a class="lb-credit" href="https://x.com/jhahimanshu653/status/2134520518518903270" target="_blank" rel="noopener noreferrer">Suggested by @jhahimanshu653 ↗</a>
+      </dialog>
+    </main>
     <main id="teaspoon" aria-label="North Is a Teaspoon" hidden>
       <div class="nt-garnish" aria-hidden="true">
         <i class="nt-napkin"></i><i class="nt-croissant"></i><i class="nt-sprig"></i>
@@ -6579,7 +6661,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.76.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.77.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
