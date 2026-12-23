@@ -133,6 +133,23 @@ test('the arch rejects a high mast; a lower tide frees it and the reef needs a n
   assert.equal(score(harbors[0], mel('1875456')).end.won, true);
 });
 
+test('a spare pin sets up passage when no single note can clear the arch', () => {
+  const harbor = harbors[2];
+  let { end: state, pins } = score(harbor, mel('8638'));
+  assert.equal(state.impact, 'arch');
+  assert.equal(state.tide, 78);
+  assert.equal(suggestion(harbor, state, pins.length), 0);
+  assert.equal(suggestion(harbor, state, pins.length + 1), null);
+  for (let used = pins.length; used < capacity(harbor); used++) {
+    const hint = suggestion(harbor, state, used);
+    assert.notEqual(hint, null);
+    state = advance(harbor, state, hint);
+  }
+  assert.ok(state.won);
+  const stranded = score(harbor, mel('111'));
+  assert.equal(suggestion(harbor, stranded.end, stranded.pins.length), null);
+});
+
 test('saved tunes must be complete, bounded and composed of valid pins', () => {
   const h = harbors[0];
   const won = mel(clean[0]);

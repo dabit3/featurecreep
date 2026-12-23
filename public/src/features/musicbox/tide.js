@@ -95,9 +95,10 @@ export function savedScore(harbor, data) {
   return song.end.won && song.pins.length === data.length ? song : null;
 }
 
-export function suggestion(harbor, state) {
+export function suggestion(harbor, state, pinsUsed = state.step) {
   const gate = harbor.legs[state.step];
-  if (!gate) return null;
+  const spare = capacity(harbor) - pinsUsed - (harbor.legs.length - state.step);
+  if (!gate || spare < 0) return null;
   const middle = (gate.low + gate.high) / 2;
   let best = null;
   let cost = Infinity;
@@ -110,7 +111,9 @@ export function suggestion(harbor, state) {
       best = note;
     }
   }
-  return best;
+  if (best !== null || !spare) return best;
+  // The entire scale misses the gate. Spend one pin pulling toward its range.
+  return tideAfter(state.tide, 0) > gate.high ? 0 : notes.length - 1;
 }
 
 export const clamp = x => Math.max(0, Math.min(x, 1));

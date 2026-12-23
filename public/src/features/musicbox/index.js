@@ -107,7 +107,10 @@ export async function mountMusicBox(root) {
     } else if (full) {
       message('Cylinder full. Undo a note, edit a pin or retry.', 'impact');
     } else if (hint !== null) {
-      message('Pluck ' + notes[hint] + ' (key ' + (hint + 1) + ') to reach tide ' + tideAfter(frame.tide, hint) + '.', 'hint');
+      const tide = tideAfter(frame.tide, hint);
+      const setup = tide < gate.low || tide > gate.high;
+      message(setup ? 'Use a spare pin: pluck ' + notes[hint] + ' to set up the next pull.'
+        : 'Pluck ' + notes[hint] + ' (key ' + (hint + 1) + ') to reach tide ' + tide + '.', 'hint');
     } else if (frame.impact) {
       message({
         ground: 'Keel stuck. Try a higher note or undo.',
@@ -225,7 +228,7 @@ export async function mountMusicBox(root) {
       celebrated = false;
       display();
     } else if (action === 'hint' && !cmd('hint').disabled) {
-      hint = suggestion(site, song.end);
+      hint = suggestion(site, song.end, song.pins.length);
       update(song.end, song.pins.length);
       if (hint === null) message('Undo the last pull and try another note.', 'hint');
     }
