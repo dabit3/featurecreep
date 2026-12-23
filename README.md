@@ -3,11 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Shade Courier (v0.85.0)
+## Five Fries (v0.86.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=shade-courier`. No install or build needed.
+`/?game=five-fries`. No install or build needed.
+
+- Drag a fry to the mouth in your notebook, tap the carton or press
+  **E / ↓ / Enter**. Start in green to finish chewing unseen.
+- For a close call, eat in gold or hold a fry until the teacher turns.
+  Flick up, tap **Raise hand** or press **Space / ↑ / W**. Pick a fingertip
+  (**1–5**) and lock in the answer with **Enter**. Each correct answer
+  moves you closer to the board. Five earn Student of the Month.
+- **P** pauses, **R** retries, **H** hints and **?** opens Help with
+  reduced motion. **M** toggles sound, initially off.
+
+Layered classroom artwork moves past the desk as you advance. Web Audio
+synthesizes the chalk, crunches, teacher and bell. Original fal.ai art
+with DynaPuff, Gochi Hand, Kalam and Figtree (SIL OFL).
+
+## Shade Courier (v0.85.0)
+
+Open `/?game=shade-courier` to play.
 
 - Drag a rooftop sign sideways or turn its brass dial. Each sign turns
   the next one in reverse. Shade the snowman's feet before pressing **Play**.

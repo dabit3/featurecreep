@@ -2639,15 +2639,27 @@
   },
   {
     "id": "five-fries",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Five Fries",
     "description": "Sneak five fries in math class. When the teacher turns, flick up to raise your hand and answer on your fingers. Five close calls earn you Student of the Month.",
     "prompt": "Sneak 5 fries in math class. Drag to eat. If the teacher turns mid-bite, flick up to raise your hand. Answer with your fingers while you chew. Each correct answer moves you up a row. Perfect stealth? \"Needs to participate more.\" Five close calls? Student of the Month.",
     "author": "@RumKevin75010",
     "sourceUrl": "https://x.com/RumKevin75010/status/2134547939775394128",
-    "plannedVersion": "v0.86.0",
     "queuedAt": "2026-12-20T13:57:00Z",
-    "startedAt": "2026-12-23T15:05:32Z"
+    "startedAt": "2026-12-23T15:05:32Z",
+    "version": "v0.86.0",
+    "shippedAt": "2026-12-23T16:02:41Z",
+    "screenshots": [
+      { "src": "/media/v0.86.0/back-row.webp", "alt": "Five crinkle fries wait beside a notebook in the back row while the teacher writes on the board." },
+      { "src": "/media/v0.86.0/head-turn.webp", "alt": "A glint on the teacher’s glasses and a red warning signal a close call mid-bite." },
+      { "src": "/media/v0.86.0/portrait.webp", "alt": "In portrait view, five numbered fingertips are ready to answer 2 + 3 while the student chews." },
+      { "src": "/media/v0.86.0/front-row.webp", "alt": "Four correct answers later, one fry remains in the front row." }
+    ],
+    "video": {
+      "src": "/media/v0.86.0/five-close-calls.mp4",
+      "poster": "/media/v0.86.0/back-row.webp",
+      "caption": "Risk a bite at every turn, answer on your fingers and earn Student of the Month. Recorded in Chromium at 1.75× playback speed."
+    }
   },
   {
     "id": "four-lanterns",
