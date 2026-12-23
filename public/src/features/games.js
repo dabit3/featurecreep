@@ -1,4 +1,8 @@
 export const gamePages = {
+  'four-lanterns': {
+    title: 'Four Lanterns', section: '#lanterns', fallback: '#fl-error',
+    icon: './lanterns/art/insignia.webp',
+  },
   'five-fries': {
     title: 'Five Fries', section: '#fries', fallback: '#ff-error',
     icon: './fries/art/badge.webp',
@@ -339,5 +343,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'five-fries';
+  return Object.hasOwn(gamePages, game) ? game : 'four-lanterns';
 }
