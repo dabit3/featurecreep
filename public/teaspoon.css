@@ -1,0 +1,460 @@
+@font-face {
+  font-family: "Golos Text";
+  src: url("./fonts/golostext.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Literata;
+  src: url("./fonts/literata.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gochi Hand";
+  src: url("./fonts/gochihand.woff2") format("woff2");
+  font-display: swap;
+}
+
+body:has(#teaspoon:not([hidden])) {
+  color-scheme: light;
+  --nt-red: #bc321b;
+  --nt-blue: #103c8a;
+  --nt-script: "Gochi Hand", cursive;
+  --paper: #faf3e2;
+  --night: #fffbef;
+  --ink: #122e5c;
+  --accent: #c03813;
+  --amber: #ab311b;
+  --signal: #187363;
+  --line: #1a407033;
+  --muted: #344b68;
+  --sans: "Golos Text", system-ui, sans-serif;
+  --display: Literata, Georgia, serif;
+  --edge: clamp(14px, 3.4vw, 80px);
+  --nt-head: clamp(60px, 9svh, 94px);
+  --nt-foot: clamp(42px, 6svh, 62px);
+  font-family: var(--sans);
+  background: var(--paper) url("./src/features/teaspoon/art/linen.webp") center / cover;
+}
+#teaspoon:not([hidden]) {
+  --tools: clamp(46px, 7svh, 76px);
+  --gap: clamp(18px, 3.7vw, 80px);
+  --side: clamp(260px, min(25vw, 40svh), 440px);
+  --space: calc(100svh - var(--nt-foot) - var(--nt-head) - var(--tools) - 14px);
+  --board: min(1440px, 100vw - 2 * var(--edge) - var(--side) - var(--gap), var(--space) * 4 / 3);
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--nt-head) 0 var(--nt-foot);
+  isolation: isolate;
+  overflow: clip;
+}
+#teaspoon [hidden] { display: none; }
+.nt-garnish { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.nt-garnish i {
+  position: absolute;
+  display: block;
+  background: center / contain no-repeat;
+  filter: drop-shadow(2px 4px 2px #69370a47) drop-shadow(7px 13px 6px #64320644);
+}
+.nt-garnish .nt-napkin {
+  width: 26vmin;
+  aspect-ratio: 482/680;
+  bottom: -7vmin;
+  left: -15vmin;
+  transform: rotate(-23deg);
+  background-image: url("./src/features/teaspoon/art/napkin.webp");
+}
+.nt-garnish .nt-croissant {
+  width: 24vmin;
+  aspect-ratio: 2;
+  transform: rotate(-28deg);
+  bottom: 10vmin;
+  left: -10vmin;
+  background-image: url("./src/features/teaspoon/art/croissant.webp");
+}
+.nt-garnish .nt-orange {
+  width: 16vmin;
+  aspect-ratio: 1;
+  bottom: 6.5vmin;
+  right: -10vmin;
+  transform: rotate(51deg);
+  background-image: url("./src/features/teaspoon/art/orange.webp");
+}
+.nt-garnish .nt-mint {
+  width: 9vmin;
+  aspect-ratio: 1;
+  bottom: 17vmin;
+  right: -5.8vmin;
+  transform: rotate(32deg);
+  background-image: url("./src/features/teaspoon/art/mint.webp");
+}
+.nt-garnish .nt-sprig {
+  width: 34vmin;
+  aspect-ratio: 1.4;
+  top: -18vmin;
+  right: -22vmin;
+  transform: rotate(-15deg);
+  background-image: url("./src/features/teaspoon/art/sprig.webp");
+}
+
+#teaspoon button, #teaspoon header a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 6px;
+  gap: 7px;
+  color: var(--nt-blue);
+  background: transparent;
+  border: 0;
+  font-weight: 600;
+  font-size: clamp(15px, 1.15vw, 19px);
+  border-radius: 7px;
+  touch-action: manipulation;
+}
+#teaspoon button:hover:not(:disabled), #teaspoon button[aria-expanded="true"] { color: var(--nt-red); }
+#teaspoon button:active:not(:disabled) { transform: translateY(1px); }
+#teaspoon button:disabled { cursor: default; opacity: .47; }
+#teaspoon button svg {
+  display: block;
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#teaspoon header {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 32px);
+  height: var(--nt-head);
+  inset: 0 var(--edge) auto;
+  text-shadow: 0 1px 4px #fff;
+}
+#teaspoon header a { padding: 0; }
+#teaspoon header button { text-shadow: 0 1px 6px #fff, 0 0 8px #fff; }
+#teaspoon header button svg { filter: drop-shadow(0 1px 3px #fff); }
+#teaspoon header img:first-child { height: clamp(35px, 5.8svh, 60px); width: auto; }
+#teaspoon header img + img { width: clamp(124px, 11vw, 210px); height: auto; }
+#teaspoon .games-button::before { margin-right: 1.1vw; height: 1.4em; border-color: #17366a4d; }
+#teaspoon .games-button svg { width: 1em; height: 1em; }
+#nt-sound { margin-left: auto; }
+#nt-sound[aria-pressed="true"] .nt-off, #nt-sound[aria-pressed="false"] .nt-on { display: none; }
+
+.nt-setting {
+  position: relative;
+  display: grid;
+  height: calc(var(--space) + var(--tools));
+  grid-template:
+    "title mat" calc(var(--space) * .495)
+    "card mat" auto
+    "clue mat" minmax(0, 1fr)
+    ". tools" var(--tools)
+    / var(--side) var(--board);
+  column-gap: var(--gap);
+  text-align: center;
+  color: var(--nt-blue);
+  align-items: center;
+}
+#teaspoon h1 { margin: 0; align-self: end; grid-area: title; }
+#teaspoon h1 img {
+  display: block;
+  width: min(100%, 35svh);
+  height: auto;
+  margin: 0 auto;
+  transform: rotate(-3deg);
+}
+.nt-card { grid-area: card; padding-top: clamp(14px, 3svh, 54px); }
+.nt-course {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .9em;
+  text-transform: uppercase;
+  color: var(--nt-red);
+  font-size: clamp(12px, min(1.1vw, 1.75svh), 19px);
+  font-weight: 750;
+  letter-spacing: .16em;
+}
+.nt-course::before, .nt-course::after {
+  content: "";
+  width: 2.4em;
+  height: .46em;
+  background: currentColor;
+  clip-path: polygon(0 45%, 86% 28%, 93% 1%, 100% 50%, 93% 100%, 86% 72%, 10% 60%);
+}
+.nt-course::after { transform: rotate(180deg); }
+#teaspoon h2 {
+  font: 750 clamp(23px, min(2.08vw, 3.2svh), 40px)/1.18 var(--display);
+  color: var(--nt-blue);
+  letter-spacing: -.045em;
+  text-transform: none;
+  margin: .38em 0 .64em;
+  text-wrap: balance;
+}
+#nt-goal {
+  max-width: 19em;
+  font: 500 clamp(16px, min(1.35vw, 2.19svh), 23px)/1.47 var(--sans);
+  color: var(--ink);
+  text-wrap: pretty;
+  margin: 0 auto;
+}
+.nt-clue { grid-area: clue; position: relative; align-self: start; margin-top: clamp(6px, 1.8svh, 25px); }
+#nt-short { display: none; }
+#teaspoon [data-nt="hint"] {
+  color: var(--nt-red);
+  font: 400 clamp(20px, 1.6vw, 29px)/1 var(--nt-script);
+  transform: rotate(-3deg);
+}
+#teaspoon [data-nt="hint"] svg { width: 1em; height: 1em; }
+#teaspoon [data-nt="hint"]:hover { color: var(--nt-blue); }
+#nt-hint {
+  position: absolute;
+  width: 100%;
+  margin: 0;
+  top: 100%;
+  color: var(--ink);
+  font-size: clamp(14px, 1.05vw, 19px);
+  text-wrap: balance;
+  line-height: 1.35;
+}
+#teaspoon #nt-next, #teaspoon [data-nt="continue"] {
+  margin-top: 1.1em;
+  min-height: 46px;
+  padding-inline: 1.4em;
+  background: var(--nt-blue);
+  color: white;
+  border-radius: 30px;
+  box-shadow: 0 3px 0 #061f51, 2px 6px 10px #532f0e33;
+}
+#teaspoon #nt-next:hover, #teaspoon [data-nt="continue"]:hover { background: var(--nt-red); color: white; box-shadow: 0 3px 0 #841808; }
+#teaspoon[data-phase="spill"] #nt-name { color: var(--nt-red); }
+.nt-mat {
+  position: relative;
+  grid-area: mat;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #fff9ed50;
+  border-radius: 1.8%;
+  box-shadow: inset 0 0 30px #bc83580e;
+}
+#nt-table {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  outline: none;
+}
+#nt-utensils button { position: absolute; opacity: 0; width: 6%; height: 8%; pointer-events: none; }
+#nt-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#nt-loading, #nt-error { position: absolute; inset: 40% 0 auto; font: 1.45rem var(--nt-script); }
+#nt-error a { color: var(--nt-red); }
+.nt-mat:has(#nt-error:not([hidden])) #nt-loading { display: none; }
+.nt-tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 40px);
+  padding: 0 1%;
+}
+.nt-count { display: flex; gap: 1em; align-items: center; margin-right: auto; font-size: clamp(14px, 1.2vw, 20px); }
+#nt-par { border-left: 1px solid #183b6a6b; padding-left: 1em; line-height: 1; color: var(--muted); }
+#teaspoon .nt-tools button { padding: 0 3px; }
+#teaspoon kbd { font: 500 .75em/1.5 var(--sans); border: 1px solid #143a7a66; border-bottom-width: 2px; border-radius: 4px; width: 1.7em; }
+
+#nt-menu {
+  width: min(470px, 91vw);
+  max-height: 91svh;
+  padding: clamp(20px, 3vw, 32px);
+  color: var(--ink);
+  background: #fffaf0 url("./src/features/teaspoon/art/linen.webp") 32% 42% / 260% auto;
+  border: 6px double var(--nt-blue);
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 8px 18px 38px #20170f55;
+}
+#teaspoon #nt-menu h2 { font-size: 29px; }
+#nt-menu p { margin: 1em auto; font-size: 15px; line-height: 1.45; }
+#nt-guide { text-align: left; }
+#nt-prefs, .nt-decide { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+#nt-prefs { border-block: 1px dashed var(--line); }
+#nt-prefs label { display: flex; align-items: center; gap: .4em; font-size: 14px; cursor: pointer; min-height: 40px; }
+#nt-motion { accent-color: var(--nt-blue); width: 18px; height: 18px; }
+#teaspoon #nt-prefs button { font-size: 14px; color: var(--nt-red); }
+#teaspoon .nt-decide { margin-top: 18px; }
+#teaspoon [data-nt="continue"] { margin: 0 auto; }
+#teaspoon [data-nt="back"]:not([hidden]) + button { margin: 0; }
+body:has(#teaspoon:not([hidden])) .site-footer {
+  inset: auto var(--edge) 0;
+  height: var(--nt-foot);
+  color: var(--ink);
+  text-shadow: 0 1px 4px #fffaf0, 0 0 7px #fffaf0;
+}
+body:has(#teaspoon:not([hidden])) .footer-meta {
+  background: #fff8e7e6;
+  border-radius: 20px;
+  padding: 0 14px;
+  margin-left: -12px;
+  height: min(34px, var(--nt-foot));
+}
+body:has(#teaspoon:not([hidden])) :is(.history-trigger, .devin-credit) {
+  text-shadow: inherit;
+  font-weight: 600;
+  min-height: var(--nt-foot);
+}
+body:has(#teaspoon:not([hidden])) :is(.history-trigger, .devin-credit):hover { color: var(--nt-red); }
+body:has(#teaspoon:not([hidden])) dialog::backdrop { background: #101d3b80; }
+body:has(#teaspoon:not([hidden])) #games-menu {
+  background: var(--night);
+  border-radius: 4px;
+  border: 4px double var(--nt-blue);
+  padding: 6px 10px;
+  width: min(286px, 95vw);
+  max-height: calc(100svh - var(--nt-head) - 12px);
+}
+body:has(#teaspoon:not([hidden])) #games-menu a {
+  border-radius: 0;
+  border-bottom: 1px dashed var(--line);
+}
+body:has(#teaspoon:not([hidden])) #games-menu a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--nt-red);
+  background: #ffedcb;
+}
+body:has(#teaspoon:not([hidden])) #history-title { text-transform: none; letter-spacing: -.05em; font-weight: 750; color: var(--nt-blue); }
+body:has(#teaspoon:not([hidden])) .feature-entry h3 { font: 700 20px/1.25 var(--display); }
+body:has(#teaspoon:not([hidden])) .feature-entry video { background: #122e5c; }
+
+@media (pointer: coarse), (max-width: 860px) {
+  #teaspoon kbd { display: none; }
+}
+@media (max-width: 950px), (max-height: 670px) {
+  body:has(#teaspoon:not([hidden])) { --nt-head: 56px; --nt-foot: 38px; --edge: 2.5vw; }
+  #teaspoon:not([hidden]) { --side: 240px; --tools: 44px; --gap: 2vw; }
+  #teaspoon header button, #teaspoon .nt-tools button { font-size: 14px; }
+  #teaspoon header img + img { width: 114px; }
+  #teaspoon h1 img { width: min(90%, 28svh); }
+  .nt-card { padding-top: 14px; }
+  #teaspoon h2 { font-size: 21px; }
+  #nt-goal { font-size: 15px; }
+  .nt-clue { margin-top: 0; }
+}
+@media (max-height: 550px) and (min-width: 601px) {
+  body:has(#teaspoon:not([hidden])) { --nt-head: 42px; --nt-foot: 30px; }
+  #teaspoon:not([hidden]) { --space: calc(100svh - 80px); --side: 235px; --gap: 4vw; }
+  .nt-setting {
+    height: var(--space);
+    grid-template-areas: "title mat" "card mat" "clue mat" "tools mat";
+    grid-template-rows: 1fr auto auto auto;
+  }
+  #teaspoon header img:first-child { height: 29px; }
+  #teaspoon header img + img { width: 100px; }
+  .nt-garnish .nt-croissant { bottom: 8vmin; }
+  #teaspoon h1 { align-self: center; }
+  #teaspoon h1 img { width: clamp(76px, 29svh, 146px); }
+  .nt-card { padding-top: 5px; }
+  .nt-course { font-size: 10px; }
+  #teaspoon h2 { font-size: 18px; margin: .25em 0 .42em; }
+  #nt-goal { font-size: 13px; line-height: 1.32; }
+  #teaspoon #nt-next { font-size: 14px; min-height: 34px; margin-top: 8px; }
+  #nt-hint { position: static; font-size: 12px; }
+  #teaspoon [data-nt="hint"] { min-height: 34px; font-size: 17px; }
+  .nt-tools { gap: 8px; }
+  #teaspoon .nt-tools button { min-height: 36px; gap: 5px; padding: 0; font-size: 13px; }
+  #nt-par { display: none; }
+  .nt-count { font-size: 13px; }
+  #teaspoon:has(#nt-hint:not([hidden])) #nt-goal { display: none; }
+}
+@media (max-width: 600px), (max-aspect-ratio: 9/10) {
+  body:has(#teaspoon:not([hidden])) { --nt-head: 58px; --nt-foot: 44px; --edge: 3.5vw; }
+  #teaspoon:not([hidden]) {
+    --tools: 54px;
+    --intro: clamp(170px, 23svh, 286px);
+    --clues: clamp(50px, 10svh, 90px);
+    --board: min(98vw, (100svh - 160px - var(--intro) - var(--clues)) * 4 / 3);
+  }
+  .nt-setting {
+    height: auto;
+    width: var(--board);
+    grid-template:
+      "title card" var(--intro)
+      "mat mat" auto
+      "tools tools" var(--tools)
+      "clue clue" var(--clues)
+      / 41% 59%;
+    column-gap: 0;
+  }
+  #teaspoon h1 { align-self: center; padding: 1.3svh 0 2svh; }
+  #teaspoon h1 img { width: min(97%, var(--intro) - 18px); }
+  .nt-card { padding: 1svh 3vw 2svh 1vw; }
+  .nt-course { font-size: clamp(10px, 2.7vw, 15px); }
+  #teaspoon h2 { font-size: clamp(17px, 4.7vw, 27px); margin: .35em auto .6em; }
+  #nt-goal { font-size: clamp(13px, 3.6vw, 19px); line-height: 1.37; }
+  #teaspoon #nt-next { font-size: 14px; min-height: 36px; margin-top: 10px; }
+  .nt-clue { padding-inline: 10%; margin-top: 0; }
+  #nt-hint { position: static; }
+  .nt-tools { padding: 0 4%; gap: 13px; }
+  #teaspoon .nt-tools button { font-size: 15px; }
+  .nt-count { gap: .6em; }
+  #nt-par { padding-left: .6em; }
+  .nt-garnish .nt-napkin { width: 48vmin; bottom: -42vmin; left: -20vmin; }
+  .nt-garnish .nt-croissant { width: 38vmin; bottom: 9vmin; left: -13vmin; }
+  .nt-garnish .nt-orange { width: 27vmin; right: -12vmin; bottom: 11vmin; }
+  .nt-garnish .nt-mint { width: 14vmin; bottom: 27vmin; right: -7vmin; }
+}
+@media (max-width: 600px) {
+  #teaspoon header { gap: 3px; }
+  #teaspoon header a { gap: 3px; }
+  #teaspoon header img:first-child { height: 33px; }
+  #teaspoon header img + img { width: clamp(80px, 24vw, 106px); }
+  #teaspoon header button { gap: 3px; min-width: 39px; padding: 0 4px; }
+  #teaspoon .games-button::before, #teaspoon header button span { display: none; }
+  #teaspoon header button:not(.games-button) svg { width: 22px; height: 22px; }
+  body:has(#teaspoon:not([hidden])) .devin-credit span:last-child { display: none; }
+  body:has(#teaspoon:not([hidden])) .version { margin-right: 2px; padding-right: 10px; }
+}
+@media (max-width: 600px) and (max-height: 690px) {
+  body:has(#teaspoon:not([hidden])) { --nt-head: 44px; --nt-foot: 32px; }
+  #teaspoon:not([hidden]) {
+    --tools: 40px;
+    --intro: 146px;
+    --clues: 44px;
+    --board: min(98vw, (100svh - 310px) * 4 / 3);
+  }
+  .nt-clue { display: contents; }
+  #teaspoon [data-nt="hint"] { grid-area: clue; justify-self: center; }
+  .nt-setting:has(#nt-hint:not([hidden])) .nt-card { visibility: hidden; }
+  #nt-hint { grid-area: card; font-size: 14px; padding: 0 7px; }
+  #teaspoon h1 img { width: min(90%, 19svh); }
+  #nt-goal { font-size: 13px; }
+  .nt-garnish .nt-croissant, .nt-garnish .nt-mint, .nt-garnish .nt-orange, .nt-garnish .nt-napkin { display: none; }
+}
+@media (max-width: 600px) and (max-height: 540px) {
+  #teaspoon:not([hidden]) { --board: min(98vw, (100svh - 166px) * 4 / 3); }
+  .nt-setting {
+    grid-template:
+      "title card clue" 46px
+      "mat mat mat" auto
+      "tools tools tools" 40px
+      / 17% 58% 25%;
+  }
+  #teaspoon h1, .nt-card { padding: 0; }
+  #teaspoon h1 img { width: 42px; }
+  #teaspoon h2 { margin: 0; font-size: 14px; }
+  #nt-goal, #nt-par, #teaspoon .nt-card .nt-course { display: none; }
+  #nt-short { display: block; margin: .2em 0 0; font-size: 12px; }
+  .nt-setting:has(#nt-hint:not([hidden])) h1 { visibility: hidden; }
+  #teaspoon [data-nt="hint"] { font-size: 17px; gap: 3px; }
+  #teaspoon [data-nt="hint"] span { display: none; }
+  #teaspoon [data-nt="hint"]::after { content: "Hint"; }
+  #nt-hint { grid-area: 1 / 1 / 2 / 3; padding: 0; font-size: 12px; line-height: 1.2; }
+  #teaspoon #nt-next { position: absolute; right: 0; top: 2px; margin: 0; font-size: 12px; padding-inline: 8px; max-width: 25%; }
+  #teaspoon .nt-tools button { min-height: 36px; font-size: 13px; }
+}

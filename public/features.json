@@ -2358,15 +2358,30 @@
   },
   {
     "id": "north-is-a-teaspoon",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "North Is a Teaspoon",
     "description": "Gravity pulls toward the spoon nearest your compass. Slide the cutlery to roll a blueberry back into its bowl. Move the big spoon too early and breakfast falls sideways.",
     "prompt": "Add North Is a Teaspoon. Your compass points to the nearest spoon, and gravity follows the needle. Slide cutlery across a breakfast table to roll a blueberry back into its bowl. Move the big spoon too soon and the whole breakfast falls sideways.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134599099018322340",
-    "plannedVersion": "v0.76.0",
     "queuedAt": "2026-12-20T11:27:00Z",
-    "startedAt": "2026-12-23T03:45:00Z"
+    "startedAt": "2026-12-23T03:45:00Z",
+    "version": "v0.76.0",
+    "shippedAt": "2026-12-23T04:27:00Z",
+    "screenshots": [
+      { "src": "/media/v0.76.0/01-opening.webp", "alt": "The blueberry rests on a butter knife. A brass compass points to the teaspoon below it on the sunlit linen." },
+      { "src": "/media/v0.76.0/02-splash.webp", "alt": "An early tug on the ladle sends the dishes to the right and leaves a streak of spilled coffee." },
+      { "src": "/media/v0.76.0/03-rolling-left.webp", "alt": "The needle swings toward the first teaspoon and the blueberry rolls off the left end of the knife." },
+      { "src": "/media/v0.76.0/04-green-star.webp", "alt": "The second teaspoon draws the berry onto the green star. A gold arrow shows where to pull the ladle." },
+      { "src": "/media/v0.76.0/05-bowl-win.webp", "alt": "The blueberry lands in the blue and white bowl in three slides, right on par." },
+      { "src": "/media/v0.76.0/06-course-2-bank.webp", "alt": "In Butter Knife Bank, the blueberry meets a slanted knife above the fork and star." },
+      { "src": "/media/v0.76.0/07-course-3-opening.webp", "alt": "Sunday Brunch Ladle starts with the berry balanced on a fork between the serving spoon and an upright knife." }
+    ],
+    "video": {
+      "src": "/media/v0.76.0/north-is-a-teaspoon.mp4",
+      "poster": "/media/v0.76.0/01-opening.webp",
+      "caption": "The ladle tips breakfast sideways. Undo the spill, steer the berry to the star with two teaspoons, then pull the ladle to roll it home."
+    }
   },
   {
     "id": "the-last-elevator-button",
