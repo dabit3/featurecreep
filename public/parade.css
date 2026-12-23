@@ -61,6 +61,7 @@ body:has(#parade:not([hidden])) {
 #omr-street::before {
   content: '';
   z-index: -1;
+  pointer-events: none;
   background: linear-gradient(#1a0804d6, #36150d72 10%, transparent 31%, transparent 95%, #3f1e1359),
     radial-gradient(ellipse at center, transparent 54%, #250d0663);
 }
