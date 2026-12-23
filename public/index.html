@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fff0ce" />
-    <meta name="description" content="Turn three rooftop billboards to stitch their shadows together. Get a melting snowman across the sunlit square to Ice House Alley before noon." />
-    <title>Shade Courier · FeatureCreep</title>
-    <link rel="icon" href="/src/features/shade/art/mark.webp" />
+    <meta name="theme-color" content="#213943" />
+    <meta name="description" content="Sneak five fries in math class. Flick up before the teacher catches you, answer on your fingers and earn Student of the Month." />
+    <title>Five Fries · FeatureCreep</title>
+    <link rel="icon" href="/src/features/fries/art/badge.webp" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -92,6 +92,7 @@
     <link rel="stylesheet" href="/musicbox.css" />
     <link rel="stylesheet" href="/recoil.css" />
     <link rel="stylesheet" href="/shade.css" />
+    <link rel="stylesheet" href="/fries.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -101,6 +102,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=five-fries" data-game="five-fries">Five Fries</a>
         <a href="/?game=shade-courier" data-game="shade-courier">Shade Courier</a>
         <a href="/?game=recoil-rescue" data-game="recoil-rescue">Recoil Rescue</a>
         <a href="/?game=music-box-moon" data-game="music-box-moon">Music Box Moon</a>
@@ -186,6 +188,134 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="fries" aria-label="Five Fries" hidden>
+      <header class="ff-toolbar">
+        <div class="ff-tab">
+          <a class="ff-brand" href="/?game=five-fries" aria-label="FeatureCreep">
+            <img src="/src/features/fries/art/badge.webp" alt="" width="48" height="50" loading="lazy" />
+            <span>FeatureCreep</span>
+          </a>
+          <button class="games-button" aria-controls="games-menu" aria-haspopup="dialog" aria-expanded="false">
+            Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="ff-tab ff-tools">
+          <button data-ff="retry" aria-label="Retry" title="Retry (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span>Retry</span>
+          </button>
+          <button data-ff="hint" aria-pressed="false" aria-label="Hint" title="Hint (H)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-4-4-9a7 7 0 1 1 14 0c0 5-4 6-4 9ZM10 21h4m-2-5v-5m-2-2 2 2 2-2"/></svg><span>Hint</span>
+          </button>
+          <button data-ff="help" aria-haspopup="dialog" aria-label="Help" title="Help (?)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2.2m0 3v.1"/></svg><span>Help</span>
+          </button>
+          <button data-ff="sound" aria-pressed="false" aria-label="Unmute" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/>
+              <path class="ff-silent" d="m16 10 5 5m0-5-5 5"/><path class="ff-audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg><span>Unmute</span>
+          </button>
+          <button data-ff="pause" aria-label="Pause" title="Pause or resume (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ff-stop" d="M8 5v14m8-14v14"/><path class="ff-play" d="M6 4v16l13-8Z"/></svg><span>Pause</span>
+          </button>
+        </div>
+      </header>
+      <div class="ff-stage" tabindex="0" aria-label="Sneak five fries. E to eat, Space to raise your hand, 1–5 to answer, Enter to lock in.">
+        <div class="ff-room">
+          <div class="ff-camera">
+            <div class="ff-wall">
+              <div class="ff-board">
+                <h1><img src="/src/features/fries/art/title.webp" loading="lazy" alt="Five Fries" /></h1>
+                <div class="ff-work" aria-hidden="true">
+                  <span>9 − 5 = ?</span><span>2 × 2 = ?</span><span>6 ÷ 3 = ?</span>
+                  <svg viewBox="0 0 100 70"><path d="M14 56 42 9l43 47H14Zm9-1 4-7-7-4m20-34 4 46"/></svg>
+                </div>
+                <div class="ff-math" id="ff-problem" aria-live="polite">
+                  <span></span>
+                  <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M242 13C150-7 5 8 5 51s161 53 249 31 25-83-75-77"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="ff-teacher" aria-hidden="true">
+              <img alt="" /><i class="ff-glint"></i><i class="ff-dust"></i>
+            </div>
+          </div>
+          <div class="ff-class" aria-hidden="true"></div>
+          <div class="ff-signal" role="status">
+            <strong></strong><div class="ff-track"><i></i></div>
+          </div>
+        </div>
+        <div class="ff-desk">
+          <div class="ff-book">
+            <div class="ff-script">
+              <p id="ff-note"></p>
+              <svg class="ff-arrow" viewBox="0 0 164 44" aria-hidden="true"><path d="M4 8c38 27 99 34 151 4m-32-6 34 4-18 27M17 12 3 4"/></svg>
+              <small></small>
+            </div>
+            <div class="ff-face">
+              <img alt="Your mouth" />
+              <div class="ff-crumbs" aria-hidden="true"></div>
+              <div class="ff-chew" hidden><span>Chewing</span><div class="ff-track"><i></i></div></div>
+            </div>
+          </div>
+          <div class="ff-pencil"></div><div class="ff-eraser"></div>
+          <aside class="ff-score" aria-label="Class record">
+            <strong></strong>
+            <div>Fries eaten <b id="ff-eaten">0/5</b></div>
+            <div>Close calls <b id="ff-calls">0/5</b></div>
+          </aside>
+          <button class="ff-carton" data-ff="eat" aria-label="Drag or tap a fry to eat" title="Drag a fry to your mouth or press E">
+            <span class="ff-fries" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="ff-rim"></span>
+            <svg viewBox="0 0 200 160" aria-hidden="true"><path d="M22 60 4 51m26-5L14 23m34 10L42 13m115 12 8-16m6 34 18-16m-10 33 17-7"/></svg>
+          </button>
+          <button class="ff-raise" data-ff="raise" aria-label="Raise hand">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V6a1.6 1.6 0 0 1 3.2 0v5-7.5a1.6 1.6 0 0 1 3.2 0V11 5a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v7a7 7 0 0 1-7 7c-4 0-5.4-2.5-10-9a1.8 1.8 0 0 1 2.6-2.4L7 13Z"/></svg>
+            Raise hand <kbd>Space</kbd>
+          </button>
+          <div class="ff-answer" role="group" aria-label="Show the answer with your fingers" aria-describedby="ff-problem" hidden>
+            <div class="ff-hand">
+              <img alt="Raised hand" />
+              <button data-ff="1" aria-label="1 finger">1</button>
+              <button data-ff="2" aria-label="2 fingers">2</button>
+              <button data-ff="3" aria-label="3 fingers">3</button>
+              <button data-ff="4" aria-label="4 fingers">4</button>
+              <button data-ff="5" aria-label="5 fingers">5</button>
+            </div>
+            <button class="ff-primary" data-ff="submit" disabled>Lock in</button>
+          </div>
+        </div>
+        <img class="ff-loose" alt="" hidden />
+      </div>
+      <div class="ff-cover" hidden>
+        <div class="ff-sheet" role="group" aria-labelledby="ff-headline">
+          <p class="ff-kicker"></p>
+          <div class="ff-picture"><img alt="" /><b></b></div>
+          <h2 id="ff-headline"></h2>
+          <p class="ff-comment"></p>
+          <p class="ff-totals"></p>
+          <button class="ff-primary" data-ff="again"></button>
+        </div>
+      </div>
+      <dialog id="ff-help" aria-labelledby="ff-guide">
+        <div class="ff-sheet">
+          <p class="ff-kicker">Math class · Room 86</p>
+          <h2 id="ff-guide">How to sneak a snack</h2>
+          <ol>
+            <li><b>Eat all five.</b> Drag a fry to your mouth or tap the carton. Finish chewing in green to stay hidden.</li>
+            <li><b>Want a close call?</b> Start in gold or hold a fry until he turns. Flick up anywhere or hit <b>Raise hand</b> before he spots it.</li>
+            <li><b>Show your answer.</b> Tap a numbered fingertip, then lock it in. Get it right to move up a row. Get it wrong and it’s detention.</li>
+          </ol>
+          <p>Five close calls earn Student of the Month. Perfect stealth? Don’t expect extra credit.</p>
+          <p class="ff-shortcuts"><b>E / ↓ / Enter</b> eat · <b>W / ↑ / Space</b> raise · <b>1–5</b> answer · <b>Enter</b> lock in · <b>P</b> pause · <b>R</b> retry · <b>H</b> hint · <b>M</b> sound</p>
+          <label><input type="checkbox" /> Reduced motion</label>
+          <button class="ff-primary" data-ff="close" autofocus>Back to class</button>
+          <a href="https://x.com/RumKevin75010/status/2134547939775394128" target="_blank" rel="noopener noreferrer">Suggested by @RumKevin75010</a>
+        </div>
+      </dialog>
+      <p id="ff-error" role="alert" hidden>Class couldn’t start. Please refresh to try again.</p>
+    </main>
     <main id="shade" aria-label="Shade Courier" hidden>
       <header class="shade-mast">
         <a class="shade-brand" href="/?game=shade-courier">
@@ -7427,7 +7557,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.85.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.86.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
