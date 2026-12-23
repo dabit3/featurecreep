@@ -141,9 +141,12 @@ export class Race {
     // of the jump arc before the braking courier reaches the hour hand.
     if (first === hour && hour <= air) {
       if (aligned) return minute <= air ? 'triple' : 'pair';
+      // Keep the brake cue until the player has slowed enough to react
+      // to a replacement jump cue, even when the triple is out of reach.
+      const reaction = .45;
+      if (!this.slowing && hour <= reaction) return 'slow';
       const slow = this.pace * brake;
       const untilInReach = this.approach(hands[0], slow) * (1 - air / second);
-      const reaction = .45; // Allow for a 400 ms response plus the frame showing the cue.
       const takeoff = untilInReach + reaction;
       if (takeoff < this.approach(hands[2], slow) && (takeoff + air) * rate + 1 < this.remaining) {
         return this.slowing ? 'wait' : 'slow';

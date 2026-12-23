@@ -150,6 +150,27 @@ for (const [index, tower] of towers.entries()) {
   });
 }
 
+test('the approaching hour keeps the Slow cue until the player actually brakes', () => {
+  for (const [index, jump, lateBrake] of [[0, 3.18, 7.42], [1, 2.2, 4.68], [2, 2.2, 4.47]]) {
+    const race = new Race(index);
+    race.jump();
+    race.advance(jump);
+    race.jump();
+    race.advance(lateBrake - .5 - jump);
+    for (let frame = 0; frame <= 30; frame++) {
+      assert.equal(race.guide(), 'slow');
+      if (frame < 30) race.advance(1 / 60);
+    }
+    race.brake = true;
+    assert.equal(race.guide(), 'jump');
+    race.advance(.4);
+    assert.equal(race.jump(), true);
+    race.advance(race.tower.air);
+    assert.equal(race.lastJump.cost, 60);
+    assert.equal(race.phase, 'running');
+  }
+});
+
 test('a late Observatory brake targets a triple only with time to react', () => {
   for (const at of [4.35, 4.42, 4.43, 4.47, 4.51]) {
     const race = new Race(2);
