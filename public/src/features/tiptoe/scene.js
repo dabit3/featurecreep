@@ -74,13 +74,11 @@ function number(ctx, x, y, radius, index, active) {
   ctx.fillText(index + 1, x, y);
 }
 
-function fruit(ctx, pieces, game, body, cx, cy, r, reduced) {
-  const setup = game.phase === 'ready';
-  const wobble = reduced || game.phase !== 'caught' ? 0 : Math.sin(game.age * 34) * .09 * Math.exp(-6 * game.age);
+function fruit(ctx, pieces, game, body, r) {
   ctx.save();
-  ctx.translate(cx + wobble * r, cy);
+  ctx.translate(body.x, body.y);
   ctx.save();
-  ctx.rotate(body.angle + wobble);
+  ctx.rotate(body.angle);
   ctx.drawImage(pieces.valencia, -r, -r, 2 * r, 2 * r);
   ctx.restore();
   const light = ctx.createRadialGradient(-.44 * r, -.46 * r, .05 * r, 0, 0, r);
@@ -91,7 +89,7 @@ function fruit(ctx, pieces, game, body, cx, cy, r, reduced) {
   oval(ctx, 0, 0, .99 * r, .99 * r, light);
   game.pins.forEach((pin, i) => {
     ctx.save();
-    ctx.rotate(body.angle - (i + 1) * sector + Math.PI + wobble);
+    ctx.rotate(body.angle - (i + 1) * sector + Math.PI);
     oval(ctx, 0, -.953 * r, .093 * r, .045 * r, '#67240990');
     const height = (reach[pin] - .93) * r;
     const width = .32 * r;
@@ -100,7 +98,7 @@ function fruit(ctx, pieces, game, body, cx, cy, r, reduced) {
       -width / 2, -reach[pin] * r, width, height);
     ctx.restore();
   });
-  if (setup) {
+  if (game.phase === 'ready') {
     const size = clamp(8.5, r * .136, 19);
     game.pins.forEach((_, i) => {
       const p = tip(body, i, .716);
@@ -257,7 +255,8 @@ export class Diorama {
     const cx = origin + body.x * r;
     const cy = ground - body.y * r;
     const end = origin + distance;
-    this.center = { x: cx, y: cy };
+    const wobble = reduced || game.phase !== 'caught' ? 0 : Math.sin(game.age * 34) * .09 * Math.exp(-6 * game.age);
+    this.center = { x: cx + wobble * r, y: cy, angle: body.angle + wobble };
     ctx.clearRect(0, 0, w, h);
     if (!reduced) {
       this.flames.forEach(([x, y], i) => {
@@ -299,7 +298,7 @@ export class Diorama {
     shadow(ctx, cx, ground, .85 * r, .15 * r, 1.34 - .55 * body.y);
     const base = tip(body, foot(body.pivot), reach[game.pins[foot(body.pivot)]]);
     shadow(ctx, origin + base.x * r, ground, .26 * r, .072 * r, .95);
-    fruit(ctx, pieces, game, body, cx, cy, r, reduced);
+    fruit(ctx, pieces, game, this.center, r);
     for (const bounds of rings) ctx.drawImage(pieces['ring-front'], ...bounds);
     ruler(ctx, game, body, origin, ground, r, w, h, fits);
     if (game.guide) {
@@ -317,8 +316,8 @@ export class Diorama {
 
   handle(x, y, pins) {
     const dx = x - this.center.x, dy = y - this.center.y;
-    const i = (Math.round(Math.atan2(dx, dy) / sector) + 5) % 6;
-    const angle = (i + 1) * sector;
+    const i = (Math.round((Math.atan2(dx, dy) + this.center.angle) / sector) + 5) % 6;
+    const angle = (i + 1) * sector - this.center.angle;
     const ux = Math.sin(angle), uy = Math.cos(angle);
     const along = dx * ux + dy * uy;
     const across = Math.abs(dx * uy - dy * ux);

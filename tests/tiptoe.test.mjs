@@ -39,7 +39,7 @@ test('AZERTY and QWERTZ actions follow the key, releases follow the physical swi
 test('each clove and its numbered tack resolve to the same radial drag handle', () => {
   for (const r of [26, 65, 105]) {
     const table = new Diorama({ getContext: () => null }, {});
-    table.center = { x: 125, y: 100 };
+    table.center = { x: 125, y: 100, angle: 0 };
     table.r = r;
     assert.equal(table.handle(125, 100, courses[0].start), null);
     for (const [length, distance] of reach.entries()) {
@@ -52,6 +52,25 @@ test('each clove and its numbered tack resolve to the same radial drag handle', 
           assert.equal(handle.i, i);
           assert.ok(Math.abs(handle.ux * p.x + handle.uy * (body.y - p.y) - radius) < 1e-8);
         }
+      });
+    }
+  }
+});
+
+test('dragging a still-rotated clove after a snag edits that clove along its visible axis', () => {
+  const table = new Diorama({ getContext: () => null }, {});
+  table.r = 90;
+  for (const pins of [courses[0].start, [1, 2, 1, 1, 1, 1]]) {
+    const body = pose(pins, firstHit(courses[0], pins).beat);
+    for (const wobble of [0, -.07, .07]) {
+      const angle = body.angle + wobble;
+      table.center = { x: 350 + wobble * table.r, y: 220, angle };
+      pins.forEach((pin, i) => {
+        const p = tip({ ...body, angle }, i, reach[pin]);
+        const dx = p.x - body.x, dy = body.y - p.y;
+        const handle = table.handle(table.center.x + dx * table.r, table.center.y + dy * table.r, pins);
+        assert.equal(handle.i, i);
+        assert.ok(Math.abs(handle.ux * dx + handle.uy * dy - reach[pin]) < 1e-8);
       });
     }
   }
