@@ -315,6 +315,8 @@ export async function mountLanterns(root) {
     let touched = -Infinity;
     const shared = button === games || button === history;
     button.addEventListener('touchend', e => {
+      // Scrollable dialogs use native clicks so a swipe cannot select a courtyard.
+      if (button.closest('dialog')) return;
       const touch = e.changedTouches[0];
       if (!button.contains(document.elementFromPoint(touch.clientX, touch.clientY))) return;
       e.preventDefault();
