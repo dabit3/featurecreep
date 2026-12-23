@@ -1,4 +1,8 @@
 export const gamePages = {
+  'music-box-moon': {
+    title: 'Music Box Moon', section: '#musicbox', fallback: '#mbx-error',
+    icon: './musicbox/art/mark.webp',
+  },
   'left-hand-line-manager': {
     title: 'Left Hand, Line Manager', section: '#manager', fallback: '#lm-error',
     icon: './manager/art/mark.svg',
@@ -323,5 +327,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'left-hand-line-manager';
+  return Object.hasOwn(gamePages, game) ? game : 'music-box-moon';
 }

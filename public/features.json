@@ -2543,15 +2543,39 @@
   },
   {
     "id": "music-box-moon",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Music Box Moon",
     "description": "Each note you play shifts a tiny moon's orbit inside a music box. Raise the tide just enough to float a stranded ship out of harbor, then replay the tune that freed it.",
     "prompt": "Put a tiny moon inside a music box. Every note shifts its orbit. Let me play a melody that pulls the tides just enough to float a stuck ship out of harbor. Then let me play back the exact tune that saved it.",
     "author": "@jhahimanshu653",
     "sourceUrl": "https://x.com/jhahimanshu653/status/2134476251507360205",
-    "plannedVersion": "v0.83.0",
     "queuedAt": "2026-12-20T13:12:00Z",
-    "startedAt": "2026-12-23T11:37:56Z"
+    "startedAt": "2026-12-23T11:37:56Z",
+    "version": "v0.83.0",
+    "shippedAt": "2026-12-23T12:04:57Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.83.0/lantern-shoal.webp",
+        "alt": "A lantern-lit ship rests on the sand under the pearl moon, above eight steel music-box keys."
+      },
+      {
+        "src": "/media/v0.83.0/the-low-arch.webp",
+        "alt": "The fourth pin lowers the tide to 28, slipping the ship’s mast under the stone arch."
+      },
+      {
+        "src": "/media/v0.83.0/narrows.webp",
+        "alt": "Eight notes carry the ship into the channel between the two lights at Twin Lighthouse Narrows."
+      },
+      {
+        "src": "/media/v0.83.0/on-the-cylinder.webp",
+        "alt": "The winning six-note tune plays back on a phone with the second pin and the B tine lit."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.83.0/rescue-tune.mp4",
+      "poster": "/media/v0.83.0/the-low-arch.webp",
+      "caption": "Play eight notes to sail under the Low Arch, then wind the cylinder to hear the rescue again."
+    }
   },
   {
     "id": "recoil-rescue",

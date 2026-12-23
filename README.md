@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Left Hand, Line Manager (v0.82.0)
+## Music Box Moon (v0.83.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=left-hand-line-manager`. No install or build needed.
+`/?game=music-box-moon`. No install or build needed.
+
+- Pluck or slide across the steel comb. Higher notes bring the moon closer
+  and lift the tide. Aim for the green arc on the dial to move the ship.
+  Float over the sand, dip under the arch and pass the lighthouse.
+- **Play Tune** winds the cylinder. Tap a pin to change its pitch or delay.
+  **Replay Rescue Tune** repeats the notes and timing that freed the ship.
+  The harbor picker offers the last successful tune from each harbor.
+- **1–8** or **A S D F G H J K** pluck, **Space / Enter** plays or stops,
+  **Z / U** undoes, **R** retries, **I** hints and **M** toggles sound (off
+  initially). **?** opens Help. **P** pauses, with reset and motion options.
+
+Canvas 2D animates the orrery and the sea from the same timed score used
+for Web Audio playback. Each note mixes three parts of its own tidal pull
+with two parts of the previous tide. Original fal.ai artwork, Gantari and
+Gelasio (SIL OFL).
+
+## Left Hand, Line Manager (v0.82.0)
+
+Open `/?game=left-hand-line-manager` to play.
 
 - **Clock in**, then tap or drag a ring onto the boss. Tap the pink slip
   or a food to request approval, then tap again to do the job. Holding
