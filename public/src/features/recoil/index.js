@@ -127,7 +127,7 @@ export async function mountRescue(root) {
       </button>`).join('')}</div>`
       : paused ? `<p>${mission.sector.name} · ${belt.length - mission.state.spent.length} tools left.</p>
         <div class="eva-row"><button class="eva-primary" data-rr="resume">Resume</button>
-        <button data-rr="retry">Retry</button><button data-rr="help">Help</button></div>`
+        <button data-rr="retry">Retry</button><button data-rr="pause-help">Help</button></div>`
       : `<p>Throw gear along the <span style="color:var(--amber)">orange arrow</span>. Your suit kicks the opposite way.
         A heavier tool gives a stronger kick. The <b>blue dots</b> predict your course; a cross warns of danger.</p>
         <p>Drag in space and release to throw, or tap to aim and press <b>Throw</b>.
@@ -169,8 +169,9 @@ export async function mountRescue(root) {
     }
     if (command === 'start') return begin(0);
     if (command === 'level') return begin(Number(node.dataset.level));
-    if (command === 'sectors' || command === 'help') return modal(command);
+    if (['sectors', 'help', 'pause-help'].includes(command)) return modal(command);
     if (command === 'resume' || command === 'close') {
+      if (sheet.dataset.page === 'pause-help') return modal('pause');
       if (command === 'resume') suspended = false;
       sheet.close();
       if (mission) labels();
@@ -247,8 +248,12 @@ export async function mountRescue(root) {
     else if (event.target === sheet) {
       const box = sheet.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right ||
-          event.clientY < box.top || event.clientY > box.bottom) sheet.close();
+          event.clientY < box.top || event.clientY > box.bottom) action('close');
     }
+  });
+  sheet.addEventListener('cancel', event => {
+    event.preventDefault();
+    action('close');
   });
   // A second finger on the deck during an aim doesn't always dispatch a click.
   root.addEventListener('touchend', event => {
