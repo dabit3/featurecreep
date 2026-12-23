@@ -9,6 +9,7 @@ const shortcuts = {
 };
 
 export const keyId = event => event.code || event.key.toLowerCase();
+const snapDistance = .27;
 
 export function actionFor(event) {
   if (event.altKey || event.metaKey || event.ctrlKey || event.isComposing) return;
@@ -45,7 +46,7 @@ export function controls(root, getGame, dispatch, suspend) {
     if (!drag?.moved) return;
     const game = getGame();
     const p = game.pieces[drag.index];
-    const target = Math.abs(p.target - drag.start) >= .27 ? 1 - drag.start : drag.start;
+    const target = Math.abs(p.target - drag.start) >= snapDistance ? 1 - drag.start : drag.start;
     game.move(p.index, target, drag);
   }
 
@@ -112,7 +113,7 @@ export function controls(root, getGame, dispatch, suspend) {
     const { x, y } = point(event);
     const p = getGame().pieces[drag.index];
     const delta = ((x - drag.x) * p.dx + (y - drag.y) * p.dy) / (p.dx ** 2 + p.dy ** 2);
-    if (!drag.moved && Math.abs(delta) < .12) return;
+    if (!drag.moved && Math.abs(delta) < snapDistance) return;
     drag.moved = true;
     getGame().move(drag.index, drag.start + delta, drag);
   }
