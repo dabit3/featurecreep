@@ -7,6 +7,7 @@ export function controls(root, desk, current, act) {
   const trigger = document.querySelector('#history-trigger');
   const picker = root.querySelector('.games-button');
   const busy = () => document.hidden || document.querySelector('dialog[open]');
+  const approval = button => ['act', 'station'].includes(button?.dataset.lm);
   let pointer, pointerButton, holdingKey = false;
 
   function release(commit) {
@@ -32,7 +33,7 @@ export function controls(root, desk, current, act) {
     const button = event.target.closest('button[data-lm]');
     const ring = button?.dataset.ring ||
       (event.target === desk.canvas && desk.ringAt(event));
-    if (!ring && !['act', 'station'].includes(button?.dataset.lm)) return;
+    if (!ring && !approval(button)) return;
     if (!ring && holdingKey) return;
     event.preventDefault();
     office.focus({ preventScroll: true });
@@ -76,13 +77,13 @@ export function controls(root, desk, current, act) {
   function activate(button) {
     if (!button || button.disabled) return;
     const { lm, index, ring } = button.dataset;
-    if (lm === 'act' || lm === 'station') {
+    if (approval(button)) {
       act('act', index);
       act('release');
     } else if (lm) act(lm, ring ?? index);
   }
 
-  const captured = b => ['act', 'station', 'ring'].includes(b?.dataset.lm);
+  const captured = b => approval(b) || b?.dataset.lm === 'ring';
   root.addEventListener('click', event => {
     const button = event.target.closest('button[data-lm]');
     if (event.detail && captured(button)) return;
@@ -113,8 +114,9 @@ export function controls(root, desk, current, act) {
       if (menu.open && !event.repeat && event.key.toLowerCase() === 'p') menu.close();
       return;
     }
-    if ((event.key === ' ' || event.key === 'Enter') && event.target.closest?.('a,button') &&
-        event.target !== pointerButton) return;
+    const button = event.target.closest?.('a,button');
+    if ((event.key === ' ' || event.key === 'Enter') && button &&
+        button !== pointerButton && !approval(button)) return;
     const action = keys.press(event);
     if (action === null) return;
     event.preventDefault();
@@ -122,8 +124,8 @@ export function controls(root, desk, current, act) {
     if (action === 'act') {
       if (holdingKey || (pointer && !pointer.ring)) return;
       holdingKey = true;
-    }
-    if (typeof action === 'number') act('select', action);
+      act(action, approval(button) ? button.dataset.index : undefined);
+    } else if (typeof action === 'number') act('select', action);
     else act(action);
     if (!busy() && !office.hidden) office.focus({ preventScroll: true });
   });

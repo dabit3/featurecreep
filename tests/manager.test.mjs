@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Shift, jewels, pryTime, rush, shifts, signing, workTime } from '../public/src/features/manager/shift.js';
 import { keyBindings } from '../public/src/features/manager/keys.js';
+import { controls } from '../public/src/features/manager/controls.js';
 
 function tap(game) { game.press(); game.release(); }
 function close(a, b) { assert.ok(Math.abs(a - b) < 1e-7, a + ' ≠ ' + b); }
@@ -195,4 +196,35 @@ test('keyboard follows legends, releases by physical key, and tolerates missing 
   assert.equal(keys.release({ key: 'Enter', code: 'Enter' }), null);
   assert.equal(keys.release({ key: ' ' }), 'act');
   assert.equal(keys.press({ key: 'x', code: 'KeyC' }), null);
+});
+
+test('Tab-focused slips and stations hold until keyup; other buttons keep native clicks', t => {
+  const page = new EventTarget();
+  page.querySelector = selector => selector === 'dialog[open]' ? null : page;
+  page.closest = () => page;
+  page.focus = () => {};
+  globalThis.document = globalThis.window = page;
+  t.after(() => {
+    delete globalThis.document;
+    delete globalThis.window;
+  });
+  const actions = [];
+  controls(page, {}, () => new Shift(0), (...args) => actions.push(args));
+  const send = (type, key, code) => page.dispatchEvent(Object.assign(
+    new Event(type, { cancelable: true }), { key, code }));
+  for (const [key, code] of [[' ', 'Space'], ['Enter', 'Enter']]) {
+    for (const dataset of [{ lm: 'act' }, { lm: 'station', index: '1' }]) {
+      page.dataset = dataset;
+      assert.equal(send('keydown', key, code), false);
+      assert.deepEqual(actions.splice(0), [['act', dataset.index]]);
+      send('keyup', key, code);
+      assert.deepEqual(actions.splice(0), [['release']]);
+    }
+    for (const lm of ['help', 'ring', undefined]) {
+      page.dataset = { lm };
+      assert.equal(send('keydown', key, code), true);
+      send('keyup', key, code);
+      assert.deepEqual(actions, []);
+    }
+  }
 });
