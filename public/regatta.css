@@ -1,0 +1,482 @@
+@font-face {
+  font-family: 'Parkinsans';
+  src: url('./fonts/parkinsans.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Titan One';
+  src: url('./fonts/titanone.woff2') format('woff2');
+  font-display: swap;
+}
+
+body:has(#regatta:not([hidden])) {
+  --navy: #0c3760;
+  --red: #bd2316;
+  --porcelain: linear-gradient(177deg, #fffef4 3%, #fff7de 70%, #ffe7bd);
+  --enamel: inset 0 0 0 2px #fffcef, 0 2px 0 #d6b688, 0 5px 12px #082e4a3d;
+  --display: 'Titan One', system-ui, sans-serif;
+  --sans: 'Parkinsans', system-ui, sans-serif;
+  --ink: var(--navy);
+  --accent: #0063b0;
+  --edge: clamp(12px, 2.1vw, 48px);
+  --safe: max(0px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  font-family: var(--sans);
+  background: #e5d4aa;
+}
+
+#regatta {
+  --portrait: 0;
+  --tool: 44px;
+  --top: max(1.3dvh, env(safe-area-inset-top));
+  --logo: min(35vw, 47dvh, 540px);
+  --foot: max(52px, 6.8dvh);
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  min-height: calc(360px + var(--safe));
+  overflow: hidden;
+  color: var(--navy);
+  background: url('./src/features/regatta/art/bath.webp') center/100% 100% no-repeat;
+  user-select: none;
+  -webkit-user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+#rg-bath {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#regatta:is([data-course="II"], [data-course="III"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: inherit;
+  filter: hue-rotate(30deg) saturate(1.18);
+  mask-image: radial-gradient(ellipse 48% 34% at 48% 48%, black 75%, transparent 99%);
+}
+#regatta[data-course="III"]::before { filter: hue-rotate(68deg) saturate(1.35) brightness(.88); }
+#regatta button, #regatta a { touch-action: manipulation; }
+#regatta button { padding: 0; border: 0; background: none; }
+#regatta :is(a, button, summary):focus-visible,
+#regatta:not([hidden]) ~ .site-footer :focus-visible { outline: 3px solid #0b477e; box-shadow: 0 0 0 6px #fcfcf2; }
+#regatta button:disabled { cursor: default; }
+#regatta svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The wordmark sits over the rim, the controls on either side. */
+.rg-head, .rg-mark, .rg-mark a, .rg-tools, .rg-tools button,
+.rg-rail, .rg-rail button, .rg-lap, .rg-reading, .rg-flow, .rg-result-actions {
+  display: flex;
+  align-items: center;
+}
+.rg-head {
+  position: absolute;
+  top: calc(var(--top) + 1dvh);
+  inset-inline: var(--edge);
+  justify-content: space-between;
+}
+.rg-head h1 {
+  position: absolute;
+  top: -1dvh;
+  left: 50%;
+  width: var(--logo);
+  margin: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(1px 4px 3px #0b402d38);
+}
+.rg-head h1 img { display: block; width: 100%; }
+.rg-mark, .rg-tools, .rg-rail, .rg-console {
+  border: 1px solid #fdf4d7;
+  border-radius: 100px;
+  background: var(--porcelain);
+  box-shadow: var(--enamel);
+}
+.rg-mark { padding: 0 14px 0 7px; gap: 12px; }
+.rg-mark a { gap: 5px; font: 19px var(--display); text-decoration: none; color: var(--navy); }
+.rg-mark img { margin-top: -5px; height: 49px; width: auto; }
+#regatta .games-button { font-size: 14px; font-weight: 800; gap: 4px; }
+#regatta .games-button::before { border-color: #d3c093; margin-right: 7px; }
+#regatta :is(.games-button, .rg-rail button) svg:last-child { width: 16px; stroke-width: 3.3; }
+.rg-tools { padding-inline: 5px; }
+.rg-tools button {
+  justify-content: center;
+  width: var(--tool);
+  height: var(--tool);
+  border-radius: 50%;
+}
+#rg-sound[aria-pressed="false"] .rg-on, #rg-sound[aria-pressed="true"] .rg-off { display: none; }
+#regatta .rg-tools button:active, #regatta .rg-tools button:focus-visible { background: #ffd59b; }
+
+.rg-rail {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top) + var(--logo) * .282 + .65dvh);
+  transform: translateX(-50%);
+  padding-inline: 14px 17px;
+  gap: 14px;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.8dvh, 20px);
+  font-weight: 800;
+}
+.rg-rail button { gap: 8px; min-height: 44px; }
+.rg-lap { gap: 10px; padding-left: 14px; border-left: 1px solid #d6bc90; }
+.rg-lap b { color: var(--red); }
+.rg-progress, .rg-meter {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #d9d9c6;
+  box-shadow: inset 0 2px 3px #19304240, 0 1px white;
+}
+.rg-progress { width: clamp(60px, 6vw, 100px); height: 10px; }
+.rg-progress i, .rg-meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  background: linear-gradient(#ff7258, #e83016 50%, #c3180c);
+}
+
+#rg-boat { position: absolute; touch-action: none; }
+#regatta #rg-hull {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 40%;
+  touch-action: none;
+  cursor: grab;
+}
+#regatta #rg-hull:active { cursor: grabbing; }
+#regatta .rg-leak {
+  --rim: #004675;
+  --face: linear-gradient(#24b9ff, #0081ce 50%, #00509b);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: max(46px, var(--size));
+  height: max(46px, var(--size));
+  color: white;
+  text-shadow: 0 1px 2px #00214382;
+  touch-action: none;
+}
+#regatta .rg-leak[data-surge] { --rim: #941d15; --face: linear-gradient(#ff8065, #ea3416 48%, #ba0e06); }
+#regatta .rg-leak[aria-pressed="true"] {
+  --rim: #6d4205;
+  --face: linear-gradient(#fff49e, #ffd533 55%, #f5a204);
+  color: #3b2800;
+  text-shadow: 0 1px #ffefae;
+}
+.rg-leak b {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  font: calc(var(--size) * .55) var(--display);
+  border-radius: 50%;
+  border: 3px solid #fffbea;
+  background: var(--face);
+  box-shadow: 0 0 0 2px var(--rim), inset 0 2px 1px #fff7, 0 4px 6px #001f4380;
+}
+.rg-leak span {
+  position: absolute;
+  top: calc(50% + var(--size) * .40);
+  padding: 1px 6px 2px;
+  white-space: nowrap;
+  font-size: clamp(11px, calc(var(--size) * .29), 16px);
+  font-weight: 800;
+  color: white;
+  border-radius: 7px;
+  background: var(--rim);
+  box-shadow: 0 1px 3px #1b221c6e;
+}
+
+.rg-console {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--foot) + var(--safe));
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2%;
+  width: min(870px, 92vw);
+  min-height: clamp(106px, 13dvh, 136px);
+  padding: 12px 14px 13px 28px;
+  border-radius: 36px;
+}
+.rg-gauge { width: 29%; }
+.rg-reading { gap: 6px; font-weight: 800; font-size: 17px; }
+.rg-reading b { margin-left: auto; font: 26px var(--display); }
+.rg-meter { margin: 5px 0; height: 16px; }
+.rg-meter i { background: linear-gradient(#7ffaff, #10b9ef 45%, #0075c3); }
+.rg-meter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, #fff0 0 calc(10% - 2px), #fff9 calc(10% - 2px) 10%);
+}
+.rg-gauge[data-danger] .rg-meter i { background: linear-gradient(#ffab69, #ff5d16 45%, #c32c0b); }
+.rg-gauge[data-danger] .rg-reading b, #rg-in { color: var(--red); }
+.rg-flow { justify-content: space-between; font-size: 14px; font-weight: 600; }
+#rg-out { color: #005d95; }
+.rg-call { display: grid; justify-items: center; align-content: center; gap: 4px; text-align: center; width: 37%; min-height: 68px; }
+.rg-call:not([data-plugging]) #rg-lift, .rg-call[data-plugging] #rg-tip { display: none; }
+.rg-call strong { font: clamp(17px, 2.1vw, 22px)/1.14 var(--display); }
+.rg-call span { max-width: 25ch; font-size: 14px; line-height: 1.35; font-weight: 600; }
+#regatta #rg-lift, #regatta #rg-finish [data-rg="retry"] {
+  padding: 5px 18px;
+  min-height: 37px;
+  border-radius: 30px;
+  background: var(--navy);
+  color: #fffbeb;
+  font-size: 15px;
+  font-weight: 800;
+}
+#regatta #rg-bail, #regatta [data-rg="close"], #regatta [data-rg="next"] {
+  border-radius: 26px;
+  border: 2px solid #c32811;
+  background: linear-gradient(175deg, #ff6f45, #f23c1e 45%, #d72710 72%, #ca1705);
+  box-shadow: inset 0 3px 1px #ffa174, inset 0 -3px 2px #dc210b, 0 4px #921e0d, 0 7px 6px #70230a4a;
+  color: #fffcef;
+  text-shadow: 0 2px #ab1708;
+  font: 18px var(--display);
+  padding: 10px;
+}
+#regatta #rg-bail {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  touch-action: none;
+  width: 30%;
+  min-height: clamp(76px, 10.3dvh, 110px);
+}
+#rg-bail strong { font: clamp(21px, 2.7vw, 31px)/1 var(--display); }
+#rg-bail span { font: 700 13px/1.4 var(--sans); text-shadow: 0 1px #941500; }
+#rg-bail kbd { display: inline-block; padding: 0 7px; border: 1px solid #ffddc9; border-radius: 6px; font: inherit; }
+#regatta #rg-bail[data-held], #regatta :is(#rg-bail, [data-rg="next"], [data-rg="close"]):active {
+  transform: translateY(3px);
+  background: linear-gradient(#cf270c, #ee3513);
+  box-shadow: inset 0 4px 6px #810d0766, 0 2px #851308;
+}
+
+#regatta h2 { font: clamp(23px, 4vw, 32px)/1.12 var(--display); text-transform: none; color: var(--navy); }
+#rg-finish p { margin: 5px 0 0; font-weight: 600; }
+#rg-finish h2:focus { outline: none; }
+.rg-result-actions { gap: 12px; }
+#regatta [data-rg="next"] { min-height: 52px; min-width: 142px; }
+#regatta-error {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff7da;
+  padding: 18px;
+  border-radius: 18px;
+}
+#regatta dialog, body:has(#regatta:not([hidden])) #games-menu {
+  width: min(448px, calc(100vw - 24px));
+  color: var(--navy);
+  border-radius: 28px;
+  border: 4px solid #fffbf0;
+  background: var(--porcelain);
+  padding: clamp(16px, 4vw, 28px);
+  box-shadow: 0 0 0 3px var(--navy), 0 22px 48px #00153985;
+  font-weight: 500;
+  line-height: 1.45;
+}
+#regatta dialog::backdrop { background: #06254da6; }
+#regatta dialog p, #regatta dialog ol { margin: 12px 0; }
+#regatta dialog ol { padding-left: 22px; }
+#regatta dialog li + li { margin-top: 8px; }
+#regatta dialog summary, #regatta dialog label { cursor: pointer; font-weight: 700; padding-block: 8px; }
+#regatta dialog label { display: flex; align-items: center; gap: 8px; }
+#regatta dialog input { width: 20px; height: 20px; accent-color: var(--red); margin: 0; }
+#regatta dialog dl { display: grid; grid-template-columns: max-content auto; gap: 6px 12px; font-size: 14px; }
+#regatta dialog dt { font-weight: 700; }
+#regatta dialog dd { margin: 0; }
+#regatta [data-rg="close"] { width: 100%; margin-top: 12px; min-height: 48px; }
+#regatta #rg-list button {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  margin: 8px 0;
+  padding: 12px;
+  border: 2px solid #d7c8a3;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 14px;
+}
+#rg-list b { font: 19px var(--display); }
+#regatta #rg-list button[aria-current="true"] { border-color: #0073ab; background: #b7f2fa; }
+body:has(#regatta:not([hidden])) #games-menu {
+  padding: 8px;
+  width: min(252px, calc(100vw - 16px));
+  max-height: calc(100dvh - 100px);
+  border-radius: 18px;
+}
+body:has(#regatta:not([hidden])) #games-menu a { color: var(--navy); font-size: 14px; font-weight: 700; border-radius: 12px; }
+body:has(#regatta:not([hidden])) #games-menu a:is(:hover, :focus-visible, [aria-current]) { background: #a7ebf7; }
+#regatta:not([hidden]) ~ .history-dialog {
+  --night: #fff9e9;
+  --muted: #304b60;
+  --line: #b2c7c8;
+  --amber: #b52d13;
+  --signal: #00756d;
+}
+#regatta:not([hidden]) ~ .history-dialog h2 { font: 26px var(--display); text-transform: none; }
+#regatta:not([hidden]) ~ .site-footer {
+  position: absolute;
+  inset: auto var(--edge) var(--safe);
+  color: #123859;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 1px #fff;
+}
+#regatta:not([hidden]) ~ .site-footer :is(.footer-meta, .history-trigger) {
+  padding-inline: 12px;
+  background: #fff9e5ee;
+  min-height: 36px;
+  border-radius: 18px 18px 0 0;
+}
+#regatta:not([hidden]) ~ .site-footer .devin-credit { min-height: 36px; }
+#regatta:not([hidden]) ~ .site-footer :is(.version, .feature-count) { font: 800 12px var(--sans); color: #123859; }
+#regatta:not([hidden]) ~ .site-footer .version { border-color: #8b9186; }
+#regatta:not([hidden]) ~ .site-footer .status-dot { background: #009475; }
+
+@media (hover: hover) {
+  #regatta :is(.rg-mark a, .games-button, .rg-rail button):hover { color: var(--red); }
+  #regatta :is(.rg-tools button, #rg-list button):hover { background: #ffe4a4; }
+  #regatta :is(#rg-bail, #rg-lift, .rg-leak, .rg-result-actions button, [data-rg="close"]):hover { filter: brightness(1.08); }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  #rg-bail kbd { display: none; }
+}
+@media (max-width: 1040px) {
+  .rg-mark a span { display: none; }
+  .rg-mark { padding-inline: 4px 10px; gap: 5px; }
+  #regatta .games-button::before { display: none; }
+  .rg-console { width: 95vw; padding-inline: 18px 10px; }
+  .rg-flow, .rg-call span { font-size: 13px; }
+}
+@media (max-width: 750px), (max-aspect-ratio: 4/5) {
+  #regatta { --tool: 40px; --logo: min(66vw, 32dvh); --top: max(8px, env(safe-area-inset-top)); --foot: 48px; }
+  .rg-head { top: var(--top); }
+  .rg-head h1 { top: calc(var(--tool) + 3px); }
+  .rg-mark img { height: var(--tool); margin-top: -3px; }
+  #regatta .games-button { min-height: var(--tool); }
+  .rg-rail { top: calc(var(--top) + var(--tool) + var(--logo) * .282 + 9px); font-size: 13px; gap: 8px; padding-inline: 9px; }
+  .rg-rail button { gap: 4px; min-height: 37px; }
+  .rg-lap { padding-left: 8px; gap: 6px; }
+  .rg-progress { width: 50px; }
+  .rg-console { padding: 9px; border-radius: 24px; gap: 8px; min-height: 0; }
+  .rg-reading { font-size: 13px; gap: 3px; }
+  .rg-reading b { font-size: 20px; }
+  .rg-flow { font-size: 11px; }
+  .rg-call strong { font-size: 16px; }
+  .rg-call span { font-size: 12px; }
+  #regatta #rg-bail { min-height: 63px; border-radius: 18px; }
+  #rg-bail strong { font-size: 20px; }
+}
+@media (max-aspect-ratio: 4/5) {
+  #regatta { --portrait: 1; background-image: url('./src/features/regatta/art/upright.webp'); }
+  #regatta:is([data-course="II"], [data-course="III"])::before {
+    mask-image: radial-gradient(ellipse 36% 45% at 50% 48%, black 75%, transparent 99%);
+  }
+}
+@media (max-width: 650px), (max-aspect-ratio: 4/5) {
+  .rg-console { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 10px 12px 13px; width: min(94vw, 480px); }
+  .rg-gauge, #regatta #rg-bail { width: 100%; }
+  .rg-call { grid-area: 1 / 1 / 2 / -1; width: 100%; min-height: 38px; gap: 2px; }
+  .rg-call span { max-width: none; }
+  .rg-call[data-plugging] { display: flex; justify-content: center; gap: 12px; }
+  #regatta #rg-lift { min-height: 38px; font-size: 13px; padding-inline: 14px; }
+  .rg-meter { height: 12px; }
+  #rg-finish { grid-template-columns: 1fr; text-align: center; }
+  #rg-finish p { font-size: 13px; }
+  .rg-result-actions { justify-content: center; }
+  #regatta [data-rg="next"] { min-height: 41px; font-size: 16px; }
+}
+@media (max-height: 575px) {
+  #regatta { --tool: 36px; --logo: min(28vw, 40dvh); --top: max(4px, env(safe-area-inset-top)); --foot: 37px; }
+  .rg-head { top: var(--top); }
+  .rg-head h1 { top: 0; }
+  .rg-mark img { height: var(--tool); }
+  #regatta .games-button { min-height: var(--tool); }
+  .rg-mark a span { display: none; }
+  .rg-rail { top: calc(var(--top) + var(--logo) * .282 + 2px); font-size: 13px; }
+  .rg-rail button { min-height: 30px; }
+  .rg-console { min-height: 0; width: min(88vw, 700px); padding: 5px 7px 7px 14px; border-radius: 20px; }
+  .rg-reading { font-size: 13px; }
+  .rg-reading b { font-size: 17px; }
+  #regatta .rg-reading svg { width: 16px; height: 17px; }
+  .rg-meter { height: 10px; margin-block: 3px; }
+  .rg-flow, .rg-call span, #rg-bail span { font-size: 11px; }
+  .rg-call strong { font-size: 15px; }
+  .rg-call { min-height: 51px; }
+  #regatta #rg-lift { min-height: 26px; padding-block: 3px; font-size: 13px; }
+  #regatta #rg-bail { min-height: 50px; gap: 2px; padding: 3px; border-radius: 16px; }
+  #rg-bail strong { font-size: 19px; }
+  #rg-finish p { margin-top: 2px; font-size: 12px; }
+  #regatta h2 { font-size: 22px; }
+  #regatta [data-rg="next"] { min-height: 40px; padding: 6px 12px; }
+  #regatta:not([hidden]) ~ .site-footer :is(.footer-meta,.devin-credit,.history-trigger) { min-height: 30px; }
+}
+@media (max-width: 690px) and (max-height: 575px) {
+  #regatta { --tool: 33px; --logo: min(29vw, 34dvh); }
+  .rg-tools { padding-inline: 1px; }
+  .rg-head h1 { top: 0; }
+  .rg-console { width: 96vw; display: flex; gap: 4px; padding: 5px 6px 7px; }
+  .rg-gauge { width: 35%; }
+  #regatta #rg-bail { width: 29%; }
+  #rg-bail strong { font-size: 15px; }
+  .rg-call, .rg-call[data-plugging] { display: grid; width: 33%; min-height: 58px; gap: 2px; }
+  .rg-call strong { font-size: 13px; }
+  .rg-call span { font-size: 10px; line-height: 1.2; }
+  .rg-flow, #rg-bail span { font-size: 10px; }
+  #rg-finish { text-align: left; }
+  .rg-result-actions { gap: 6px; }
+  #regatta #rg-finish button { font-size: 13px; padding: 4px 7px; min-width: 0; }
+}
+@media (max-width: 580px) and (max-height: 575px) {
+  .rg-head h1 { left: 34%; width: min(26vw, 32dvh); }
+  #regatta .games-button { font-size: 0; gap: 0; }
+  .rg-mark { gap: 0; }
+  .rg-rail { top: calc(var(--top) + 38px); }
+  .rg-progress { width: 42px; }
+  #regatta h2 { font-size: 18px; }
+}
+@media (max-width: 480px) {
+  #regatta:not([hidden]) ~ .site-footer .devin-credit { font-size: 0; gap: 0; padding-inline: 4px; }
+  #regatta:not([hidden]) ~ .site-footer .history-trigger { white-space: nowrap; }
+}
+@media (max-width: 365px) {
+  #regatta { --tool: 33px; }
+  .rg-tools { padding: 0; }
+  .rg-rail { font-size: 12px; }
+  .rg-progress, #regatta .rg-reading svg { display: none; }
+  .rg-console { padding-inline: 7px; width: 98vw; }
+  .rg-flow { font-size: 10px; }
+  .rg-call span { font-size: 11px; }
+  #rg-bail strong { font-size: 16px; }
+  #regatta:not([hidden]) ~ .site-footer :is(.footer-meta, .history-trigger) { padding-inline: 6px; gap: 5px; }
+}

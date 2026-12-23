@@ -2759,15 +2759,39 @@
   },
   {
     "id": "teaspoon-regatta",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Teaspoon Regatta",
     "description": "Keep a toy boat afloat for five laps around the bathtub. Each lap opens a new leak. Plug one with your thumb and you can only bail half as fast with your teaspoon.",
     "prompt": "Bail a toy boat with one teaspoon. It springs 5 leaks, one per lap around the bathtub — plug a leak with your thumb and you can only bail half as fast.",
     "author": "@caiojanguas",
     "sourceUrl": "https://x.com/caiojanguas/status/2134630794505449943",
-    "plannedVersion": "v0.91.0",
     "queuedAt": "2026-12-20T15:12:00Z",
-    "startedAt": "2026-12-23T21:48:00Z"
+    "startedAt": "2026-12-23T21:48:00Z",
+    "version": "v0.91.0",
+    "shippedAt": "2026-12-23T22:14:00Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.91.0/first-scoop.webp",
+        "alt": "A silver teaspoon flings water over the red gunwale as the first leak sprays into the toy boat."
+      },
+      {
+        "src": "/media/v0.91.0/under-pressure.webp",
+        "alt": "A gloved thumb seals the fourth leak. Three jets still flow and the spoon bails at half speed."
+      },
+      {
+        "src": "/media/v0.91.0/sunday-soak.webp",
+        "alt": "Portrait view of Sunday Soak with the bow pointing up and touch controls below the tub."
+      },
+      {
+        "src": "/media/v0.91.0/finish-buoy.webp",
+        "alt": "Confetti rains down on a five-lap victory with all five leaks open."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.91.0/five-laps.mp4",
+      "poster": "/media/v0.91.0/first-scoop.webp",
+      "caption": "Race five laps of Sunday Soak. Cover red surges with the thumb, lift in calm water and keep the teaspoon moving."
+    }
   },
   {
     "id": "butter-eight",

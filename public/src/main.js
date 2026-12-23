@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'one-stamp') {
+  if (game === 'teaspoon-regatta') {
+    const { mountRegatta } = await import('./features/regatta/index.js');
+    await mountRegatta(section);
+  } else if (game === 'one-stamp') {
     const { mountStamp } = await import('./features/stamp/index.js');
     await mountStamp(section);
   } else if (game === 'the-masked-oracle') {
