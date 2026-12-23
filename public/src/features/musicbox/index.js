@@ -34,7 +34,7 @@ export async function mountMusicBox(root) {
   const art = await diorama(root);
   const music = instrument();
   const pages = sheets(root, sheet, act);
-  const saved = readTunes();
+  let saved = readTunes();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   root.toggleAttribute('data-reduced', motion.matches);
   const comb = notes.map((name, index) => {
@@ -165,8 +165,14 @@ export async function mountMusicBox(root) {
   }
 
   function save() {
-    saved[level] = song;
-    try { localStorage.setItem(album, JSON.stringify(saved.map(tune => tune?.pins))); } catch { /* Session only. */ }
+    const latest = readTunes();
+    latest[level] = song;
+    try {
+      localStorage.setItem(album, JSON.stringify(latest.map(tune => tune?.pins)));
+      saved = latest;
+    } catch {
+      saved[level] = song;
+    }
   }
 
   function act(action, index) {
