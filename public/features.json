@@ -2271,15 +2271,29 @@
   },
   {
     "id": "one-musical-rest",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "One Musical Rest",
     "description": "Slide the band’s only rest between lines of music to give each player a breath. Time their missed steps to turn the corner without sending the tuba through a shop window.",
     "prompt": "The whole marching band has one musical rest to share. Slide it from one line of music to another so each player gets a breath. Whoever gets the rest also misses a step. Use that to turn the corner without putting the tuba through a shop window.",
     "author": "@pipipepe229222",
     "sourceUrl": "https://x.com/pipipepe229222/status/2134585818509709609",
-    "plannedVersion": "v0.73.0",
     "queuedAt": "2026-12-20T10:42:00Z",
-    "startedAt": "2026-12-23T00:04:00Z"
+    "startedAt": "2026-12-23T00:04:00Z",
+    "version": "v0.73.0",
+    "shippedAt": "2026-12-23T00:57:00Z",
+    "screenshots": [
+      { "src": "/media/v0.73.0/01-lineup.webp", "alt": "Four marchers line up between the bakery and the florist. The only rest sits on the trumpet line." },
+      { "src": "/media/v0.73.0/02-slide.webp", "alt": "As the clarinet player takes a breath, the red and gold rest slides up the score for the next beat." },
+      { "src": "/media/v0.73.0/03-pivot.webp", "alt": "The clarinet player plants both feet and inhales as the other three musicians swing right around the bend." },
+      { "src": "/media/v0.73.0/04-clear.webp", "alt": "The band clears Bakery Bend with 41 centimetres to spare at the closest window." },
+      { "src": "/media/v0.73.0/05-market.webp", "alt": "The band threads the Market Square S-curve between a china display and a flower shop at 80 beats per minute." },
+      { "src": "/media/v0.73.0/06-hairpin.webp", "alt": "At the Clocktower Hairpin, the trombone has two breaths left and the next step leaves just 23 centimetres of clearance." }
+    ],
+    "video": {
+      "src": "/media/v0.73.0/bakery-bend.mp4",
+      "poster": "/media/v0.73.0/03-pivot.webp",
+      "caption": "Sixteen beats through Bakery Bend. Listen for each instrument to drop out as its player takes a breath and misses a step."
+    }
   },
   {
     "id": "ghost-for-sale",

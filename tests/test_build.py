@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#16122e"', html)
+            self.assertIn('<meta name="theme-color" content="#32180f"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,17 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Birthday Candle Escape · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/candle/art/mark.webp"', html)
+            self.assertIn('<title>One Musical Rest · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/parade/art/mark.webp"', html)
+            self.assertIn(f'href="{prefix}/parade.css"', html)
+            self.assertRegex(html, r'<button id="omr-sound"[^>]*aria-pressed="false"')
+            parade = output / prefix.lstrip("/") / "src/features/parade/art"
+            for image in ["mark", "title", "bend", "market", "clocktower", "rest", "paper", "bass",
+                          "treble", "bakery", "florist", "clocks", "china", "tuba", "trombone",
+                          "trumpet", "clarinet", "stone", "tuba-badge", "trombone-badge",
+                          "trumpet-badge", "clarinet-badge"]:
+                self.assertEqual((parade / f"{image}.webp").read_bytes()[8:12], b"WEBP", image)
+            self.assertIn(f'src="{prefix}/src/features/candle/art/mark.webp"', html)
             self.assertRegex(html, r'<button id="ce-sound"[^>]*aria-pressed="false"')
             self.assertIn(f'href="{prefix}/candle.css"', html)
             candle = output / prefix.lstrip("/") / "src/features/candle/art"
@@ -359,6 +368,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "one-musical-rest")
+            self.assertNotIn("one-musical-rest", menu)
             self.assertEqual(menu.pop(0), "birthday-candle-escape")
             self.assertNotIn("birthday-candle-escape", menu)
             self.assertEqual(menu.pop(0), "hiccup-museum")

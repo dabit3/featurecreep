@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'birthday-candle-escape') {
+  if (game === 'one-musical-rest') {
+    const { mountParade } = await import('./features/parade/index.js');
+    await mountParade(section);
+  } else if (game === 'birthday-candle-escape') {
     const { mountCandle } = await import('./features/candle/index.js');
     await mountCandle(section);
   } else if (game === 'hiccup-museum') {

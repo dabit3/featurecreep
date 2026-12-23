@@ -3,11 +3,32 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## Birthday Candle Escape (v0.72.0)
+## One Musical Rest (v0.73.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=birthday-candle-escape`. No install or build needed.
+`/?game=one-musical-rest`. No install or build needed.
+
+- Drag the red rest to a line of music or tap the line or musician.
+  **↑ / ↓** or **W / S** move it; **1–4** choose a player directly.
+- On each beat, that player inhales and plants their feet. The other
+  three play, use air and wheel around them. Rest the tuba for a sharp
+  left, the clarinet for a sharp right, or a middle player to fine-tune
+  the angle. Watch the predicted gap to the glass and everyone's air.
+- **Step** conducts one beat. **March / P** toggles live tempo. **Space**
+  steps or pauses a live march. **Z** takes back a beat, **R** retries
+  the route, and **?** opens help, reduced motion and reset. **M**
+  toggles sound, initially off.
+
+Canvas 2D projects the formation, shop windows and animated musicians.
+The notation and Web Audio quartet share a score. The resting voice
+drops out on each beat. Grenze and Signika are served locally. The clefs
+and quarter rest were rendered from Noto Music. All three fonts are
+licensed under the SIL Open Font License.
+
+## Birthday Candle Escape (v0.72.0)
+
+Open `/?game=birthday-candle-escape` to play.
 
 - Escape the cake, cross the tea service and reach the window before
   the last note. Walk with **← / →** or **A / D** and jump forward with
