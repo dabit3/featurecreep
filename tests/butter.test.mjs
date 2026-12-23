@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Run, focus, services, step, track } from '../public/src/features/butter/skate.js';
-import { binding, keyId } from '../public/src/features/butter/controls.js';
+import { binding, controls, keyId } from '../public/src/features/butter/controls.js';
 import { launchPose } from '../public/src/features/butter/scene.js';
 
 function play(run, input = s => [s.side]) {
@@ -129,6 +129,37 @@ test('read the key label, pair releases by physical key, leave modified shortcut
   assert.equal(binding({ key: 'q', code: 'KeyA' }), undefined);
   assert.equal(binding({ key: ' ' }), 'action');
   assert.equal(binding({ key: 'Enter' }), 'action');
+});
+
+test('steering after keyboard service selection hands Space and Enter back to the rink', t => {
+  const page = new EventTarget();
+  const menu = { hasAttribute: () => false };
+  let focused = menu;
+  const canvas = Object.assign(new EventTarget(), { focus() { focused = null; } });
+  page.querySelector = selector => selector === '#be-ice' ? canvas : new EventTarget();
+  page.querySelectorAll = () => [];
+  page.closest = () => focused;
+  globalThis.document = globalThis.window = page;
+  t.after(() => {
+    delete globalThis.document;
+    delete globalThis.window;
+  });
+  const actions = [];
+  controls(page, () => false, () => 0, action => actions.push(action));
+  const press = key => {
+    const event = Object.assign(new Event('keydown', { cancelable: true }), { key });
+    page.dispatchEvent(event);
+    page.dispatchEvent(Object.assign(new Event('keyup'), { key }));
+    return event.defaultPrevented;
+  };
+  for (const [turn, tuck] of [['a', ' '], ['ArrowLeft', 'Enter']]) {
+    press('Tab');
+    focused = menu;
+    assert.equal(press(tuck), false);
+    assert.equal(press(turn), true);
+    assert.equal(press(tuck), true);
+  }
+  assert.deepEqual(actions, ['steer', 'action', 'steer', 'action']);
 });
 
 test('tucking redirects the remaining arc without teleporting; the center lands on porcelain', () => {

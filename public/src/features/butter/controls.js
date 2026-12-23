@@ -115,6 +115,7 @@ export function controls(root, paused, middle, act) {
     const side = onLean ? Number(focused.dataset.lean) : Number(action === 'right') - Number(action === 'left');
     const pace = Number(action === 'fast') - Number(action === 'slow');
     if (side || pace) {
+      if (keyboardFocus && focused && !onLean) canvas.focus({ preventScroll: true });
       held.set(keyId(event), { side, pace });
       read();
       if (side) act('steer');
