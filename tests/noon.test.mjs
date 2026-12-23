@@ -150,23 +150,29 @@ for (const [index, tower] of towers.entries()) {
   });
 }
 
-test('a late Observatory brake still targets a triple without exact hand alignment', () => {
-  for (const at of [4.35, 4.45, 4.51]) {
+test('a late Observatory brake targets a triple only with time to react', () => {
+  for (const at of [4.35, 4.42, 4.43, 4.47, 4.51]) {
     const race = new Race(2);
     race.jump();
     race.advance(2.2);
     race.jump();
     race.advance(at - race.age);
-    if (at === 4.51) {
-      // Too late even at minimum pace: the hour and minute are the only safe pair.
+    if (at <= 4.42) assert.equal(race.guide(), 'slow');
+    race.brake = true;
+    if (at >= 4.43) {
+      // A mathematically possible triple can leave just 29 ms to jump.
       assert.equal(race.guide(), 'jump');
+      race.advance(.4);
+      race.jump();
+      race.advance(race.tower.air);
+      assert.equal(race.lastJump.cost, 60);
+      assert.equal(race.phase, 'running');
       continue;
     }
-    assert.equal(race.guide(), 'slow');
-    race.brake = true;
     assert.equal(race.guide(), 'wait');
     while (race.guide() === 'wait') race.advance(1 / 60);
     assert.equal(race.guide(), 'triple');
+    race.advance(.4);
     race.brake = false;
     race.jump();
     race.advance(race.tower.air);

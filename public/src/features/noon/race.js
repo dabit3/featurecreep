@@ -142,8 +142,10 @@ export class Race {
     if (first === hour && hour <= air) {
       if (aligned) return minute <= air ? 'triple' : 'pair';
       const slow = this.pace * brake;
-      const wait = this.approach(hands[0], slow) * (1 - air / second);
-      if (wait < this.approach(hands[2], slow) && (wait + air) * rate + 1 < this.remaining) {
+      const untilInReach = this.approach(hands[0], slow) * (1 - air / second);
+      const reaction = .45; // Allow for a 400 ms response plus the frame showing the cue.
+      const takeoff = untilInReach + reaction;
+      if (takeoff < this.approach(hands[2], slow) && (takeoff + air) * rate + 1 < this.remaining) {
         return this.slowing ? 'wait' : 'slow';
       }
     }
