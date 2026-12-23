@@ -3,11 +3,30 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## The Pin That Holds Tuesday (v0.75.0)
+## North Is a Teaspoon (v0.76.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=the-pin-that-holds-tuesday`. No install or build needed.
+`/?game=north-is-a-teaspoon`. No install or build needed.
+
+- Tap the silverware or drag it along the stitched arrows. The compass
+  points to the nearest spoon. Gravity follows the red needle as it swings.
+- Roll the blueberry onto the gold star. Bank it off the knife or move
+  the fork to open a lane. Once the star turns green, slide the ladle to
+  roll the berry into its bowl. Too early and breakfast spills sideways.
+- Select with **Tab** or **1–6**, slide with **arrows / WASD**, or use
+  **Space** to switch ends. **Z / U** rewinds a slide and **R** retries
+  the course. **M** turns on synthesized sound (off by default).
+- **P / Esc** pauses and **?** opens Help. Both menus let you reduce
+  motion or reset all three courses.
+
+Canvas 2D draws original fal.ai still-life models, a moving compass
+needle and a rolling berry over woven linen. Golos Text, Literata and
+Gochi Hand are served locally under the SIL Open Font License.
+
+## The Pin That Holds Tuesday (v0.75.0)
+
+Open `/?game=the-pin-that-holds-tuesday` to play.
 
 - Pull the pins to drop a path to the Sunday Express. Tap a pin or
   page, press **1–6** (Monday through Saturday) or select with **↓ / S**

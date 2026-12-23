@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#123b32"', html)
+            self.assertIn('<meta name="theme-color" content="#faf3e2"', html)
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
             self.assertIn(f'href="{prefix}/market.css"', html)
             self.assertIn(f'href="{prefix}/reflection.css"', html)
@@ -176,8 +176,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>The Pin That Holds Tuesday · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/express/art/mark.webp"', html)
+            self.assertIn('<title>North Is a Teaspoon · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/teaspoon/art/mark.webp"', html)
+            self.assertIn(f'href="{prefix}/teaspoon.css"', html)
+            self.assertRegex(html, r'<button id="nt-sound"[^>]*aria-pressed="false"')
+            setting = output / prefix.lstrip("/") / "src/features/teaspoon/art"
+            for image in ["mark", "title", "linen", "bowl", "berry", "compass", "spoon", "ladle", "knife",
+                          "fork", "toast", "coffee", "jam", "butter", "napkin", "spill", "brand", "mint",
+                          "orange", "croissant", "sprig"]:
+                self.assertEqual((setting / f"{image}.webp").read_bytes()[8:12], b"WEBP", image)
             self.assertIn(f'href="{prefix}/express.css"', html)
             self.assertRegex(html, r'<button id="xp-sound"[^>]*aria-pressed="false"')
             art = output / prefix.lstrip("/") / "src/features/express/art"
@@ -383,6 +390,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "north-is-a-teaspoon")
+            self.assertNotIn("north-is-a-teaspoon", menu)
             self.assertEqual(menu.pop(0), "the-pin-that-holds-tuesday")
             self.assertNotIn("the-pin-that-holds-tuesday", menu)
             self.assertEqual(menu.pop(0), "ghost-for-sale")
