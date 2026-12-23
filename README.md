@@ -3,11 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
-## One Musical Rest (v0.73.0)
+## Ghost for Sale (v0.74.0)
 
 From the repo root, run `python3 -m http.server 5173 --directory public`
 and open [localhost:5173](http://localhost:5173/). The permanent route is
-`/?game=one-musical-rest`. No install or build needed.
+`/?game=ghost-for-sale`. No install or build needed.
+
+- Haunt the house from 9 PM to midnight. **Drag**, tap a destination or
+  glide with **WASD / arrows**. Walls stop the buyers, not the ghost.
+- Tap a buyer to chase and scare, or use **Space / E** in range. Beat the
+  offer timer. Each scare raises visibility; at 80% you need to fade.
+- Tap a price tag or press **Shift / F / Q** near an antique to hide.
+  Move or press again to leave before a mover takes it out the door.
+- The photographer frames a room before each shot. Stay hidden, fade
+  below 30% or get out of the frame before the flash.
+- **Z** rewinds three seconds, **R** retries the wave and **M** enables
+  synthesized sound (initially off). Open Help (**?**) or Pause (**P**)
+  to reduce motion and flashes or reset the night.
+
+The house, cast and antiques use original art. Canvas 2D renders the
+cutaway and develops each listing photo without the targeting guides.
+Eczar and Ysabeau Office are served locally under the SIL Open Font License.
+
+## One Musical Rest (v0.73.0)
+
+Open `/?game=one-musical-rest` to play.
 
 - Drag the red rest to a line of music or tap the line or musician.
   **↑ / ↓** or **W / S** move it; **1–4** choose a player directly.

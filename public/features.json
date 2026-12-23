@@ -2306,15 +2306,29 @@
   },
   {
     "id": "ghost-for-sale",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Ghost for Sale",
     "description": "Scare off buyers until midnight and stay out of the listing photos. Each scare makes you more visible. Hide in the furniture to fade, but if it sells, you go with it.",
     "prompt": "You're a ghost haunting a house that's up for sale. Scare off a buyer and you become easier to see. Hide inside the furniture to fade again, but the furniture is for sale too, and you leave with whatever you're in. Keep the house empty until midnight, with no trace of you in the listing photos.",
     "author": "@SivaramPg",
     "sourceUrl": "https://x.com/SivaramPg/status/2134601496495055168",
-    "plannedVersion": "v0.74.0",
     "queuedAt": "2026-12-20T10:57:00Z",
-    "startedAt": "2026-12-23T01:42:00Z"
+    "startedAt": "2026-12-23T01:42:00Z",
+    "version": "v0.74.0",
+    "shippedAt": "2026-12-23T02:11:00Z",
+    "screenshots": [
+      { "src": "/media/v0.74.0/01-open-house.webp", "alt": "The first buyer tours a twilight Victorian parlor beneath a study full of tagged antiques." },
+      { "src": "/media/v0.74.0/02-haunt.webp", "alt": "A glowing ghost sends the buyer fleeing and jumps from 18 to 63 percent visibility." },
+      { "src": "/media/v0.74.0/03-for-sale.webp", "alt": "Invisible inside the sold velvet chair as the photographer frames the parlor." },
+      { "src": "/media/v0.74.0/04-moving-day.webp", "alt": "A mover carries the occupied chair toward the door while the next buyer climbs the stairs." },
+      { "src": "/media/v0.74.0/05-in-frame.webp", "alt": "A second-wave flash countdown catches the exposed ghost near the grandfather clock." },
+      { "src": "/media/v0.74.0/06-midnight.webp", "alt": "The clock strikes midnight with ten buyers gone and ten clean photos." }
+    ],
+    "video": {
+      "src": "/media/v0.74.0/midnight.mp4",
+      "poster": "/media/v0.74.0/01-open-house.webp",
+      "caption": "One night at the open house, sped up. Scare all ten buyers, escape a moving chair and dodge the last flash just before midnight."
+    }
   },
   {
     "id": "the-pin-that-holds-tuesday",
