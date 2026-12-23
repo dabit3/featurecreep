@@ -3,6 +3,24 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## One Stamp (v0.90.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[One Stamp](http://localhost:5173/?game=one-stamp). Pick Harbor Rain,
+Alpine Post or Midnight Express from the postcard name.
+
+- Drag the stamp or tap the grid. Join both brass pins, avoid the × and
+  match any gold star. **Stick** the stamp down, then **Cross** the puddle.
+- Tap the corner to leave behind, then **Peel**. Only edge-connected paper
+  can form a bridge. The final scrap stays in the fourth puddle.
+- **Arrows / WASD** move the stamp or choose a corner. **Q / E** rotate
+  or cycle corners. **Space / Enter** uses the red action button.
+- **U / Z** undoes a move, **R** retries and **H** gives a hint.
+  **P** pauses. **?** opens Help, including reduced motion.
+
+Canvas 2D, muted-by-default synthesized Web Audio, original fal.ai art,
+Zilla Slab and Sofia Sans (SIL OFL).
+
 ## The Masked Oracle (v0.89.0)
 
 From the repo root run `python3 -m http.server 5173 --directory public` and open

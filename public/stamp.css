@@ -1,0 +1,441 @@
+@font-face {
+  font-family: 'Stamp Slab';
+  src: url('./fonts/zillaslab.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Stamp Sans';
+  src: url('./fonts/sofiasans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body:has(#stamp:not([hidden])) {
+  --display: 'Stamp Slab', Georgia, serif;
+  --sans: 'Stamp Sans', system-ui, sans-serif;
+  --ink: #fff6df;
+  --night: #14343a;
+  --muted: #d4e2d9;
+  --amber: #ffce7b;
+  --signal: #86e4c9;
+  --accent: #fcca61;
+  --line: #ffe9b94a;
+  --edge: clamp(20px, 3.6vw, 68px);
+  --header: clamp(62px, 8.3dvh, 96px);
+  --footer: clamp(44px, 5.2dvh, 66px);
+  --safe: env(safe-area-inset-bottom);
+  --stock: #ffefce url('./src/features/stamp/art/paper.webp') center/cover;
+  font: 500 16px/1.3 var(--sans);
+  overflow-y: auto;
+  background:
+    linear-gradient(#190b03bb, #240e030e 17%, #37160108 74%, #180903bd),
+    radial-gradient(ellipse at center, #55251700 60%, #240e024a),
+    #5a331b url('./src/features/stamp/art/table.webp') center/100% 100%;
+}
+body:has(#stamp:not([hidden])) .site-footer {
+  position: absolute;
+  inset: auto var(--edge) var(--safe);
+  height: var(--footer);
+  font-weight: 650;
+  color: var(--ink);
+}
+body:has(#stamp:not([hidden])) .site-footer :is(button, a) {
+  min-height: min(44px, var(--footer));
+  text-shadow: 0 1px 3px #220900, 0 0 8px #220900;
+}
+body:has(#stamp:not([hidden])) :is(.version, .feature-count) {
+  color: #ffe8b4;
+  font: 700 13px var(--display);
+}
+body:has(#stamp:not([hidden])) .status-dot { background: #eed17e; }
+body:has(#stamp:not([hidden])) #history-dialog {
+  font-family: var(--sans);
+  border-left: 3px double var(--line);
+}
+body:has(#stamp:not([hidden])) #history-title { font: 700 29px var(--display); text-transform: none; }
+body:has(#stamp:not([hidden])) #games-menu {
+  width: min(284px, 94vw);
+  max-height: calc(100dvh - var(--header) - 17px);
+  border: 1px solid #f3c891;
+  border-radius: 3px;
+  background: var(--stock);
+  box-shadow: 0 7px 25px #27130088;
+  padding: 6px;
+}
+body:has(#stamp:not([hidden])) #games-menu a {
+  border-radius: 0;
+  min-height: 42px;
+  border-bottom: 1px dashed #7b3e1a4a;
+  color: #12414c;
+  font: 700 16px var(--display);
+}
+body:has(#stamp:not([hidden])) #games-menu a:hover { background: #8042121a; }
+body:has(#stamp:not([hidden])) #games-menu a[aria-current] { background: #a43121; color: var(--ink); }
+body:has(#stamp:not([hidden])) #games-menu a:focus-visible { outline-offset: -3px; outline-color: #af6b28; }
+
+#stamp {
+  --red: #ae3424;
+  --blue: #0e4b53;
+  --stripe: repeating-linear-gradient(122deg, #1c5b72 0 14px, transparent 14px 25px, #c03f2e 25px 39px, transparent 39px 50px);
+  --desk-gap: clamp(14px, 2.4dvh, 30px);
+  --slip: clamp(85px, 10.8dvh, 110px);
+  --room: calc(100dvh - var(--header) - var(--footer) - var(--safe));
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--footer) + var(--safe));
+  isolation: isolate;
+  color: var(--ink);
+}
+#stamp button, .stamp-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  touch-action: manipulation;
+  color: inherit;
+}
+#stamp svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex: none;
+}
+.stamp-head {
+  display: flex;
+  position: relative;
+  align-items: center;
+  padding: 0 var(--edge);
+  height: var(--header);
+  text-shadow: 0 2px 4px #220801, 0 0 15px #1a0700;
+}
+.stamp-brand {
+  gap: 9px;
+  font: 700 clamp(21px, 1.9vw, 30px) var(--display);
+  letter-spacing: -.035em;
+  text-decoration: none;
+}
+.stamp-brand img {
+  filter: drop-shadow(0 2px 2px #220f0599);
+  width: clamp(46px, 4vw, 62px);
+  height: auto;
+}
+#stamp .stamp-head button {
+  gap: 4px;
+  text-shadow: inherit;
+  min-height: 44px;
+  font-weight: 700;
+}
+#stamp .games-button { margin-left: 17px; font-size: 16px; }
+#stamp .games-button::before { border-color: #ffe8c997; }
+#stamp [data-stamp="cards"] {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 700 clamp(19px, 1.7vw, 26px) var(--display);
+  gap: 10px;
+}
+#stamp [data-stamp="cards"] span {
+  padding: 2px 0;
+  border-bottom: 1px dashed #ffedc5ab;
+}
+#stamp :is(.games-button, [data-stamp="cards"]) svg { width: 16px; height: 16px; }
+.stamp-tools { display: flex; gap: clamp(3px, .65vw, 14px); margin-left: auto; }
+.stamp-tools button { width: 43px; }
+#stamp .stamp-head svg { filter: drop-shadow(0 1px 3px #230d03); }
+#stamp .stamp-head :is(button, a):hover { color: #ffe092; }
+#stamp [aria-pressed="true"] .stamp-off, #stamp [aria-pressed="false"] .stamp-on { display: none; }
+.stamp-desk {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--desk-gap);
+  padding: 10px 0;
+}
+.stamp-card {
+  --stamp-mode: wide;
+  position: relative;
+  width: min(91vw, 1620px, max(575px, (var(--room) - var(--slip) - var(--desk-gap) - 20px) * 2.029));
+  aspect-ratio: 21 / 10.35;
+  border-radius: 4px 7px 3px 6px;
+  background: var(--stock);
+  box-shadow: 1px 2px #b7864e, 1px 3px #74522f, 1px 6px 9px #270d009e, 15px 28px 45px #210d0085;
+  transform: rotate(-.7deg);
+}
+.stamp-card canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+#stamp-board {
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#stamp-board:active { cursor: grabbing; }
+#stamp[data-phase="peel"] #stamp-board { cursor: pointer; }
+#stamp-board:focus-visible { outline: 3px dashed #ffe8ab; outline-offset: 4px; }
+#stamp-error {
+  position: absolute;
+  inset: 44% 0 auto;
+  text-align: center;
+  color: var(--red);
+  font: 700 21px var(--display);
+}
+
+.stamp-slip {
+  --accent: #a64c17;
+  position: relative;
+  width: min(89vw, 1100px, max(850px, 78vw));
+  min-height: var(--slip);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px clamp(16px, 1.7vw, 26px);
+  color: #193d3e;
+  background: var(--stock);
+  border-radius: 3px;
+  box-shadow: 0 2px #c19460, 0 4px 8px #2d100088, 4px 13px 26px #1d080054;
+}
+.stamp-slip::before, .stamp-slip::after, #stamp dialog::before {
+  content: '';
+  position: absolute;
+  inset: 3px 3px auto;
+  height: 5px;
+  background: var(--stripe);
+  opacity: .89;
+  pointer-events: none;
+}
+.stamp-slip::after { top: auto; bottom: 3px; }
+.stamp-note { min-width: 0; }
+.stamp-tally {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  color: #6e5031;
+  font-weight: 700;
+}
+.stamp-tally strong {
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  font-weight: 850;
+}
+.stamp-tally strong::after { content: '✦'; margin-left: 12px; color: #8f6743; }
+#stamp-text { font: 700 clamp(16px, 1.5vw, 21px)/1.13 var(--display); margin-top: 4px; }
+#stamp[data-hint] #stamp-text { color: var(--red); }
+.stamp-actions {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(8px, .8vw, 14px);
+}
+#stamp :is(.stamp-actions, dialog) button {
+  position: relative;
+  min-height: clamp(44px, 5.7dvh, 58px);
+  padding: 0 clamp(11px, 1.16vw, 20px);
+  color: var(--blue);
+  font: 700 clamp(15px, 1.28vw, 19px) var(--display);
+  background: linear-gradient(#fffae8b3, #e8cd934f);
+  border: 1.5px solid #8e7049;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px #fff6dc9e, 0 2px 0 #7d5734, 1px 4px 4px #4d1d001f;
+  gap: 7px;
+}
+#stamp .stamp-actions svg { width: 19px; height: 19px; }
+#stamp :is(.stamp-actions, dialog) button:not(:disabled):hover {
+  filter: brightness(1.07);
+  border-color: var(--blue);
+}
+#stamp :is(.stamp-actions, dialog) button:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+#stamp .stamp-actions button:disabled { opacity: .48; cursor: default; }
+#stamp .stamp-actions [data-stamp="rotate"] {
+  color: #fff9de;
+  background: linear-gradient(#206775, #0e4853);
+  border-color: #103236;
+  box-shadow: inset 0 0 0 2px #f3e0bb4f, 0 2px 0 #0d3739, 1px 4px 5px #4d1d0033;
+}
+#stamp .stamp-actions [data-stamp="go"], #stamp dialog [data-stamp="close"] {
+  color: #fff3ce;
+  border-color: #7e281b;
+  background: linear-gradient(#ce4931, #a3291e);
+  text-shadow: 0 1px #61200d;
+  box-shadow: inset 0 0 0 2px #fff2c858, 0 2px 0 #762315, 1px 4px 5px #4d1d0033;
+}
+#stamp .stamp-actions [data-stamp="go"] { min-width: clamp(98px, 9.2vw, 136px); }
+#stamp[data-busy] .stamp-actions [data-stamp="go"] svg { display: none; }
+#stamp[data-phase="won"] .stamp-tally strong { color: #216049; }
+
+#stamp dialog {
+  --accent: #a74916;
+  color-scheme: light;
+  width: min(440px, 94vw);
+  max-height: 91dvh;
+  max-width: none;
+  border: 1px solid #d0ae78;
+  border-radius: 3px;
+  color: #24464b;
+  background: var(--stock);
+  padding: 27px clamp(18px, 3vw, 30px) 24px;
+  font: 550 16px/1.34 var(--sans);
+  box-shadow: 0 10px 56px #13040073;
+}
+#stamp dialog::backdrop { background: #1e0c03a6; backdrop-filter: blur(4px); }
+#stamp dialog h2 { text-transform: none; font: 700 30px var(--display); text-align: center; }
+#stamp dialog :is(b, dt, summary) { color: #962819; font-weight: 800; }
+#stamp dialog ol { padding-left: 22px; }
+#stamp dialog li { margin-top: 8px; }
+#stamp dialog summary { cursor: pointer; min-height: 34px; }
+#stamp dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin-top: 4px; font-size: 14px; }
+#stamp dialog dd { margin: 0; }
+#stamp dialog label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+#stamp dialog input { accent-color: var(--red); width: 18px; height: 18px; }
+#stamp dialog button { width: 100%; margin-top: 14px; }
+#stamp-pause { text-align: center; }
+#stamp .stamp-destinations button {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  padding: 10px 39% 10px 13px;
+  font-size: 18px;
+  gap: 2px;
+  min-height: 90px;
+  background: linear-gradient(90deg, #fff1d6 51%, #fff2d900 78%), var(--scene) right top/145% auto;
+}
+#stamp .stamp-destinations [aria-current] { outline: 2px solid var(--red); }
+.stamp-destinations small { font: 650 14px/1.17 var(--sans); }
+.stamp-destinations [data-card="0"] { --scene: url('./src/features/stamp/art/harbor.webp'); }
+.stamp-destinations [data-card="1"] { --scene: url('./src/features/stamp/art/alpine.webp'); }
+.stamp-destinations [data-card="2"] { --scene: url('./src/features/stamp/art/night.webp'); }
+
+@media (max-width: 930px) {
+  #stamp .games-button { margin-left: 10px; font-size: 14px; }
+  #stamp .games-button::before { margin-right: 6px; }
+  #stamp [data-stamp="cards"] { gap: 4px; font-size: 18px; }
+  .stamp-brand { font-size: 18px; gap: 5px; }
+  .stamp-brand img { width: 40px; }
+  .stamp-tools { gap: 0; }
+  .stamp-tools button { width: 38px; }
+  .stamp-slip { width: 94vw; gap: 8px; }
+  #stamp .stamp-actions button { font-size: 15px; padding: 0 10px; gap: 4px; }
+  .stamp-actions { gap: 6px; }
+  .stamp-tally { font-size: 13px; gap: 8px; }
+  .stamp-tally strong::after { margin-left: 8px; }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  body:has(#stamp:not([hidden])) {
+    --edge: 3vw;
+    --header: clamp(48px, 7.5dvh, 68px);
+    --footer: clamp(37px, 5.8dvh, 56px);
+    background-size: cover;
+  }
+  #stamp { --slip: 138px; --desk-gap: 16px; }
+  .stamp-brand span, #stamp .games-button::before { display: none; }
+  #stamp .games-button { margin-left: 7px; }
+  .stamp-desk { padding: 5px 0; }
+  .stamp-card {
+    --stamp-mode: portrait;
+    width: min(94vw, max(302px, (var(--room) - var(--slip) - 26px) * .744));
+    aspect-ratio: 11.6 / 15.6;
+  }
+  .stamp-slip {
+    width: min(94vw, 600px);
+    flex-direction: column;
+    padding: 14px 10px 17px;
+    gap: 10px;
+    justify-content: center;
+    text-align: center;
+  }
+  #stamp-text { font-size: clamp(15px, 4.4vw, 19px); }
+  .stamp-tally { justify-content: center; }
+  .stamp-actions { width: 100%; }
+  #stamp .stamp-actions button { flex: 1; padding: 0 3px; min-width: 0; gap: 3px; font-size: 15px; }
+  #stamp .stamp-actions svg { width: 17px; height: 17px; }
+  #stamp .stamp-actions [data-stamp="go"] { flex: 1.2; min-width: 0; }
+  #stamp .stamp-actions [data-stamp="rotate"] { flex: 1.2; }
+}
+@media (max-width: 580px) {
+  .stamp-brand img { width: 35px; }
+  #stamp .games-button { font-size: 13px; gap: 1px; margin-left: 4px; }
+  #stamp .games-button svg { width: 13px; }
+  #stamp [data-stamp="cards"] { left: 46%; font-size: clamp(14px, 4vw, 18px); gap: 2px; }
+  #stamp [data-stamp="cards"] span { max-width: 30vw; }
+  .stamp-tools button { width: clamp(28px, 8.65vw, 40px); }
+  #stamp .stamp-tools svg { width: 19px; height: 19px; }
+  body:has(#stamp:not([hidden])) .site-footer :is(.feature-count, .version) { font-size: 11px; }
+}
+@media (max-width: 365px) {
+  .stamp-brand img { width: 29px; }
+  #stamp .games-button { font-size: 12px; }
+  #stamp [data-stamp="cards"] { font-size: 13px; }
+  #stamp .stamp-actions button { font-size: 14px; }
+  #stamp .stamp-actions svg { display: none; }
+}
+@media (max-height: 665px) and (max-width: 760px), (min-aspect-ratio: 5/6) and (max-width: 760px) {
+  #stamp { --slip: 111px; --desk-gap: 10px; }
+  .stamp-card {
+    --stamp-mode: close;
+    width: min(94vw, max(303px, (var(--room) - var(--slip) - 18px) * 1.875));
+    aspect-ratio: 10.5 / 5.6;
+  }
+  .stamp-slip { min-height: var(--slip); padding: 10px 7px 13px; gap: 5px; }
+  #stamp-text { font-size: 15px; margin-top: 2px; }
+  #stamp .stamp-actions button { min-height: 39px; }
+  #stamp .stamp-tally { font-size: 12px; }
+}
+@media (max-height: 530px) and (min-width: 631px) {
+  body:has(#stamp:not([hidden])) { --edge: 2vw; --header: 44px; --footer: 32px; }
+  #stamp { --desk-gap: 13px; }
+  #stamp .stamp-head [data-stamp="cards"] { font-size: 17px; }
+  .stamp-brand span { display: none; }
+  .stamp-tools button { width: 40px; }
+  .stamp-desk { flex-direction: row; padding: 6px 0; }
+  .stamp-card {
+    --stamp-mode: wide;
+    width: min(calc(96vw - 195px), max(450px, (var(--room) - 12px) * 2.029));
+    aspect-ratio: 21 / 10.35;
+  }
+  .stamp-slip {
+    width: 182px;
+    min-height: min(270px, var(--room) - 12px);
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 10px;
+    text-align: center;
+    padding: 16px 10px;
+  }
+  .stamp-tally { flex-direction: column; gap: 1px; justify-content: center; }
+  .stamp-tally strong::after { display: none; }
+  #stamp-text { font-size: 16px; line-height: 1.12; }
+  .stamp-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 6px; }
+  #stamp .stamp-actions button { min-height: 42px; font-size: 15px; padding: 0 2px; gap: 4px; }
+  #stamp .stamp-actions :is([data-stamp="rotate"], [data-stamp="go"]) { grid-column: 1/-1; }
+  #stamp .stamp-actions svg { width: 16px; height: 16px; }
+}
+@media (max-height: 420px) and (max-width: 630px) {
+  body:has(#stamp:not([hidden])) { --header: 40px; --footer: 32px; }
+  #stamp .stamp-head button { min-height: 37px; }
+  .stamp-desk { padding: 4px 0; }
+}

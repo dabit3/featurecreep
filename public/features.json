@@ -2735,15 +2735,27 @@
   },
   {
     "id": "one-stamp",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "One Stamp",
     "description": "Help a snail cross a rainy postcard. Lay down one stamp as a dry bridge and peel it up to use it again. Each peel costs a corner, so make all four crossings count.",
     "prompt": "A snail has exactly one postage stamp to cross a rainy postcard. Stick it down to make a dry bridge, peel it up to move on — but each peel tears off one corner. Four crossings, no stamp left.",
     "author": "@caiojanguas",
     "sourceUrl": "https://x.com/caiojanguas/status/2134615644695875749",
-    "plannedVersion": "v0.90.0",
     "queuedAt": "2026-12-20T14:57:00Z",
-    "startedAt": "2026-12-23T20:37:31Z"
+    "startedAt": "2026-12-23T20:37:31Z",
+    "version": "v0.90.0",
+    "shippedAt": "2026-12-23T21:14:07Z",
+    "screenshots": [
+      { "src": "/media/v0.90.0/harbor-rain.webp", "alt": "A garden snail waits beside its intact red stamp and the four puddles of Harbor Rain." },
+      { "src": "/media/v0.90.0/first-bridge.webp", "alt": "The snail glides over the first puddle on the stamp between two brass pins." },
+      { "src": "/media/v0.90.0/alpine-post.webp", "alt": "Portrait view of Alpine Post with a three-corner stamp fitted around the ink blot on the second crossing." },
+      { "src": "/media/v0.90.0/midnight-express.webp", "alt": "A Delivered postmark beside the snail and four torn corners left in the puddles of Midnight Express." }
+    ],
+    "video": {
+      "src": "/media/v0.90.0/four-crossings.mp4",
+      "poster": "/media/v0.90.0/harbor-rain.webp",
+      "caption": "Cross Harbor Rain on a single postage stamp. Rotate the torn L, save a long edge for the third bridge and use the last corner to reach the postmark."
+    }
   },
   {
     "id": "teaspoon-regatta",
