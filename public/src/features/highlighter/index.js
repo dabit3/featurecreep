@@ -1,5 +1,5 @@
 import { chapters } from './chapters.js';
-import { Leaf, WIDTH, HEIGHT, BOX, CLIP, FLIP_TIME, mirror, onPaper } from './leaf.js';
+import { Leaf, WIDTH, HEIGHT, BOX, CLIP, CLIP_PAD, BLEED_PAD, FLIP_TIME, mirror, onPaper } from './leaf.js';
 import { loadArt, makeIllustrator } from './illustrate.js';
 import { createSound } from './sound.js';
 
@@ -9,6 +9,7 @@ const directions = {
 };
 const front = ['Front', 'Back'];
 const coordinates = p => 'x ' + Math.round(p.x) + ', y ' + Math.round(p.y);
+const dimensions = (box, pad = 0) => (box.w + 2 * pad) + ' by ' + (box.h + 2 * pad);
 const clock = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 
 export async function mountHighlighter(section) {
@@ -89,9 +90,10 @@ export async function mountHighlighter(section) {
       .map(f => 'Fact ' + f.id + ' at ' + coordinates(mirror(f)) + '.');
     get('map').textContent = [
       'From top left, x increases right to ' + WIDTH + ', y down to ' + HEIGHT + '.',
-      'Fact centers, boxes ' + BOX.w + ' by ' + BOX.h + '.', ...facts,
-      'Clip centers, avoid ' + CLIP.w + ' by ' + CLIP.h + ' rotated clockwise:', ...clips,
-      ...(risks.length ? ['Bright ink risks on the reverse:', ...risks] : []),
+      'Fact centers, boxes ' + dimensions(BOX) + '.', ...facts,
+      'Clip centers, avoid ' + dimensions(CLIP, CLIP_PAD) + ' rotated clockwise:', ...clips,
+      ...(risks.length ? ['Bright ink risks on the reverse, avoid ' + dimensions(BOX, BLEED_PAD) +
+        ' centered at:', ...risks] : []),
     ].join(' ');
   }
 

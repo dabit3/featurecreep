@@ -3,6 +3,7 @@ import { chapters } from './chapters.js';
 export const WIDTH = 840, HEIGHT = 640;
 export const BOX = { w: 204, h: 94 };
 export const CLIP = { w: 146, h: 42 };
+export const CLIP_PAD = 4, BLEED_PAD = 22;
 export const BLOTTING_TIME = 5;
 export const FLIP_TIME = 0.84;
 export const mirror = p => ({ x: WIDTH - p.x, y: p.y });
@@ -69,14 +70,14 @@ export class Leaf {
     const from = this.tip, end = onPaper(point);
     let hit = Infinity, block;
     for (const clip of this.clips[this.side]) {
-      const t = entry(from, end, clip, CLIP, 4, clip.angle);
+      const t = entry(from, end, clip, CLIP, CLIP_PAD, clip.angle);
       if (t < hit) { hit = t; block = clip; }
     }
     const to = block
       ? lerp(from, end, Math.max(0, hit - 0.5 / Math.max(1, distance(from, end)))) : end;
     const risk = this.bright && this.facts.find(f =>
       f.side !== this.side && !f.collected && !f.soaked &&
-      entry(from, to, mirror(f), BOX, 22) <= 1);
+      entry(from, to, mirror(f), BOX, BLEED_PAD) <= 1);
     return { from, to, risk, block };
   }
 
@@ -94,7 +95,7 @@ export class Leaf {
     if (this.bright) {
       for (const fact of this.facts) {
         if (fact.side === this.side || fact.collected || fact.soaked) continue;
-        if (entry(from, to, mirror(fact), BOX, 22) <= 1) {
+        if (entry(from, to, mirror(fact), BOX, BLEED_PAD) <= 1) {
           fact.soaked = true;
           this.emit('soak', fact);
         }

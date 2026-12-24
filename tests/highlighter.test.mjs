@@ -116,6 +116,15 @@ test('bright attracts from farther away, moves faster and can bleed in either di
   assert.equal(soft.count, 0);
 });
 
+test('the pen needs clearance outside the printed clips and mirrored facts', () => {
+  const leaf = new Leaf();
+  assert.equal(leaf.preview({ x: 385, y: 390 }).block, leaf.clips[0][0]);
+  assert(!leaf.preview({ x: 385, y: 389 }).block);
+  leaf.bright = true;
+  assert.equal(leaf.preview({ x: 156, y: 137 }).risk, leaf.facts[5]);
+  assert(!leaf.preview({ x: 156, y: 136 }).risk);
+});
+
 test('a clip truncates a long stroke but lets the pen leave the point of impact', () => {
   const leaf = new Leaf();
   leaf.draw(leaf.facts[0]);

@@ -1,4 +1,4 @@
-import { WIDTH, HEIGHT, BOX, CLIP, FLIP_TIME, mirror, distance } from './leaf.js';
+import { WIDTH, HEIGHT, BOX, CLIP, BLEED_PAD, FLIP_TIME, mirror, distance } from './leaf.js';
 
 const pine = '#244a2b', brown = '#715129', rose = '#b41048';
 const tau = Math.PI * 2;
@@ -179,7 +179,7 @@ function factBox(ctx, f) {
 
 function ghost(ctx, f, danger, peek) {
   const { x, y } = mirror(f);
-  const w = BOX.w + 44, h = BOX.h + 44;
+  const w = BOX.w + 2 * BLEED_PAD, h = BOX.h + 2 * BLEED_PAD;
   ctx.save();
   ctx.translate(x, y);
   ctx.strokeStyle = danger ? '#be093c' : '#cd235b';
