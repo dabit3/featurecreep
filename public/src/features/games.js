@@ -1,4 +1,8 @@
 export const gamePages = {
+  'shadow-barber': {
+    title: 'Shadow Barber', section: '#barber', fallback: '#sb-error',
+    icon: './barber/art/crest.svg',
+  },
   'growing-cursor': {
     title: 'Growing Cursor', section: '#cursor', fallback: '#gc-error',
     icon: './cursor/art/mark.svg',
@@ -379,5 +383,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'growing-cursor';
+  return Object.hasOwn(gamePages, game) ? game : 'shadow-barber';
 }

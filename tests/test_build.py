@@ -178,8 +178,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Growing Cursor · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/cursor/art/mark.svg"', html)
+            self.assertIn('<title>Shadow Barber · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/barber/art/crest.svg"', html)
+            self.assertIn(f'href="{prefix}/barber.css"', html)
+            self.assertRegex(html, r'<button id="sb-sound"[^>]*aria-pressed="false"')
+            garden = output / prefix.lstrip("/") / "src/features/barber/art"
+            for image in ["crest.svg", "shears.svg", "wordmark.webp", "garden.webp", "portrait.webp",
+                          "fox.webp", "swan.webp", "elephant.webp", "buxus.webp", "branch.webp"]:
+                self.assertTrue((garden / image).is_file())
+            self.assertIn(f'src="{prefix}/src/features/cursor/art/mark.svg"', html)
             self.assertIn(f'href="{prefix}/cursor.css"', html)
             self.assertRegex(html, r'<button id="gc-sound"[^>]*aria-pressed="false"')
             bench = output / prefix.lstrip("/") / "src/features/cursor/art"
@@ -539,6 +546,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "shadow-barber")
+            self.assertNotIn("shadow-barber", menu)
             self.assertEqual(menu.pop(0), "growing-cursor")
             self.assertNotIn("growing-cursor", menu)
             self.assertEqual(menu.pop(0), "silver-sponsor")

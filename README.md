@@ -3,6 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Shadow Barber (v0.97.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Shadow Barber](http://localhost:5173/?game=shadow-barber). Shape a fox, a
+swan and an elephant between 9 AM and noon. The clock starts when you move.
+
+- Click or tap a gold bud in the shadow to walk there and snip. Drag from
+  the outside in to cut several tips. Hollow rings support other branches:
+  cutting one early can leave you stranded. **Hint** marks a safe tip.
+- Move with **WASD / arrows**. **Space / Enter** or **Snip** cuts a nearby
+  bud or walks toward the nearest one. Sunlight costs you the current animal.
+- **Z / Backspace** restores the last cut, but not the time. **R** restarts
+  the morning, **H** opens Help, **P** pauses and **M** toggles sound
+  (initially muted).
+
+Layered Canvas 2D, a connected shade map, original fal.ai garden artwork,
+brass vector shears, synthesized Web Audio, reduced motion, Newsreader and
+Instrument Sans (SIL OFL).
+
 ## Growing Cursor (v0.96.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
