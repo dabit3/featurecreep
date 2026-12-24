@@ -3260,14 +3260,15 @@
   },
   {
     "id": "geometry-affinity",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Geometry Affinity",
     "description": "Switch lanes and change shape to match the next circle, square, triangle or pentagon. Each match scores points, but a mismatch costs a life.",
     "prompt": "Geometry Affinity: A left-to-right platformer with 3 lanes (switch with Up/Down arrows). Morph shapes using Q (circle), W (square), E (triangle), and R (pentagon). Sequences of shapes move along each lane—match them to score points, or lose a life on a mismatch.",
     "author": "@Doug_Polo",
     "sourceUrl": "https://x.com/Doug_Polo/status/2134718441940779328",
     "plannedVersion": "v0.109.0",
-    "queuedAt": "2026-12-20T19:42:00Z"
+    "queuedAt": "2026-12-20T19:42:00Z",
+    "startedAt": "2026-12-24T17:56:09Z"
   },
   {
     "id": "counting-sheep",
