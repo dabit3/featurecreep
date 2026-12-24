@@ -3,6 +3,24 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## SLICE (v0.93.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[SLICE](http://localhost:5173/?game=slice). Choose any fruit to start.
+
+- Tap the board or **Slice**, or press **Space / Enter**. The first cut
+  is lined up. Match the target thickness as the needle returns to green.
+  The last piece counts automatically; missed pieces score zero.
+- Score 70% on all four fruits, then 75% on each studio ingredient.
+  Find the emoji at the mystery cake’s gold centre mark and reach 80%
+  to unlock Market Medley. At 85% or better, the slices fan onto a plate.
+- **1–3** opens each course. **I** offers a hint and Slow roll, **P**
+  pauses, **R** retries, **H** opens Help and reduced motion, and **M**
+  toggles synthesized audio (muted at first).
+
+Canvas 2D, fixed-step slice physics, original fal.ai artwork, Bowlby One SC,
+DM Serif Text, DM Sans and Caveat (SIL OFL).
+
 ## Butter Eight (v0.92.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

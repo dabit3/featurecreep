@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#fdf3d9"', html)
+            self.assertIn('<meta name="theme-color" content="#fff8e9"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,16 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Butter Eight · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/butter/art/mark.webp"', html)
+            self.assertIn('<title>SLICE · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/slice/art/citrus.svg"', html)
+            self.assertIn(f'href="{prefix}/slice.css"', html)
+            self.assertRegex(html, r'<button id="sl-sound"[^>]*aria-pressed="false"')
+            studio = output / prefix.lstrip("/") / "src/features/slice/art"
+            for image in ["linen", "walnut", "blade", "plate", "mint", "berries", "avocado-empty"]:
+                self.assertTrue((studio / f"{image}.webp").is_file())
+            for item in ["kiwi", "orange", "avocado", "melon", "soap", "candle", "rainbow", "mystery"]:
+                self.assertTrue((studio / f"{item}.webp").is_file())
+                self.assertTrue((studio / f"{item}-cut.webp").is_file())
             self.assertIn(f'href="{prefix}/butter.css"', html)
             self.assertRegex(html, r'<button id="be-sound"[^>]*aria-pressed="false"')
             butter = output / prefix.lstrip("/") / "src/features/butter/art"
@@ -511,6 +519,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "slice")
+            self.assertNotIn("slice", menu)
             self.assertEqual(menu.pop(0), "butter-eight")
             self.assertNotIn("butter-eight", menu)
             self.assertEqual(menu.pop(0), "teaspoon-regatta")
