@@ -1,5 +1,5 @@
 import { chapters } from './chapters.js';
-import { Leaf, WIDTH, HEIGHT, FLIP_TIME, onPaper } from './leaf.js';
+import { Leaf, WIDTH, HEIGHT, BOX, CLIP, FLIP_TIME, mirror, onPaper } from './leaf.js';
 import { loadArt, makeIllustrator } from './illustrate.js';
 import { createSound } from './sound.js';
 
@@ -8,6 +8,7 @@ const directions = {
   arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0],
 };
 const front = ['Front', 'Back'];
+const coordinates = p => 'x ' + Math.round(p.x) + ', y ' + Math.round(p.y);
 const clock = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 
 export async function mountHighlighter(section) {
@@ -73,7 +74,29 @@ export async function mountHighlighter(section) {
     get('flip-label').firstChild.data = ready ? 'Flip to ' + front[1 - game.side] : 'Flip page';
   }
 
+  function describeAim() {
+    const text = front[game.side] + '. Pen at ' + coordinates(point ?? game.tip) +
+      '. Pip at ' + coordinates(game.worm) + '.';
+    if (get('aim').textContent !== text) get('aim').textContent = text;
+  }
+
+  function describeMap() {
+    const facts = game.facts.filter(f => f.side === game.side).map(f =>
+      'Fact ' + f.id + ' at ' + coordinates(f) + (f.soaked ? ', soaked.' : f.collected ? ', checked.' : '.'));
+    const clips = game.clips[game.side].map(c =>
+      coordinates(c) + ', ' + Math.round(c.angle * 180 / Math.PI) + ' degrees.');
+    const risks = game.facts.filter(f => f.side !== game.side && !f.collected && !f.soaked)
+      .map(f => 'Fact ' + f.id + ' at ' + coordinates(mirror(f)) + '.');
+    get('map').textContent = [
+      'From top left, x increases right to ' + WIDTH + ', y down to ' + HEIGHT + '.',
+      'Fact centers, boxes ' + BOX.w + ' by ' + BOX.h + '.', ...facts,
+      'Clip centers, avoid ' + CLIP.w + ' by ' + CLIP.h + ' rotated clockwise:', ...clips,
+      ...(risks.length ? ['Bright ink risks on the reverse:', ...risks] : []),
+    ].join(' ');
+  }
+
   function progress() {
+    describeMap();
     get('count').firstChild.data = game.count + ' / 6';
     for (const fact of game.facts) {
       const stamp = get('stamps').children[fact.id - 1];
@@ -105,10 +128,11 @@ export async function mountHighlighter(section) {
     get('letter').firstChild.data = game.side ? 'B' : 'A';
     get('side').firstChild.data = front[game.side];
     get('folio').firstChild.data = game.index * 2 + game.side + 1;
-    flipLabel();
+    progress();
     book.stamp(null);
     point = null;
     notice = null;
+    describeAim();
   }
 
   function release() {
@@ -204,7 +228,6 @@ export async function mountHighlighter(section) {
     celebrateUntil = nextStep = 0;
     previous = performance.now();
     page();
-    progress();
     ink(false);
     updateClock();
     syncPause();
@@ -329,6 +352,7 @@ export async function mountHighlighter(section) {
     return onPaper({ x: (e.clientX - rect.left) / rect.width * WIDTH,
       y: (e.clientY - rect.top) / rect.height * HEIGHT });
   }
+  canvas.addEventListener('focus', describeAim);
   canvas.addEventListener('pointerdown', e => {
     if (e.button !== 0 || !game.available || pointer != null) return;
     e.preventDefault();
@@ -352,6 +376,7 @@ export async function mountHighlighter(section) {
     if (e.pointerId !== pointer) return;
     if (e.type === 'pointerup') game.draw(position(e));
     point = pointer = null;
+    describeAim();
     dirty = true;
   }
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(name, lift);
@@ -398,7 +423,10 @@ export async function mountHighlighter(section) {
     dirty = true;
   });
   window.addEventListener('keyup', e => {
-    if (held.delete(identity(e))) showPeek();
+    if (held.delete(identity(e))) {
+      showPeek();
+      if (keyboard) describeAim();
+    }
   });
 
   function steer(dt) {
@@ -443,6 +471,7 @@ export async function mountHighlighter(section) {
       const moving = game.route.length || game.turn;
       steer(dt);
       game.tick(dt);
+      if (moving && !game.route.length && !game.turn) describeAim();
       if (game.route.length && time >= nextStep) {
         sound.play('wriggle');
         nextStep = time + (game.route[0].bright ? .52 : .76);
