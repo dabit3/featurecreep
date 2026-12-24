@@ -3083,14 +3083,15 @@
   },
   {
     "id": "sound-thief",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Sound Thief",
     "description": "Stick your shoe squeak on a statue to draw the guards away. You can carry only three sounds, so save a lullaby for the diamond before it hums your name.",
     "prompt": "You're a sound thief in a museum where every object has one noise. Peel the squeak off your shoes and stick it on a statue so guards frisk a marble ankle. Swap an alarm's wail with a cat's purr. Carry 3 sounds per heist. The diamond hums your name unless you trade it a lullaby.",
     "author": "@elok_lam",
     "sourceUrl": "https://x.com/elok_lam/status/2134592238433009735",
     "plannedVersion": "v0.102.0",
-    "queuedAt": "2026-12-20T17:57:00Z"
+    "queuedAt": "2026-12-20T17:57:00Z",
+    "startedAt": "2026-12-24T10:19:23Z"
   },
   {
     "id": "windshield-ferry",
