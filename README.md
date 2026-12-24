@@ -9,12 +9,13 @@ Run `python3 -m http.server 5173 --directory public` and open
 [Counting Sheep](http://localhost:5173/?game=counting-sheep).
 One very tired sheep needs to finish twenty laps to put the kid to sleep.
 
-- **Start counting**, then tap, click or press **Space** or **↑** once on
+- Turn on sound to play by ear, or follow the visual cues in silence.
+  **Start counting**, then tap, click or press **Space** or **↑** once on
   each bell. Jump on the high note; duck and dash back under the rail on
   the lower double note. Land just behind each beat for a perfect streak.
 - The tempo settles before the last few laps. On lap 20 the eyes are shut:
   follow the bells by sound or keep the cues visible in **How to play**.
-  Muting always enables visual cues. Best lap and streak persist locally.
+  Sound is off by default. Best lap, streak and preferences persist locally.
 - **P / Esc** pauses or resumes, **M** mutes and **H** opens help.
   In the dark, hold the screen to pause. System reduced motion is respected.
 

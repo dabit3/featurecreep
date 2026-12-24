@@ -157,16 +157,24 @@ body:has(#sheep:not([hidden])) {
   color: #fff2d3;
 }
 .wool-start, #wool-error { top: 83.7%; white-space: nowrap; }
-#sheep .wool-start p {
+#wool-listen {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: .43em;
-  margin-top: 1.45dvh;
+  margin: 1dvh auto 0;
+  padding: 5px;
+  background: none;
   color: #fff4e4;
+  font: inherit;
   font-size: clamp(14px, 1.15vw, 19px);
+  text-shadow: inherit;
 }
-.wool-start p svg { width: 1.16em; }
+#wool-listen svg { width: 1.16em; }
+#wool-listen[aria-pressed=false]:enabled, #wool-listen:enabled:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 #wool-error a { color: var(--wool-sun); }
 
 /* Running through the dream */
@@ -366,7 +374,7 @@ body:has(#sheep:not([hidden])) #games-menu a { font-weight: 800; }
   #sheep #wool-close { --gold-w: 171px; margin-top: 4px; }
   #sheep .wool-gold, #wool-prompt { --gold-w: clamp(175px, 51dvh, 222px); }
   .wool-start { top: 82%; }
-  #sheep .wool-start p { margin-top: 1dvh; font-size: 12px; }
+  #wool-listen { margin-top: 2px; font-size: 12px; }
   #wool-score { top: 15%; }
   #wool-score div { font-size: clamp(24px, 7.3dvh, 34px); }
   #wool-score, #sheep #wool-record { font-size: 13px; }
@@ -377,7 +385,7 @@ body:has(#sheep:not([hidden])) #games-menu a { font-weight: 800; }
 @media (max-height: 530px) and (max-aspect-ratio: 13/10) {
   #wool-score { top: 18.5%; }
   .wool-title { top: 32%; }
-  #sheep .wool-start p { display: none; }
+  #wool-listen { display: none; }
   .wool-start, #wool-prompt { top: 80%; }
   #sheep .wool-title p { font-size: 13px; }
 }
@@ -385,7 +393,7 @@ body:has(#sheep:not([hidden])) #games-menu a { font-weight: 800; }
   #sheep:not([hidden]) ~ .site-footer .history-trigger { font-size: 0; gap: 5px; }
 }
 @media (max-height: 355px) {
-  .wool-brand span, #sheep .wool-start p, #wool-chain { display: none; }
+  .wool-brand span, #wool-listen, #wool-chain { display: none; }
   .wool-title { top: 27%; }
   #sheep .wool-title p { font-size: 13px; }
   .wool-start, #wool-prompt { top: 84%; }

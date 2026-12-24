@@ -56,7 +56,7 @@ export async function mountSheep(root) {
   const play = get('play');
   const prompt = get('prompt');
   const held = new Set();
-  const record = { best: 0, streak: 0, muted: false, captions: false, ...readRecord() };
+  const record = { best: 0, streak: 0, muted: true, captions: false, ...readRecord() };
   const captions = get('captions');
   const mute = get('sound');
   let phase = 'ready', run, pointerFocus, hold;
@@ -71,8 +71,11 @@ export async function mountSheep(root) {
     mute.title = label + ' (M)';
     mute.setAttribute('aria-label', label);
     root.classList.toggle('wool-muted', record.muted);
-    get('audio-tip').textContent = record.captions || record.muted || !window.AudioContext
-      ? 'Visual cues on for the last lap' : 'Sound on for the last lap';
+    get('listen').disabled = !window.AudioContext;
+    get('listen').setAttribute('aria-pressed', String(!record.muted));
+    get('audio-tip').textContent = !window.AudioContext ? 'Visual cues on for the last lap'
+      : record.muted ? 'Turn on sound to play by ear'
+      : record.captions ? 'Sound and visual cues on' : 'Sound on · Last lap by ear';
   }
 
   function cancelHold() {
@@ -242,6 +245,7 @@ export async function mountSheep(root) {
     draw();
   });
   mute.addEventListener('click', toggleSound);
+  get('listen').addEventListener('click', toggleSound);
   get('help').addEventListener('click', help);
   get('close').addEventListener('click', () => guide.close());
   captions.checked = record.captions;
