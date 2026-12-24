@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fff8e9" />
-    <meta name="description" content="Tap to cut perfectly even slices, from a tiny kiwi to a giant watermelon. Unlock the mystery cake and find its hidden centre." />
-    <title>SLICE · FeatureCreep</title>
-    <link rel="icon" href="/src/features/slice/art/citrus.svg" />
+    <meta name="theme-color" content="#0a1521" />
+    <meta name="description" content="Eight keys. One stranded robot. Each key falls off after one step, becoming a launch pad on your way to the escape pod." />
+    <title>Terrible Glue · FeatureCreep</title>
+    <link rel="icon" href="/src/features/glue/art/badge.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -100,6 +100,7 @@
     <link rel="stylesheet" href="/regatta.css" />
     <link rel="stylesheet" href="/butter.css" />
     <link rel="stylesheet" href="/slice.css" />
+    <link rel="stylesheet" href="/glue.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -109,6 +110,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=terrible-glue" data-game="terrible-glue">Terrible Glue</a>
         <a href="/?game=slice" data-game="slice">SLICE</a>
         <a href="/?game=butter-eight" data-game="butter-eight">Butter Eight</a>
         <a href="/?game=teaspoon-regatta" data-game="teaspoon-regatta">Teaspoon Regatta</a>
@@ -202,6 +204,95 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="glue" aria-label="Terrible Glue" hidden>
+      <header class="tg-mast">
+        <a href="/?game=terrible-glue" aria-label="FeatureCreep">
+          <img src="/src/features/glue/art/badge.svg" width="44" height="44" alt="" loading="lazy" />
+          <span>Feature<span>Creep</span></span>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+          Games <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <button id="tg-help" aria-haspopup="dialog" title="How to play (H)" aria-label="How to play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 12 0 4 5v8l-4 5H6l-4-5V8Z M9 9a3 3 0 1 1 5 2l-2 2v.5M12 17v.1"/></svg>
+          <span>How to play</span>
+        </button>
+        <button id="tg-sound" title="Unmute (M)" aria-label="Unmute" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/>
+            <path class="tg-on" d="M16 8q3 4 0 8m3-11q6 7 0 14"/><path class="tg-off" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <button id="tg-pause" title="Pause (P)" aria-label="Pause" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+        </button>
+      </header>
+      <div class="tg-stage">
+        <h1><img src="/src/features/glue/art/title.webp" width="1190" height="283" loading="lazy" alt="Terrible Glue" /></h1>
+        <div class="tg-console">
+          <section class="tg-bay" aria-label="Repair bay">
+            <div class="tg-strip">
+              <button id="tg-decks" aria-haspopup="dialog" title="Choose deck">
+                <span id="tg-number"><span>Deck </span>01</span><span id="tg-name"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+              </button>
+              <span>Moves <b id="tg-moves">0</b></span>
+              <span>Par <b id="tg-par"></b></span>
+            </div>
+            <div class="tg-frame">
+              <div id="tg-board" role="img" aria-label="Repair bay">
+                <div id="tg-tiles"></div>
+                <div id="tg-pads"></div>
+                <div id="tg-preview"></div>
+                <div id="tg-bot" class="tg-unit"></div>
+                <div id="tg-effects"></div>
+              </div>
+            </div>
+          </section>
+          <section class="tg-case" aria-label="Control rack">
+            <div class="tg-label">Control rack</div>
+            <div id="tg-rack" role="group" aria-label="One-use arrow keys">
+              <div class="tg-counter"><b id="tg-left">8</b>Keys left</div>
+            </div>
+            <section id="tg-result" aria-live="polite" hidden>
+              <span id="tg-verdict"></span>
+              <h2 id="tg-title"></h2>
+              <p id="tg-reason"></p>
+              <button id="tg-next"></button>
+            </section>
+            <div class="tg-actions">
+              <button id="tg-undo" title="Undo (Z)" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h10a7 7 0 0 1 7 7v2"/></svg>Undo
+              </button>
+              <button id="tg-reset" title="Reset (R)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v7h7M4 11a8 8 0 1 1 2 7"/></svg>Reset
+              </button>
+              <button id="tg-hint" title="Hint (I)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9ZM10 21h4m-2-4v-6L9 8m3 3 3-3"/></svg>Hint
+              </button>
+            </div>
+          </section>
+        </div>
+        <div id="tg-message" role="status"></div>
+      </div>
+      <dialog id="tg-dialog" aria-labelledby="tg-heading">
+        <h2 id="tg-heading"></h2>
+        <div id="tg-instructions">
+          <p>Get your robot to the <strong>glowing escape pod</strong>. Land on it to dock. Flying over it doesn’t count.</p>
+          <ol>
+            <li><b>Step one tile.</b> Each arrow works once. Hover, focus or hold to see its drop shadow. Slide off to cancel.</li>
+            <li><b>Watch it drop.</b> The key lands one tile beyond your step. Chutes and edges swallow it. A pod or another key deflects it.</li>
+            <li><b>Launch two tiles.</b> Land on a fallen key to jump in its direction. Chain keys to turn. Silver vents are safe; jump over striped chutes.</li>
+          </ol>
+          <p class="tg-shortcuts"><b>1–8</b> keys · <b>Arrows / WASD</b> straight steps<br/>
+            <b>Z / Backspace</b> undo · <b>R</b> reset · <b>I</b> hint<br/>
+            <b>H</b> help · <b>P</b> pause · <b>M</b> sound</p>
+          <a target="_blank" rel="noopener noreferrer" href="https://x.com/Christo88442957/status/2134677699277005087">Game idea by @Christo88442957 ↗</a>
+        </div>
+        <div id="tg-list"></div>
+        <p id="tg-tip"></p>
+        <button id="tg-close" autofocus>Resume</button>
+      </dialog>
+      <p id="tg-error" role="alert" hidden>Repair bay offline. Reload to try again.</p>
+    </main>
     <main id="slice" aria-label="SLICE" hidden>
       <header class="sl-mast">
         <a href="/?game=slice" aria-label="FeatureCreep">
@@ -8311,7 +8402,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.93.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.94.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
