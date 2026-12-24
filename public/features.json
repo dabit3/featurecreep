@@ -2963,15 +2963,27 @@
   },
   {
     "id": "shadow-barber",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Shadow Barber",
     "description": "Trim a hedge’s shadow to sculpt three animals before noon. Each snip lets more sunlight through, leaving you less shadow to stand on.",
     "prompt": "Shadow Barber: Trim the shadow of a hedge to give the real bush a haircut. Snip a dark branch and the sunlight spills through, shrinking the shadow you're standing on. Shape three topiary animals before noon, when everyone's shadow vanishes straight underfoot.",
     "author": "@debugbin1024",
     "sourceUrl": "https://x.com/debugbin1024/status/2134645369317281816",
-    "plannedVersion": "v0.97.0",
+    "version": "v0.97.0",
     "queuedAt": "2026-12-20T16:42:00Z",
-    "startedAt": "2026-12-24T04:08:00Z"
+    "startedAt": "2026-12-24T04:08:00Z",
+    "shippedAt": "2026-12-24T04:43:00Z",
+    "screenshots": [
+      { "src": "/media/v0.97.0/courtyard.webp", "alt": "At 9 AM the Boxwood Fox casts a long shadow across the courtyard, with four gold tips outside the dashed guide." },
+      { "src": "/media/v0.97.0/sunbeam.webp", "alt": "Leaves fly from the fox’s back as a shaft of sunlight fills the gap left by the first snip." },
+      { "src": "/media/v0.97.0/elephant.webp", "alt": "The fox and swan are complete. At 11:11 AM the elephant’s shadow is short and its first outer branch has just fallen." },
+      { "src": "/media/v0.97.0/portrait.webp", "alt": "The portrait layout keeps Snip, Undo and Restart below the fox’s shadow, with the sun clock above." }
+    ],
+    "video": {
+      "src": "/media/v0.97.0/morning.mp4",
+      "poster": "/media/v0.97.0/sunbeam.webp",
+      "caption": "Snip from the outer tips inward to finish the Boxwood Fox, then start the Courtyard Swan as the morning advances."
+    }
   },
   {
     "id": "orbital-relay",
