@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { basins, Crossing, onLake, waterBounds } from '../public/src/features/mist/lake.js';
+import { basins, Crossing, flickInput, onLake, waterBounds } from '../public/src/features/mist/lake.js';
 
 const idle = { x: 0, y: 0 };
 const right = { x: 1, y: 0 };
@@ -53,6 +53,20 @@ test('dash clears a wider lane, churns the mirror and coasts; braking stops soon
   assert.equal(coast.speed, 0);
   assert.equal(coast.clearRadius, narrow);
   assert.ok(coast.churn < .05);
+});
+
+test('a short flick gets the full directional burst, while a nearby held target slows the strider', () => {
+  assert.equal(flickInput(36, 0, 80), null);
+  assert.equal(flickInput(50, 0, 240), null);
+  for (const [width, height] of [[390, 844], [1280, 800]]) {
+    const flick = start(0, width, height), held = start(0, width, height);
+    const target = { x: held.skater.x + 50 / held.field.width, y: held.skater.y };
+    go(held, 1, { target, press: true });
+    go(flick, 1, flickInput(50, 0, 100));
+    assert.ok(flick.speed > 1.3 && held.speed < 1);
+    assert.ok(flick.skater.x > held.skater.x);
+    assert.ok(flick.clearRadius > held.clearRadius);
+  }
 });
 
 test('a fly-by does not catch a star; it takes one quiet alignment per reflection', () => {

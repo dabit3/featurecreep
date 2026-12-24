@@ -54,6 +54,11 @@ export function onLake(field, point) {
   return { x: field.left + point.x * field.width, y: field.top + point.y * field.height };
 }
 
+// A flick sets a direction, not a destination to slow down for.
+export function flickInput(x, y, duration) {
+  return duration < 240 && Math.hypot(x, y) > 36 ? { x, y, dash: true } : null;
+}
+
 const radii = { reeds: [38, 22], lily: [29, 17], bloom: [43, 25], stone: [37, 19], log: [59, 19] };
 
 export class Crossing {

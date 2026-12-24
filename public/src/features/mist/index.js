@@ -1,4 +1,4 @@
-import { basins, Crossing, waterBounds, clamp } from './lake.js';
+import { basins, Crossing, waterBounds, clamp, flickInput } from './lake.js';
 import { artUrl, loadArt, makeLakeView } from './water.js';
 import { lakeSound } from './sound.js';
 
@@ -284,10 +284,7 @@ export async function mountLake(section) {
   function lift(e) {
     if (pointer?.id !== e.pointerId) return;
     if (e.type === 'pointerup') {
-      const length = Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y);
-      if (e.timeStamp - pointer.at < 240 && length > 36) {
-        pending = { ...controls(), target: position(e), dash: true };
-      }
+      pending = flickInput(e.clientX - pointer.x, e.clientY - pointer.y, e.timeStamp - pointer.at) ?? pending;
     } else pending = null;
     pointer = null;
   }
