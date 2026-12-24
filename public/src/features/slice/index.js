@@ -204,6 +204,8 @@ export async function mountSlice(root) {
     const { passed, photo, missed, value, more } = verdict(run);
     const { index, level, item, previous } = run;
     if (!more && !missed) {
+      // Another tab may have finished a run since this board opened.
+      readScores().forEach((saved, i) => { best[i] = Math.max(best[i] || 0, saved); });
       best[index] = Math.max(best[index] || 0, value);
       try { localStorage.setItem(storageKey, JSON.stringify(best)); } catch { /* Session-only. */ }
     }
