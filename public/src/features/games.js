@@ -1,4 +1,8 @@
 export const gamePages = {
+  'wayang-be-the-shadow': {
+    title: 'Wayang: Be the Shadow', section: '#wayang', fallback: '#wy-error',
+    icon: './wayang/art/kayon.svg',
+  },
   'last-coin-teddy': {
     title: 'Last-Coin Teddy', section: '#teddy', fallback: '#lt-error',
     icon: './teddy/art/signature.webp',
@@ -395,5 +399,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'last-coin-teddy';
+  return Object.hasOwn(gamePages, game) ? game : 'wayang-be-the-shadow';
 }

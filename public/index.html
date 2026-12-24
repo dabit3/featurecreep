@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#381322" />
-    <meta name="description" content="You're a teddy in a rigged claw machine. A little girl has one coin left. Catch the claw with one paw, swing over the chute and ride home with her." />
-    <title>Last-Coin Teddy · FeatureCreep</title>
-    <link rel="icon" href="/src/features/teddy/art/signature.webp" />
+    <meta name="theme-color" content="#25100c" />
+    <meta name="description" content="Play Wayang: Be the Shadow. Move the lamp to cast your shadow through temple gates and steal the moon before sunrise." />
+    <title>Wayang: Be the Shadow · FeatureCreep</title>
+    <link rel="icon" href="/src/features/wayang/art/kayon.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -107,6 +107,7 @@
     <link rel="stylesheet" href="/relay.css" />
     <link rel="stylesheet" href="/panorama.css" />
     <link rel="stylesheet" href="/teddy.css" />
+    <link rel="stylesheet" href="/wayang.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -116,6 +117,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=wayang-be-the-shadow" data-game="wayang-be-the-shadow">Wayang: Be the Shadow</a>
         <a href="/?game=last-coin-teddy" data-game="last-coin-teddy">Last-Coin Teddy</a>
         <a href="/?game=panorama-dachshund" data-game="panorama-dachshund">Panorama Dachshund</a>
         <a href="/?game=orbital-relay" data-game="orbital-relay">Orbital Relay</a>
@@ -216,6 +218,104 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="wayang" aria-label="Wayang: Be the Shadow" data-phase="title" hidden>
+      <header class="wy-head">
+        <a class="wy-brand" href="/?game=wayang-be-the-shadow" aria-label="FeatureCreep">
+          <img src="/src/features/wayang/art/kayon.svg" alt="" loading="lazy" width="40" height="45" />
+          <span>FeatureCreep</span>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <button id="wy-acts" aria-haspopup="dialog" title="Choose an act">
+          <span id="wy-act">Act I</span><span id="wy-name">Temple Gates</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <div class="wy-tools">
+          <button id="wy-guide" aria-pressed="true" aria-label="Lamp guide" title="Lamp guide (G)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-16 20 0Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path class="wy-slash" d="M3 3l18 18"/></svg>
+          </button>
+          <button id="wy-sound" aria-label="Gamelan sound" aria-pressed="false" title="Gamelan sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="wy-loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="wy-quiet" d="m16 10 5 5m0-5-5 5"/></svg>
+          </button>
+          <button id="wy-help" aria-label="How to play" aria-haspopup="dialog" title="How to play (H)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 1 1 4.5 2.7Q12 12.5 12 14m0 3v.1"/></svg>
+          </button>
+          <button id="wy-pause" aria-label="Pause" title="Pause (P)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.6" d="M8 5v14M16 5v14"/></svg>
+          </button>
+        </div>
+      </header>
+      <section class="wy-stage" aria-label="Shadow theatre">
+        <canvas id="wy-kelir" tabindex="0" aria-label="Shadow screen. Move the lamp with arrow keys or WASD. Space starts. H for help."></canvas>
+        <div id="wy-cover">
+          <h1>
+            <img alt="Wayang" src="/src/features/wayang/art/title.webp" loading="lazy" width="1160" height="331" />
+            <span>Be the Shadow</span>
+          </h1>
+          <p>The dalang moves the puppet.<br/>You move the lamp.</p>
+          <button id="wy-start" class="wy-action" disabled>
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2v14l12-7Z"/></svg>
+            <span>Begin Act I</span>
+          </button>
+          <button id="wy-learn" aria-haspopup="dialog">How to play</button>
+        </div>
+        <div id="wy-result" hidden>
+          <span id="wy-outcome"></span>
+          <h2 id="wy-ending"></h2>
+          <p id="wy-advice"></p>
+          <button id="wy-next" class="wy-action">Retry</button>
+          <button id="wy-return">Title screen</button>
+        </div>
+        <p id="wy-error" hidden>The theatre couldn’t open. <a href="/?game=wayang-be-the-shadow">Reload</a></p>
+      </section>
+      <section id="wy-deck" aria-label="Lamp controls" hidden>
+        <div class="wy-beats">
+          <span class="wy-kicker" id="wy-step"></span>
+          <strong id="wy-cue"></strong>
+          <div id="wy-count" role="img" aria-label="Beats until the gong"></div>
+        </div>
+        <div class="wy-table">
+          <div id="wy-tip"></div>
+          <div id="wy-pad" tabindex="0" role="group" aria-label="Blencong lamp. Drag left or right to flip, up to stretch and down to shrink. Or use arrow keys or WASD.">
+            <div id="wy-rail">
+              <span id="wy-goal" aria-hidden="true"></span>
+              <div id="wy-lamp" aria-hidden="true">
+                <span class="wy-flame"></span>
+                <img alt="" src="/src/features/wayang/art/blencong.webp" loading="lazy" width="600" height="330" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="wy-dawn">
+          <span class="wy-kicker">Sunrise</span>
+          <strong id="wy-time"></strong>
+          <div class="wy-horizon"><i id="wy-sun"></i></div>
+        </div>
+      </section>
+      <span id="wy-live" class="wy-read" role="status"></span>
+      <dialog id="wy-dialog" aria-labelledby="wy-heading">
+        <button id="wy-close" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+        <span class="wy-kicker">Wayang Kulit</span>
+        <h2 id="wy-heading">How to play</h2>
+        <div id="wy-instructions">
+          <p>You are the shadow. The dalang guides the puppet across the screen to the gamelan beat.</p>
+          <ol>
+            <li><b>Drag the brass lamp</b> or use the arrows / WASD. Move up to stretch, down to shrink. Cross the middle to flip.</li>
+            <li><b>Fit each opening.</b> Aim your flame at the diamond to put your shadow’s hand on the seal. When the gate turns green, hold until the gong.</li>
+            <li><b>Touch the moon</b> with your shadow’s fingers. Leave enough beats to carry it through the last gate before sunrise.</li>
+          </ol>
+          <p class="wy-keys">Space / Enter · Start or continue<br/>G · Guide &nbsp; R · Retry &nbsp; P · Pause &nbsp; M · Sound &nbsp; H · Help</p>
+        </div>
+        <div id="wy-choices" hidden></div>
+        <div id="wy-break" hidden>
+          <button id="wy-retry">Restart act</button>
+          <button id="wy-home">Title screen</button>
+        </div>
+        <button id="wy-back" class="wy-action">Back</button>
+      </dialog>
+    </main>
+
     <main id="teddy" aria-label="Last-Coin Teddy" data-phase="ready" hidden>
       <header class="lt-header">
         <a class="lt-brand" href="/?game=last-coin-teddy" aria-label="FeatureCreep">
@@ -9051,7 +9151,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.100.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.101.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

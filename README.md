@@ -3,6 +3,26 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Wayang: Be the Shadow (v0.101.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Wayang: Be the Shadow](http://localhost:5173/?game=wayang-be-the-shadow).
+The dalang moves the leather puppet. You move the lamp.
+
+- Begin with **Space / Enter**. Drag the flame or use **← → / A D** to
+  slide it across the rod and flip the shadow. **↑ / W** brings the lamp
+  closer and stretches the shadow. **↓ / S** pulls it back to shrink.
+- Aim at the diamond on the rail. Fit the shadow inside the gate with its
+  fingers on the seal, then hold until the last beat. Reach for the moon
+  and carry it through the final gate before sunrise.
+- Choose an act for a different tempo and tighter cuts. **G** toggles the
+  guide, **R** retries, **P** pauses, **H** opens help and **M** enables
+  the gamelan (muted by default).
+
+Canvas 2D point-light projection, gates cut from the puppet’s alpha profile,
+original theatre artwork, synthesized Web Audio, reduced motion, Eczar and
+Fustat (SIL OFL).
+
 ## Last-Coin Teddy (v0.100.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
