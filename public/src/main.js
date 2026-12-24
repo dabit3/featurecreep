@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'shadow-barber') {
+  if (game === 'orbital-relay') {
+    const { mountRelay } = await import('./features/relay/index.js');
+    await mountRelay(section);
+  } else if (game === 'shadow-barber') {
     const { mountBarber } = await import('./features/barber/index.js');
     await mountBarber(section);
   } else if (game === 'growing-cursor') {

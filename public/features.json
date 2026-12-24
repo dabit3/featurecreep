@@ -2987,15 +2987,27 @@
   },
   {
     "id": "orbital-relay",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Orbital Relay",
     "description": "Launch four beacons into lunar orbit to relay a laser from Earth to a stranded lander on the far side of the Moon. Connect the beam before the Moon turns out of alignment or the lander runs out of oxygen.",
     "prompt": "Orbital Relay: A stranded lander on the far side of the Moon has no line-of-sight to Earth. Launch 4 tiny relay beacons into orbit so a live laser bounces Earth → beacons → lander in one unbroken chain before the Moon rotates out of alignment and oxygen runs out.",
     "author": "@DevinofRivia",
     "sourceUrl": "https://x.com/DevinofRivia/status/2134483771789365254",
-    "plannedVersion": "v0.98.0",
+    "version": "v0.98.0",
     "queuedAt": "2026-12-20T16:57:00Z",
-    "startedAt": "2026-12-24T05:09:00Z"
+    "startedAt": "2026-12-24T05:09:00Z",
+    "shippedAt": "2026-12-24T05:32:00Z",
+    "screenshots": [
+      { "src": "/media/v0.98.0/far-side.webp", "alt": "The Moon blocks Earth's laser, leaving the far-side lander flashing SOS." },
+      { "src": "/media/v0.98.0/launch-burn.webp", "alt": "The third beacon fires its thruster above the lunar rim while the first two optical hops glow cyan." },
+      { "src": "/media/v0.98.0/five-hop-lock.webp", "alt": "A continuous laser bounces from Earth through four orbiting relays to the lander at Mare Moscoviense." },
+      { "src": "/media/v0.98.0/portrait.webp", "alt": "The five-hop lock and orbital controls in portrait orientation on a 390 × 844 emulated Chromium touch display." }
+    ],
+    "video": {
+      "src": "/media/v0.98.0/relay-rescue.mp4",
+      "poster": "/media/v0.98.0/five-hop-lock.webp",
+      "caption": "Aim and launch four relays around the lunar limb, then hold the live beam until the lander completes its rescue transmission."
+    }
   },
   {
     "id": "panorama-dachshund",

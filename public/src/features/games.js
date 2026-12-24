@@ -1,4 +1,8 @@
 export const gamePages = {
+  'orbital-relay': {
+    title: 'Orbital Relay', section: '#relay', fallback: '#rl-error',
+    icon: './relay/art/mark.svg',
+  },
   'shadow-barber': {
     title: 'Shadow Barber', section: '#barber', fallback: '#sb-error',
     icon: './barber/art/crest.svg',
@@ -383,5 +387,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'shadow-barber';
+  return Object.hasOwn(gamePages, game) ? game : 'orbital-relay';
 }

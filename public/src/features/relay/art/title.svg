@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 125" fill="#f6f9fc" fill-rule="evenodd">
+  <defs>
+    <path id="r" d="M0 56V0h40q11 0 11 11v13q0 10-11 11l14 21H35L22 36h-6v20zM16 12v12h17q3 0 3-3v-6q0-3-3-3z"/>
+    <path id="a" d="M0 56 21 0h21l21 56H46l-3-9H20l-3 9zM25 34h13L31.5 14z"/>
+    <path id="l" d="M0 0h16v42h28v14H0z"/>
+  </defs>
+  <g transform="translate(13 2) skewX(-6)">
+    <path d="M0 15Q0 0 15 0h26q15 0 15 15v26q0 15-15 15H15Q0 56 0 41zM16 18v20q0 5 5 5h14q5 0 5-5V18q0-5-5-5H21q-5 0-5 5Z"/>
+    <use href="#r" x="62"/>
+    <path d="M121 0h40q12 0 12 11v7q0 7-7 9 8 1 8 9v9q0 11-12 11h-41zM137 12v10h16q4 0 4-3v-4q0-3-4-3zm0 22v10h17q4 0 4-3v-4q0-3-4-3zM180 0h16v56h-16zM202 0h53v14h-18v42h-16V14h-19z"/>
+    <use href="#a" x="243"/>
+    <use href="#l" x="310"/>
+    <g transform="translate(0 65)">
+      <use href="#r"/>
+      <path d="M59 0h48v13H75v8h27v13H75v9h32v13H59z"/>
+      <use href="#l" x="114"/>
+      <use href="#a" x="160"/>
+      <path d="M211 0h19l12 21 12-21h19l-23 36v20h-16V36Z"/>
+      <path fill="#ff733b" d="M268 56 293 0h14l-25 56zM290 56 315 0h14l-25 56zM312 56 337 0h14l-25 56z"/>
+    </g>
+  </g>
+</svg>
