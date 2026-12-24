@@ -3155,15 +3155,27 @@
   },
   {
     "id": "ramen-rescue",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Ramen Rescue",
     "description": "Row a porcelain spoon as a scallion ring and scoop up four sinking dumplings in 60 seconds. Each stroke turns your wake into a wall of broth jelly, so leave a path to the last dumpling.",
     "prompt": "Put me in a steaming ramen bowl as a scallion ring rowing a porcelain spoon to rescue four sinking dumplings. Each paddle stroke cools your wake into solid broth jelly that blocks you from crossing back. Scoop all four in 60 seconds, or get plated as garnish.",
     "author": "@debugbin1024",
     "sourceUrl": "https://x.com/debugbin1024/status/2134671005918355598",
-    "plannedVersion": "v0.105.0",
+    "version": "v0.105.0",
     "queuedAt": "2026-12-20T18:42:00Z",
-    "startedAt": "2026-12-24T13:30:00Z"
+    "startedAt": "2026-12-24T13:30:00Z",
+    "shippedAt": "2026-12-24T14:04:00Z",
+    "screenshots": [
+      { "src": "/media/v0.105.0/jelly-wake.webp", "alt": "The scallion rows a porcelain spoon through steaming shoyu broth, leaving a wall of amber jelly behind." },
+      { "src": "/media/v0.105.0/scoop.webp", "alt": "The third dumpling flies toward the rescue tray as the last one sinks with three seconds left." },
+      { "src": "/media/v0.105.0/garnish.webp", "alt": "Time’s up! Chopsticks plate the scallion on a garnish saucer next to nori and a fish cake." },
+      { "src": "/media/v0.105.0/portrait.webp", "alt": "Portrait touch play with two dumplings rescued, a jelly wall across the bowl and a thumb pad below." }
+    ],
+    "video": {
+      "src": "/media/v0.105.0/shoyu.mp4",
+      "poster": "/media/v0.105.0/jelly-wake.webp",
+      "caption": "Row clockwise around Shoyu Classic to rescue all four dumplings without crossing the jelly wake."
+    }
   },
   {
     "id": "highlighter-maze",
