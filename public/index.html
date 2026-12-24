@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e141d" />
-    <meta name="description" content="Play Shifting Shards. Fuse falling neon crystals and balance the changing pull of gravity to raise a 24 m spire." />
-    <title>Shifting Shards · FeatureCreep</title>
-    <link rel="icon" href="/src/features/shards/art/mark.svg" />
+    <meta name="theme-color" content="#27150d" />
+    <meta name="description" content="Play Batik Flood. Draw glowing patterns in hot wax, seal the cloth before each dye flood and peel back the wax to reveal your batik." />
+    <title>Batik Flood · FeatureCreep</title>
+    <link rel="icon" href="/src/features/batik/art/bloom.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -118,6 +118,7 @@
     <link rel="stylesheet" href="/affinity.css" />
     <link rel="stylesheet" href="/sheep.css" />
     <link rel="stylesheet" href="/shards.css" />
+    <link rel="stylesheet" href="/batik.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -127,6 +128,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=batik-flood" data-game="batik-flood">Batik Flood</a>
         <a href="/?game=shifting-shards" data-game="shifting-shards">Shifting Shards</a>
         <a href="/?game=counting-sheep" data-game="counting-sheep">Counting Sheep</a>
         <a href="/?game=geometry-affinity" data-game="geometry-affinity">Geometry Affinity</a>
@@ -238,6 +240,116 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="batik" aria-label="Batik Flood" data-phase="ready" hidden>
+      <header class="btf-bar">
+        <a class="btf-brand" href="/?game=batik-flood" aria-label="FeatureCreep">
+          <img src="/src/features/batik/art/bloom.svg" alt="" loading="lazy" width="38" height="38" />
+          <span>FeatureCreep</span>
+        </a>
+        <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+          Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <div class="btf-tools">
+          <button id="btf-sound" title="Sound (M)" aria-label="Sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z"/>
+              <path class="btf-on" d="M16 9q3 3 0 6m2.8-9q6 6 0 12"/><path class="btf-off" d="m16 10 5 5m0-5-5 5"/>
+            </svg>
+          </button>
+          <button id="btf-pause" title="Pause (P)" aria-label="Pause" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.5" d="M8.5 6v12m7-12v12"/></svg>
+          </button>
+          <button id="btf-help" title="How to play (H)" aria-label="How to play" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 4.1 2.3q-1.5.8-1.5 2.1m0 2.4v.1"/></svg>
+            <span>How to play</span>
+          </button>
+        </div>
+      </header>
+      <div class="btf-studio">
+        <h1><img src="/src/features/batik/art/title.webp" alt="Batik Flood" loading="lazy" width="880" height="657" /></h1>
+        <button id="btf-motif" aria-haspopup="dialog" title="Choose a pattern (C)">
+          <span class="btf-label">Pattern</span>
+          <canvas id="btf-swatch" width="360" height="360" aria-hidden="true"></canvas>
+          <span class="btf-name"><span id="btf-name">Kawung</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </span>
+        </button>
+        <div class="btf-loom">
+          <div class="btf-fabric">
+            <canvas id="btf-dye" width="360" height="360" aria-hidden="true"></canvas>
+            <canvas id="btf-print" width="1080" height="1080" aria-hidden="true"></canvas>
+            <canvas id="btf-wax" width="720" height="720" aria-hidden="true"></canvas>
+            <canvas id="btf-cloth" width="720" height="720" tabindex="0" role="application" aria-label="Batik cloth. Drag to draw hot wax. Arrow keys to steer, hold Space or Enter to draw. G for guide, H for help."></canvas>
+            <img id="btf-tip" src="/src/features/batik/art/canting.webp" loading="lazy" alt="" draggable="false" hidden />
+          </div>
+        </div>
+        <div class="btf-time">
+          <span class="btf-label" id="btf-timer-label">Next flood</span>
+          <div class="btf-dial" role="timer" aria-live="off">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="57" opacity=".6"/>
+              <circle cx="60" cy="60" r="51" stroke-width="4" pathLength="60" stroke-dasharray=".18 .82" opacity=".8"/>
+              <circle cx="60" cy="60" r="49" stroke-width="8" pathLength="10" stroke-dasharray=".05 .95"/>
+              <circle id="btf-ring" cx="60" cy="60" r="57" stroke-width="3" pathLength="100" stroke-dasharray="100"/>
+            </svg>
+            <span><strong id="btf-clock">10</strong><span id="btf-unit">s</span></span>
+          </div>
+        </div>
+        <ol class="btf-dyes" aria-label="Dye floods">
+          <li aria-current="step"><img src="/src/features/batik/art/saffron.webp" width="100" height="100" loading="lazy" alt="" />
+            <div><small>Flood 1</small>Saffron</div></li>
+          <li><img src="/src/features/batik/art/soga.webp" width="100" height="100" loading="lazy" alt="" />
+            <div><small>Flood 2</small>Soga</div></li>
+          <li><img src="/src/features/batik/art/indigo.webp" width="100" height="100" loading="lazy" alt="" />
+            <div><small>Flood 3</small>Indigo</div></li>
+        </ol>
+        <div class="btf-caption">
+          <button id="btf-undo" title="Undo last stroke (Z)" aria-label="Undo last stroke" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h10.5a5 5 0 1 1 0 10H11M9 5l-5 5 5 5"/></svg>
+          </button>
+          <div id="btf-hint" role="status" aria-atomic="true">Drag to seal the glowing loops</div>
+          <button id="btf-retry" title="Restart (R)" aria-label="Restart">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+          </button>
+        </div>
+        <div id="btf-result" hidden>
+          <h2 id="btf-rank"></h2>
+          <span id="btf-tally"></span><span id="btf-best"></span>
+        </div>
+        <div id="btf-actions" hidden>
+          <button class="btf-button" id="btf-again">Try again</button>
+          <button class="btf-button btf-primary" id="btf-next">Next pattern</button>
+        </div>
+      </div>
+      <div id="btf-live" role="status" class="btf-live" aria-atomic="true"></div>
+      <dialog id="btf-book" aria-labelledby="btf-heading">
+        <h2 id="btf-heading">How to play</h2>
+        <button id="btf-close" aria-label="Close" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
+        </button>
+        <div id="btf-instructions">
+          <p><strong>Trace only the glowing loops.</strong> Drag the brass canting to pour wax. Return to your starting point to seal each loop. Your first drop starts the clock.</p>
+          <p><strong>Three floods, ten seconds apart.</strong> Keep cotton cream, then trap saffron and soga. Wait for new loops to glow. Trace across red gaps or tap a small one to patch it. Green checks mean sealed.</p>
+          <p>After indigo, the wax peels away. Match the swatch: score <strong>75%</strong> to win, <strong>95%</strong> for mastery. Stay close to the lines and keep stray wax off the background.</p>
+          <details>
+            <summary>Keyboard controls</summary>
+            <p>Move with <b>arrows / WASD</b>. Hold <b>Space / Enter</b> to pour. Press <b>G</b> for the next open loop, then hold <b>Space + →</b> to trace its curve. Move up or down to leave the guide.</p>
+            <p><b>Z</b> undo · <b>R</b> restart · <b>C</b> patterns · <b>P / Esc</b> pause · <b>M</b> sound · <b>L</b> read progress · <b>H</b> help</p>
+          </details>
+          <label><input id="btf-assist" type="checkbox" checked /> Snap near a glowing line</label>
+          <label><input id="btf-motion" type="checkbox" /> Reduce motion</label>
+        </div>
+        <div id="btf-patterns" hidden>
+          <p>Choose a swatch to start a fresh cloth.</p>
+          <div id="btf-choices"></div>
+        </div>
+        <div id="btf-break" hidden>
+          <p id="btf-progress"></p>
+          <button class="btf-button" id="btf-reset">Start over</button>
+        </div>
+        <button id="btf-return" class="btf-button btf-primary">Back to cloth</button>
+      </dialog>
+      <p id="btf-error" role="alert" hidden>Couldn’t set up the cloth. <a href="/?game=batik-flood">Try again</a></p>
+    </main>
     <main id="shards" aria-label="Shifting Shards" data-phase="ready" hidden>
       <canvas id="prsm-studio" aria-label="Five lanes on a balance beam. Left or right to aim, Space to drop." tabindex="-1"></canvas>
       <div id="prsm-field" aria-hidden="true"></div>
@@ -10176,7 +10288,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.111.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.112.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

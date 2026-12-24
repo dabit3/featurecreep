@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#0e141d"', html)
+            self.assertIn('<meta name="theme-color" content="#27150d"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,14 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Shifting Shards · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/shards/art/mark.svg"', html)
+            self.assertIn('<title>Batik Flood · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/batik/art/bloom.svg"', html)
+            self.assertIn(f'href="{prefix}/batik.css"', html)
+            batik = output / prefix.lstrip("/") / "src/features/batik/art"
+            for asset in ["bloom.svg", "title.webp", "frame.webp", "cotton.webp", "table.webp",
+                          "saffron.webp", "soga.webp", "indigo.webp", "canting.webp"]:
+                self.assertTrue((batik / asset).is_file())
+            self.assertIn(f'src="{prefix}/src/features/shards/art/mark.svg"', html)
             self.assertIn(f'href="{prefix}/shards.css"', html)
             shards = output / prefix.lstrip("/") / "src/features/shards/art"
             for asset in ["mark.svg", "title.svg", "slate.webp", "plinth.webp", "crystals.webp"]:
@@ -638,6 +644,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "batik-flood")
+            self.assertNotIn("batik-flood", menu)
             self.assertEqual(menu.pop(0), "shifting-shards")
             self.assertNotIn("shifting-shards", menu)
             self.assertEqual(menu.pop(0), "counting-sheep")

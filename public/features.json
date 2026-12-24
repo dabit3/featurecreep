@@ -3356,15 +3356,39 @@
   },
   {
     "id": "batik-flood",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Batik Flood",
     "description": "Trace the glowing pattern on cloth with hot wax. Dye floods the cloth every ten seconds and seeps through any gaps. Peel the wax after the final indigo flood to reveal your batik.",
     "prompt": "Add BATIK FLOOD. Draw with hot wax on cloth. Every ten seconds a dye flood stains everything the wax didn't protect. Copy the glowing pattern before the final indigo flood, then peel the wax to reveal your batik. One crack in a line and the color bleeds through.",
     "author": "@cekingzZ",
     "sourceUrl": "https://x.com/cekingzZ/status/2134483095202275563",
-    "plannedVersion": "v0.112.0",
+    "version": "v0.112.0",
     "queuedAt": "2026-12-20T20:27:00Z",
-    "startedAt": "2026-12-24T21:33:35Z"
+    "startedAt": "2026-12-24T21:33:35Z",
+    "shippedAt": "2026-12-24T22:02:25Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.112.0/wax.webp",
+        "alt": "A brass canting trails molten wax around a glowing Kawung petal on unbleached cotton."
+      },
+      {
+        "src": "/media/v0.112.0/breach.webp",
+        "alt": "Saffron seeps into the lower right petal through a marked crack. The sealed petal stays cream."
+      },
+      {
+        "src": "/media/v0.112.0/reveal.webp",
+        "alt": "After the wax lifts, eight sealed petals stand out against indigo for a perfect Kawung match."
+      },
+      {
+        "src": "/media/v0.112.0/portrait.webp",
+        "alt": "Tracing the last four golden guides on soga-dyed cloth in the portrait touch layout."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.112.0/batik-flood.mp4",
+      "poster": "/media/v0.112.0/wax.webp",
+      "caption": "Follow one crack through saffron, soga and indigo, then watch the wax lift. Browser gameplay with the waits between floods shortened."
+    }
   },
   {
     "id": "snow-globe-mayor",
