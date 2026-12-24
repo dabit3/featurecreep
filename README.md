@@ -3,6 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Windshield Ferry (v0.103.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Windshield Ferry](http://localhost:5173/?game=windshield-ferry). You’re a
+wiper with five passengers and 45 seconds until the suburbs exit.
+
+- Drag on the glass or steer with **← → / A D**. Sweep right until the
+  blade reaches the mirror. Stop to let the bugs crawl along the dry edge.
+- Watch the pool. Sweep, or tap **Flick / W** and sweep right again,
+  before a flood washes the commuters down the glass.
+- Hold **Space / Hold** while parked to build extra grip before a gust.
+  Fast sweeps on slick rubber can send the passengers sliding.
+- Pick any of three shifts, from Evening Drizzle to Highway Monsoon.
+  **H** opens the guide, **G** toggles hints, **R** retries, **P** pauses,
+  and **M** toggles sound (muted by default).
+
+Canvas 2D, original storm and passenger artwork, synthesized Web Audio,
+reduced motion, Red Hat Display and Barlow Semi Condensed (SIL OFL).
+
 ## Sound Thief (v0.102.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

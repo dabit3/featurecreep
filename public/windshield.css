@@ -1,0 +1,503 @@
+@font-face {
+  font-family: 'WF Road';
+  src: url('./fonts/redhatdisplay.woff2') format('woff2');
+  font-weight: 500 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'WF Express';
+  src: url('./fonts/barlowsemicondensed-800i.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+}
+body:has(#windshield:not([hidden])) {
+  --sans: 'WF Road', system-ui, sans-serif;
+  --display: 'WF Express', var(--sans);
+  --ink: #fff7e3;
+  --muted: #d1dfec;
+  --night: #0b1c30;
+  --gold: #ffce46;
+  --accent: var(--gold);
+  --amber: var(--gold);
+  --signal: #97e8f9;
+  --edge: clamp(16px, 3.5vw, 72px);
+  --base: max(5px, env(safe-area-inset-bottom));
+  background: #07121f;
+  font: 600 16px/1.4 var(--sans);
+}
+#windshield {
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(130deg, #082445, #050d17);
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--ink);
+}
+#windshield [hidden] { display: none; }
+#windshield :is(a, button) { touch-action: manipulation; }
+#windshield a { color: inherit; text-decoration: none; }
+#windshield button {
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  font-weight: 800;
+  background: transparent;
+}
+#windshield svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2;
+  fill: none;
+  flex: none;
+}
+#wf-glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+  z-index: -2;
+}
+#windshield[data-phase=play] #wf-glass { cursor: grab; }
+#windshield[data-phase=play] #wf-glass:active { cursor: grabbing; }
+#windshield::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#020c1ad6, transparent 18%, transparent 77%, #030d1af2);
+}
+#windshield[data-phase=title]::before {
+  background:
+    linear-gradient(#020c1abd, transparent 24%, transparent 75%, #030b17 102%),
+    linear-gradient(90deg, #020d20d9, #0310278f 34%, transparent 66%);
+}
+.wf-head, .wf-tools, #windshield .wf-tools button, .wf-logo, .wf-ignition, .wf-actions, .wf-keys {
+  display: flex;
+  align-items: center;
+}
+.wf-head {
+  position: absolute;
+  top: max(env(safe-area-inset-top), clamp(10px, 3vh, 32px));
+  inset-inline: var(--edge);
+  gap: 23px;
+  text-shadow: 0 2px 5px #011020;
+  z-index: 2;
+}
+.wf-logo { gap: 8px; min-width: 44px; min-height: 44px; font: italic 800 26px/.95 var(--display); letter-spacing: -.03em; }
+.wf-logo b { color: var(--gold); font-weight: inherit; }
+#windshield .games-button { font-size: 15px; gap: 6px; }
+#windshield .games-button svg { width: 15px; }
+#windshield .games-button::before { margin-right: 16px; }
+.wf-tools { margin-left: auto; gap: 10px; }
+#windshield .wf-tools button {
+  padding-inline: 10px;
+  gap: 8px;
+  justify-content: center;
+  min-width: 44px;
+  border-radius: 50%;
+  background: #08182ba6;
+  border: 1px solid #bedaff54;
+  color: #fff9ee;
+  box-shadow: inset 0 1px #effaff10, 0 2px 8px #01091733;
+}
+#windshield #wf-help { border-radius: 26px; font-size: 14px; }
+#windshield[data-phase=title] #wf-help { padding-inline: 14px 18px; }
+#windshield .wf-tools button:hover, #windshield #wf-select:hover { background: #203a54; border-color: #deebffad; }
+#windshield .games-button:hover, #windshield .wf-credit:hover { color: var(--gold); }
+#windshield #wf-sound[aria-pressed=true] { color: var(--gold); }
+#windshield :is(#wf-sound[aria-pressed=true] .wf-off, #wf-sound[aria-pressed=false] .wf-on),
+#windshield:not([data-phase=play]) :is(#wf-retry,#wf-pause),
+#windshield:not([data-phase=title]) :is(#wf-intro,#wf-help span),
+#windshield[data-phase=title] .wf-dash,
+#windshield:not([data-phase=play]) #wf-console { display: none; }
+
+#wf-intro {
+  position: absolute;
+  top: 51%;
+  left: 6.5%;
+  width: min(42vw, 71vh, 840px);
+  transform: translateY(-50%);
+  text-align: center;
+  text-shadow: 0 2px 5px #000b;
+}
+#wf-intro h1 { margin: 0 auto; width: 100%; line-height: 0; }
+#wf-intro h1 img { width: 100%; height: auto; filter: drop-shadow(0 9px 12px #0006); }
+.wf-departure p {
+  margin: clamp(14px, 2.7vh, 32px) auto clamp(18px, 3.3vh, 40px);
+  font-size: clamp(17px, min(1.6vw, 2.85vh), 30px);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -.018em;
+}
+.wf-departure strong { color: var(--gold); font-weight: 900; }
+.wf-ignition { justify-content: center; gap: 12px; }
+#windshield .wf-go, #windshield #wf-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: clamp(60px, 8.3vh, 80px);
+  padding: 0 clamp(20px, 2.1vw, 42px);
+  border-radius: 18px;
+  line-height: 1;
+}
+#windshield .wf-go {
+  font: italic 800 clamp(21px, 1.95vw, 32px)/1 var(--display);
+  color: #101e31;
+  background: linear-gradient(#ffe99a 0, #ffda65 9%, #ffbe26 97%);
+  border: 1px solid #ffe69a;
+  border-bottom-color: #ffd552;
+  box-shadow: 0 4px 0 #ae5d08, 0 7px 14px #020a15b3, inset 0 2px 3px #fff6bd;
+}
+#windshield .wf-go svg { width: 25px; stroke-width: 2.7; }
+#windshield .wf-go:disabled { opacity: .65; cursor: wait; }
+#windshield .wf-go:hover { filter: brightness(1.11); }
+#windshield .wf-go:active { transform: translateY(3px); box-shadow: 0 1px 0 #ad5905; }
+#windshield #wf-select {
+  text-align: left;
+  justify-content: space-between;
+  padding-inline: clamp(13px,1.54vw,26px) 12px;
+  border: 1px solid #c9e5ff77;
+  background: linear-gradient(#18314de8, #0d203aef);
+  box-shadow: inset 0 2px #fdf5da17, 0 4px 0 #020b18;
+}
+#wf-select span { display: grid; gap: 5px; }
+#wf-select b { font-size: clamp(14px, 1.18vw, 21px); font-weight: 800; }
+#wf-select small, .wf-label {
+  color: #bbd9f5;
+  font: 900 clamp(10px, .82vw, 14px)/1.1 var(--sans);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+#windshield .wf-credit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: clamp(8px, 1.55vh, 20px);
+  gap: 5px;
+  color: #bed0e4;
+  font-size: clamp(12px, 1vw, 16px);
+}
+.wf-credit b { font-weight: 800; color: #fff4db; }
+
+/* The instrument binnacle hangs from the top of the glass. */
+.wf-dash {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: .95fr 1fr 1.25fr;
+  gap: 6%;
+  width: clamp(390px,36vw,600px);
+  padding: max(14px,env(safe-area-inset-top)) 26px 17px;
+  align-items: center;
+  background: linear-gradient(#050e1e, #112338 90%, #081321);
+  border: 2px solid #617382;
+  border-top: 0;
+  border-radius: 0 0 26px 26px;
+  box-shadow: inset 0 -4px #030811, 0 4px 14px #01081788;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.wf-dash strong { font: italic 800 clamp(33px,3vw,46px)/1 var(--display); }
+.wf-count { display: flex; align-items: center; gap: 10px; }
+.wf-count strong { white-space: nowrap; }
+.wf-count i { color: #a6bed8; font-size: .62em; }
+.wf-clock { color: var(--gold); text-align: center; }
+.wf-clock[data-low] { color: #ff8377; }
+.wf-road { position: relative; margin: 6px 4px 2px; height: 2px; background: repeating-linear-gradient(90deg,#aebdd2 0 5px,transparent 5px 10px); }
+.wf-road::after { content: ''; position: absolute; right: -4px; top: -3px; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+.wf-road i { position: absolute; top: -3px; left: 0; width: 12px; height: 8px; background: currentColor; border-radius: 3px; border-inline: 2px solid #fff9; box-shadow: 0 0 6px #ffad2399; }
+.wf-tank { color: #74e0ff; }
+.wf-tank[data-alert] { color: #ff8368; }
+.wf-tank .wf-label { display: flex; align-items: center; gap: 5px; color: inherit; letter-spacing: .07em; }
+#windshield .wf-tank svg { width: 14px; height: 17px; fill: currentColor; }
+#wf-level { margin-left: auto; font-size: 14px; letter-spacing: 0; }
+.wf-meter { position: relative; margin-top: 7px; background: #334862; height: 10px; border-radius: 3px; overflow: hidden; }
+.wf-meter::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg,transparent 0 8%,#0b1625 8% 10%); z-index: 1; }
+.wf-meter i { display: block; height: 100%; background: currentColor; transform-origin: left; }
+
+#wf-console { position: absolute; bottom: max(23px, 3.3vh); left: 50%; transform: translateX(-50%); pointer-events: none; }
+#wf-advice {
+  width: max-content;
+  max-width: 96vw;
+  margin: 0 auto 10px;
+  font-weight: 800;
+  font-size: clamp(14px, 1.16vw, 19px);
+  border-radius: 18px;
+  padding: 6px 17px;
+  background: #020d1de8;
+  color: #feeed5;
+  text-align: center;
+}
+#wf-advice:empty { visibility: hidden; }
+#wf-advice[data-tone=warn] { color: #fff9e5; background: #ab2b20; }
+#wf-advice[data-tone=good] { color: #b7ffe3; }
+.wf-keys {
+  justify-content: center;
+  gap: 5px;
+  pointer-events: auto;
+  padding: 7px;
+  border: 1px solid #9bb8d259;
+  border-radius: 22px;
+  background: #050d18ed;
+  box-shadow: 0 3px 16px #0008, inset 0 2px #000b;
+}
+#windshield .wf-keys button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 19px;
+  min-width: 70px;
+  height: clamp(48px, 6.6vh, 68px);
+  background: linear-gradient(#2d4661, #142841);
+  box-shadow: inset 0 2px #9ab7d74a, inset 0 -3px #030917cc;
+  border-radius: 7px;
+  font-size: 17px;
+  touch-action: none;
+}
+#windshield .wf-keys button:first-child { border-radius: 16px 7px 7px 16px; }
+#windshield .wf-keys button:nth-child(3) { border-radius: 7px 16px 16px 7px; }
+#windshield #wf-flick { color: #081831; background: linear-gradient(#a8eeff, #59bfe4); border-radius: 15px; margin-left: 6px; }
+#windshield #wf-flick[data-ready] { background: linear-gradient(#ffe07d,#ffb928); }
+#windshield .wf-keys button:is(:active,[data-held]) { transform: translateY(2px); background: #ffcb43; color: #101c32; box-shadow: inset 0 3px #0003; }
+#windshield .wf-keys button:hover { filter: brightness(1.15); }
+.wf-keys kbd { font: 800 12px var(--sans); border-radius: 5px; padding: 2px 6px; border: 1px solid; opacity: .78; }
+
+.wf-card {
+  color: var(--ink);
+  background: linear-gradient(140deg,#193452,#091728 75%);
+  border: 1px solid #9ac0dd85;
+  border-radius: 24px;
+  width: min(440px, 92vw);
+  max-height: 94dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  box-shadow: 0 16px 50px #000b, inset 0 2px #ffffff13;
+  scrollbar-color: #547698 #0c1b2d;
+}
+.wf-sheet { padding: clamp(18px, 3.5vh, 34px); }
+.wf-card h2 { margin: 5px 0 13px; font: italic 800 clamp(30px, 4.8vh, 44px)/1.04 var(--display); text-transform: none; outline: none; }
+.wf-card .wf-label { color: var(--gold); }
+.wf-card p, .wf-card ol { font-size: 15px; color: var(--muted); }
+.wf-card ol { padding-left: 21px; }
+.wf-card li { margin-bottom: 11px; padding-left: 5px; }
+.wf-card li::marker { color: var(--gold); font-weight: 900; }
+.wf-card b { color: var(--ink); font-weight: 900; }
+#windshield .wf-actions { flex-wrap: wrap; gap: 15px; margin-top: 16px; }
+#windshield .wf-actions .wf-go { min-height: 47px; border-radius: 13px; font-size: 20px; padding-inline: 24px; }
+#windshield .wf-actions button:not(.wf-go), #windshield #wf-back { padding-inline: 7px; }
+#windshield .wf-actions button:not(.wf-go):hover, #windshield #wf-back:hover { color: var(--gold); }
+#windshield #wf-lines button {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  margin: 8px 0;
+  background: #020c1c87;
+  border: 1px solid #d0e4ff30;
+  border-radius: 14px;
+}
+#windshield #wf-lines button:hover { background: #25425e; }
+#windshield #wf-lines button[aria-pressed=true] { border-color: var(--gold); }
+#wf-lines span { grid-row: span 2; font: italic 800 26px var(--display); color: var(--gold); }
+#wf-lines small { color: var(--muted); font-weight: 600; }
+#wf-stop { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); max-height: min(82vh, calc(100dvh - 110px)); z-index: 3; }
+#wf-stop img { display: none; width: 100%; height: auto; }
+#windshield[data-phase=late] #wf-stop img { display: block; }
+#windshield[data-phase=won] #wf-stop { left: 5%; transform: translateY(-50%); }
+.wf-result { display: flex; gap: 6px 15px; border-top: 1px solid #f6fbff33; padding-top: 15px; flex-wrap: wrap; color: #a7edff; font-weight: 900; }
+.wf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#wf-error { position: absolute; bottom: 10%; left: 5%; padding: 17px; color: var(--ink); background: var(--night); }
+
+body:has(#windshield:not([hidden])) .site-footer {
+  bottom: var(--base);
+  color: #ccdaeb;
+}
+body:has(#windshield:not([hidden])) :is(.version,.feature-count) { font: 800 12px var(--sans); }
+body:has(#windshield:not([hidden])) #games-menu {
+  background: #09192bfa;
+  border-radius: 16px;
+  width: min(305px, 90vw);
+  max-height: calc(100dvh - 105px);
+  overscroll-behavior: contain;
+  scrollbar-color: #547698 #0c1b2d;
+}
+body:has(#windshield:not([hidden])) #games-menu a { font-weight: 700; }
+body:has(#windshield:not([hidden])) #games-menu a[aria-current] { background: #274669; color: var(--gold); }
+body:has(#windshield:not([hidden])) #history-title { font: italic 800 32px var(--display); text-transform: none; }
+body:has(#windshield:not([hidden])) .history-dialog { background: var(--night); }
+body:has(#windshield:not([hidden])) .history-dialog button { min-height: 44px; min-width: 44px; }
+
+@media (max-width: 1070px) {
+  #windshield:not([data-phase=title]) .wf-logo span { display: none; }
+  .wf-head { gap: 12px; }
+  #windshield .games-button::before { margin-right: 6px; }
+  .wf-tools { gap: 5px; }
+  #windshield .wf-keys button { min-width: 55px; padding-inline: 14px; }
+  .wf-keys kbd { display: none; }
+  body:has(#windshield:not([hidden])) .devin-credit span:last-child { display: none; }
+  body:has(#windshield:not([hidden])) .devin-credit { min-width: 44px; justify-content: center; }
+}
+@media (max-width: 860px) {
+  .wf-head { top: max(6px, env(safe-area-inset-top)); }
+  .wf-dash { width: 335px; padding: 10px 15px 13px; }
+  .wf-logo { font-size: 21px; gap: 4px; }
+  .wf-logo img { width: 40px; }
+  #windshield .wf-tools button { padding: 0; }
+  #wf-intro { width: 46vw; left: 3%; }
+  #windshield .wf-go, #windshield #wf-select { min-height: 52px; border-radius: 14px; padding: 0 12px; gap: 8px; }
+  #windshield #wf-select { padding-right: 6px; }
+  #windshield #wf-select svg { width: 18px; }
+  #windshield #wf-help span { display: none; }
+  #windshield[data-phase=title] #wf-help { padding: 0; }
+  .wf-ignition { gap: 9px; }
+}
+@media (max-width: 740px) {
+  .wf-dash { top: max(54px, calc(env(safe-area-inset-top) + 48px)); width: min(93vw,410px); border-radius: 16px; border: 1px solid #8092a8; }
+  #wf-console { bottom: calc(46px + var(--base)); }
+  .wf-tools { gap: 3px; }
+  #windshield[data-phase=won] #wf-stop { left: 50%; top: auto; bottom: calc(47px + var(--base)); transform: translateX(-50%); }
+  #wf-stop { top: 56%; max-height: calc(100dvh - 185px); }
+}
+@media (max-aspect-ratio: 11/10) and (min-height: 540px) {
+  #wf-intro {
+    top: max(65px, 10dvh);
+    bottom: max(49px, 7dvh);
+    width: 100%;
+    left: 0;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  #wf-intro :is(a,button) { pointer-events: auto; }
+  #wf-intro h1 { width: min(84vw, 41dvh); }
+  #windshield[data-phase=title]::before { background: linear-gradient(#020d1acf, #0410264d 24%, transparent 44%, transparent 56%, #030d1bd9 74%, #030b17); }
+  .wf-departure p { margin: 0 auto clamp(14px, 2.6dvh, 26px); font-size: min(4.5vw, 2.65vh, 24px); }
+  #windshield .wf-credit { margin-top: 9px; }
+  #windshield .wf-ignition button { padding: 0 18px; min-height: clamp(52px, 7dvh, 72px); }
+}
+@media (max-height: 615px) and (min-aspect-ratio: 11/10), (max-height: 539px) {
+  .wf-head { top: max(2px, env(safe-area-inset-top)); }
+  #wf-intro { width: 48vw; left: 2%; top: 51%; }
+  #wf-intro h1 { width: min(100%, max(36dvh, calc(120dvh - 318px))); }
+  .wf-departure p { font-size: clamp(13px, 3.8vh, 17px); margin: 5px auto 11px; line-height: 1.22; }
+  #windshield .wf-ignition button { min-height: 45px; padding-inline: 11px; border-radius: 12px; gap: 5px; }
+  #windshield .wf-go { font-size: 18px; }
+  #windshield .wf-ignition svg { width: 17px; }
+  #wf-select b { font-size: 13px; }
+  #wf-select span { gap: 2px; }
+  #windshield .wf-credit { margin-top: 0; }
+  #wf-console { bottom: max(3px,env(safe-area-inset-bottom)); }
+  #wf-advice { font-size: 13px; padding: 4px 12px; margin-bottom: 4px; }
+  .wf-keys { padding: 3px; border-radius: 16px; width: max-content; margin: auto; gap: 3px; }
+  #windshield .wf-keys button { height: 44px; min-width: 50px; font-size: 15px; padding-inline: 13px; }
+  #windshield #wf-flick { margin-left: 2px; }
+  .wf-dash { width: 318px; padding: 5px 14px 10px; }
+  .wf-dash strong { font-size: 27px; }
+  #wf-level { font-size: 12px; }
+  .wf-meter { height: 7px; margin-top: 4px; }
+  .wf-sheet { padding: 16px 20px; }
+  #wf-stop { top: 50%; width: min(395px, 94vw); max-height: calc(100dvh - 98px); }
+  #windshield[data-phase=won] #wf-stop { width: min(46vw,390px); }
+  #windshield[data-phase=late] #wf-stop img { height: 23vh; object-fit: cover; }
+  .wf-card h2 { margin: 5px 0; font-size: 26px; }
+  .wf-card p { margin: 8px 0; font-size: 14px; }
+  .wf-result { font-size: 13px; padding-top: 8px; }
+  #windshield .wf-actions { margin-top: 9px; gap: 9px; }
+  #windshield .wf-actions .wf-go { padding-inline: 15px; font-size: 17px; }
+  #wf-guide { width: min(580px, 94vw); }
+  #wf-guide .wf-sheet { padding: 12px 18px 16px; }
+  #wf-guide ol { font-size: 14px; margin: 10px 0; line-height: 1.26; }
+  #wf-guide li { margin-bottom: 7px; }
+  #wf-guide p { font-size: 13px; }
+  #wf-lines small { font-size: 12px; }
+  #windshield #wf-lines button { padding: 7px 11px; }
+}
+@media (max-height: 539px) and (max-width: 740px) {
+  #windshield:not([data-phase=title]) .wf-logo { display: none; }
+  #windshield .games-button::before { display: none; }
+  .wf-dash { width: 275px; padding-inline: 9px; top: 0; }
+  #windshield:not([data-phase=title]) .wf-tools { gap: 0; }
+  #windshield:not([data-phase=title]) .wf-tools button { border: 0; background: none; }
+  .wf-dash { left: 42%; }
+  #wf-select b { font-size: 12px; }
+  #windshield #wf-start svg, #windshield .wf-tank svg { display: none; }
+  #windshield #wf-start { white-space: nowrap; }
+  #windshield[data-phase=won] #wf-stop { top: 50%; left: 2%; bottom: auto; transform: translateY(-50%); width: 53vw; }
+  body:has(#windshield:not([hidden])) .history-trigger { min-width: 44px; justify-content: center; }
+  body:has(#windshield:not([hidden])) .history-trigger .feature-count { display: none; }
+  body:has(#windshield:not([hidden])) .devin-credit { display: none; }
+  body:has(#windshield:not([hidden])) .version { border: 0; padding: 0; }
+}
+@media (max-width: 585px) {
+  .wf-head { gap: 9px; }
+  #windshield .games-button { min-width: 56px; gap: 2px; font-size: 14px; }
+  #windshield .games-button::before { display: none; }
+  .wf-logo { font-size: 19px; }
+  .wf-logo img { width: 36px; }
+  #windshield .wf-keys button { min-width: 51px; padding-inline: 13px; font-size: 15px; }
+  .wf-keys { gap: 4px; padding: 5px; }
+  #wf-advice { font-size: 13px; padding-inline: 12px; }
+  .wf-meter { height: 8px; }
+  #windshield .wf-ignition button { padding-inline: 12px; }
+  .wf-dash { gap: 4%; left: 50%; }
+  .wf-card p, .wf-card ol { font-size: 14px; }
+  .wf-card .wf-result { font-size: 14px; }
+  body:has(#windshield:not([hidden])) .version { margin: 0; padding-right: 10px; }
+}
+@media (min-height: 341px) and (max-height: 539px) and (max-width: 585px) {
+  #wf-intro { width: 100%; left: 0; top: 50px; bottom: 44px; transform: none; }
+  #wf-intro h1 { width: min(43vw, 44vh); margin-left: 4%; margin-top: 4vh; }
+  .wf-departure { position: absolute; bottom: 0; width: 100%; }
+  .wf-departure p { font-size: 14px; }
+  #windshield .wf-credit { margin: 0; }
+  .wf-dash { top: 48px; width: min(94vw, 360px); padding-block: 3px 7px; }
+  #wf-console { bottom: calc(43px + var(--base)); }
+  #wf-stop, #windshield[data-phase=won] #wf-stop { top: 55%; left: 50%; width: min(94vw,395px); transform: translate(-50%,-50%); max-height: calc(100dvh - 148px); }
+  #windshield[data-phase=late] #wf-stop img { height: 16vh; }
+  .wf-sheet { padding: 10px 15px; }
+  #windshield[data-phase=won] #wf-stop { top: auto; bottom: 49px; transform: translateX(-50%); }
+  #windshield[data-phase=won] #wf-stop :is(#wf-route,#wf-summary) { display: none; }
+  #wf-stop .wf-result { padding-top: 4px; }
+  #wf-stop h2 { margin-top: 0; font-size: 23px; }
+  #windshield #wf-stop .wf-actions { margin-top: 5px; }
+  #wf-guide .wf-label { display: none; }
+}
+@media (max-height: 340px) {
+  #windshield .wf-credit { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; }
+  #wf-intro h1 { width: min(40vw, 34vh); }
+  .wf-departure p { font-size: 12px; }
+  #windshield[data-phase=late] #wf-stop img { display: none; }
+  #windshield #wf-stop { max-height: 95dvh; }
+  #windshield .wf-keys button { padding-inline: 7px; min-width: 44px; }
+  .wf-dash { width: 235px; left: 41%; gap: 3%; }
+  .wf-count { gap: 3px; }
+  body:has(#windshield:not([hidden])) .history-trigger { font-size: 0; gap: 0; min-width: 44px; justify-content: center; }
+  body:has(#windshield:not([hidden])) .history-trigger svg { display: block; width: 21px; height: 21px; }
+}
+@media (max-width: 370px) {
+  .wf-logo span, #windshield #wf-start svg, #windshield .wf-tank svg, #windshield #wf-flick svg { display: none; }
+  #windshield .wf-ignition button, #windshield .wf-keys button { padding-inline: 8px; }
+  .wf-dash { padding-inline: 10px; }
+  .wf-dash strong { font-size: 26px; }
+  #wf-level { font-size: 11px; }
+  #wf-select b { font-size: 12px; }
+}

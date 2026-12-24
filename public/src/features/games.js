@@ -1,4 +1,8 @@
 export const gamePages = {
+  'windshield-ferry': {
+    title: 'Windshield Ferry', section: '#windshield', fallback: '#wf-error',
+    icon: './windshield/art/mark.svg',
+  },
   'sound-thief': {
     title: 'Sound Thief', section: '#sound-thief', fallback: '#sth-error',
     icon: './sound-thief/art/mark.svg',
@@ -403,5 +407,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'sound-thief';
+  return Object.hasOwn(gamePages, game) ? game : 'windshield-ferry';
 }
