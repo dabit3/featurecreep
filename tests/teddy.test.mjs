@@ -80,7 +80,7 @@ test('a pre-snap grip can be buffered, but letting go cancels it', () => {
 });
 
 test('mistimed releases distinguish the pile, a rim bounce, returning too late and a tired paw', () => {
-  for (const [time, reason] of [[0, 'short'], [0.69, 'rim'], [1.8, 'late'], [null, 'spent']]) {
+  for (const [time, reason] of [[0, 'short'], [0.65, 'rim'], [1.8, 'late'], [null, 'spent']]) {
     const m = grab(0);
     if (time !== null) {
       until(m, s => s.t >= time, 1);
@@ -106,12 +106,28 @@ test('a weak or wrong-way push cannot clear the taller cabinets', () => {
   }
 });
 
+test('a throw can clear the corner after the bottom of the bear passes the lip', () => {
+  for (const [index, tick] of [[0, 84], [1, 92], [2, 94]]) {
+    const m = grab(index);
+    for (let i = 0; i < tick; i++) m.tick(1);
+    assert.equal(m.shot.hit, 'chute', m.cabinet.name);
+    m.release();
+    until(m, s => s.phase === 'won');
+  }
+});
+
 test('the projection hits each piece of the cabinet and preserves launch velocity', () => {
-  for (const [vx, hit] of [[0, 'pile'], [160, 'wall'], [340, 'rim'], [600, 'chute'], [900, 'glass']]) {
+  for (const [vx, hit] of [[0, 'pile'], [136, 'wall'], [160, 'rim'], [340, 'rim'], [600, 'chute'], [900, 'glass']]) {
     const shot = predict({ x: 800, y: 280, vx, vy: 0 }, cabinets[0]);
     assert.equal(shot.hit, hit);
     assert.equal(at(shot, 0.2).x, 800 + vx / 5);
     assert.equal(at(shot, 0.2).y, 298);
+    const { x, y } = at(shot, shot.time);
+    if (hit === 'wall') assert.ok(y >= cabinets[0].lip);
+    if (hit === 'rim') {
+      const distance = Math.hypot(x - cabinets[0].wall, y - cabinets[0].lip);
+      assert.ok(Math.abs(distance - 54) < .01, 'contact on the circular corner');
+    }
   }
 });
 

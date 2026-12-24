@@ -2,7 +2,7 @@ export const cabinets = [
   { name: 'Diner Lobby', art: 'diner', wall: 935, lip: 425, height: 118,
     lift: 1.42, open: 0.94, carry: 1.56, stop: 882, grip: 8 },
   { name: 'Pier Arcade', art: 'pier', wall: 950, lip: 387, height: 110,
-    lift: 1.21, open: 0.78, carry: 1.28, stop: 852, grip: 6.8 },
+    lift: 1.21, open: 0.78, carry: 1.28, stop: 840, grip: 6.8 },
   { name: 'Midnight Mall', art: 'mall', wall: 964, lip: 355, height: 91,
     lift: 1.05, open: 0.64, carry: 1.08, stop: 827, grip: 5.6 },
 ];
@@ -33,27 +33,49 @@ export function at(toss, time) {
   };
 }
 
+// Sweep the soft body past the tip of the divider, not its bounding square.
+// A chord over one physics tick deviates from the parabola by < 0.008 units.
+function rimContact(toss, wall, lip, start, end) {
+  for (let t = start; t < end; t += STEP) {
+    const dt = Math.min(STEP, end - t);
+    const point = at(toss, t);
+    const dx = point.x - wall;
+    const dy = point.y - lip;
+    const gap = dx * dx + dy * dy - RADIUS ** 2;
+    if (gap <= 0) return t;
+    const vx = toss.vx;
+    const vy = toss.vy + GRAVITY * (t + dt / 2);
+    const approach = -(dx * vx + dy * vy);
+    if (approach <= 0) continue;
+    const discriminant = approach ** 2 - (vx * vx + vy * vy) * gap;
+    if (discriminant < 0) continue;
+    const contact = gap / (approach + Math.sqrt(discriminant));
+    if (contact <= dt) return t + contact;
+  }
+  return null;
+}
+
 // Guide and flight use the same first intersection with the slot, acrylic or toys.
 export function predict({ x, y, vx, vy }, { wall, lip }) {
   const toss = { x, y, vx, vy };
   const right = 1194 - RADIUS;
-  const t = Math.max(0, crossing(y, vy, lip - RADIUS));
-  const landing = x + vx * t;
-  let time = t;
-  let hit = 'chute';
-  if (landing > right) {
-    hit = 'glass';
-    time = Math.max(0, (right - x) / vx);
-  } else if (landing < wall + RADIUS) {
-    hit = 'rim';
-    if (landing < wall - RADIUS) {
-      const floorTime = crossing(y, vy, FLOOR);
-      const sideTime = vx > 0 ? (wall - RADIUS - x) / vx : Infinity;
-      hit = sideTime < floorTime ? 'wall' : 'pile';
-      time = Math.min(floorTime, sideTime);
-    }
+  const top = Math.max(0, crossing(y, vy, lip - RADIUS));
+  const center = crossing(y, vy, lip);
+  const firstX = x + vx * top;
+  const lastX = x + vx * center;
+  if (firstX > right) return { ...toss, time: (right - x) / vx, hit: 'glass' };
+  if (Math.min(firstX, lastX) < wall + RADIUS && Math.max(firstX, lastX) > wall - RADIUS) {
+    const time = rimContact(toss, wall, lip, top, center);
+    if (time !== null) return { ...toss, time, hit: 'rim' };
   }
-  return { ...toss, time, hit };
+  if (lastX >= wall + RADIUS) {
+    const time = firstX < wall + RADIUS ? (wall + RADIUS - x) / vx : top;
+    return { ...toss, time, hit: 'chute' };
+  }
+  const floorTime = crossing(y, vy, FLOOR);
+  const sideTime = vx > 0 ? (wall - RADIUS - x) / vx : Infinity;
+  return sideTime < floorTime ? { ...toss, time: sideTime, hit: 'wall' } :
+    { ...toss, time: floorTime, hit: 'pile' };
 }
 
 export class Machine {
