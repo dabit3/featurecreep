@@ -148,6 +148,24 @@ test('three increasingly hard, shuffled shifts award the Golden Shovel, then res
   assert.equal(town.shift, 0);
 });
 
+test('steering from an exact roof neither adds snow nor counts as a tap', () => {
+  const town = new Town();
+  deliver(town, 0);
+  const stroke = new Stroke(.229, .5, 0);
+  const pulse = roof => {
+    town.aim = roof;
+    town.shake();
+  };
+  stroke.move(.5, .5, 250, pulse);
+  stroke.move(.771, .47, 370, pulse);
+  assert.equal(stroke.isTap(380), false);
+  assert.equal(town.excess, 0);
+  assert.deepEqual(town.flakes, []);
+  stroke.move(.771, .32, 510, pulse);
+  town.tick(fallTime);
+  assert.deepEqual(town.depth, [6, 0, 1]);
+});
+
 test('drag energy follows the pointer across roofs, with stronger forces on reversals', () => {
   assert.deepEqual([.01, .5, .99].map(lane), [0, 1, 2]);
   const stroke = new Stroke(.2, .4, 0);
@@ -157,8 +175,10 @@ test('drag energy follows the pointer across roofs, with stronger forces on reve
   assert.equal(stroke.isTap(230), false);
   assert.equal(hits[0][0], 0);
   stroke.move(.52, .54, 320, pulse);
-  stroke.move(.79, .54, 400, pulse);
-  stroke.move(.79, .4, 430, pulse);
+  stroke.move(.52, .4, 420, pulse);
+  stroke.move(.79, .4, 500, pulse);
+  stroke.move(.79, .54, 545, pulse);
+  stroke.move(.79, .4, 575, pulse);
   assert.deepEqual([...new Set(hits.map(([i]) => i))], [0, 1, 2]);
   assert.ok(hits.at(-1)[1] > hits[0][1]);
   assert.equal(hits.at(-1)[2], -1);

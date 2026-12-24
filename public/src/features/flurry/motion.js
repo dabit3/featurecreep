@@ -36,12 +36,13 @@ export class Stroke {
     const seconds = Math.max((time - this.last) / 1000, 1 / 240);
     const dx = x - this.x;
     const dy = y - this.y;
-    const travel = Math.hypot(dx, dy);
-    this.distance += travel;
+    this.distance += Math.hypot(dx, dy);
     const vx = clamp(dx / seconds, -4, 4);
     const vy = clamp(dy / seconds, -4, 4);
     const reversal = Math.max(0, -(this.vx * vx + this.vy * vy));
     const force = clamp((Math.hypot(vx, vy) - 0.65) / 3.5 + reversal * 0.04);
+    // Sideways drags steer the globe without shaking snow onto roofs en route.
+    const travel = Math.abs(dy) >= Math.abs(dx) ? Math.abs(dy) : 0;
     const energy = clamp(travel - 0.08 * seconds, 0, 0.32);
     const step = 0.105;
     for (let next = step - this.charge; next <= energy; next += step) {
