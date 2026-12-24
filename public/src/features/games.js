@@ -1,4 +1,8 @@
 export const gamePages = {
+  'mist-mirror-lake': {
+    title: 'Mist Mirror Lake', section: '#mist', fallback: '#mml-error',
+    icon: './mist/art/mark.svg',
+  },
   'highlighter-maze': {
     title: 'Highlighter Maze', section: '#highlighter', fallback: '#hmz-error',
     icon: './highlighter/art/mark.svg',
@@ -419,5 +423,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'highlighter-maze';
+  return Object.hasOwn(gamePages, game) ? game : 'mist-mirror-lake';
 }

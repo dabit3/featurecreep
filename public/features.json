@@ -3203,15 +3203,27 @@
   },
   {
     "id": "mist-mirror-lake",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Mist Mirror Lake",
     "description": "Skate across the lake as a water strider and follow the reflections of five stars to shore before dawn. Speed up to clear the mist, then coast until the ripples settle.",
     "prompt": "Mist Mirror Lake: Skate across a misty lake as a water strider, following reflections of five stars to find the shore. Skating faster clears the mist, but ripples blur the reflections. Find all five stars before dawn.",
     "author": "@jakcytn",
     "sourceUrl": "https://x.com/jakcytn/status/2134712725045674020",
-    "plannedVersion": "v0.107.0",
+    "version": "v0.107.0",
     "queuedAt": "2026-12-20T19:12:00Z",
-    "startedAt": "2026-12-24T15:35:23Z"
+    "startedAt": "2026-12-24T15:35:23Z",
+    "shippedAt": "2026-12-24T16:08:12Z",
+    "screenshots": [
+      { "src": "/media/v0.107.0/ripples.webp", "alt": "A water strider cuts a path through the mist at Moonwake. Its spreading ripples break the five star reflections into streaks of gold." },
+      { "src": "/media/v0.107.0/glass.webp", "alt": "The same five stars in sharp focus on the still lake, with the moon and a lantern reflected on either shore." },
+      { "src": "/media/v0.107.0/shore.webp", "alt": "All five reflections are linked in gold as the water strider reaches the lantern dock before dawn." },
+      { "src": "/media/v0.107.0/aurora.webp", "alt": "On a portrait phone, the strider slips between drifting logs in Aurora Veil with two stars collected." }
+    ],
+    "video": {
+      "src": "/media/v0.107.0/moonwake.mp4",
+      "poster": "/media/v0.107.0/glass.webp",
+      "caption": "Cross Moonwake from the first stroke to the lantern dock. Watch the mist part, the ripples settle and the five reflections join."
+    }
   },
   {
     "id": "fridge-magnet-shuffle",
