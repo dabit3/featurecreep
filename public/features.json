@@ -2867,14 +2867,15 @@
   },
   {
     "id": "terrible-glue",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Terrible Glue",
     "description": "Guide a robot to the escape pod with eight loose arrow buttons. Each tap moves you one square and drops the button one square ahead. Step on it later to launch two squares in the arrow’s direction.",
     "prompt": "Eight arrow buttons. Terrible glue. Tap one to move your robot one square on its way to the escape pod. The button falls off and lands one square beyond the robot, right where its shadow was. Step on it later and it’ll launch you two squares in the arrow’s direction. Drop it down",
     "author": "@Christo88442957",
     "sourceUrl": "https://x.com/Christo88442957/status/2134677699277005087",
     "plannedVersion": "v0.94.0",
-    "queuedAt": "2026-12-20T15:57:00Z"
+    "queuedAt": "2026-12-20T15:57:00Z",
+    "startedAt": "2026-12-24T01:03:00Z"
   },
   {
     "id": "silver-sponsor",
