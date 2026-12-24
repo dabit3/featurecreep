@@ -506,6 +506,10 @@ body:has(#teddy:not([hidden])) #history-title { font-weight: 400; text-transform
   #lt-cabinet small { display: none; }
   .lt-header h1::before, .lt-header h1::after { display: none; }
 }
+@media (min-width: 390px) and (max-width: 650px) and (min-height: 350px) and (max-height: 569px) {
+  #teddy:not([hidden]) { --deck: 74px; }
+  #teddy #lt-swing button, #teddy #lt-action { height: 44px; }
+}
 @media (max-height: 520px) and (min-aspect-ratio: 7/4) {
   #teddy #lt-dialog:has(#lt-choices:not([hidden])) { width: min(94vw, 660px); padding: 12px; }
   #lt-choices:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-block: 12px; }
