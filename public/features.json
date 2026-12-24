@@ -2987,14 +2987,15 @@
   },
   {
     "id": "orbital-relay",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Orbital Relay",
     "description": "Launch four beacons into lunar orbit to relay a laser from Earth to a stranded lander on the far side of the Moon. Connect the beam before the Moon turns out of alignment or the lander runs out of oxygen.",
     "prompt": "Orbital Relay: A stranded lander on the far side of the Moon has no line-of-sight to Earth. Launch 4 tiny relay beacons into orbit so a live laser bounces Earth → beacons → lander in one unbroken chain before the Moon rotates out of alignment and oxygen runs out.",
     "author": "@DevinofRivia",
     "sourceUrl": "https://x.com/DevinofRivia/status/2134483771789365254",
     "plannedVersion": "v0.98.0",
-    "queuedAt": "2026-12-20T16:57:00Z"
+    "queuedAt": "2026-12-20T16:57:00Z",
+    "startedAt": "2026-12-24T05:09:00Z"
   },
   {
     "id": "panorama-dachshund",
