@@ -1,4 +1,8 @@
 export const gamePages = {
+  'geometry-affinity': {
+    title: 'Geometry Affinity', section: '#affinity', fallback: '#gaf-error',
+    icon: './affinity/art/mark.svg',
+  },
   'fridge-magnet-shuffle': {
     title: 'Fridge Magnet Shuffle', section: '#fridge', fallback: '#fms-error',
     icon: './fridge/art/mark.webp',
@@ -427,5 +431,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'fridge-magnet-shuffle';
+  return Object.hasOwn(gamePages, game) ? game : 'geometry-affinity';
 }

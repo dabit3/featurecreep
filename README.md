@@ -3,6 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Geometry Affinity (v0.109.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Geometry Affinity](http://localhost:5173/?game=geometry-affinity).
+Guide the solid shape through the hollow gates. Only your lane counts
+when a column reaches the dotted line.
+
+- Press **Space** or **Start run**. Jump with **↑ / ↓**, tap a lane or swipe
+  vertically. Change shape with **Q** circle, **W** square, **E** triangle
+  or **R** pentagon, or tap the matching key. You can practice before starting.
+- Each match scores 100 points plus 10 per prior match in the streak, up to
+  200. A miss breaks the streak and costs one of three lives. A brief shield
+  prevents another immediate hit. Reach the end with a life left to win.
+- **C** chooses Sun Plaza, Blue Harbor or Dusk Circuit. Each has its own
+  rhythm and local high score. **Space / P** pauses, **H** opens help and
+  reduced motion, **L** reads the next gates and **M** toggles sound.
+
+Canvas 2D, original rendered toy forms and architectural panoramas
+(Nano Banana Pro via fal.ai), synthesized Web Audio (muted by default),
+Outfit and Geist Mono (SIL OFL).
+
 ## Fridge Magnet Shuffle (v0.108.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
