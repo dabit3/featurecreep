@@ -34,7 +34,7 @@ export function trace(from, to, range) {
   const r2 = from.x ** 2 + from.y ** 2;
   if (r2 - near * (2 * along - near) < 1 - 1e-9) {
     const contact = along - Math.sqrt(along ** 2 - r2 + 1);
-    return { from, to, reason: 'Horizon', fraction: contact / length };
+    if (contact <= range) return { from, to, reason: 'Horizon', fraction: contact / length };
   }
   if (length > range) return { from, to, reason: 'Range', fraction: range / length };
   return { from, to, reason: null, fraction: 1 };

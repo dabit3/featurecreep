@@ -41,6 +41,18 @@ test('the scope distinguishes an occultation, a tangent and a finite range cutof
   assert.equal(trace(earth, polar(0, radii[0]), 3).reason, null);
 });
 
+test('a near-limb shot stops at whichever comes first: range or Moon', () => {
+  const to = polar(102, radii[1]);
+  const length = Math.hypot(earth.x - to.x, earth.y - to.y);
+  const limited = trace(earth, to, missions[1].uplink);
+  const longer = trace(earth, to, missions[0].uplink);
+  assert.equal(limited.reason, 'Range');
+  assert.equal(limited.fraction, missions[1].uplink / length);
+  assert.equal(longer.reason, 'Horizon');
+  assert.ok(longer.fraction > limited.fraction);
+  assert.ok(longer.fraction * length < missions[0].uplink);
+});
+
 test('desktop and rotated touch camera round-trip each altitude and phase', () => {
   const flight = new Flight();
   for (const [width, height] of [[900, 580], [368, 410], [585, 232], [378, 200]]) {
