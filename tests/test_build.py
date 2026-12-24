@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#27150d"', html)
+            self.assertIn('<meta name="theme-color" content="#21110d"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Batik Flood · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/batik/art/bloom.svg"', html)
+            self.assertIn('<title>Snow Globe Mayor · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/flurry/art/crest.svg"', html)
+            self.assertIn(f'href="{prefix}/flurry.css"', html)
+            self.assertRegex(html, r'<button id="sgmy-sound"[^>]*aria-pressed="false"')
+            flurry = output / prefix.lstrip("/") / "src/features/flurry/art"
+            for image in ["title", "mantel", "globe", "shovel", "letter", "wreath",
+                          "cottage", "bakery", "bell", "inspector", "writing", "happy"]:
+                self.assertTrue((flurry / f"{image}.webp").is_file())
+            self.assertIn(f'src="{prefix}/src/features/batik/art/bloom.svg"', html)
             self.assertIn(f'href="{prefix}/batik.css"', html)
             batik = output / prefix.lstrip("/") / "src/features/batik/art"
             for asset in ["bloom.svg", "title.webp", "frame.webp", "cotton.webp", "table.webp",
@@ -644,6 +651,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "snow-globe-mayor")
+            self.assertNotIn("snow-globe-mayor", menu)
             self.assertEqual(menu.pop(0), "batik-flood")
             self.assertNotIn("batik-flood", menu)
             self.assertEqual(menu.pop(0), "shifting-shards")

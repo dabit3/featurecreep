@@ -3,6 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Snow Globe Mayor (v0.113.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Snow Globe Mayor](http://localhost:5173/?game=snow-globe-mayor).
+Fill nine exact roof orders over three Christmas Eve shifts for the Golden Shovel.
+
+- Drag up and down over a house to make it snow. Move sideways to steer.
+  Tap for 1 cm. Each gauge includes snow in flight; a wreath means it landed.
+  Tap an overfilled house to brush off the excess. Each extra cm costs 2% approval.
+- Rest between shakes: a full wobble meter can tip a house. Take too long
+  and the snowman files Form 12-B (−8%). Three complaints end your term.
+- **← → / A D** aim, **Space / ↑** shake (hold to repeat), **↓** brushes,
+  **L** reads orders, **P / Esc** pauses and **R** restarts. **H** opens
+  help and reduced motion. **M** opts in to sound. Preferences and best
+  approval are saved on this device.
+
+Canvas 2D animates the porcelain village, fluid currents and snow. Original
+miniatures and mantel artwork include Nano Banana Pro via fal.ai. Sound is
+synthesized with Web Audio. Laila and Quattrocento Sans are licensed under
+the SIL OFL.
+
 ## Batik Flood (v0.112.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

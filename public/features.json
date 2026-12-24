@@ -3392,15 +3392,39 @@
   },
   {
     "id": "snow-globe-mayor",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Snow Globe Mayor",
     "description": "Shake the snow globe to deliver exactly as much snow as each house ordered for Christmas. Shake too hard and the houses tip over. Too softly and the snowman files a complaint.",
     "prompt": "Snow Globe Mayor: you run a tiny town inside a snow globe. Every house orders an exact amount of snow for Christmas. Shake the globe with your mouse to make it snow, but shake too hard and the houses tip over. Too gentle and the snowman files a complaint.",
     "author": "@GGGODLIN",
     "sourceUrl": "https://x.com/GGGODLIN/status/2134492849148506517",
-    "plannedVersion": "v0.113.0",
+    "version": "v0.113.0",
     "queuedAt": "2026-12-20T20:42:00Z",
-    "startedAt": "2026-12-24T22:32:16Z"
+    "startedAt": "2026-12-24T22:32:16Z",
+    "shippedAt": "2026-12-24T22:52:32Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.113.0/flurry.webp",
+        "alt": "A shake sends the first centimetre of snow toward the cottage. The bakery wants 8 cm and the bell house wants 5."
+      },
+      {
+        "src": "/media/v0.113.0/complaint.webp",
+        "alt": "The snowman writes on his clipboard and files Form 12-B, Insufficient flurry: My carrot is getting sunburnt."
+      },
+      {
+        "src": "/media/v0.113.0/christmas.webp",
+        "alt": "Fireworks and three wreaths mark the last exact orders. The mayor earns the Golden Shovel and 100% approval."
+      },
+      {
+        "src": "/media/v0.113.0/portrait.webp",
+        "alt": "A portrait touch drag tilts the glass and drops snow on the cottage above the Shake and aim buttons."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.113.0/snow-globe-mayor.mp4",
+      "poster": "/media/v0.113.0/flurry.webp",
+      "caption": "Shake, let the houses steady, then top off each roof to earn all three wreaths on the first shift."
+    }
   },
   {
     "id": "homework-transfer",
