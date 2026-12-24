@@ -3,6 +3,7 @@ import { BEDROOM_AT, drawScene, loadArt } from './scene.js';
 import { NightSounds } from './sound.js';
 
 const key = 'counting-sheep';
+const MAX_FRAME_MS = 90;
 
 function readRecord() {
   try {
@@ -205,14 +206,7 @@ export async function mountSheep(root) {
     drawScene(ctx, art, width, height, run, time, sleep, ending, motion.matches);
   }
 
-  function tick(now) {
-    requestAnimationFrame(tick);
-    // In the dark, preserve the press time until release or long-press pause.
-    if (hold || phase === 'paused' || document.hidden) return;
-    const active = phase === 'running' || phase === 'ending';
-    if (!active && (motion.matches || phase === 'lost' || now - last < 40)) return;
-    const dt = Math.min(.09, Math.max(0, (now - last) / 1000));
-    last = now;
+  function advance(dt) {
     time += dt;
     if (phase === 'running') {
       const pass = run.pass;
@@ -230,6 +224,15 @@ export async function mountSheep(root) {
       if (run.result === 'lost') sleep = Math.max(0, sleep - dt * 140);
       if (phase === 'ending' && ending >= BEDROOM_AT) finish();
     }
+  }
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (hold || phase === 'paused' || document.hidden || now <= last) return;
+    const active = phase === 'running' || phase === 'ending';
+    if (!active && (motion.matches || phase === 'lost' || now - last < 40)) return;
+    advance(Math.min(MAX_FRAME_MS, now - last) / 1000);
+    last = now;
     draw();
   }
 
@@ -264,10 +267,18 @@ export async function mountSheep(root) {
   play.addEventListener('pointerup', e => {
     if (!hold || !play.hasPointerCapture(e.pointerId)) return;
     cancelHold();
+    // Score at press time, then catch up without dropping held time or
+    // skipping a turn and its bell in one long frame.
     run.tap();
+    const now = performance.now();
+    while (last < now && phase === 'running') {
+      const next = Math.min(now, last + MAX_FRAME_MS);
+      advance((next - last) / 1000);
+      last = next;
+    }
   });
   play.addEventListener('lostpointercapture', e => {
-    if (e.isPrimary) cancelHold();
+    if (e.isPrimary && hold) pause();
   });
   play.addEventListener('click', e => { if (!e.detail) run.tap(); });
 
