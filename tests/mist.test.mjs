@@ -126,6 +126,23 @@ test('a new tap redirects a glide; manual steering, flicks and brakes take over 
   }
 });
 
+test('the whole first-star chevron selects its marked star, not a closer neighbor on short screens', () => {
+  for (const pulse of [-1, 0, 1]) {
+    const g = start(2, 568, 255);
+    const marked = g.stars[2], neighbor = g.stars[1];
+    assert.equal(g.guideGoal, marked);
+    const { x, y } = onLake(g.field, marked);
+    const tip = y - g.field.radius * (1.13 + .09 * pulse) - 4;
+    for (const dx of [-10, 0, 10]) {
+      g.glideTo(g.targetAt(x + dx, tip - .9 * Math.abs(dx)));
+      assert.equal(g.destination, marked);
+    }
+    const other = onLake(g.field, neighbor);
+    g.glideTo(g.targetAt(other.x, other.y));
+    assert.equal(g.destination, neighbor);
+  }
+});
+
 test('a tap into a rock stops trying instead of skating in place forever', () => {
   const g = start();
   const stone = g.obstacles.find(o => o.type === 'stone');

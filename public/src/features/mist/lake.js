@@ -85,9 +85,22 @@ export class Crossing {
     return Math.hypot((point.x - this.skater.x) * this.field.width, (point.y - this.skater.y) * this.field.height);
   }
 
+  get guideGoal() {
+    if (this.count === 5) return this.field.dock;
+    if (this.count) return null;
+    return this.stars.reduce((a, b) => this.distance(a) < this.distance(b) ? a : b);
+  }
+
   targetAt(x, y) {
     const f = this.field;
     if (this.count === 5 && Math.hypot(x - f.lantern.x, y - f.lantern.y) <= f.radius * 1.5) return f.dock;
+    // The pulsing chevron can be closer to a different star on short screens.
+    const goal = this.guideGoal;
+    if (goal) {
+      const center = onLake(f, goal);
+      const arrowY = center.y - f.radius * 1.13 - 8;
+      if (Math.abs(x - center.x) <= 14 && Math.abs(y - arrowY) <= 9 + f.radius * .09) return goal;
+    }
     return { x: clamp((x - f.left) / f.width, 0, 1), y: clamp((y - f.top) / f.height, 0, 1) };
   }
 

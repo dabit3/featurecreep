@@ -147,9 +147,8 @@ function guide(c, game, target, t) {
     ring(c, p.x, p.y, f.radius, f.radius, pearl, 2);
     return;
   }
-  if (game.speed > .08 || (game.count && game.count < 5)) return;
-  const goal = game.count === 5 ? f.dock :
-    game.stars.reduce((a, b) => game.distance(a) < game.distance(b) ? a : b);
+  const goal = game.guideGoal;
+  if (game.speed > .08 || !goal) return;
   const { x, y } = onLake(f, goal);
   const radius = f.radius * (1.13 + .09 * Math.sin(t * 4));
   c.save();
