@@ -238,11 +238,11 @@ export function mountGlue(root) {
       return;
     }
     const id = binding(event);
-    if (id == null) return;
+    if (id == null || (dialog.open && dialog.dataset.mode !== id)) return;
     event.preventDefault();
     if (event.repeat) return;
-    if (!dialog.open) action(id);
-    else if (dialog.dataset.mode === id) dialog.close();
+    if (dialog.open) dialog.close();
+    else action(id);
   });
   load(0);
   pauseChange();
