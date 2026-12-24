@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 68">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffeda3"/>
+      <stop offset=".34" stop-color="#ffcd39"/>
+      <stop offset="1" stop-color="#ff9e12"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".55" y2="1">
+      <stop stop-color="#526277"/>
+      <stop offset=".5" stop-color="#1b1f27"/>
+      <stop offset="1" stop-color="#273d42"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-7 40 34)" stroke-linejoin="round">
+    <rect x="10" y="7" width="16" height="9" rx="3" fill="#ff6647"/>
+    <path d="M12 14h14l5-8q1-2 5-2h14q4 0 5 3l4 7h9a8 8 0 0 1 8 8v29a9 9 0 0 1-9 9H13a9 9 0 0 1-9-9V22a8 8 0 0 1 8-8Z" fill="url(#sun)" stroke="#ffdd69" stroke-width="2"/>
+    <path d="M8 28v20q0 7 6 7h52q6 0 6-7V28" fill="#f98c11"/>
+    <rect x="61" y="18" width="10" height="6" rx="2" fill="#fff8e9"/>
+    <circle cx="14" cy="22" r="3" fill="#c75625"/>
+    <circle cx="40" cy="37" r="24" fill="#151518" stroke="#ffeaa4" stroke-width="2"/>
+    <circle cx="40" cy="37" r="20.5" fill="url(#glass)" stroke="#6e6e69" stroke-width="1.6"/>
+    <g fill="#fff8db" transform="rotate(14 40 37)">
+      <path d="M30 45c0-3 6-10 10-10s10 7 10 10c0 6-7 3-10 3s-10 3-10-3Z"/>
+      <ellipse cx="29" cy="35" rx="3" ry="4.5" transform="rotate(-22 29 35)"/>
+      <ellipse cx="36" cy="29" rx="3.4" ry="4.8"/>
+      <ellipse cx="44" cy="29" rx="3.4" ry="4.8"/>
+      <ellipse cx="51" cy="35" rx="3" ry="4.5" transform="rotate(22 51 35)"/>
+    </g>
+  </g>
+</svg>
