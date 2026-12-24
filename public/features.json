@@ -3179,15 +3179,27 @@
   },
   {
     "id": "highlighter-maze",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Highlighter Maze",
     "description": "Guide a bookworm to six facts before the page turns. Brighter ink makes the trail easier to follow, but it bleeds through and hides facts on the back.",
     "prompt": "Highlighter Maze: Draw a highlighter path through a textbook page to lead a bookworm to six facts. Drawing brighter marks the way, but bleeds through and hides facts on the back. Lead the bookworm to all six before the page is turned.",
     "author": "@jakcytn",
     "sourceUrl": "https://x.com/jakcytn/status/2134711952710750389",
-    "plannedVersion": "v0.106.0",
+    "version": "v0.106.0",
     "queuedAt": "2026-12-20T18:57:00Z",
-    "startedAt": "2026-12-24T14:27:00Z"
+    "startedAt": "2026-12-24T14:27:00Z",
+    "shippedAt": "2026-12-24T14:54:00Z",
+    "screenshots": [
+      { "src": "/media/v0.106.0/trail.webp", "alt": "A chisel-tip marker draws a trail for Pip between the illustrated facts on the front of Botany Basics." },
+      { "src": "/media/v0.106.0/bleed.webp", "alt": "On the back of the leaf, pink ink has soaked through the mushroom fact. Blotting costs five seconds." },
+      { "src": "/media/v0.106.0/six.webp", "alt": "Pip celebrates reading all six facts on both sides of the leaf before the page turns." },
+      { "src": "/media/v0.106.0/portrait.webp", "alt": "Drawing on the book in a 390 × 844 portrait viewport with emulated Chromium touch." }
+    ],
+    "video": {
+      "src": "/media/v0.106.0/bookworm.mp4",
+      "poster": "/media/v0.106.0/trail.webp",
+      "caption": "Guide Pip through Botany Basics, flip the page and blot a soaked fact to finish all six."
+    }
   },
   {
     "id": "mist-mirror-lake",

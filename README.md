@@ -3,6 +3,24 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Highlighter Maze (v0.106.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Highlighter Maze](http://localhost:5173/?game=highlighter-maze). Help Pip
+read three facts on each side of a textbook leaf before the reader turns it.
+
+- Drag or tap ahead to extend the trail around brass clips. Start again at
+  Pip to change course. With **arrows / WASD**, hold **Space** to draw.
+- **1** selects safe yellow ink. **2** makes Pip faster and draws him to
+  facts from farther away, but the pink ink soaks through the page.
+- Hold **E** to peek. Avoid the pink outlines or **B** to blot stains at a
+  cost of five seconds. **F** flips the leaf and ends the current trail.
+- **C** chooses Botany Basics, Deep Sea Atlas or Celestial Mechanics.
+  **P** pauses, **R** retries, **H** opens help and **M** toggles sound.
+
+Canvas 2D, original illustrated plates and character art, synthesized Web
+Audio (muted by default), reduced motion, Crimson Pro, Karla and Caveat (SIL OFL).
+
 ## Ramen Rescue (v0.105.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
