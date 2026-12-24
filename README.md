@@ -3,6 +3,24 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Mist Mirror Lake (v0.107.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Mist Mirror Lake](http://localhost:5173/?game=mist-mirror-lake). Skate
+as a water strider and catch five reflections before sunrise.
+
+- Hold or drag to steer, flick to burst, or use **WASD / arrows**. Press
+  **Space** with a direction to dash, or on its own to brake.
+- Fast strokes sweep away mist but scatter the reflections. Coast to a stop
+  at each star to pull it into focus, then follow the light to the dock.
+- **B** selects Moonwake, Aurora Veil or Starfall. Currents run faster and
+  dawn comes sooner in later basins. Each remembers your best time locally.
+- **P** pauses, **R** retries, **L** reads positions, **H** opens help
+  and motion settings, and **M** toggles sound (off by default).
+
+Canvas 2D, original illustrated lake scenes, procedural water and water
+strider, synthesized Web Audio, Marcellus and Jost (SIL OFL).
+
 ## Highlighter Maze (v0.106.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
