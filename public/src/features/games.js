@@ -1,4 +1,8 @@
 export const gamePages = {
+  'last-coin-teddy': {
+    title: 'Last-Coin Teddy', section: '#teddy', fallback: '#lt-error',
+    icon: './teddy/art/signature.webp',
+  },
   'panorama-dachshund': {
     title: 'Panorama Dachshund', section: '#panorama', fallback: '#pd-error',
     icon: './panorama/art/mark.svg',
@@ -391,5 +395,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'panorama-dachshund';
+  return Object.hasOwn(gamePages, game) ? game : 'last-coin-teddy';
 }
