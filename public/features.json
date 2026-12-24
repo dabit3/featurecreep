@@ -2963,14 +2963,15 @@
   },
   {
     "id": "shadow-barber",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Shadow Barber",
     "description": "Trim a hedge’s shadow to sculpt three animals before noon. Each snip lets more sunlight through, leaving you less shadow to stand on.",
     "prompt": "Shadow Barber: Trim the shadow of a hedge to give the real bush a haircut. Snip a dark branch and the sunlight spills through, shrinking the shadow you're standing on. Shape three topiary animals before noon, when everyone's shadow vanishes straight underfoot.",
     "author": "@debugbin1024",
     "sourceUrl": "https://x.com/debugbin1024/status/2134645369317281816",
     "plannedVersion": "v0.97.0",
-    "queuedAt": "2026-12-20T16:42:00Z"
+    "queuedAt": "2026-12-20T16:42:00Z",
+    "startedAt": "2026-12-24T04:08:00Z"
   },
   {
     "id": "orbital-relay",
