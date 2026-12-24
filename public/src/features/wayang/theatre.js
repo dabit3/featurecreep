@@ -244,7 +244,7 @@ function performanceScene(ctx, art, game, w, h, time, reduced, portrait, guide, 
   }
   if (phase === 'dawn') ctx.globalAlpha = .115;
   glow(ctx, game.lamp.x * 170, 840, 690 + pulse * 24, '#ffec9899');
-  const aligned = game.aligned && !arrive;
+  const aligned = game.aligned && !arrive && !game.tooLate;
   if (!game.moon) {
     ctx.save();
     ctx.translate(arrive * Math.min(w / scale * .48, 895), 0);

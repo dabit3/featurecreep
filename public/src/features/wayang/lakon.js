@@ -153,7 +153,7 @@ export class Lakon {
     this.target = { x, depth };
     this.moon = index === this.last - 1;
     this.carrying = index === this.last;
-    this.end = this.moon ? this.sunrise : Math.ceil(this.beat) + this.act.beats;
+    this.end = this.moon ? this.sunrise : this.nextGong;
     this.gate = carve(this.figure, this.target, this.act.margin, name.endsWith('gate'));
     this.assess();
   }
@@ -169,7 +169,16 @@ export class Lakon {
     return Math.max(0, 1 - (this.beat - this.start) / 2) ** 3;
   }
 
+  get nextGong() {
+    return Math.ceil(this.beat) + this.act.beats;
+  }
+
+  get tooLate() {
+    return (this.moon ? this.nextGong : this.end) >= this.sunrise;
+  }
+
   get hint() {
+    if (this.tooLate) return 'Sunrise before the gong';
     if (this.aligned) return this.moon ? 'Moon caught' : 'Hold until the gong';
     const dx = this.target.x - this.lamp.x;
     const dy = this.target.depth - this.lamp.depth;

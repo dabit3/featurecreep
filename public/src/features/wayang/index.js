@@ -274,6 +274,7 @@ export async function mountWayang(root) {
   function updateDeck() {
     const goal = get('goal');
     const count = get('count');
+    const late = game.tooLate;
     const left = Math.min(game.act.beats, Math.ceil(game.end - game.beat));
     if (game.index !== drawnCue) {
       drawnCue = game.index;
@@ -292,18 +293,25 @@ export async function mountWayang(root) {
         count.replaceChildren(...Array.from({ length: game.act.beats }, () => document.createElement('i')));
       }
     }
-    if (!game.moon && count.dataset.left !== String(left)) {
+    if (late) {
+      if (count.dataset.left !== 'late') {
+        count.dataset.left = 'late';
+        count.textContent = 'Too late';
+        count.setAttribute('aria-label', game.hint);
+        write(get('live'), game.hint + '. Retry the act.');
+      }
+    } else if (!game.moon && count.dataset.left !== String(left)) {
       count.dataset.left = left;
       count.setAttribute('aria-label', left + ' beats until the gong');
       Array.from(count.children).forEach((mark, i) => mark.classList.toggle('wy-lit', i < left));
     }
-    const hideGoal = !guide || game.aligned;
+    const hideGoal = !guide || game.aligned || late;
     if (goal.hidden !== hideGoal) goal.hidden = hideGoal;
     const approaching = !motion.matches && game.approach > 0;
-    const fit = game.aligned && !approaching;
+    const fit = game.aligned && !approaching && !late;
     if (deck.dataset.aligned !== String(fit)) deck.dataset.aligned = fit;
-    const hint = game.aligned && approaching ? 'Steady · gate approaching'
-      : game.aligned || guide ? game.hint : game.moon ? 'Reach the moon' : 'Match the opening';
+    const hint = game.aligned && approaching && !late ? 'Steady · gate approaching'
+      : late || game.aligned || guide ? game.hint : game.moon ? 'Reach the moon' : 'Match the opening';
     write(get('tip'), hint);
     write(get('time'), Math.ceil(game.sunrise - game.beat) + ' beats');
     lamp.style.left = (game.lamp.x + 1) * 50 + '%';

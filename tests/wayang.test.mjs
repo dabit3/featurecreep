@@ -107,6 +107,28 @@ test('a folded shadow cannot skip a gate by passing beside its hand seal', () =>
   assert.equal(game.hit.part, 'Seal');
 });
 
+test('the moon deadline accounts for the final gong rounding up to the beat', () => {
+  for (const [i, act] of acts.entries()) {
+    for (const late of [false, true]) {
+      const game = new Lakon(i, figure);
+      game.beat = game.sunrise - act.beats - 1 + (late ? .1 : 0);
+      game.enter(game.last - 1);
+      assert.equal(game.tooLate, late);
+      if (late) assert.match(game.hint, /Sunrise/);
+      Object.assign(game.lamp, game.target);
+      game.advance(0);
+      assert.equal(game.carrying, true);
+      Object.assign(game.lamp, game.target);
+      game.advance(.1);
+      assert.ok(game.aligned);
+      assert.equal(game.tooLate, late);
+      assert.match(game.hint, late ? /Sunrise/ : /Hold/);
+      game.advance(10);
+      assert.equal(game.phase, late ? 'dawn' : 'won');
+    }
+  }
+});
+
 test('the moon requires actual hand contact and a late steal still loses at dawn', () => {
   const game = new Lakon(0, figure);
   while (!game.moon) {
