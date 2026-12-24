@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'batik-flood') {
+  if (game === 'snow-globe-mayor') {
+    const { mountFlurry } = await import('./features/flurry/index.js');
+    await mountFlurry(section);
+  } else if (game === 'batik-flood') {
     const { mountBatik } = await import('./features/batik/index.js');
     mountBatik(section);
   } else if (game === 'shifting-shards') {

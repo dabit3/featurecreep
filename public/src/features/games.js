@@ -1,4 +1,8 @@
 export const gamePages = {
+  'snow-globe-mayor': {
+    title: 'Snow Globe Mayor', section: '#flurry', fallback: '#sgmy-error',
+    icon: './flurry/art/crest.svg',
+  },
   'batik-flood': {
     title: 'Batik Flood', section: '#batik', fallback: '#btf-error',
     icon: './batik/art/bloom.svg',
@@ -443,5 +447,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'batik-flood';
+  return Object.hasOwn(gamePages, game) ? game : 'snow-globe-mayor';
 }
