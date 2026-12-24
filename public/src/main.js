@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'geometry-affinity') {
+  if (game === 'counting-sheep') {
+    const { mountSheep } = await import('./features/sheep/index.js');
+    await mountSheep(section);
+  } else if (game === 'geometry-affinity') {
     const { mountAffinity } = await import('./features/affinity/index.js');
     await mountAffinity(section);
   } else if (game === 'fridge-magnet-shuffle') {
