@@ -43,7 +43,7 @@ export async function mountShards(root) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const format = new Intl.NumberFormat('en-US');
   let sound = read('sound') === 'on';
-  let best = Number(read('best')) || 0;
+  let best = 0;
   let game = new Spire(onEvent);
   let phase = 'ready';
   let warningAt = 0, collapseTime = 0, messageUntil = 0, blockedUntil = 0;
@@ -81,6 +81,7 @@ export async function mountShards(root) {
   }
 
   function hud() {
+    best = Math.max(best, Number(read('best')) || 0);
     if (game.score > best) {
       best = game.score;
       save('best', best);
