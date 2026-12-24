@@ -1,0 +1,605 @@
+@font-face {
+  font-family: SpiralSign;
+  src: url('./fonts/signika.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: SpiralBook;
+  src: url('./fonts/lora.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+body:has(#spiral:not([hidden])) {
+  --stair-green: #103f38;
+  --stair-gold: #ffdc91;
+  --stair-ivory: #fff4d9;
+  --stair-metal: linear-gradient(115deg, #995f25, #ffe5a1 17%, #ac702e 34%, #ffda7f 71%, #814415);
+  --stair-plate: linear-gradient(165deg, #22544a, #113d38 67%, #0e302c);
+  --stair-safe: max(4px, env(safe-area-inset-bottom));
+  --ink: #392311;
+  --night: #fff1d4;
+  --muted: #694a2d;
+  --signal: #166d54;
+  --amber: #854411;
+  --line: #85591c45;
+  --accent: #e79730;
+  --sans: SpiralSign, system-ui, sans-serif;
+  --display: SpiralBook, Georgia, serif;
+  --edge: clamp(12px, 2.6vw, 48px);
+  background: #ebd0a3;
+  font-family: var(--sans);
+  color-scheme: light;
+  overflow: hidden;
+}
+
+#spiral {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  color: var(--ink);
+  font: 500 16px/1.3 var(--sans);
+}
+#spiral button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  touch-action: manipulation;
+}
+#spiral svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex: none;
+}
+#spiral :is(button, a):focus-visible, body:has(#spiral:not([hidden])) :is(#history-trigger, #games-menu a):focus-visible {
+  outline: 3px solid #dc7625;
+  outline-offset: 2px;
+}
+#spiral button:active { transform: translateY(1px); }
+#spiral button:disabled { cursor: wait; opacity: .7; }
+#spiral #stair-start:disabled svg { display: none; }
+#spiral[data-phase=title] {
+  background: url('./src/features/spiral/art/cover.webp') 44% 49% / cover no-repeat, #e9cda2;
+}
+#spiral:not([hidden])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#2915095e, transparent 18%, transparent 73%, #190d05b5),
+    radial-gradient(ellipse at center, transparent 33%, #32190b22 72%, #210d0577);
+}
+#spiral[data-phase=title]::before {
+  background: linear-gradient(90deg, #ffe7ba66, #fce4b829 29%, transparent 47%),
+    linear-gradient(transparent 85%, #25130791);
+}
+#stair-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+#stair-scene:active { cursor: grabbing; }
+#spiral:not([data-phase=title]) #stair-front,
+#spiral[data-phase=title] :is(#stair-scene, #stair-retry, #stair-controls, #stair-tenants, #stair-guide, #stair-pause),
+#spiral:not([data-phase=title]) #stair-help span,
+#spiral:is([data-phase=pop], [data-phase=won]) :is(#stair-guide, #stair-pause),
+#spiral [aria-pressed=false] .stair-on,
+#spiral [aria-pressed=true] .stair-off { display: none; }
+#spiral:is([data-phase=pop],[data-phase=won]) #stair-controls { visibility: hidden; }
+
+#stair-nav {
+  position: absolute;
+  top: max(clamp(10px, 2.8vh, 32px), env(safe-area-inset-top));
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+  pointer-events: none;
+}
+#stair-nav > * { pointer-events: auto; }
+.stair-brand, .stair-brand a, .stair-tools, #stair-tenants, #stair-doors {
+  display: inline-flex;
+  align-items: center;
+}
+.stair-brand a {
+  color: var(--stair-green);
+  font: 700 clamp(20px, 1.65vw, 29px)/1 var(--display);
+  letter-spacing: -.065em;
+  gap: 8px;
+  text-decoration: none;
+}
+.stair-brand img { width: 39px; height: auto; }
+#spiral .games-button { color: inherit; gap: 6px; padding: 0 3px 0 20px; }
+#spiral .games-button::before { margin-right: 13px; border-color: currentColor; opacity: .35; }
+#spiral .games-button svg, #stair-building svg { width: 16px; height: 16px; }
+#spiral:not([data-phase=title]) .stair-brand, .stair-enamel {
+  background: var(--stair-plate) padding-box, var(--stair-metal) border-box;
+  border: 2px solid transparent;
+  color: var(--stair-ivory);
+  border-radius: 28px;
+  box-shadow: inset 0 0 0 1px #10211a, inset 0 0 0 3px #f7da9e25, 0 2px 1px #482812, 0 5px 15px #29130245;
+}
+#spiral:not([data-phase=title]) .stair-brand { padding: 0 18px 0 9px; }
+#spiral:not([data-phase=title]) .stair-brand img { width: 31px; }
+#spiral:not([data-phase=title]) .stair-brand a { font-size: 19px; color: inherit; }
+#spiral .stair-tools { padding: 1px 5px; }
+#spiral .stair-tools button { min-width: 44px; padding: 0 10px; position: relative; }
+#spiral .stair-tools #stair-help { padding-left: 16px; }
+#spiral .stair-tools button + button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 42%;
+  width: 1px;
+  background: #ffe4aa40;
+}
+#spiral .stair-tools :is([aria-pressed=true], button:hover) { color: var(--stair-gold); }
+#stair-guide[aria-pressed=false] { opacity: .72; }
+#stair-tenants {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 17px 0 10px;
+  gap: 11px;
+  height: 50px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+#stair-number {
+  display: grid;
+  place-items: center;
+  font: 700 15px var(--display);
+  height: 29px;
+  width: 29px;
+  border-radius: 50%;
+  border: 1px solid #ffe4a27d;
+  color: var(--stair-gold);
+}
+#stair-doors { gap: 5px; }
+#stair-doors i {
+  position: relative;
+  border-radius: 9px 9px 1px 1px;
+  width: 15px;
+  height: 21px;
+  border: 1.5px solid #ffe5ab;
+  background-color: var(--paint);
+  box-shadow: inset 0 -8px 9px #20160345;
+}
+#stair-doors i::after {
+  content: "";
+  position: absolute;
+  background: #ffecb1;
+  width: 3px;
+  height: 3px;
+  top: 50%;
+  right: 2px;
+  border-radius: 50%;
+}
+#stair-doors .stair-home::after {
+  background: none;
+  width: 5px;
+  height: 10px;
+  border-right: 2px solid white;
+  border-bottom: 2px solid white;
+  border-radius: 0;
+  transform: rotate(40deg);
+  top: 3px;
+  right: 3px;
+}
+
+#stair-front {
+  position: absolute;
+  inset: 9% auto 9% 0;
+  width: 44%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#stair-front h1 { margin: 0; line-height: 0; }
+#stair-front h1 img {
+  width: min(35vw, 56vh, 680px);
+  height: auto;
+  filter: drop-shadow(1px 5px 2px #79360d38);
+}
+#stair-front p {
+  font: 600 clamp(16px, min(1.55vw, 2.54dvh), 27px)/1.4 var(--display);
+  letter-spacing: -.03em;
+  margin: 1.3vh 0 3vh;
+  text-shadow: 0 1px 6px #ffedc8;
+}
+#spiral .stair-play {
+  min-height: clamp(54px, 7.6vh, 80px);
+  min-width: clamp(225px, 19vw, 335px);
+  padding: 0 28px;
+  position: relative;
+  color: #fff3cf;
+  background: var(--stair-plate) padding-box, var(--stair-metal) border-box;
+  border: 3px solid transparent;
+  border-radius: 10px 26px 10px 26px;
+  box-shadow: inset 0 0 0 2px #10291c, inset 0 0 0 3px #ffdb815e, 0 4px #5e3215, 0 9px 12px #54260647;
+  text-shadow: 0 2px #08241d;
+  font: 700 clamp(21px, 2.6vh, 31px)/1 var(--display);
+  letter-spacing: -.035em;
+  gap: 13px;
+}
+#spiral .stair-play svg { fill: var(--stair-gold); stroke: none; width: 21px; }
+#spiral .stair-play::before, #spiral .stair-play::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  width: 6px;
+  height: 6px;
+  background: var(--stair-metal);
+  border-radius: 50%;
+  box-shadow: 0 1px #30170b;
+}
+#spiral .stair-play::after { left: auto; right: 11px; }
+#spiral .stair-play:hover, #spiral .stair-keys button:hover { filter: brightness(1.13); }
+#spiral #stair-building {
+  margin-top: 1.3vh;
+  font-size: clamp(16px, 1.22vw, 20px);
+  color: #40230e;
+}
+#stair-building b {
+  display: grid;
+  place-items: center;
+  border: 1px solid #926134;
+  border-radius: 40% 40% 3px 3px;
+  width: 24px;
+  height: 26px;
+  font: 700 14px var(--display);
+}
+.stair-credit { color: #583820; text-underline-offset: 3px; font: 500 14px var(--sans); }
+#stair-front a { padding: 5px; }
+#stair-building:hover span, #stair-front a:hover { text-decoration: underline; }
+
+/* The brake gauge and the coasting scale share one instrument case. */
+#stair-controls {
+  position: absolute;
+  bottom: max(5.6vh, calc(var(--stair-safe) + 40px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 13px 18px 16px;
+  border: 3px solid transparent;
+  border-radius: 24px 65px 65px 24px;
+  width: min(604px, 95%);
+  background: linear-gradient(155deg,#453126,#2d1b13 54%,#412719) padding-box, var(--stair-metal) border-box;
+  box-shadow: 0 4px 0 #44240e, inset 0 0 0 3px #150e08, inset 0 0 0 4px #bc8b4e80, 0 8px 25px #17080470;
+  color: var(--stair-ivory);
+}
+.stair-keyboard { flex: 1; min-width: 0; }
+.stair-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+#stair-target { color: var(--stair-gold); }
+#stair-target::before {
+  display: inline-block;
+  content: "";
+  width: .65em;
+  height: .9em;
+  vertical-align: -.05em;
+  margin-right: .34em;
+  background: var(--paint);
+  border: 1px solid #ffe6ab;
+  border-radius: 8px 8px 0 0;
+}
+#stair-tip { text-align: right; }
+#stair-controls[data-release] #stair-tip { color: #bdff96; }
+#stair-controls[data-release] .stair-track { box-shadow: 0 0 8px #c4ffad85; }
+.stair-track {
+  margin: 11px 6px 14px;
+  height: 11px;
+  position: relative;
+  background: repeating-linear-gradient(to right,#f4c0785e 0 1px,transparent 1px 5%), #120d09;
+  border: 1px solid #ac8045;
+  border-radius: 7px;
+}
+.stair-track i { position: absolute; }
+#stair-zone {
+  top: -2px;
+  bottom: -2px;
+  background-color: var(--paint);
+  border: 1px solid #ffde94;
+  border-radius: 4px;
+}
+#stair-ghost, #stair-pin { transform: translateX(-50%); }
+#stair-pin {
+  top: -4px;
+  height: 18px;
+  width: 8px;
+  border-radius: 3px;
+  background: var(--stair-metal);
+  box-shadow: 0 0 0 1px #411f0c, 0 1px 4px #100702;
+}
+#stair-ghost {
+  top: -9px;
+  border: 7px solid transparent;
+  border-bottom: 0;
+  border-top: 10px solid #fff;
+  filter: drop-shadow(0 2px 2px #180901);
+  z-index: 1;
+}
+.stair-keys { display: flex; gap: 9px; }
+#spiral .stair-keys button {
+  flex: 1;
+  font-size: 19px;
+  border-radius: 11px;
+  min-height: 50px;
+  padding: 0 5px;
+  color: #ffeaca;
+  background: var(--stair-plate) padding-box, var(--stair-metal) border-box;
+  border: 2px solid transparent;
+  box-shadow: inset 0 1px #ffe4a65e, 0 3px #0d0907, 0 4px 4px #130b03;
+  touch-action: none;
+  gap: 6px;
+}
+.stair-keys kbd { font: 500 12px var(--sans); border: 1px solid #ffedc45e; padding: 1px 5px; border-radius: 4px; }
+#spiral .stair-keys [data-stair=brake] { background: linear-gradient(#8e3828, #552116) padding-box, var(--stair-metal) border-box; }
+#spiral .stair-keys [data-stair=lift] { background: linear-gradient(#ffe4a0,#e19c3e) padding-box, var(--stair-metal) border-box; color: #331908; }
+.stair-keys [data-stair=lift] kbd { border-color: #75420b75; }
+#spiral .stair-keys [data-held] { transform: translateY(3px); box-shadow: inset 0 3px 8px #21090688; }
+#stair-gauge {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 96px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#ffefd1,#f9d18a 60%,#845523 73%) padding-box, var(--stair-metal) border-box;
+  border: 5px solid transparent;
+  box-shadow: 0 0 0 2px #180d04, inset 0 0 4px 2px #714627;
+}
+#stair-gauge svg { width: 100%; height: 100%; stroke: none; stroke-linecap: butt; }
+#stair-needle { transform-origin: 50px 50px; }
+#stair-gauge b { position: absolute; top: 67%; font-size: 13px; color: #3b2418; text-transform: uppercase; letter-spacing: .08em; }
+#stair-controls[data-danger] #stair-gauge { box-shadow: 0 0 13px 2px #e96027, inset 0 0 5px 2px #b7341f; }
+#stair-controls[data-danger] #stair-gauge b { color: #ab2315; }
+
+#spiral .stair-paper {
+  width: min(420px, 94%);
+  padding: clamp(17px, 3.5vh, 40px) clamp(20px, 3vw, 38px);
+  background: linear-gradient(145deg, #fff4d8,#f4d79f) padding-box, var(--stair-metal) border-box;
+  color: var(--ink);
+  text-align: center;
+  border: 4px solid transparent;
+  box-shadow: 0 20px 75px #26150987, inset 0 0 0 2px #592d0e, inset 0 0 0 6px #ffebb3, inset 0 0 0 7px #a67a38;
+  border-radius: 26px 8px;
+  max-height: 94dvh;
+}
+#spiral dialog::backdrop { background: #1b130ab5; }
+.stair-paper h2 { text-transform: none; font: 700 clamp(26px, 4.4vh, 37px)/1.1 var(--display); letter-spacing: -.05em; color: var(--stair-green); }
+.stair-paper small { display: block; margin-bottom: 8px; color: #825327; text-transform: uppercase; font-size: 14px; letter-spacing: .08em; }
+.stair-paper ol { text-align: left; padding-left: 22px; }
+.stair-paper li { padding: 4px 0; }
+.stair-paper li::marker { font: 700 17px var(--display); color: var(--amber); }
+.stair-paper p { margin: 13px 0 19px; }
+#spiral .stair-paper button { width: 100%; min-width: 0; margin-top: 7px; }
+#spiral .stair-paper button:not(.stair-play):hover { color: var(--signal); }
+#stair-options { margin-top: 16px; }
+#spiral #stair-options button { flex-direction: column; padding: 12px 0; gap: 4px; border-bottom: 1px solid #57270044; }
+#spiral #stair-options button[aria-pressed=true] { background: #cb8c342e; color: var(--stair-green); }
+#stair-options b { font: 700 19px var(--display); }
+#stair-options span { font-size: 14px; font-weight: 400; }
+#spiral #stair-out { position: absolute; left: 4%; bottom: 14%; width: min(30vw, 400px); }
+#stair-error { position: absolute; bottom: 50px; left: 10px; background: var(--night); padding: 12px; }
+
+body:has(#spiral:not([hidden])) .site-footer {
+  color: var(--stair-ivory);
+  bottom: var(--stair-safe);
+  text-shadow: 0 1px 4px #1a0c04, 0 0 9px #361c08;
+  --amber: var(--stair-gold);
+  --ink: var(--stair-gold);
+  --line: #ffe1a760;
+}
+body:has(#spiral:not([hidden])) :is(.version, .feature-count, .devin-credit, .history-trigger) { font: 600 14px var(--sans); }
+body:has(#spiral:not([hidden])) .status-dot { background: #cffe97; }
+body:has(#spiral:not([hidden])) #games-menu {
+  background: var(--stair-green);
+  border: 2px solid #d4ad62;
+  --ink: var(--stair-ivory);
+  --sans: SpiralSign, sans-serif;
+  max-height: calc(100dvh - 96px);
+}
+body:has(#spiral:not([hidden])) #history-title { text-transform: none; letter-spacing: -.05em; }
+body:has(#spiral:not([hidden])) .history-dialog { --display: SpiralBook, Georgia, serif; }
+body:has(#spiral:not([hidden])) .history-dialog button { min-height: 44px; min-width: 44px; }
+
+@media (max-aspect-ratio: 3/2) {
+  #spiral[data-phase=title] { background-position: 52% 50%; }
+  #spiral[data-phase=title]::before {
+    background: linear-gradient(90deg, #ffe4b7f0, #ffe5bac9 32%, transparent 52%),
+      linear-gradient(transparent 80%, #1c0b0399);
+  }
+  #stair-front { width: 47%; }
+  #stair-front h1 img { width: 40vw; }
+}
+@media (max-width: 1020px), (max-height: 590px) {
+  #stair-nav { top: max(8px, env(safe-area-inset-top)); }
+  #spiral:not([data-phase=title]) .stair-brand span { display: none; }
+  #spiral .games-button { padding-left: 7px; }
+  #spiral .games-button::before { margin-right: 3px; }
+  #spiral .stair-tools #stair-help { padding: 0 8px; }
+  #spiral .stair-tools button { padding: 0 7px; }
+  .stair-brand a { font-size: 19px; gap: 4px; }
+  .stair-brand img { width: 32px; }
+  #stair-controls { width: min(530px, 96%); padding: 11px 14px 13px; gap: 13px; }
+  #stair-gauge { width: 86px; }
+  .stair-readout { font-size: 16px; }
+  #spiral .stair-keys button { min-height: 44px; font-size: 17px; }
+  .stair-keys kbd { display: none; }
+  #spiral #stair-out { width: min(42vw, 330px); left: 2%; }
+}
+@media (max-width: 810px) {
+  #spiral .games-button::before, #stair-help span, .stair-brand span { display: none; }
+  #spiral .stair-brand, #spiral:not([data-phase=title]) .stair-brand { padding: 0 10px 0 5px; }
+  #stair-tenants { gap: 7px; padding: 0 12px; }
+  #stair-number { display: none; }
+  #stair-doors { gap: 3px; }
+  #stair-doors i { width: 12px; height: 17px; }
+  #stair-doors .stair-home::after { top: 1px; right: 2px; height: 8px; width: 4px; }
+}
+@media (max-width: 690px) {
+  #stair-tenants { top: 53px; height: 35px; font-size: 14px; }
+  #spiral .stair-tools { padding: 0 2px; }
+  #spiral .stair-keys svg { width: 18px; height: 18px; }
+  #spiral .stair-keys button { font-size: 16px; padding: 0 2px; gap: 4px; }
+  .stair-keys { gap: 5px; }
+  #stair-controls {
+    bottom: calc(var(--stair-safe) + 45px);
+    width: calc(100% - 16px);
+    padding: 12px 10px 12px;
+    gap: 8px;
+    border-radius: 16px 42px 42px 16px;
+  }
+  #stair-gauge { width: 72px; border-width: 4px; }
+  #stair-gauge b { font-size: 11px; top: 65%; }
+  .stair-readout { font-size: 15px; }
+  body:has(#spiral:not([hidden])) .devin-credit span:last-child { display: none; }
+  body:has(#spiral:not([hidden])) .devin-credit { width: 44px; justify-content: center; }
+  body:has(#spiral:not([hidden])) .version { margin-right: 0; padding-right: 10px; }
+  #spiral #stair-out { width: min(92%, 360px); bottom: 52px; left: 50%; transform: translateX(-50%); }
+}
+@media (max-aspect-ratio: 1/1) and (min-height: 501px) {
+  #spiral[data-phase=title] {
+    background: url('./src/features/spiral/art/cover.webp') 88% top / auto 59% no-repeat, #f2d6a4;
+  }
+  #spiral[data-phase=title]::before {
+    background: linear-gradient(transparent 37%, #fbe0ac99 48%, #ffecc8 59%, #ebc790 91%, #754621 109%);
+  }
+  #stair-front { inset: auto 0 max(7%, 50px); width: 100%; }
+  #stair-front h1 img { width: min(72vw, 32vh); filter: drop-shadow(0 1px 5px #ffe4ab); }
+  #stair-front p { font-size: clamp(15px, 2.1vh, 20px); margin: 1vh 0 2vh; }
+  #spiral .stair-play { min-height: clamp(48px, 6.5vh, 62px); }
+  #spiral[data-phase=title] .stair-brand {
+    color: var(--stair-green);
+    padding: 0 12px 0 5px;
+    border-radius: 24px;
+    background: #ffefcdde;
+    box-shadow: 0 3px 9px #3e1e0b33;
+  }
+  body:has(#spiral[data-phase=title]:not([hidden])) .site-footer {
+    color: #341e0d;
+    text-shadow: none;
+    --amber: #67310c;
+    --ink: var(--stair-green);
+  }
+  #spiral #stair-out { bottom: 58px; left: 50%; transform: translateX(-50%); width: min(360px, 90%); }
+}
+@media (max-height: 680px) and (min-aspect-ratio: 1/1) {
+  #stair-front h1 img { width: min(38vw, 43vh); }
+  #stair-front p { font-size: 15px; margin: 1vh 0 2vh; }
+  #spiral .stair-play { min-height: 48px; min-width: 180px; font-size: 18px; }
+  #spiral #stair-building { margin-top: 5px; font-size: 14px; }
+  .stair-credit { font-size: 12px; }
+}
+@media (max-height: 500px) {
+  #stair-front { inset: 48px auto 38px 0; width: 46%; }
+  #stair-front h1 img { width: min(38vw, 46vh); }
+  #stair-front p, #stair-front a, .stair-brand span, #stair-help span, #stair-number, #spiral .games-button::before { display: none; }
+  #spiral #stair-start { margin-top: 2vh; font-size: 17px; min-height: 44px; min-width: min(180px, 42vw); padding: 0 12px; gap: 6px; }
+  #spiral #stair-building { margin-top: 3px; padding: 0; font-size: 14px; gap: 5px; }
+  #spiral #stair-building b { width: 19px; height: 22px; }
+  #stair-nav { top: 4px; left: 7px; right: 7px; }
+  #spiral .stair-tools { padding: 0; }
+  #stair-tenants { height: 37px; }
+  #stair-controls {
+    width: min(420px, calc(100% - 12px));
+    bottom: calc(var(--stair-safe) + 42px);
+    padding: 7px 9px 10px;
+    gap: 9px;
+    border-width: 2px;
+    border-radius: 15px 50px 50px 15px;
+  }
+  #stair-gauge { width: 76px; }
+  .stair-readout { font-size: 14px; }
+  .stair-track { height: 8px; margin: 8px 4px 9px; }
+  #stair-pin { top: -3px; height: 13px; }
+  #stair-ghost { top: -7px; border-width: 7px 6px 0; }
+  #spiral .stair-paper { padding: 15px 17px; }
+  #spiral #stair-out { width: min(40%, 300px); bottom: 50%; left: 2%; transform: translateY(50%); }
+  #stair-out p { font-size: 14px; margin: 7px 0; }
+  #stair-out small { font-size: 12px; }
+  #spiral #stair-out .stair-play { min-width: 0; padding: 0 9px; font-size: 16px; }
+  body:has(#spiral:not([hidden])) .site-footer { left: 8px; right: 8px; bottom: 0; }
+  body:has(#spiral:not([hidden])) .devin-credit { display: none; }
+  body:has(#spiral:not([hidden])) .history-trigger { font-size: 13px; }
+}
+@media (max-height: 500px) and (min-width: 570px) {
+  #stair-controls { bottom: max(8px, env(safe-area-inset-bottom)); }
+  body:has(#spiral:not([hidden], [data-phase=title])) .history-trigger { font-size: 0; gap: 0; width: 44px; justify-content: center; }
+  body:has(#spiral:not([hidden], [data-phase=title])) .history-trigger svg { display: block; width: 23px; height: 23px; }
+  body:has(#spiral:not([hidden], [data-phase=title])) .feature-count { display: none; }
+  body:has(#spiral:not([hidden], [data-phase=title])) .version { font-size: 12px; padding: 0; border: 0; margin: 0; }
+}
+@media (max-height: 500px) and (max-width: 569px) {
+  #spiral .stair-brand img, #spiral #stair-start svg { display: none; }
+  #spiral[data-phase=title] { background-position: 69% 50%; }
+  #stair-front { width: 49%; }
+  #spiral #stair-building { font-size: 13px; }
+  #stair-tenants { top: 51px; }
+  #stair-doors i { height: 13px; width: 11px; }
+  #spiral #stair-out { width: min(364px, 94%); left: 50%; bottom: 47px; transform: translateX(-50%); }
+  #stair-out small { display: none; }
+  #stair-out p { margin: 3px; }
+  #spiral #stair-out button { width: 48%; padding: 0; font-size: 15px; }
+}
+@media (max-width: 359px), (max-height: 320px) {
+  #spiral:not([data-phase=title]) .stair-brand a, #spiral .stair-keys svg, #stair-target::before, #stair-number { display: none; }
+  #spiral:not([data-phase=title]) .stair-brand { padding: 0; }
+  #spiral .games-button { padding: 0 5px; gap: 2px; font-size: 14px; }
+  #spiral .stair-keys button { font-size: 14px; }
+  .stair-readout { font-size: 13px; }
+  #stair-gauge { width: 62px; }
+  #stair-gauge b { font-size: 9px; }
+  #stair-front h1 img { width: min(58vw, 28vh); }
+  #stair-front p { margin: 0 0 10px; font-size: 14px; }
+  #spiral #stair-building { margin-top: 4px; }
+}
+@media (max-height: 320px) {
+  #spiral #stair-out small, #spiral #stair-out p { display: none; }
+  #stair-nav { top: 1px; }
+  #stair-tenants { top: 4px; left: 34%; }
+  #stair-controls { width: min(385px, 72%); bottom: 6px; }
+  body:has(#spiral:not([hidden])) .history-trigger { font-size: 0; width: 44px; justify-content: center; }
+  body:has(#spiral:not([hidden])) .history-trigger svg { display: block; }
+  body:has(#spiral:not([hidden])) .feature-count, body:has(#spiral:not([hidden])) .status-dot { display: none; }
+  body:has(#spiral:not([hidden])) .version { font-size: 11px; margin: 0; padding: 0; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#spiral:not([hidden])) :is(.history-dialog, .history-progress) { animation: none; }
+  #spiral button:active { transform: none; }
+}

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#091727" />
-    <meta name="description" content="Play Windshield Ferry. You’re a wiper in a storm. Ferry five ladybugs to the side mirror in 45 seconds, or they commute to the suburbs." />
-    <title>Windshield Ferry · FeatureCreep</title>
-    <link rel="icon" href="/src/features/windshield/art/mark.svg" />
+    <meta name="theme-color" content="#173f38" />
+    <meta name="description" content="Play Spiral Stairlift. Wind a giant up a Paris staircase, coast to each neighbor’s door and pop out through the skylight." />
+    <title>Spiral Stairlift · FeatureCreep</title>
+    <link rel="icon" href="/src/features/spiral/art/mark.svg" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/galaxy.css" />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -110,6 +110,7 @@
     <link rel="stylesheet" href="/wayang.css" />
     <link rel="stylesheet" href="/sound-thief.css" />
     <link rel="stylesheet" href="/windshield.css" />
+    <link rel="stylesheet" href="/spiral.css" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -119,6 +120,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=spiral-stairlift" data-game="spiral-stairlift">Spiral Stairlift</a>
         <a href="/?game=windshield-ferry" data-game="windshield-ferry">Windshield Ferry</a>
         <a href="/?game=sound-thief" data-game="sound-thief">Sound Thief</a>
         <a href="/?game=wayang-be-the-shadow" data-game="wayang-be-the-shadow">Wayang: Be the Shadow</a>
@@ -222,6 +224,120 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="spiral" aria-label="Spiral Stairlift" data-phase="title" hidden>
+      <canvas id="stair-scene" tabindex="-1" aria-label="Spiral stairwell. Drag right to lift, left to lower. Let go early to coast to each matching door."></canvas>
+      <header id="stair-nav">
+        <div class="stair-brand">
+          <a href="/?game=spiral-stairlift" aria-label="FeatureCreep">
+            <img src="/src/features/spiral/art/mark.svg" loading="lazy" alt="" width="44" height="48" />
+            <span>FeatureCreep</span>
+          </a>
+          <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+            Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </div>
+        <div id="stair-tenants" class="stair-enamel">
+          <span id="stair-number">I</span>
+          <span id="stair-doors" aria-hidden="true"></span>
+          <span id="stair-home">0 / 3 home</span>
+        </div>
+        <div class="stair-tools stair-enamel">
+          <button id="stair-help" title="How to play (H)" aria-haspopup="dialog" aria-label="How to play" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.7 2.7 0 1 1 4 2.5q-1.3.6-1.3 2M12 17v.1"/></svg>
+            <span>How to play</span>
+          </button>
+          <button id="stair-guide" title="Coasting guide (G)" aria-label="Coasting guide" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17v-1.4a7 7 0 1 1 6 0V17ZM10 21h4M12 17v-6m-2-2 2 2 2-2"/></svg>
+          </button>
+          <button id="stair-audio" title="Sound (M)" aria-label="Sound" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="stair-off" d="m16 10 5 5m0-5-5 5"/><path class="stair-on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg>
+          </button>
+          <button id="stair-retry" title="Retry (R)" aria-label="Retry building">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>
+          </button>
+          <button id="stair-pause" title="Pause (P)" aria-label="Pause" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+          </button>
+        </div>
+      </header>
+      <section id="stair-front" aria-label="Start climbing">
+        <h1><img src="/src/features/spiral/art/title.webp" width="1480" height="1048" loading="lazy" alt="Spiral Stairlift" /></h1>
+        <p>Turn the stairs. Get everyone home.<br />Mind the giant.</p>
+        <button id="stair-start" class="stair-play" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4q0-3 3-1l13 8q2 1 0 2L8 21q-3 2-3-1Z"/></svg>
+          <span>Loading…</span>
+        </button>
+        <button id="stair-building" aria-haspopup="dialog" disabled>
+          <b>I</b><span>Three-Story Walk-Up</span>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg>
+        </button>
+        <a class="stair-credit" href="https://x.com/zermx07/status/2134714487731298443" target="_blank" rel="noopener noreferrer">Idea by @zermx07</a>
+      </section>
+      <section id="stair-controls" aria-label="Stair controls">
+        <div class="stair-keyboard">
+          <div class="stair-readout" role="status">
+            <span id="stair-target">Red door</span><span id="stair-tip">Hold Lift</span>
+          </div>
+          <div class="stair-track" aria-hidden="true"><i id="stair-zone"></i><i id="stair-ghost"></i><i id="stair-pin"></i></div>
+          <div class="stair-keys">
+            <button data-stair="back" title="Lower the giant (A or left arrow)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>
+              Back <kbd>←</kbd>
+            </button>
+            <button data-stair="brake" title="Brake (Space)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M4 4q-6 8 0 16M20 4q6 8 0 16M12 9v3m0 3v.1"/></svg>
+              Brake <kbd>Space</kbd>
+            </button>
+            <button data-stair="lift" title="Lift the giant (D or right arrow)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6m6 0a8 8 0 1 0-2 7"/></svg>
+              Lift <kbd>→</kbd>
+            </button>
+          </div>
+        </div>
+        <div id="stair-gauge" role="meter" aria-label="Brake jolt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path stroke="#327158" stroke-width="9" d="M15 64A38 38 0 0 1 30 18"/>
+            <path stroke="#dc892d" stroke-width="9" d="M30 18A38 38 0 0 1 74 21"/>
+            <path stroke="#bf3828" stroke-width="9" d="M74 21A38 38 0 0 1 85 64"/>
+            <circle cx="50" cy="50" r="29" stroke="#816335" stroke-width="5" stroke-dasharray="1.5 6.1" stroke-dashoffset="55" />
+            <path id="stair-needle" d="M47 52 50 9 53 52 50 60Z" fill="#9f281c" />
+            <circle cx="50" cy="50" r="5" fill="#5d3c1e" />
+          </svg>
+          <b>Jolt</b>
+        </div>
+      </section>
+      <section id="stair-out" class="stair-paper" aria-labelledby="stair-success" hidden>
+        <small id="stair-finish">Three-Story Walk-Up</small>
+        <h2 id="stair-success">Free at last!</h2>
+        <p id="stair-score"></p>
+        <button id="stair-next" class="stair-play">Next building</button>
+        <button id="stair-return">Back to the lobby</button>
+      </section>
+      <dialog id="stair-directory" class="stair-paper" aria-labelledby="stair-choose">
+        <h2 id="stair-choose">Pick a building</h2>
+        <div id="stair-options"></div>
+        <button data-stair-dismiss>Cancel</button>
+      </dialog>
+      <dialog id="stair-manual" class="stair-paper" aria-labelledby="stair-how">
+        <h2 id="stair-how">A gentle lift</h2>
+        <ol>
+          <li><strong>Wind up.</strong> Hold Lift or drag right across the stairs. Back or drag left to lower. Short taps fine-tune your stop.</li>
+          <li><strong>Let go early.</strong> The gold pointer shows where you are. Release when the white marker reaches the colored band. Coast to a standstill and wait for the bell.</li>
+          <li><strong>Mind the jolt.</strong> Brake or reverse in the red and the giant lands on his bottom. If you pass a door, back up slowly to try again.</li>
+          <li><strong>Everyone home?</strong> Hold Lift to send the giant through the roof!</li>
+        </ol>
+        <p>← → or A D to turn · Space to brake<br />G guide · P pause · R retry · M sound · H help</p>
+        <button class="stair-play" data-stair-dismiss>Got it</button>
+      </dialog>
+      <dialog id="stair-rest" class="stair-paper" aria-labelledby="stair-rest-title">
+        <small id="stair-current">Three-Story Walk-Up</small>
+        <h2 id="stair-rest-title">On the landing</h2>
+        <button data-stair-dismiss class="stair-play">Resume</button>
+        <button id="stair-again">Retry building</button>
+        <button id="stair-lobby">Back to the lobby</button>
+      </dialog>
+      <p id="stair-error" role="alert" hidden>The stairwell couldn’t open. <a href="">Reload</a> or choose another game.</p>
+    </main>
     <main id="windshield" aria-label="Windshield Ferry" data-phase="title" hidden>
       <canvas id="wf-glass" aria-label="Windshield. Drag right to the mirror, stop to let the bugs crawl and flick to drain the pool." tabindex="-1"></canvas>
       <header class="wf-head">
@@ -9384,7 +9500,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.103.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.104.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>
