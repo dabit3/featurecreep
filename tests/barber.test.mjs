@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { animals, Shade } from '../public/src/features/barber/garden.js';
 import { clockTime, morningLength, Morning, projection } from '../public/src/features/barber/morning.js';
-import { activate, Steering } from '../public/src/features/barber/controls.js';
+import { activate, Steering, wireControls } from '../public/src/features/barber/controls.js';
+import { Courtyard } from '../public/src/features/barber/paint.js';
 
 function travel(game) {
   for (let i = 0; game.target && i < 400; i++) {
@@ -86,6 +87,37 @@ test('drag queue snips from the tip inward, ignoring repeated samples of the sam
   game.snip();
   travel(game);
   assert.equal(game.match, 25);
+});
+
+test('one fast swipe down the swan cuts the middle bud before the bridge', t => {
+  globalThis.window = new EventTarget();
+  t.after(() => { delete globalThis.window; });
+  const listeners = {};
+  const field = {
+    addEventListener: (name, fn) => { listeners[name] = fn; },
+    getBoundingClientRect: () => ({ left: 0, top: 0 }),
+    classList: { add() {}, remove() {} },
+    focus() {}, setPointerCapture() {},
+  };
+  const game = new Morning();
+  const court = Object.assign(Object.create(Courtyard.prototype), {
+    base: { x: 500, y: 320 }, sun: projection(20), sx: 1, sy: .8, size: 27,
+  });
+  wireControls(field, game, court, { blocked: () => false });
+  for (const pointerType of ['mouse', 'touch']) {
+    game.load(1);
+    function send(type, id) {
+      const { x, y } = court.cast(game.animal.buds[id]);
+      listeners[type]({ pointerType, pointerId: 1, isPrimary: true, button: 0,
+        clientX: x, clientY: y, preventDefault() {} });
+    }
+    send('pointerdown', 2);
+    if (pointerType === 'mouse') send('pointermove', 0);
+    send('pointerup', 0);
+    travel(game);
+    assert.deepEqual([...game.removed], [2, 1, 0]);
+    assert.equal(game.phase, 'play');
+  }
 });
 
 test('neighboring shoots cannot silently replace a severed bridge', () => {

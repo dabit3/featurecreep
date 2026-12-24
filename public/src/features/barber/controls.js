@@ -1,3 +1,5 @@
+import { distance, mix } from './garden.js';
+
 // Mobile Chromium can skip the compatibility click after a drag or
 // while a second finger is steering. Never accept a release off button.
 export function activate(button, action) {
@@ -105,32 +107,41 @@ export function wireControls(field, game, court, actions) {
       actions.note('Cut the shadow on the stone, not the hedge.');
       return;
     }
-    drag = { id: e.pointerId, start: p, cutting: Boolean(bud), moved: false };
+    drag = { id: e.pointerId, last: p, cutting: Boolean(bud), moved: false };
     if (bud) game.aim(bud);
     else if (game.shade.contains(point)) game.walk(point);
     else drag.sun = true;
   });
 
-  field.addEventListener('pointermove', e => {
+  function move(e) {
     if (!game.active || actions.blocked()) return;
     const { point, bud, p } = pointer(e);
     if (e.pointerType === 'mouse') hover = bud;
     if (e.pointerId !== drag?.id) return;
-    if (!drag.moved && Math.hypot(p.x - drag.start.x, p.y - drag.start.y) < 6) return;
+    const span = distance(drag.last, p);
+    if (!span || (!drag.moved && span < 6)) return;
     drag.moved = true;
-    drag.sun = !drag.cutting && !bud && point.y >= 0 && !game.shade.contains(point);
     if (e.pointerType === 'touch') {
       hover = bud;
       field.classList.add('sb-dragging');
     }
-    if (bud) {
+    // Coalesced pointer events can cross a whole branch in one frame.
+    const steps = Math.ceil(span / 6);
+    for (let i = 1; i <= steps; i++) {
+      const hit = i === steps ? bud : court.nearest(game, mix(drag.last, p, i / steps), e.pointerType !== 'mouse');
+      if (!hit) continue;
       drag.cutting = true;
-      game.aim(bud, true);
-    } else if (!drag.cutting && game.shade.contains(point)) game.walk(point);
-  });
+      game.aim(hit, true);
+    }
+    drag.last = p;
+    drag.sun = !drag.cutting && point.y >= 0 && !game.shade.contains(point);
+    if (!drag.cutting && game.shade.contains(point)) game.walk(point);
+  }
+  field.addEventListener('pointermove', move);
   field.addEventListener('pointerleave', () => { hover = null; });
   field.addEventListener('pointerup', e => {
     if (e.pointerId !== drag?.id) return;
+    move(e);
     const sun = drag.sun;
     reset();
     if (sun && !actions.blocked()) game.burn();
