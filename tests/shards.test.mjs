@@ -84,6 +84,19 @@ test('danger gives a real rescue window on both sides, and a collapse is termina
   }
 });
 
+test('sliding off the center stack leaves a full lock delay on the lower stack', () => {
+  const run = new Spire();
+  run.advance(5.24);
+  assert.ok(run.piece.contact > .2);
+  run.move(-1);
+  run.advance(.85);
+  assert.equal(run.turns, 0);
+  assert.equal(run.piece.y, run.tops[1]);
+  run.advance(.2);
+  assert.equal(run.turns, 1);
+  assert.deepEqual(run.columns[1], [1, 0]);
+});
+
 test('a low piece cannot teleport across an occupied column or out of bounds', () => {
   const run = new Spire();
   run.aim(-20);

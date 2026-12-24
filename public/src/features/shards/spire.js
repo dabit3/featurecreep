@@ -173,6 +173,7 @@ export class Spire {
     }
     const piece = this.piece;
     const floor = this.tops[piece.lane];
+    if (piece.y > floor) piece.contact = 0;
     piece.y = Math.max(floor, piece.y - piece.speed * (soft ? 6 : 1) * dt);
     if (piece.y === floor) {
       piece.contact += dt;
