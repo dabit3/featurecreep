@@ -366,7 +366,8 @@ export async function mountAffinity(root) {
       }
       return;
     }
-    if (activate && event.target.closest('button, a') && pointerFocus !== event.target) return;
+    // Only Space doubles as a run shortcut after pointer input.
+    if (activate && event.target.closest('button, a') && (key === 'enter' || pointerFocus !== event.target)) return;
     event.preventDefault();
     if (event.repeat || held.has(id)) return;
     held.set(id, key);
