@@ -3,6 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Orbital Relay (v0.98.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Orbital Relay](http://localhost:5173/?game=orbital-relay). Get a laser
+around the Moon to the far-side lander. The first launch starts the clock.
+
+- Click or drag to aim, or use **← / →** to set phase and **↑ / ↓** to
+  change altitude (**WASD** also works). The gold arrow predicts eight
+  seconds of drift. Lower orbits are faster.
+- **Space / Enter** launches. Place four beacons from Earth to the lander.
+  The mint arc shows the next hop’s reach at insertion. A red × marks the
+  lunar horizon or the range limit. Wait for drifting orbits to line up,
+  or recall the last beacon with **Z / Backspace** without rewinding time.
+- Keep all five hops lit for the handshake. Select the crater name for
+  three missions. **I** suggests a target, **R** retries, **H** opens Help,
+  **P** pauses and **M** toggles synthesized sound (initially muted).
+
+Canvas 2D with original relay and lander renders, a procedural star field,
+a lunar surface rendered from [NASA/GSFC’s CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/)
+and a relit NASA Apollo 17 Blue Marble. Space Grotesk and Geist Mono (SIL OFL).
+
 ## Shadow Barber (v0.97.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
