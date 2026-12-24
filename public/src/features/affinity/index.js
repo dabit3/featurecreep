@@ -34,7 +34,7 @@ export async function mountAffinity(root) {
   const art = await loadArt();
   const track = createTrack(canvas, get('course'), art);
   const records = courses.map(() => 0);
-  let courseIndex, run, previousBest, mode, returnToRun;
+  let courseIndex, run, previousBest, mode, returnTo;
   let lastFrame = 0;
   let tapped = false;
   let touch;
@@ -151,14 +151,15 @@ export async function mountAffinity(root) {
   }
 
   function show(nextMode) {
-    if (!dialog.open) returnToRun = run.phase === 'running';
+    if (nextMode === 'courses' && dialog.open) returnTo = mode;
+    else returnTo = run.phase === 'running' || nextMode === 'pause' ? 'running' : null;
     pause();
     mode = nextMode;
     const paused = mode === 'pause';
     const result = paused || mode === 'lost' || mode === 'won';
     const hasNext = mode === 'won' && courseIndex < courses.length - 1;
     const titles = { help: 'How to play', courses: 'Choose course', pause: 'Run paused', won: 'Course complete!', lost: 'Out of lives' };
-    const labels = { help: returnToRun ? 'Resume' : 'Got it', courses: 'Cancel', pause: 'Resume',
+    const labels = { help: returnTo === 'running' ? 'Resume' : 'Got it', courses: 'Cancel', pause: 'Resume',
       won: hasNext ? 'Next course →' : 'Play again', lost: 'Retry' };
     get('eyebrow').textContent = result ? run.course.name + (run.score > previousBest && !paused ? ' · New best' : '') : 'Geometry Affinity';
     get('title').textContent = titles[mode];
@@ -185,8 +186,13 @@ export async function mountAffinity(root) {
   }
 
   function dismiss() {
+    if (returnTo && returnTo !== 'running') {
+      show(returnTo);
+      get('pick').focus({ preventScroll: true });
+      return;
+    }
     dialog.close();
-    if (returnToRun && run.phase === 'paused') start();
+    if (returnTo === 'running' && run.phase === 'paused') start();
     else refresh();
   }
 
