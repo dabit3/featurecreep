@@ -3320,15 +3320,39 @@
   },
   {
     "id": "shifting-shards",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Shifting Shards",
     "description": "Merge falling neon shards to grow a glowing tower. Each merge tilts gravity a little, so balance the next shard against the lean before the tower falls.",
     "prompt": "A minimalist puzzle game where players merge falling neon shards to build unstable, glowing towers. The catch: every merge shifts gravity slightly, forcing players to constantly rebalance their structure before it collapses.",
     "author": "@hashphalt",
     "sourceUrl": "https://x.com/hashphalt/status/2134345357618491893",
-    "plannedVersion": "v0.111.0",
+    "version": "v0.111.0",
     "queuedAt": "2026-12-20T20:12:00Z",
-    "startedAt": "2026-12-24T20:27:26Z"
+    "startedAt": "2026-12-24T20:27:26Z",
+    "shippedAt": "2026-12-24T20:51:53Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.111.0/balance.webp",
+        "alt": "An amber shard falls toward a balanced nine-meter tower with three merges on the gravity dial’s rightward pull."
+      },
+      {
+        "src": "/media/v0.111.0/lean.webp",
+        "alt": "A neon spire leans right at 18 meters. The plinth lights amber and the gravity needle points 6.9 degrees right."
+      },
+      {
+        "src": "/media/v0.111.0/zenith.webp",
+        "alt": "A balanced 25-meter tower reaches Zenith with five merges. Colored sparks shower the top crystal."
+      },
+      {
+        "src": "/media/v0.111.0/portrait.webp",
+        "alt": "Portrait touch play with a magenta shard falling and a warning to drop left before the tower tips."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.111.0/counterweight.mp4",
+      "poster": "/media/v0.111.0/lean.webp",
+      "caption": "Build past the 24 m line, then fuse two pairs on the left to bring the tower upright and reach Zenith."
+    }
   },
   {
     "id": "batik-flood",

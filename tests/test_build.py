@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#111435"', html)
+            self.assertIn('<meta name="theme-color" content="#0e141d"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,12 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Counting Sheep · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/sheep/art/moon.webp"', html)
+            self.assertIn('<title>Shifting Shards · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/shards/art/mark.svg"', html)
+            self.assertIn(f'href="{prefix}/shards.css"', html)
+            shards = output / prefix.lstrip("/") / "src/features/shards/art"
+            for asset in ["mark.svg", "title.svg", "slate.webp", "plinth.webp", "crystals.webp"]:
+                self.assertTrue((shards / asset).is_file())
             self.assertIn(f'href="{prefix}/sheep.css"', html)
             sheep = output / prefix.lstrip("/") / "src/features/sheep/art"
             for asset in ["moon", "title", "snap", "button", "lamb", "fence", "bell", "meadow",
@@ -634,6 +638,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "shifting-shards")
+            self.assertNotIn("shifting-shards", menu)
             self.assertEqual(menu.pop(0), "counting-sheep")
             self.assertNotIn("counting-sheep", menu)
             self.assertEqual(menu.pop(0), "geometry-affinity")

@@ -3,6 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Shifting Shards (v0.111.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Shifting Shards](http://localhost:5173/?game=shifting-shards).
+Reach 24 m with at least five merges and a balanced beam. Keep climbing
+after Zenith to play with shuffled bags of shards and chase your best score.
+
+- Guide the falling crystal with **← →** or **A D**. Hold **↓** or **S** to
+  accelerate, or press **Space** to drop. Tap a lane or drag and release to
+  place a shard. Move early: solid stacks block horizontal movement.
+- Match the color and rank of the top shard to fuse. Each link in a chain
+  scores more and pulls gravity toward its lane. A center merge strengthens
+  the current pull. Drop on the high side to counterbalance the tower.
+  A red beam gives you four seconds to recover.
+- **P / Esc** pauses and resumes, **M** toggles sound and **H** opens help.
+  Sound is opt-in. Sound preference and best score persist locally.
+
+Canvas 2D with original faceted glass and a pivoting anodized plinth,
+procedural lighting, synthesized glass harp and reduced-motion support.
+Sora and Geist Mono (SIL OFL).
+
 ## Counting Sheep (v0.110.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
