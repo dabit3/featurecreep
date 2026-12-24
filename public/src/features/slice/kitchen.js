@@ -36,7 +36,7 @@ export function unlocked(index, best) {
 export function nextLevel(index, best) {
   if (index < 4) {
     const missing = levels.findIndex((level, i) => i < 4 && !(best[i] >= level.pass));
-    if (missing >= 0) return missing;
+    return missing >= 0 ? missing : 4;
   }
   return (index + 1) % levels.length;
 }

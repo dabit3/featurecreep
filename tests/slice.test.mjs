@@ -55,6 +55,9 @@ test('produce is playable in any order; soap and each studio unlock must be earn
   assert.equal(nextLevel(3, best), 1);
   best[1] = 70;
   assert.equal(unlocked(4, best), true);
+  for (let lastFruit = 0; lastFruit < 4; lastFruit++) {
+    assert.equal(nextLevel(lastFruit, best), 4);
+  }
   assert.equal(unlocked(5, best), false);
   assert.equal(unlocked(7, best), false);
   best[4] = 74;
