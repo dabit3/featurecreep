@@ -2903,15 +2903,39 @@
   },
   {
     "id": "silver-sponsor",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Silver Sponsor",
     "description": "Win three silvers in four long jump finals. After two rivals jump, set your starting mark and pace yourself. The last jumper follows your footprints and adds a stride. Win gold and your sponsor fires you.",
     "prompt": "Your sponsor makes silver medals. Win three silvers in four long jump finals. One gold and you’re fired. Two rivals jump first. Drag your starting mark and budget your stamina across all four runs. The last jumper follows your footprints and adds a stride. Before you lead him ove",
     "author": "@Christo88442957",
     "sourceUrl": "https://x.com/Christo88442957/status/2134677107913716077",
-    "plannedVersion": "v0.95.0",
     "queuedAt": "2026-12-20T16:12:00Z",
-    "startedAt": "2026-12-24T02:01:00Z"
+    "startedAt": "2026-12-24T02:01:00Z",
+    "version": "v0.95.0",
+    "shippedAt": "2026-12-24T02:34:00Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.95.0/runway.webp",
+        "alt": "A 10.30 m run-up and 20 effort put the yellow landing forecast between Ríos and Park, leaving 80 stamina for three more finals."
+      },
+      {
+        "src": "/media/v0.95.0/flight.webp",
+        "alt": "The yellow jumper sails over the sand, leaving six fresh footprints along the terracotta runway."
+      },
+      {
+        "src": "/media/v0.95.0/stride.webp",
+        "alt": "Knox follows the footprints and takes one extra stride across the white board. The officials call a foul."
+      },
+      {
+        "src": "/media/v0.95.0/portrait.webp",
+        "alt": "Portrait view of City Open with the draggable start, stamina slider and both projected takeoffs."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.95.0/city-open.mp4",
+      "poster": "/media/v0.95.0/flight.webp",
+      "caption": "Set the start and effort, jump between the two rivals and lead Knox over the line to win silver at City Open."
+    }
   },
   {
     "id": "growing-cursor",
