@@ -85,6 +85,95 @@ test('a fly-by does not catch a star; it takes one quiet alignment per reflectio
   assert.ok(!g.near);
 });
 
+test('one short tap reaches the highlighted star and waits for calm, even if released between frames', () => {
+  for (const [w, h] of [[1280, 830], [390, 844], [844, 390], [400, 400], [568, 255]]) {
+    for (const heldFrames of [0, 4]) {
+      const g = start(0, w, h);
+      go(g, 180);
+      const star = g.stars.reduce((a, b) => g.distance(a) < g.distance(b) ? a : b);
+      const { x, y } = onLake(g.field, star);
+      const point = g.targetAt(x + 8, y - 17);
+      go(g, heldFrames, { target: point });
+      g.glideTo(point);
+      assert.equal(g.destination, star);
+      go(g, 1, heldFrames ? idle : { press: true });
+      assert.ok(g.speed > .15 && g.churn > .26);
+      assert.equal(g.count, 0);
+      go(g, 90);
+      assert.ok(star.caught);
+      assert.equal(g.count, 1);
+      assert.equal(g.destination, null);
+      assert.ok(g.churn < .26);
+    }
+  }
+});
+
+test('a new tap redirects a glide; manual steering, flicks and brakes take over immediately', () => {
+  for (const action of [right, { ...idle, brake: true }, flickInput(50, 0, 120), { target: { x: .6, y: .6 } }]) {
+    const g = start();
+    g.glideTo(g.stars[0]);
+    go(g, 5);
+    assert.ok(g.skater.vx < 0);
+    g.glideTo(g.stars[4]);
+    go(g, 1, { press: true });
+    assert.ok(g.skater.vx > 0);
+    assert.equal(g.destination, g.stars[4]);
+    go(g, 1, action);
+    assert.equal(g.destination, null);
+    go(g, 120);
+    assert.equal(g.count, 0);
+    assert.equal(g.speed, 0);
+  }
+});
+
+test('the whole first-star chevron selects its marked star, not a closer neighbor on short screens', () => {
+  for (const pulse of [-1, 0, 1]) {
+    const g = start(2, 568, 255);
+    const marked = g.stars[2], neighbor = g.stars[1];
+    assert.equal(g.guideGoal, marked);
+    const { x, y } = onLake(g.field, marked);
+    const tip = y - g.field.radius * (1.13 + .09 * pulse) - 4;
+    for (const dx of [-10, 0, 10]) {
+      g.glideTo(g.targetAt(x + dx, tip - .9 * Math.abs(dx)));
+      assert.equal(g.destination, marked);
+    }
+    const other = onLake(g.field, neighbor);
+    g.glideTo(g.targetAt(other.x, other.y));
+    assert.equal(g.destination, neighbor);
+  }
+});
+
+test('a tap into a rock stops trying instead of skating in place forever', () => {
+  const g = start();
+  const stone = g.obstacles.find(o => o.type === 'stone');
+  g.glideTo(stone);
+  go(g, 300);
+  assert.ok(g.distance(stone) > 6);
+  assert.equal(g.destination, null);
+  assert.equal(g.speed, 0);
+});
+
+test('one tap per star unlocks both the lantern and the dock as finish targets', () => {
+  for (const [w, h] of [[1280, 830], [390, 844], [844, 390], [400, 400]]) {
+    const g = start(0, w, h);
+    const { lantern, dock } = g.field;
+    assert.notDeepEqual(g.targetAt(lantern.x, lantern.y), dock);
+    for (const star of g.stars) {
+      g.glideTo(star);
+      go(g, 1, { press: true });
+      go(g, 165);
+      assert.ok(star.caught);
+    }
+    const marker = onLake(g.field, dock);
+    g.glideTo(g.targetAt(marker.x, marker.y));
+    assert.equal(g.destination, dock);
+    assert.equal(g.targetAt(lantern.x, lantern.y), dock);
+    g.glideTo(g.targetAt(lantern.x, lantern.y));
+    go(g, 180);
+    assert.equal(g.phase, 'won');
+  }
+});
+
 test('bank, pads, shallow stones, reeds and moving logs constrain real strokes', () => {
   const g = start();
   const events = [];

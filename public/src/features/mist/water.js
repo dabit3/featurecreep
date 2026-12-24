@@ -120,11 +120,70 @@ function starLight(c, art, game, star, i, t) {
     c.globalAlpha = (.58 + .42 * Math.sin(j + t * 4)) * (1 - rough);
     shine(c, x + r * Math.cos(angle) * 1.15, glint + r * Math.sin(angle) * .87, r * .145, '#fffada');
   }
-  if (game.near === star) {
-    c.globalAlpha = 1;
-    ring(c, x, y, f.radius, f.radius, '#fffbc555', 2);
-    ring(c, x, y, f.radius, f.radius, gold, 3, star.charge);
+  c.restore();
+}
+
+function guide(c, game, target, t) {
+  const f = game.field;
+  if (game.phase !== 'playing') return;
+  if (game.near) {
+    const { x, y } = onLake(f, game.near);
+    ring(c, x, y, f.radius, f.radius, '#fffbc588', 2);
+    ring(c, x, y, f.radius, f.radius, gold, 4, game.near.charge);
+    return;
   }
+  if (target) {
+    const p = onLake(f, target), s = onLake(f, game.skater);
+    c.save();
+    c.beginPath();
+    c.moveTo(s.x, s.y);
+    c.lineTo(p.x, p.y);
+    c.setLineDash([2, 9]);
+    c.lineDashOffset = -t * 32;
+    c.lineWidth = 2;
+    c.strokeStyle = '#cffbffb3';
+    c.stroke();
+    c.restore();
+    ring(c, p.x, p.y, f.radius, f.radius, pearl, 2);
+    return;
+  }
+  const goal = game.guideGoal;
+  if (game.speed > .08 || !goal) return;
+  const { x, y } = onLake(f, goal);
+  const radius = f.radius * (1.13 + .09 * Math.sin(t * 4));
+  c.save();
+  c.shadowColor = '#081432';
+  c.shadowBlur = 5;
+  ring(c, x, y, radius, radius, gold, 2);
+  c.translate(x, y - radius - 4);
+  c.beginPath();
+  c.moveTo(-10, -9);
+  c.lineTo(0, 0);
+  c.lineTo(10, -9);
+  c.strokeStyle = gold;
+  c.lineWidth = 4;
+  c.stroke();
+  c.restore();
+}
+
+function catchLabel(c, spark, field, reduced) {
+  const size = clamp(field.size, .78, 1.3);
+  c.save();
+  c.globalAlpha = reduced ? 1 : Math.min(1, (1 - spark.age) * 5);
+  c.translate(spark.x, spark.y - (field.radius + 24 * size) - (reduced ? 0 : 16 * spark.age));
+  c.scale(size, size);
+  c.beginPath();
+  c.roundRect(-42, -17, 84, 34, 17);
+  c.fillStyle = '#071939ee';
+  c.fill();
+  c.strokeStyle = gold;
+  c.lineWidth = 1.5;
+  c.stroke();
+  shine(c, -23, 0, 11, gold);
+  c.fillStyle = '#fff3ca';
+  c.font = '600 19px Lakeside, sans-serif';
+  c.textAlign = 'center';
+  c.fillText(spark.count + ' / 5', 10, 6);
   c.restore();
 }
 
@@ -244,11 +303,9 @@ function beacon(c, art, game, t) {
   const f = game.field;
   const { x, y } = onLake(f, f.dock);
   const lit = game.count === 5;
-  const lanternX = (f.tall ? .807 : .839) * f.w;
-  const lanternY = (f.tall ? .194 : .313) * f.h;
   c.save();
   c.globalAlpha = (lit ? .95 : .56) + .05 * Math.sin(t * 5);
-  fade(c, lanternX, lanternY, art.sun, (lit ? 102 : 46) * f.size);
+  fade(c, f.lantern.x, f.lantern.y, art.sun, (lit ? 102 : 46) * f.size);
   if (lit) {
     fade(c, x, y, art.sun, 94 * f.size);
     for (let i = 0; i < 3; i++) {
@@ -326,7 +383,7 @@ export function makeLakeView(canvas, lake, light, art) {
 
   function event(game, name, star) {
     const { x, y } = onLake(game.field, star || game.skater);
-    if (name === 'star' || name === 'won') sparks.push({ x, y, age: 0 });
+    if (name === 'star' || name === 'won') sparks.push({ x, y, age: 0, count: game.count });
     if (name === 'stroke' || name === 'bump' || name === 'star') {
       waves.push({ x, y, age: 0, large: true, strength: name === 'stroke' ? game.stroke : .87 });
     }
@@ -364,12 +421,8 @@ export function makeLakeView(canvas, lake, light, art) {
     beacon(c, art, game, t);
     game.stars.forEach((star, i) => starLight(c, art, game, star, i, t));
     if (!reduced) for (const wave of waves) ripple(c, wave, f.size);
-    if (target) {
-      const p = onLake(f, target);
-      ring(c, p.x, p.y, 17, 8, '#c8fbffb3');
-      ring(c, p.x, p.y, 9, 4, '#c8fbff99');
-    }
     skater(c, art, game, t, reduced);
+    guide(c, game, target, t);
     if (!reduced) {
       for (const spark of sparks) {
         c.globalAlpha = 1 - spark.age;
@@ -380,6 +433,7 @@ export function makeLakeView(canvas, lake, light, art) {
       }
       c.globalAlpha = 1;
     }
+    if (game.phase === 'playing') for (const spark of sparks) catchLabel(c, spark, f, reduced);
   }
   return { resize, draw, event };
 }

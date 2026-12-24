@@ -3250,6 +3250,15 @@
     }
   },
   {
+    "id": "mist-mirror-lake-first-stroke",
+    "status": "shipped",
+    "patch": true,
+    "version": "v0.108.1",
+    "shippedAt": "2026-12-24T17:38:27Z",
+    "title": "Mist Mirror Lake: tap to skate",
+    "description": "Tap a gold star once to glide to it. A ring points out the first star, and each catch shows how many you’ve found. After five, tap the lantern dock to reach shore."
+  },
+  {
     "id": "geometry-affinity",
     "status": "queued",
     "title": "Geometry Affinity",

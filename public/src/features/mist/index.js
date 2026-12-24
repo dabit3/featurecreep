@@ -1,4 +1,4 @@
-import { basins, Crossing, waterBounds, clamp, flickInput } from './lake.js';
+import { basins, Crossing, waterBounds, flickInput } from './lake.js';
 import { artUrl, loadArt, makeLakeView } from './water.js';
 import { lakeSound } from './sound.js';
 
@@ -35,7 +35,8 @@ export async function mountLake(section) {
   const held = new Map();
   const goal = get('goal').cloneNode(true);
   const field = () => waterBounds(canvas.clientWidth, canvas.clientHeight);
-  let game, mode, pointer, pending, pointerHistory, bump, lastSecond;
+  let game, mode, pointer, pending, pointerHistory, bump, caught, lastSecond;
+  let tap = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
   let paused = false, reduced = media.matches, keyboard = false, dirty = true;
   let previous = performance.now();
   const stars = Array.from({ length: 5 }, () => {
@@ -48,6 +49,7 @@ export async function mountLake(section) {
 
   function release() {
     held.clear();
+    if (game) game.destination = null;
     if (pointer && canvas.hasPointerCapture(pointer.id)) canvas.releasePointerCapture(pointer.id);
     pointer = pending = null;
   }
@@ -76,13 +78,17 @@ export async function mountLake(section) {
     }
     const rough = game.churn > .26;
     get('guide').toggleAttribute('data-rough', rough);
-    const surface = game.count === 5 ? 'Five stars' : rough ? 'Rippling' : 'Still water';
+    const celebrating = game.elapsed < caught + 1.4 && !rough && !game.near;
+    const surface = game.count === 5 ? 'Five stars' : celebrating ? 'Star caught!' :
+      game.near ? 'Settling' : rough ? 'Rippling' : 'Still water';
     let hint;
-    if (game.count === 5) hint = 'Follow the gold light to the dock.';
-    else if (game.near) hint = game.speed > .15 ? 'Release to catch the star.' : 'Let the reflection settle…';
+    if (game.count === 5) hint = keyboard ? 'Skate to the lantern dock.' : tap + ' the dock or lantern to finish.';
+    else if (game.near) hint = keyboard && held.size ? 'Release the keys to catch the star.' : 'Let the ripples settle…';
     else if (game.elapsed < bump + 1.25) hint = 'Steer around the obstacle.';
+    else if (game.destination && game.stars.includes(game.destination)) hint = 'Gliding to the star…';
     else if (keyboard) hint = 'Arrows or WASD to skate · Space to brake';
-    else hint = 'Hold to skate. Release over a star.';
+    else if (pointer) hint = 'Steer to a gold star, then let go.';
+    else hint = tap + (game.count ? ' another gold star.' : ' a gold star to skate to it.');
     if (get('surface').firstChild.data !== surface) get('surface').firstChild.data = surface;
     if (get('hint').firstChild.data !== hint) get('hint').firstChild.data = hint;
   }
@@ -92,7 +98,7 @@ export async function mountLake(section) {
     game = new Crossing(index, field());
     view.resize(game);
     lastSecond = null;
-    bump = -Infinity;
+    bump = caught = -Infinity;
     section.dataset.phase = 'ready';
     get('pause').hidden = get('guide').hidden = get('hud').hidden = true;
     get('again').hidden = get('result').hidden = true;
@@ -142,6 +148,7 @@ export async function mountLake(section) {
     view.event(game, name, star);
     if (name === 'bump') bump = game.elapsed;
     if (name === 'star') {
+      caught = game.elapsed;
       progress();
       get('live').textContent = game.count === 5 ? 'All five stars. Reach the lantern dock.' : game.count + ' of five stars.';
     }
@@ -247,11 +254,8 @@ export async function mountLake(section) {
   }
 
   function position(e) {
-    const f = game.field, rect = canvas.getBoundingClientRect();
-    return {
-      x: clamp((e.clientX - rect.left - f.left) / f.width, 0, 1),
-      y: clamp((e.clientY - rect.top - f.top) / f.height, 0, 1),
-    };
+    const rect = canvas.getBoundingClientRect();
+    return game.targetAt(e.clientX - rect.left, e.clientY - rect.top);
   }
 
   function controls() {
@@ -271,6 +275,9 @@ export async function mountLake(section) {
     e.preventDefault();
     if (game.phase === 'ready') start();
     keyboard = false;
+    tap = e.pointerType === 'mouse' ? 'Click' : 'Tap';
+    game.destination = null;
+    bump = -Infinity;
     canvas.focus({ preventScroll: true });
     canvas.setPointerCapture(e.pointerId);
     pointer = { id: e.pointerId, target: position(e), x: e.clientX, y: e.clientY, at: e.timeStamp };
@@ -284,7 +291,11 @@ export async function mountLake(section) {
   function lift(e) {
     if (pointer?.id !== e.pointerId) return;
     if (e.type === 'pointerup') {
-      pending = flickInput(e.clientX - pointer.x, e.clientY - pointer.y, e.timeStamp - pointer.at) ?? pending;
+      const dx = e.clientX - pointer.x, dy = e.clientY - pointer.y, duration = e.timeStamp - pointer.at;
+      if (duration < 350 && Math.hypot(dx, dy) <= 36) {
+        game.glideTo(position(e));
+        if (pending) pending = { press: true };
+      } else pending = flickInput(dx, dy, duration) ?? pending;
     } else pending = null;
     pointer = null;
   }
@@ -339,7 +350,7 @@ export async function mountLake(section) {
         pending = null;
         updateHud();
       }
-      view.draw(game, dt, reduced, pointer?.target);
+      view.draw(game, dt, reduced, pointer?.target ?? game.destination);
       dirty = false;
     }
     requestAnimationFrame(frame);
