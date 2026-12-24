@@ -212,7 +212,7 @@ body:has(#shards:not([hidden])) #games-menu a { font-weight: 500; }
 body:has(#shards:not([hidden])) #games-menu a[aria-current] { color: var(--signal); background: #a2f6ff12; }
 body:has(#shards:not([hidden])) #history-title { font: 600 26px/1.2 var(--sans); letter-spacing: -.055em; text-transform: none; }
 #shards:not([hidden]) ~ .site-footer { color: var(--muted); bottom: max(10px, env(safe-area-inset-bottom)); }
-#shards:not([hidden]) ~ .site-footer :is(.devin-credit, .history-trigger) { font-size: 12px; }
+#shards:not([hidden]) ~ .site-footer :is(.devin-credit, .history-trigger) { font-size: 12px; min-width: 44px; justify-content: center; }
 #shards:not([hidden]) ~ .site-footer .history-trigger svg { display: block; }
 #shards:not([hidden]) ~ .site-footer .status-dot { border-radius: 0; transform: rotate(45deg); }
 
@@ -270,7 +270,7 @@ body:has(#shards:not([hidden])) #history-title { font: 600 26px/1.2 var(--sans);
   #shards:not([hidden]) ~ .site-footer .version { margin: 0; padding-right: 8px; }
 }
 @media (max-width: 370px) {
-  .prsm-brand span, #shards:not([hidden]) ~ .site-footer .history-trigger span:not(.feature-count) { display: none; }
+  .prsm-brand span { display: none; }
   #shards .prsm-controls [data-shift] { min-width: 46px; }
 }
 @media (max-height: 500px) {
@@ -325,10 +325,13 @@ body:has(#shards:not([hidden])) #history-title { font: 600 26px/1.2 var(--sans);
   #prsm-intro h1 { width: min(35vw, 53dvh); }
   #prsm-record, #prsm-cause, .prsm-choices { margin-top: 6px; font-size: 11px; }
   #shards h2 { font-size: 25px; }
-  #shards:not([hidden]) ~ .site-footer .history-trigger span, #shards:not([hidden]) ~ .site-footer .devin-credit span:last-child { display: none; }
+  #shards:not([hidden]) ~ .site-footer .feature-count, #shards:not([hidden]) ~ .site-footer .devin-credit span:last-child { display: none; }
 }
-@media (max-height: 500px) and (max-width: 670px) {
-  #shards:not([hidden]) ~ .site-footer .history-trigger span:not(.feature-count) { display: none; }
+@media (max-width: 370px), (max-height: 325px), (max-height: 500px) and (max-width: 670px) {
+  #shards:not([hidden]) ~ .site-footer .history-trigger span:first-of-type {
+    position: absolute;
+    clip-path: inset(50%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #prsm-load, #prsm-needle { transition: none; }
