@@ -3035,14 +3035,15 @@
   },
   {
     "id": "last-coin-teddy",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Last-Coin Teddy",
     "description": "A little girl has one coin left, and you’re the teddy bear in a rigged claw machine. When the claw opens early, grab it with one paw, swing over the chute and let go to ride home with her.",
     "prompt": "Let me play as the teddy bear in a rigged claw machine. A little girl’s down to her last coin.\n\nThe claw always opens too early. Grab it with one paw, swing yourself over the chute and let go.\n\nThe win screen is you buckled into the back seat of her dad’s car.",
     "author": "@wazukimusashi",
     "sourceUrl": "https://x.com/wazukimusashi/status/2134697197849678073",
     "plannedVersion": "v0.100.0",
-    "queuedAt": "2026-12-20T17:27:00Z"
+    "queuedAt": "2026-12-20T17:27:00Z",
+    "startedAt": "2026-12-24T07:32:00Z"
   },
   {
     "id": "wayang-be-the-shadow",
