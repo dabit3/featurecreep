@@ -33,7 +33,7 @@ export async function mountAffinity(root) {
   const audio = instruments();
   const art = await loadArt();
   const track = createTrack(canvas, get('course'), art);
-  const records = courses.map(loadBest);
+  const records = courses.map(() => 0);
   let courseIndex, run, previousBest, mode, returnToRun;
   let lastFrame = 0;
   let tapped = false;
@@ -42,6 +42,15 @@ export async function mountAffinity(root) {
   const held = new Map();
 
   function say(message) { get('live').textContent = message; }
+
+  function syncBest(index) {
+    const saved = loadBest(courses[index]);
+    if (saved > records[index]) {
+      records[index] = saved;
+      if (index === courseIndex) previousBest = saved;
+    }
+    return records[index];
+  }
 
   function readTrack() {
     const current = 'Lane ' + (run.lane + 1) + ', ' + forms[run.form].label + '. ';
@@ -84,7 +93,7 @@ export async function mountAffinity(root) {
   function select(index) {
     courseIndex = index;
     run = new Run(courses[index]);
-    previousBest = records[index];
+    previousBest = syncBest(index);
     get('number').textContent = '0' + (index + 1);
     get('name').textContent = run.course.name;
     get('course').setAttribute('aria-label', 'Choose course: ' + run.course.name);
@@ -126,7 +135,7 @@ export async function mountAffinity(root) {
       title.textContent = '0' + (index + 1) + '   ' + course.name;
       const detail = document.createElement('small');
       const pace = ['Easy', 'Brisk', 'Fast'][index];
-      detail.textContent = pace + ' · ' + course.gates.length + ' gates · Best ' + digits(records[index]);
+      detail.textContent = pace + ' · ' + course.gates.length + ' gates · Best ' + digits(syncBest(index));
       label.append(title, detail);
       option.append(image, label);
       if (index === courseIndex) option.setAttribute('aria-current', 'true');
@@ -217,7 +226,7 @@ export async function mountAffinity(root) {
       track.impact(event);
       audio.hit(event);
       tapped = false;
-      if (run.score > records[courseIndex]) {
+      if (run.score > syncBest(courseIndex)) {
         records[courseIndex] = run.score;
         try { localStorage.setItem(bestKey(run.course), String(run.score)); } catch { /* Keep this session's score. */ }
       }
@@ -381,7 +390,10 @@ export async function mountAffinity(root) {
   }
   window.addEventListener('blur', suspend);
   window.addEventListener('pagehide', suspend);
-  window.addEventListener('focus', () => audio.silence(run.phase === 'paused'));
+  window.addEventListener('focus', () => {
+    audio.silence(run.phase === 'paused');
+    get('best').textContent = digits(syncBest(courseIndex));
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) suspend();
     else audio.silence(run.phase === 'paused');
