@@ -46,6 +46,7 @@ export function waterBounds(w, h) {
   return {
     w, h, tall, size, left: w * edge, top: top * h, width: w * (1 - 2 * edge),
     height: (bottom - top) * h, dock: { x: tall ? .785 : .848, y: .032 },
+    lantern: { x: w * (tall ? .807 : .839), y: h * (tall ? .194 : .313) },
     radius: Math.max(24, 41 * size), speed: Math.max(250, (w + h) * .318),
   };
 }
@@ -71,6 +72,7 @@ export class Crossing {
       type, x, y, home: x, drift, radii: radii[type],
     }));
     this.phase = 'ready';
+    this.destination = null;
     this.elapsed = this.count = this.churn = this.stroke = this.cooldown = 0;
     this.skater = { x: .5, y: .698, vx: 0, vy: 0, heading: 0 };
   }
@@ -81,6 +83,28 @@ export class Crossing {
 
   distance(point) {
     return Math.hypot((point.x - this.skater.x) * this.field.width, (point.y - this.skater.y) * this.field.height);
+  }
+
+  targetAt(x, y) {
+    const f = this.field;
+    if (this.count === 5 && Math.hypot(x - f.lantern.x, y - f.lantern.y) <= f.radius * 1.5) return f.dock;
+    return { x: clamp((x - f.left) / f.width, 0, 1), y: clamp((y - f.top) / f.height, 0, 1) };
+  }
+
+  glideTo(point) {
+    const f = this.field;
+    const goals = this.count === 5 ? [f.dock] : this.stars.filter(star => !star.caught);
+    let radius = f.radius * 1.25 + 12;
+    this.destination = point;
+    for (const goal of goals) {
+      const gap = Math.hypot((goal.x - point.x) * f.width, (goal.y - point.y) * f.height);
+      if (gap < radius) {
+        radius = gap;
+        this.destination = goal;
+      }
+    }
+    // Stop pushing if a log or bank keeps the target out of reach.
+    this.glideUntil = this.elapsed + 3.5;
   }
 
   current(y) {
@@ -95,11 +119,20 @@ export class Crossing {
       emit('lost');
       return;
     }
+    if (input.target || input.x || input.y || input.brake) this.destination = null;
+    if (this.destination) input = { ...input, target: this.destination };
     // Substep fast dashes so the feet can't skip a rock on a slow frame.
     const dt = Math.min(.2, seconds);
     const steps = Math.ceil(dt * 90);
     for (let n = 0; n < steps && this.phase === 'playing'; n++) {
       this.move(dt / steps, input, emit, n === 0);
+    }
+    if (this.destination) {
+      if (this.phase !== 'playing' || this.destination.caught || this.distance(this.destination) <= 6) this.destination = null;
+      else if (this.elapsed >= this.glideUntil) {
+        this.destination = null;
+        emit('bump');
+      }
     }
   }
 

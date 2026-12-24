@@ -391,8 +391,8 @@ body:has(#mist:not([hidden])) #history-close { border-radius: 50%; }
   #mist[data-phase=won] #mml-begin svg { display: none; }
 }
 @media (max-height: 365px) {
-  #mml-goal, #mml-hint, .mml-dawn small { display: none; }
-  #mml-guide { bottom: 14px; }
+  #mml-goal, #mml-guide .mml-state, .mml-dawn small { display: none; }
+  #mml-guide { bottom: 14px; font-size: 13px; }
   #mist:not([data-phase=ready]) .mml-mast, .mml-mast h1 { display: none; }
   .mml-mast { top: var(--rim); }
   #mist #mml-basin { min-height: 44px; }

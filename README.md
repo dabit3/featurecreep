@@ -30,6 +30,8 @@ Run `python3 -m http.server 5173 --directory public` and open
 [Mist Mirror Lake](http://localhost:5173/?game=mist-mirror-lake). Skate
 as a water strider and catch five reflections before sunrise.
 
+- Tap or click a gold star once to glide to it. Wait for the ring to fill
+  and the catch count to appear. After five, tap the lantern or dock.
 - Hold or drag to steer, flick to burst, or use **WASD / arrows**. Press
   **Space** with a direction to dash, or on its own to brake.
 - Fast strokes sweep away mist but scatter the reflections. Coast to a stop
