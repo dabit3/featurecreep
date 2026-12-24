@@ -3,6 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Fridge Magnet Shuffle (v0.108.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Fridge Magnet Shuffle](http://localhost:5173/?game=fridge-magnet-shuffle).
+Spell all five groceries left to right before Marmalade knocks the list off.
+
+- Drag a letter to shove its neighbors. With **arrows / WASD**, move the
+  cursor and press **Space / Enter** to pick up or drop a letter. Slide
+  slowly or hold **Shift** to keep it quiet.
+- A checked word sticks together. Tap it or press **Backspace** over it
+  to put it away. Tomato and cookie magnets stay put.
+- Marmalade pounces on the wobbliest letter. Tap the spare **X** or press
+  **X** just before she jumps. Keep it low: top-edge hits, impacts by
+  the paper and a completely still fridge each cost a heart.
+- **L** picks Morning Run, Dinner Party or Holiday Bake. **P** pauses,
+  **R** retries, **Q** reads the board, **H** opens help and motion
+  settings, and **M** toggles sound (off by default).
+
+Canvas 2D, original painted kitchen scenes, plastic letter and articulated
+tabby sprites, synthesized Web Audio, Fredoka, Kalam and Lobster (SIL OFL).
+
 ## Mist Mirror Lake (v0.107.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

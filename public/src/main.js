@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'mist-mirror-lake') {
+  if (game === 'fridge-magnet-shuffle') {
+    const { mountFridge } = await import('./features/fridge/index.js');
+    await mountFridge(section);
+  } else if (game === 'mist-mirror-lake') {
     const { mountLake } = await import('./features/mist/index.js');
     await mountLake(section);
   } else if (game === 'highlighter-maze') {

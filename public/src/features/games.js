@@ -1,4 +1,8 @@
 export const gamePages = {
+  'fridge-magnet-shuffle': {
+    title: 'Fridge Magnet Shuffle', section: '#fridge', fallback: '#fms-error',
+    icon: './fridge/art/mark.webp',
+  },
   'mist-mirror-lake': {
     title: 'Mist Mirror Lake', section: '#mist', fallback: '#mml-error',
     icon: './mist/art/mark.svg',
@@ -423,5 +427,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'mist-mirror-lake';
+  return Object.hasOwn(gamePages, game) ? game : 'fridge-magnet-shuffle';
 }
