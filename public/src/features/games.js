@@ -1,4 +1,8 @@
 export const gamePages = {
+  'sound-thief': {
+    title: 'Sound Thief', section: '#sound-thief', fallback: '#sth-error',
+    icon: './sound-thief/art/mark.svg',
+  },
   'wayang-be-the-shadow': {
     title: 'Wayang: Be the Shadow', section: '#wayang', fallback: '#wy-error',
     icon: './wayang/art/kayon.svg',
@@ -399,5 +403,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'wayang-be-the-shadow';
+  return Object.hasOwn(gamePages, game) ? game : 'sound-thief';
 }

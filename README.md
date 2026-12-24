@@ -3,6 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Sound Thief (v0.102.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Sound Thief](http://localhost:5173/?game=sound-thief). Three museum wings,
+three pockets and a diamond that hums your name.
+
+- Tap the floor to walk or use **WASD / arrows**. Tap a tag to walk up
+  and peel it. Tap a second object to swap its sound for the selected one.
+  **E / Space** interacts nearby, **Q** targets shoes and **X** targets tags.
+- Put **Squeak** on marble, swap the cat’s **Purr** for the alarm’s **Wail**,
+  then trade a **Lullaby** to the diamond. Tap the glass to take it and
+  head for the exit. A bare alarm and a silent diamond are still dangerous.
+- Tap a slot or press **1 / 2 / 3** to pick a sticker or put it away.
+  **G** toggles hints, **H** opens the guide and lets you change your name,
+  **R** retries, **P** pauses and **M** enables sound (muted by default).
+
+Canvas 2D, original museum and character artwork, synthesized Web Audio,
+reduced motion, Outfit and Limelight (SIL OFL).
+
 ## Wayang: Be the Shadow (v0.101.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
