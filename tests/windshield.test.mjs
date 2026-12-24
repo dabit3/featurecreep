@@ -132,3 +132,30 @@ test('a flick drains without returning to a stale drag target, then the same poi
   pointer('pointermove', 50);
   assert.equal(input.read().target, null);
 });
+
+test('focused Hold braces on Space and Enter until keyup but other buttons keep native activation', t => {
+  const run = new Crossing();
+  const { input } = controlsFor(t, run);
+  const button = { dataset: { wfControl: 'hold' } };
+  window.closest = () => button;
+  function key(type, key, code, repeat = false) {
+    const e = Object.assign(new Event(type, { cancelable: true }), { key, code, repeat });
+    window.dispatchEvent(e);
+    return e.defaultPrevented;
+  }
+  for (const [value, code] of [[' ', 'Space'], ['Enter', 'Enter']]) {
+    button.dataset.wfControl = 'hold';
+    assert.ok(key('keydown', value, code));
+    assert.ok(key('keydown', value, code, true));
+    assert.ok(input.read().brake);
+    run.advance(.8, input.read());
+    assert.ok(run.grip > 1);
+    key('keyup', value, code);
+    assert.equal(input.read().brake, false);
+    button.dataset.wfControl = 'left';
+    assert.equal(key('keydown', value, code), false);
+    assert.equal(input.read().brake, false);
+    assert.ok(key('keydown', value, code, true));
+    key('keyup', value, code);
+  }
+});

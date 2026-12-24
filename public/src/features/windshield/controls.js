@@ -104,7 +104,14 @@ export function wiperControls(root, glass, playing, position, shortcut, keyboard
     const key = e.key.toLowerCase();
     const confirm = key === 'enter' || key === ' ';
     if (confirm && e.repeat) return e.preventDefault();
-    if (confirm && e.target.closest?.('button, a, summary, video, input, [contenteditable]')) return;
+    const control = confirm && e.target.closest?.('button, a, summary, video, input, [contenteditable]');
+    if (control) {
+      if (playing() && control.dataset.wfControl === 'hold') {
+        e.preventDefault();
+        held.set(e.code || key, 'hold');
+      }
+      return;
+    }
     if (playing() && Object.hasOwn(keys, key)) {
       e.preventDefault();
       if (!e.repeat) press(e.code || key, keys[key]);
