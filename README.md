@@ -3,6 +3,24 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Ramen Rescue (v0.105.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Ramen Rescue](http://localhost:5173/?game=ramen-rescue). Row a porcelain
+spoon as a scallion ring and save four sinking dumplings in 60 seconds.
+
+- Tap the broth to set a destination, drag to steer, or hold the thumb pad,
+  **arrows** or **WASD** to paddle. Release a direction to glide.
+- Scoop the dumplings in any order. Your foamy wake sets into solid amber
+  jelly. Leave yourself a lane or you’ll be plated as garnish.
+- Pick Shoyu Classic, Spicy Miso Swirl or Grand Tonkotsu Feast. **G** shows a
+  route to a dumpling, **P** pauses, **R** retries, **H** opens help and
+  **M** toggles sound (off by default).
+
+Canvas 2D, synthesized Web Audio, reduced motion, Lilita One and Outfit (SIL
+OFL). The original food and counter art was generated offline with Nano
+Banana 2 via fal.ai, then composited and animated locally.
+
 ## Spiral Stairlift (v0.104.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
