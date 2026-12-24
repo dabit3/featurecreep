@@ -294,8 +294,12 @@ export async function mountFlurry(root) {
     el.reduce.checked = on;
     globe.stop();
   }
-  media.addEventListener('change', () => reduction(media.matches));
+  function syncReduction() {
+    reduction(read('reduced', media.matches ? 'on' : 'off') === 'on');
+  }
+  media.addEventListener('change', syncReduction);
   el.reduce.addEventListener('change', () => {
+    media.removeEventListener('change', syncReduction);
     save('reduced', el.reduce.checked ? 'on' : 'off');
     reduction(el.reduce.checked);
   });
@@ -373,7 +377,7 @@ export async function mountFlurry(root) {
     }
   });
 
-  reduction(read('reduced', media.matches ? 'on' : 'off') === 'on');
+  syncReduction();
   paintSound();
   last = nextPaint = performance.now();
   updateBoard();
