@@ -27,8 +27,10 @@ export function coordinates(event, rect) {
   };
 }
 
-// Dabbing a marked gap deposits a short stroke, not a logical "sealed" flag.
-export function patch(cloth, point) {
+// Only extend a dab on release. A drag can start on the same red mark.
+export function patch(cloth, stroke) {
+  const point = stroke[0];
+  if (stroke.some(p => Math.hypot(p.x - point.x, p.y - point.y) > 3)) return;
   for (const [i, { crack, coverage }] of cloth.preview.entries()) {
     if (!crack || coverage < .86 || Math.hypot(crack.x - point.x, crack.y - point.y) > 13) continue;
     const loop = cloth.active[i], points = loop.points;

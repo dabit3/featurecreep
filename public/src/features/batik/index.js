@@ -230,14 +230,6 @@ export function mountBatik(root) {
     el.cloth.focus({ preventScroll: true });
     release();
     const p = coordinates(event, el.cloth.getBoundingClientRect());
-    const bridge = el.assist.checked && patch(cloth, p);
-    if (bridge) {
-      begin(bridge[0]);
-      for (const next of bridge.slice(1)) move(next);
-      lift();
-      cursor.point = point;
-      return;
-    }
     pointer = event.pointerId;
     el.cloth.setPointerCapture(pointer);
     begin(snap(p, event.pointerType === 'touch'));
@@ -261,6 +253,13 @@ export function mountBatik(root) {
   el.cloth.addEventListener('pointerup', event => {
     if (event.pointerId !== pointer) return;
     drawPointer(event);
+    if (pointer != null && el.assist.checked) {
+      const bridge = patch(cloth, cloth.strokes.at(-1).points);
+      if (bridge) {
+        for (const next of bridge) move(next);
+        point = cursor.point;
+      }
+    }
     lift();
   });
   for (const type of ['pointercancel', 'lostpointercapture']) {

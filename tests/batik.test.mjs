@@ -139,10 +139,26 @@ test('a dab at the breach is a real, undoable short wax stroke', () => {
   trace(c, c.active[0], 20);
   const { crack } = c.check()[0];
   assert.ok(crack);
-  assert.equal(patch(c, { x: 0, y: 0 }), undefined);
-  const bridge = patch(c, crack);
-  c.start(bridge[0]);
-  bridge.slice(1).forEach(p => c.move(p));
+  assert.equal(patch(c, [{ x: 0, y: 0 }]), undefined);
+  c.start(crack);
+  const bridge = patch(c, c.strokes.at(-1).points);
+  bridge.forEach(p => c.move(p));
+  assert.ok(c.check()[0].sealed);
+  c.undo();
+  assert.deepEqual(c.preview[0].crack, crack);
+});
+
+test('a repair drag from the red mark stays a single freehand stroke, not a tap', () => {
+  const c = first();
+  const loop = c.active[0];
+  trace(c, loop, 35);
+  const { crack } = c.check()[0];
+  assert.ok(patch(c, [crack]));
+  c.start(crack);
+  for (const p of loop.points.slice(-39)) c.move(p);
+  c.move(loop.points[0]);
+  c.move(crack);
+  assert.equal(patch(c, c.strokes.at(-1).points), undefined);
   assert.ok(c.check()[0].sealed);
   c.undo();
   assert.deepEqual(c.preview[0].crack, crack);
