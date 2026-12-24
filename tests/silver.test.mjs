@@ -82,6 +82,23 @@ test('shared stamina, exact refunds, complete hint route and viable rematch draw
   }
 });
 
+test('hints preserve a three-silver comeback after missing the City Open', () => {
+  for (const meets of [finals, newDraw(() => 0), newDraw(() => .999)]) {
+    for (const opener of [initialPlan(0, limits.stamina), { start: limits.near, effort: 34 }]) {
+      const results = [score(meets[0], opener)];
+      assert.equal(contract(results).silvers, 0);
+      for (const [index, meet] of meets.entries()) {
+        if (!index) continue;
+        const plan = hint(meet, index, remaining(results));
+        assert.ok(plan, meet.name);
+        results.push(score(meet, plan));
+      }
+      assert.equal(contract(results).status, 'won');
+      assert.ok(remaining(results) >= 0);
+    }
+  }
+});
+
 test('speed, takeoff and distance react to both controls and the wind', () => {
   const launch = (start, effort, i = 0) => forecast(finals[i], { start, effort })[0];
   const a = launch(1060, 18), b = launch(1060, 19), c = launch(1080, 18);

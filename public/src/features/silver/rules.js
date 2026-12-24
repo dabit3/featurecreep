@@ -87,7 +87,9 @@ export function contract(results) {
 // Aim at the centre of a legal window, not a fragile one-centimetre edge.
 // The coast's close field is a good time to show the clean extra stride.
 export function hint(meet, index, energy) {
-  const target = [17, 33, 24, 26][index];
+  const targets = [17, 33, 24, 26];
+  const reserve = targets.slice(index + 1).reduce((sum, effort) => sum + effort, 0);
+  const target = Math.max(0, Math.min(targets[index], energy - reserve));
   const cap = Math.min(energy, limits.effort);
   const costs = Array.from({ length: cap + 1 }, (_, i) => i)
     .sort((a, b) => Math.abs(a - target) - Math.abs(b - target));
