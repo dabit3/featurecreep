@@ -2903,14 +2903,15 @@
   },
   {
     "id": "silver-sponsor",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Silver Sponsor",
     "description": "Win three silvers in four long jump finals. After two rivals jump, set your starting mark and pace yourself. The last jumper follows your footprints and adds a stride. Win gold and your sponsor fires you.",
     "prompt": "Your sponsor makes silver medals. Win three silvers in four long jump finals. One gold and you’re fired. Two rivals jump first. Drag your starting mark and budget your stamina across all four runs. The last jumper follows your footprints and adds a stride. Before you lead him ove",
     "author": "@Christo88442957",
     "sourceUrl": "https://x.com/Christo88442957/status/2134677107913716077",
     "plannedVersion": "v0.95.0",
-    "queuedAt": "2026-12-20T16:12:00Z"
+    "queuedAt": "2026-12-20T16:12:00Z",
+    "startedAt": "2026-12-24T02:01:00Z"
   },
   {
     "id": "growing-cursor",
