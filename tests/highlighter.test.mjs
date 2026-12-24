@@ -56,6 +56,19 @@ for (const [index, pages] of routes.entries()) {
   });
 }
 
+test('starting at Pip abandons a queued loop even when the tip is nearby', () => {
+  const leaf = new Leaf();
+  leaf.draw(leaf.facts[0]);
+  leaf.draw({ x: 116, y: 115 });
+  leaf.draw(leaf.worm, true);
+  leaf.draw({ x: 280, y: 95 });
+  assert.equal(leaf.ink[0].length, 3);
+  assert.equal(leaf.route.length, 1);
+  leaf.tick(5);
+  assert.deepEqual(leaf.worm, { x: 280, y: 95 });
+  assert.equal(leaf.count, 0);
+});
+
 test('a bright drag soaks the entire mirrored crossing, not just its endpoints', () => {
   const leaf = new Leaf();
   const fern = leaf.facts[0], mushroom = leaf.facts[5];

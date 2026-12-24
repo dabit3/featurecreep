@@ -82,9 +82,7 @@ export class Leaf {
 
   draw(point, begin = false) {
     if (!this.available) return;
-    if (begin && distance(point, this.worm) < 38 && distance(this.tip, this.worm) > 55) {
-      this.route.length = 0;
-    }
+    if (begin && distance(point, this.worm) < 38) this.route.length = 0;
     const { from, to, block } = this.preview(point);
     if (block) this.emit('clip', block);
     if (distance(from, to) < 0.5) return;
