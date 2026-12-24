@@ -3,7 +3,6 @@ import { BEDROOM_AT, drawScene, loadArt } from './scene.js';
 import { NightSounds } from './sound.js';
 
 const key = 'counting-sheep';
-const MAX_FRAME_MS = 90;
 
 function readRecord() {
   try {
@@ -80,7 +79,7 @@ export async function mountSheep(root) {
   }
 
   function cancelHold() {
-    clearTimeout(hold);
+    clearTimeout(hold?.timer);
     hold = null;
   }
 
@@ -206,11 +205,17 @@ export async function mountSheep(root) {
     drawScene(ctx, art, width, height, run, time, sleep, ending, motion.matches);
   }
 
-  function advance(dt) {
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (phase === 'paused' || document.hidden || now <= last) return;
+    const active = phase === 'running' || phase === 'ending';
+    if (!active && (motion.matches || phase === 'lost' || now - last < 40)) return;
+    const dt = Math.min(.09, (now - last) / 1000);
+    last = now;
     time += dt;
     if (phase === 'running') {
       const pass = run.pass;
-      run.advance(dt);
+      run.advance(dt, !!hold);
       if (pass !== run.pass) cue('wait', 'Listen…');
       if (run.waiting && time >= step) {
         sound.hoof(run.position(width < height * 1.14) * .78);
@@ -224,15 +229,6 @@ export async function mountSheep(root) {
       if (run.result === 'lost') sleep = Math.max(0, sleep - dt * 140);
       if (phase === 'ending' && ending >= BEDROOM_AT) finish();
     }
-  }
-
-  function tick(now) {
-    requestAnimationFrame(tick);
-    if (hold || phase === 'paused' || document.hidden || now <= last) return;
-    const active = phase === 'running' || phase === 'ending';
-    if (!active && (motion.matches || phase === 'lost' || now - last < 40)) return;
-    advance(Math.min(MAX_FRAME_MS, now - last) / 1000);
-    last = now;
     draw();
   }
 
@@ -261,21 +257,15 @@ export async function mountSheep(root) {
     if (e.button !== 0 || !e.isPrimary || hold) return;
     e.preventDefault();
     play.setPointerCapture(e.pointerId);
-    if (root.classList.contains('wool-dark')) hold = setTimeout(pause, 520);
-    else run.tap();
+    if (root.classList.contains('wool-dark')) {
+      hold = { timer: setTimeout(pause, 520), press: run.waiting && !run.buffered ? run.clock : null };
+    } else run.tap();
   });
   play.addEventListener('pointerup', e => {
     if (!hold || !play.hasPointerCapture(e.pointerId)) return;
+    const { press } = hold;
     cancelHold();
-    // Score at press time, then catch up without dropping held time or
-    // skipping a turn and its bell in one long frame.
-    run.tap();
-    const now = performance.now();
-    while (last < now && phase === 'running') {
-      const next = Math.min(now, last + MAX_FRAME_MS);
-      advance((next - last) / 1000);
-      last = next;
-    }
+    if (press !== null) run.tap(press);
   });
   play.addEventListener('lostpointercapture', e => {
     if (e.isPrimary && hold) pause();

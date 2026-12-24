@@ -52,14 +52,14 @@ export class Run {
     return this.pass === 'over' ? x : -x;
   }
 
-  tap() {
-    if (!this.waiting || this.buffered) return;
-    if (this.clock < -BUFFER) {
+  tap(press = this.clock) {
+    if (!this.waiting || this.buffered || press > this.window) return;
+    if (press < -BUFFER) {
       this.emit('early');
     } else if (this.clock < 0) {
       this.buffered = true;
     } else {
-      this.takeOff(this.clock);
+      this.takeOff(Math.max(0, press));
     }
   }
 
@@ -77,7 +77,7 @@ export class Run {
     if (this.waiting && !this.buffered) this.clock = Math.min(-TURN, this.clock);
   }
 
-  advance(dt) {
+  advance(dt, holding = false) {
     if (this.result) return;
     const before = this.clock;
     this.clock += dt;
@@ -86,7 +86,8 @@ export class Run {
       this.emit('bell');
       if (this.buffered) this.takeOff(0);
     }
-    if (this.waiting && this.clock > this.window) {
+    // A dark-lap press might be a pause. Defer only the miss, not the bell.
+    if (!holding && this.waiting && this.clock > this.window) {
       this.clock = this.window;
       this.result = 'lost';
       this.emit('lost');

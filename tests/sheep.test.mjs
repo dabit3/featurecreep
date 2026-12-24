@@ -66,6 +66,45 @@ test('resume gives a fresh cue without resetting a committed leap', () => {
   assert.equal(events.filter(e => e === 'bell').length, 2);
 });
 
+test('a dark-lap press spanning the bell leaves its full reaction window audible', () => {
+  const events = [];
+  const run = new Run(event => events.push(event));
+  run.laps = GOAL - 1;
+  run.leg('over', -.08);
+  const early = run.clock;
+  run.advance(.081, true);
+  assert.deepEqual(events, ['bell']);
+  run.advance(.2, true);
+  run.tap(early);
+  assert.deepEqual(events, ['bell', 'early']);
+  run.advance(run.window - run.clock - .001);
+  run.tap();
+  assert.equal(events.at(-1), 'jump');
+});
+
+test('a dark-lap hold can pause or score at press time without shifting the return bell', () => {
+  const events = [];
+  const run = new Run(event => events.push(event));
+  run.laps = GOAL - 1;
+  run.leg('over', -.1);
+  run.advance(.3);
+  run.advance(.52, true);
+  assert.equal(run.result, null);
+  assert.equal(run.launch, null);
+  run.resume();
+  run.advance(.2 - run.clock);
+  const press = run.clock;
+  run.advance(.3, true);
+  run.tap(press);
+  assert.equal(run.streak, 1);
+  run.advance(run.period - TURN - .5 + .001);
+  run.advance(TURN);
+  assert.equal(run.pass, 'under');
+  assert.ok(Math.abs(run.clock - .001) < .00001);
+  assert.equal(events.at(-1), 'bell');
+  assert.equal(events.filter(e => e === 'bell').length, 3);
+});
+
 test('every jump and duck crosses center at the peak and lands on the opposite side', () => {
   for (const late of [false, true]) {
     const run = new Run();
