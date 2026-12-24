@@ -3284,15 +3284,39 @@
   },
   {
     "id": "counting-sheep",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Counting Sheep",
     "description": "Jump the fence and race back underneath it as one tired sheep. The kid’s eyes close a little more each lap. By jump 20, time your leap by sound alone.",
     "prompt": "What if counting sheep is just one very tired sheep running laps?\n\nTap to jump the fence, then race back underneath it. The kid’s eyes close a little more each lap. By jump 20, you’re going by sound alone.\n\nMiss and the kid goes, “Wait, I lost count.”",
     "author": "@wazukimusashi",
     "sourceUrl": "https://x.com/wazukimusashi/status/2134696358569529479",
-    "plannedVersion": "v0.110.0",
+    "version": "v0.110.0",
     "queuedAt": "2026-12-20T19:57:00Z",
-    "startedAt": "2026-12-24T19:03:49Z"
+    "startedAt": "2026-12-24T19:03:49Z",
+    "shippedAt": "2026-12-24T19:48:36Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.110.0/jump.webp",
+        "alt": "A sheep in a nightcap leaps over the bell on a wooden fence in the moonlit quilt meadow."
+      },
+      {
+        "src": "/media/v0.110.0/duck.webp",
+        "alt": "On lap ten, the sheep ducks under the lower rail between the kid’s drooping eyelids."
+      },
+      {
+        "src": "/media/v0.110.0/asleep.webp",
+        "alt": "After twenty laps, the exhausted sheep curls up on the sleeping kid’s quilt."
+      },
+      {
+        "src": "/media/v0.110.0/touch.webp",
+        "alt": "A perfectly timed jump on the first lap in portrait touch play."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.110.0/bedtime.mp4",
+      "poster": "/media/v0.110.0/jump.webp",
+      "caption": "Four laps in real time. Jump on the high bell and duck on the low double bell as the kid counts along."
+    }
   },
   {
     "id": "shifting-shards",

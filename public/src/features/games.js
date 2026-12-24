@@ -1,4 +1,8 @@
 export const gamePages = {
+  'counting-sheep': {
+    title: 'Counting Sheep', section: '#sheep', fallback: '#wool-error',
+    icon: './sheep/art/moon.webp',
+  },
   'geometry-affinity': {
     title: 'Geometry Affinity', section: '#affinity', fallback: '#gaf-error',
     icon: './affinity/art/mark.svg',
@@ -431,5 +435,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'geometry-affinity';
+  return Object.hasOwn(gamePages, game) ? game : 'counting-sheep';
 }
