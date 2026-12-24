@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 186" width="160" height="186">
+  <defs>
+    <linearGradient id="metal" x1="0" x2=".9" y1=".2" y2=".8">
+      <stop stop-color="#7d8e9e"/><stop offset=".17" stop-color="#d1dce8"/><stop offset=".27" stop-color="#fff"/>
+      <stop offset=".49" stop-color="#bcc9da"/><stop offset=".54" stop-color="#8b9db3"/><stop offset=".8" stop-color="#f7ffff"/>
+      <stop offset="1" stop-color="#8c9bb1"/>
+    </linearGradient>
+    <linearGradient id="field" x2=".3" y2="1">
+      <stop stop-color="#fff"/><stop offset=".25" stop-color="#c8d1df"/><stop offset=".5" stop-color="#f0f6ff"/>
+      <stop offset=".87" stop-color="#96a9c3"/><stop offset="1" stop-color="#dde9f2"/>
+    </linearGradient>
+    <path id="two" d="M56 95V84l9-9h31l9 9v16l-27 22h27v14H55v-14l32-27v-6H74v6Z"/>
+    <g id="leaves" fill="#60768d" stroke="#ecf4ff" stroke-width="1">
+      <path d="M71 154Q27 143 34 93Q32 137 71 154Z"/>
+      <path d="M34 102Q25 90 37 78Q38 90 34 102ZM35 116Q23 111 25 97Q32 102 35 116ZM36 114Q36 97 45 96Q45 109 36 114ZM40 129Q28 126 26 114Q34 116 40 129ZM43 129Q37 116 46 111Q49 120 43 129ZM50 140Q37 141 33 130Q41 130 50 140ZM52 139Q43 131 50 122Q55 128 52 139ZM65 150Q53 157 44 142Q54 143 65 150ZM66 148Q54 144 56 136Q65 138 66 148Z"/>
+    </g>
+  </defs>
+  <path d="M17 0h45l20 32 19-32h43l-39 63H55Z" fill="#153e85"/>
+  <path d="M26 0h7l32 52h-7ZM48 0h7l31 51h-7ZM110 0h7L86 52h-7ZM131 0h7l-31 50h-7Z" fill="#eff7ff"/>
+  <path d="M34 0h13l33 53H67ZM118 0h12L99 51H86Z" fill="#eb4736"/>
+  <rect x="60" y="38" width="40" height="18" rx="4" fill="none" stroke="url(#metal)" stroke-width="7"/>
+  <circle cx="80" cy="113" r="68" fill="#465b76"/>
+  <circle cx="80" cy="109" r="68" fill="url(#metal)" stroke="#f3fcff" stroke-width="2"/>
+  <circle cx="80" cy="109" r="63.5" fill="none" stroke="#73849a" stroke-dasharray="1 2.3" stroke-width="3"/>
+  <circle cx="80" cy="109" r="60" fill="url(#field)" stroke="url(#metal)" stroke-width="4"/>
+  <circle cx="80" cy="109" r="57" fill="none" stroke="#7b8ba0"/>
+  <use xlink:href="#two" y="3" fill="white"/>
+  <use xlink:href="#two" fill="#455875" stroke="#7a90a9"/>
+  <use xlink:href="#leaves"/><use xlink:href="#leaves" transform="translate(160 0) scale(-1 1)"/>
+  <path d="m80 141 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#647b96" stroke="#fff"/>
+  <path d="M30 35 33 60 58 63 33 66 30 91 27 66 2 63 27 60Z" fill="#fff"/>
+</svg>

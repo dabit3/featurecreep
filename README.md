@@ -3,6 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Silver Sponsor (v0.95.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Silver Sponsor](http://localhost:5173/?game=silver-sponsor). Finish all four
+long jump finals with at least three silvers. One gold ends your contract.
+
+- Watch Ríos and Park set the marks. Drag your starting mark or use **← / →**
+  or **A / D**. Spend your 100 stamina across the four finals with the effort
+  slider, **↑ / ↓** or **W / S**. Press **Enter / Space** or tap **Jump**.
+- Knox copies your six strides and adds another. Put him over the line if
+  you land between the rivals. If you beat both, leave him room to take gold.
+  Earlier jumps win ties. A toe on the line is legal; one centimetre over fouls.
+- **R** retries the final, **Z / Backspace** undoes the last result, **I**
+  suggests a mark and effort, **H** opens Help, **P** pauses and offers a
+  championship reset, and **M** toggles sound (initially muted).
+
+Canvas 2D, original stadium and sponsor artwork, a 120-pose athlete atlas,
+synthesized Web Audio, reduced motion, Saira and Onest (SIL OFL).
+
 ## Terrible Glue (v0.94.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

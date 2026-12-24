@@ -1,4 +1,8 @@
 export const gamePages = {
+  'silver-sponsor': {
+    title: 'Silver Sponsor', section: '#silver', fallback: '#slv-error',
+    icon: './silver/art/crest.svg',
+  },
   'terrible-glue': {
     title: 'Terrible Glue', section: '#glue', fallback: '#tg-error',
     icon: './glue/art/badge.svg',
@@ -371,5 +375,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'terrible-glue';
+  return Object.hasOwn(gamePages, game) ? game : 'silver-sponsor';
 }
