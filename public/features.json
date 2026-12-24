@@ -3131,14 +3131,15 @@
   },
   {
     "id": "spiral-stairlift",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Spiral Stairlift",
     "description": "Twist the spiral staircase to lift a giant. Ease to a stop when a step matches a neighbor’s door so they can get home. Brake too hard and the giant sits back down.",
     "prompt": "A giant is stuck halfway up a spiral staircase. Turn the whole thing like a screw to lift him out. Pause whenever a step matches the color of a neighbor's door so they can get home. Brake too hard and the giant sits down again.",
     "author": "@zermx07",
     "sourceUrl": "https://x.com/zermx07/status/2134714487731298443",
     "plannedVersion": "v0.104.0",
-    "queuedAt": "2026-12-20T18:27:00Z"
+    "queuedAt": "2026-12-20T18:27:00Z",
+    "startedAt": "2026-12-24T12:28:00Z"
   },
   {
     "id": "ramen-rescue",
