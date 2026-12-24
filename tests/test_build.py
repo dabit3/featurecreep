@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#25100c"', html)
+            self.assertIn('<meta name="theme-color" content="#04191c"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,16 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Wayang: Be the Shadow · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/wayang/art/kayon.svg"', html)
+            self.assertIn('<title>Sound Thief · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/sound-thief/art/mark.svg"', html)
+            self.assertIn(f'href="{prefix}/sound-thief.css"', html)
+            museum = output / prefix.lstrip("/") / "src/features/sound-thief/art"
+            for image in ["heist", "mobile", "title", "hall", "gallery", "rotunda", "thief",
+                          "thief-walk", "thief-step", "thief-reach", "guard", "guard-walk", "guard-step",
+                          "guard-frisk", "guard-pat", "guard-happy", "boot", "statue", "cat", "alarm", "gramophone",
+                          "clock", "rope", "vitrine", "empty"]:
+                self.assertTrue((museum / f"{image}.webp").is_file())
+            self.assertIn(f'src="{prefix}/src/features/wayang/art/kayon.svg"', html)
             self.assertIn(f'href="{prefix}/wayang.css"', html)
             wayang = output / prefix.lstrip("/") / "src/features/wayang/art"
             for image in ["title", "kelir", "tall", "gate", "thief", "blencong", "batik", "trim", "moon"]:
@@ -572,6 +580,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "sound-thief")
+            self.assertNotIn("sound-thief", menu)
             self.assertEqual(menu.pop(0), "wayang-be-the-shadow")
             self.assertNotIn("wayang-be-the-shadow", menu)
             self.assertEqual(menu.pop(0), "last-coin-teddy")
