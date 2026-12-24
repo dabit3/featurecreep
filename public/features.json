@@ -3203,14 +3203,15 @@
   },
   {
     "id": "mist-mirror-lake",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Mist Mirror Lake",
     "description": "Skate across the lake as a water strider and follow the reflections of five stars to shore before dawn. Speed up to clear the mist, then coast until the ripples settle.",
     "prompt": "Mist Mirror Lake: Skate across a misty lake as a water strider, following reflections of five stars to find the shore. Skating faster clears the mist, but ripples blur the reflections. Find all five stars before dawn.",
     "author": "@jakcytn",
     "sourceUrl": "https://x.com/jakcytn/status/2134712725045674020",
     "plannedVersion": "v0.107.0",
-    "queuedAt": "2026-12-20T19:12:00Z"
+    "queuedAt": "2026-12-20T19:12:00Z",
+    "startedAt": "2026-12-24T15:35:23Z"
   },
   {
     "id": "fridge-magnet-shuffle",
