@@ -415,7 +415,8 @@ body:has(#ramen:not([hidden])) .history-trigger svg { display: block; }
   #ramen #ramen-serve { min-width: 0; width: 92%; font-size: 18px; }
   .ramen-panel { gap: 5px; }
   .ramen-intro { font-size: 12px; line-height: 1.3; }
-  body:has(#ramen:not([hidden])) .history-trigger span, body:has(#ramen:not([hidden])) .devin-credit { display: none; }
+  body:has(#ramen:not([hidden])) .devin-credit { display: none; }
+  body:has(#ramen:not([hidden])) .history-trigger span { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
   body:has(#ramen:not([hidden])) .history-trigger { min-width: 44px; justify-content: center; }
 }
 @media (max-height: 360px) {
