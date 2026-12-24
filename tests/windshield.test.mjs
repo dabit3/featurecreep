@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Crossing, shifts, limit, washDuration } from '../public/src/features/windshield/crossing.js';
+import { wiperControls } from '../public/src/features/windshield/controls.js';
 
 function cross(index, fps, count = 5) {
   const events = [];
@@ -97,4 +98,37 @@ test('missing passengers take the bus at 0:00, even with a partial crossing', ()
   const retry = new Crossing();
   assert.equal(retry.left, 45);
   assert.equal(retry.landed + retry.floods, 0);
+});
+
+function controlsFor(t, run) {
+  globalThis.window = globalThis.document = new EventTarget();
+  t.after(() => {
+    delete globalThis.window;
+    delete globalThis.document;
+  });
+  const canvas = Object.assign(new EventTarget(), { focus() {}, setPointerCapture() {} });
+  const glass = { canvas, w: 400, shape: { pier: 284 } };
+  const input = wiperControls({ querySelectorAll: () => [] }, glass, () => true, () => run.position);
+  return { input, canvas };
+}
+
+test('a flick drains without returning to a stale drag target, then the same pointer can re-dock', t => {
+  const run = new Crossing();
+  const { input, canvas } = controlsFor(t, run);
+  const pointer = (type, clientX) => canvas.dispatchEvent(Object.assign(new Event(type),
+    { button: 0, pointerId: 11, clientX }));
+  pointer('pointerdown', 50);
+  pointer('pointermove', 145);
+  run.advance(3, input.read());
+  assert.ok(run.docked && run.water > .2);
+  input.clearTarget();
+  run.dump();
+  run.advance(.5, input.read());
+  assert.ok(!run.docked && run.water < .1);
+  pointer('pointermove', 168);
+  run.advance(.6, input.read());
+  assert.ok(run.docked && run.dry);
+  pointer('pointerup', 168);
+  pointer('pointermove', 50);
+  assert.equal(input.read().target, null);
 });

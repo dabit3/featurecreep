@@ -193,7 +193,7 @@ export async function mountWindshield(root) {
 
   function dump() {
     if (!playing()) return;
-    controls.stopDrag();
+    controls.clearTarget();
     run.dump();
   }
 

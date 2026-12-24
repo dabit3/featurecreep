@@ -79,15 +79,15 @@ export function wiperControls(root, glass, playing, position, shortcut, keyboard
     if (!playing() || e.button !== 0 || drag) return;
     canvas.setPointerCapture(e.pointerId);
     canvas.focus({ preventScroll: true });
-    drag = { id: e.pointerId, x: e.clientX, from: position() };
+    drag = { id: e.pointerId, x: e.clientX };
     target = position();
   });
   function steer(e) {
-    if (e.pointerId !== drag?.id) return;
+    if (e.pointerId !== drag?.id || e.clientX === drag.x) return;
     const travel = Math.max(glass.w * .25, glass.shape.pier - glass.w * .46);
-    const aim = drag.from + (e.clientX - drag.x) / travel;
+    const aim = (target ?? position()) + (e.clientX - drag.x) / travel;
     target = Math.max(0, Math.min(1, aim));
-    if (target !== aim) drag = { id: drag.id, x: e.clientX, from: target };
+    drag.x = e.clientX;
   }
   canvas.addEventListener('pointermove', steer);
   canvas.addEventListener('pointerup', e => {
@@ -113,5 +113,5 @@ export function wiperControls(root, glass, playing, position, shortcut, keyboard
     }
   });
   window.addEventListener('keyup', e => held.delete(e.code || e.key.toLowerCase()));
-  return { read, release, stopDrag() { drag = target = null; } };
+  return { read, release, clearTarget() { target = null; } };
 }
