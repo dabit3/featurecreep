@@ -1,4 +1,8 @@
 export const gamePages = {
+  'panorama-dachshund': {
+    title: 'Panorama Dachshund', section: '#panorama', fallback: '#pd-error',
+    icon: './panorama/art/mark.svg',
+  },
   'orbital-relay': {
     title: 'Orbital Relay', section: '#relay', fallback: '#rl-error',
     icon: './relay/art/mark.svg',
@@ -387,5 +391,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'orbital-relay';
+  return Object.hasOwn(gamePages, game) ? game : 'panorama-dachshund';
 }

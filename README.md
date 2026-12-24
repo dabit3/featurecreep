@@ -3,6 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Panorama Dachshund (v0.99.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Panorama Dachshund](http://localhost:5173/?game=panorama-dachshund).
+Each column of the photograph records the part of the dog under the yellow line.
+
+- Start a scan with **Enter** or **Start scan**. Wait until both back
+  paws are in the picture. Hold the viewfinder, **Hold Trot**, **D**,
+  **→** or **Space** to keep the line on your belly.
+- Release when your nose reaches the red zone, or brake with **A**, **←**
+  or **↓**. Fit your nose and exactly four legs in the frame. Meet the
+  length goal to advance, or retry for a longer print.
+- Select the location to change shoots. On Postcard Bay, slide to **Dash**
+  or hold **Shift / ↑** during the orange bursts. Overtaking the camera
+  can print the same legs twice.
+- **G** toggles the timing guide, **R** retries, **P** pauses, **H** opens
+  Help and **M** toggles sound (muted at first). Save a finished photo as a PNG.
+
+Canvas 2D slit scan, original dog animation and scenery, synthesized Web Audio,
+reduced motion, Gabarito and Caveat (SIL OFL).
+
 ## Orbital Relay (v0.98.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
