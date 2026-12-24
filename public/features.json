@@ -2867,15 +2867,39 @@
   },
   {
     "id": "terrible-glue",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Terrible Glue",
     "description": "Guide a robot to the escape pod with eight loose arrow buttons. Each tap moves you one square and drops the button one square ahead. Step on it later to launch two squares in the arrow’s direction.",
     "prompt": "Eight arrow buttons. Terrible glue. Tap one to move your robot one square on its way to the escape pod. The button falls off and lands one square beyond the robot, right where its shadow was. Step on it later and it’ll launch you two squares in the arrow’s direction. Drop it down",
     "author": "@Christo88442957",
     "sourceUrl": "https://x.com/Christo88442957/status/2134677699277005087",
-    "plannedVersion": "v0.94.0",
     "queuedAt": "2026-12-20T15:57:00Z",
-    "startedAt": "2026-12-24T01:03:00Z"
+    "startedAt": "2026-12-24T01:03:00Z",
+    "version": "v0.94.0",
+    "shippedAt": "2026-12-24T01:32:00Z",
+    "screenshots": [
+      {
+        "src": "/media/v0.94.0/rack.webp",
+        "alt": "The right key peels off the orange rack, previewing a step and a dashed landing shadow on Peeling Rack."
+      },
+      {
+        "src": "/media/v0.94.0/vault.webp",
+        "alt": "A diagonal pad launches the yellow salvage robot over a striped chute on Gap Vault."
+      },
+      {
+        "src": "/media/v0.94.0/portrait.webp",
+        "alt": "Portrait view of the robot lining up a launch, with the remaining keys and two empty sockets below the deck."
+      },
+      {
+        "src": "/media/v0.94.0/docked.webp",
+        "alt": "The robot docks with the glowing pod after a perfect three-move escape on Peeling Rack."
+      }
+    ],
+    "video": {
+      "src": "/media/v0.94.0/escape.mp4",
+      "poster": "/media/v0.94.0/rack.webp",
+      "caption": "Peel off the right key, circle back and use it to jump the chute into the escape pod."
+    }
   },
   {
     "id": "silver-sponsor",

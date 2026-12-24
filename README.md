@@ -3,6 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Terrible Glue (v0.94.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Terrible Glue](http://localhost:5173/?game=terrible-glue). Reach the
+glowing pod on each of eight repair decks. The deck name opens the list.
+
+- Hover, focus or hold a key to preview your step and its drop shadow.
+  Click, tap or press **1–8** to step once. **WASD / arrows** use the
+  matching straight keys. Each key falls one tile beyond your step.
+- Step on a fallen key to launch two tiles. Chain launches over chutes,
+  but land on the pod to dock. Metal vents are safe. A key dropped into
+  a chute is lost; it never replaces another pad or covers the pod.
+- **Z / Backspace** undoes a turn, **R** resets the deck, **I** hints
+  from the current position, **P** pauses, **H** opens Help and **M**
+  toggles sound (initially muted).
+
+DOM and Web Animations with reduced motion, synthesized Web Audio,
+original fal.ai artwork, Goldman and Play (SIL OFL).
+
 ## SLICE (v0.93.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
