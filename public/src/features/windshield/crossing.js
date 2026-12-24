@@ -51,10 +51,12 @@ export class Crossing {
   get left() { return limit - this.time; }
   get docked() { return this.position >= dock; }
   get dry() { return this.still >= .2 && !this.wash; }
+  get steeringOrigin() { return this.flick ? this.flick.from + this.flick.step : this.position; }
 
   dump() {
-    if (this.flick || this.wash || this.result) return;
+    if (this.flick || this.wash || this.result) return false;
     this.flick = { from: this.position, step: this.position > .5 ? -.16 : .16, age: 0 };
+    return true;
   }
 
   // Time is measured in whole simulation ticks, independent of display refresh.

@@ -26,7 +26,7 @@ export async function mountWindshield(root) {
   const focus = node => node?.focus({ preventScroll: true });
   const blocked = () => history.open || games.open || guide.open || chooser.open || document.hidden;
   const playing = () => phase === 'play' && !blocked();
-  const controls = wiperControls(root, glass, playing, () => run.position, shortcut, keyboard);
+  const controls = wiperControls(root, glass, playing, () => run.steeringOrigin, shortcut, keyboard);
   const clockBox = root.querySelector('.wf-clock');
   const tank = root.querySelector('.wf-tank');
   const gauge = tank.querySelector('i');
@@ -192,9 +192,7 @@ export async function mountWindshield(root) {
   }
 
   function dump() {
-    if (!playing()) return;
-    controls.clearTarget();
-    run.dump();
+    if (playing() && run.dump()) controls.clearTarget();
   }
 
   function open(dialog, e) {

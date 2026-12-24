@@ -108,21 +108,21 @@ function controlsFor(t, run) {
   });
   const canvas = Object.assign(new EventTarget(), { focus() {}, setPointerCapture() {} });
   const glass = { canvas, w: 400, shape: { pier: 284 } };
-  const input = wiperControls({ querySelectorAll: () => [] }, glass, () => true, () => run.position);
-  return { input, canvas };
+  const input = wiperControls({ querySelectorAll: () => [] }, glass, () => true, () => run.steeringOrigin);
+  const pointer = (type, clientX) => canvas.dispatchEvent(Object.assign(new Event(type),
+    { button: 0, pointerId: 11, clientX }));
+  return { input, pointer };
 }
 
 test('a flick drains without returning to a stale drag target, then the same pointer can re-dock', t => {
   const run = new Crossing();
-  const { input, canvas } = controlsFor(t, run);
-  const pointer = (type, clientX) => canvas.dispatchEvent(Object.assign(new Event(type),
-    { button: 0, pointerId: 11, clientX }));
+  const { input, pointer } = controlsFor(t, run);
   pointer('pointerdown', 50);
   pointer('pointermove', 145);
   run.advance(3, input.read());
   assert.ok(run.docked && run.water > .2);
+  assert.ok(run.dump());
   input.clearTarget();
-  run.dump();
   run.advance(.5, input.read());
   assert.ok(!run.docked && run.water < .1);
   pointer('pointermove', 168);
@@ -131,6 +131,23 @@ test('a flick drains without returning to a stale drag target, then the same poi
   pointer('pointerup', 168);
   pointer('pointermove', 50);
   assert.equal(input.read().target, null);
+});
+
+test('a short drag during a flick continues from the end of the stroke in either direction', t => {
+  for (const direction of [-1, 1]) {
+    const run = new Crossing();
+    if (direction < 0) run.advance(2, { direction: 1 });
+    const { input, pointer } = controlsFor(t, run);
+    pointer('pointerdown', 100);
+    assert.ok(run.dump());
+    input.clearTarget();
+    const end = run.flick.from + run.flick.step;
+    run.advance(.05, input.read());
+    pointer('pointermove', 100 + direction * 5);
+    assert.equal(run.dump(), false);
+    run.advance(1, input.read());
+    assert.ok(Math.abs(run.position - (end + direction * .05)) < 1e-6);
+  }
 });
 
 test('focused Hold braces on Space and Enter until keyup but other buttons keep native activation', t => {
