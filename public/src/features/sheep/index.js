@@ -12,9 +12,14 @@ function readRecord() {
   }
 }
 
-function save(record) {
+function save(record, preference) {
   try {
-    localStorage.setItem(key, JSON.stringify(record));
+    // Another tab can finish a run while this one is paused.
+    const stored = readRecord();
+    record.best = Math.max(record.best, stored.best || 0);
+    record.streak = Math.max(record.streak, stored.streak || 0);
+    if (preference) stored[preference] = record[preference];
+    localStorage.setItem(key, JSON.stringify({ ...stored, best: record.best, streak: record.streak }));
   } catch { /* Private browsing can still keep a session best. */ }
 }
 
@@ -162,7 +167,7 @@ export async function mountSheep(root) {
 
   function toggleSound() {
     record.muted = !record.muted;
-    save(record);
+    save(record, 'muted');
     mix();
   }
 
@@ -236,7 +241,7 @@ export async function mountSheep(root) {
   captions.checked = record.captions;
   captions.addEventListener('change', () => {
     record.captions = captions.checked;
-    save(record);
+    save(record, 'captions');
     mix();
   });
   play.addEventListener('pointerdown', e => {
