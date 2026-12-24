@@ -63,7 +63,9 @@ function instruments(root) {
     let cue;
     if (fall) cue = 'Plop! Ease off early';
     else if (entry) cue = 'Welcome home!';
-    else if (!door) cue = 'Hold Lift to escape';
+    else if (s.danger && s.speed < 0 && (!door || s.coast < stop - margin)) {
+      cue = winding ? 'Too fast! Let go' : 'Let it coast';
+    } else if (!door) cue = 'Hold Lift to escape';
     else if (s.dwell) cue = 'Stay still…';
     else if (release && winding) cue = 'Let go now!';
     else if (release) cue = 'Coasting…';
