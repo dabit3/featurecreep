@@ -23,7 +23,7 @@ export async function mountFridge(root) {
   const watch = get('watch');
   document.querySelector('#history-trigger').setAttribute('aria-label', 'Game History');
   const dialogs = [menu, document.querySelector('#history-dialog'), document.querySelector('#games-menu')];
-  let game, paused, last, message, expires, resultAt, warned;
+  let game, paused, last, message, expires, resultAt;
 
   function speak(text) {
     get('live').textContent = text;
@@ -55,7 +55,6 @@ export async function mountFridge(root) {
         tell(info.word + ' packed');
         break;
       case 'strike':
-        warned = false;
         if (controls.drag) controls.drop();
         tell(info.hit ? 'Clip slipped! ' + game.hearts + ' left' : info.target.letter + ' batted away!');
         break;
@@ -91,7 +90,6 @@ export async function mountFridge(root) {
   function start(index) {
     controls.clear();
     resultAt = Infinity;
-    warned = false;
     expires = 0;
     ticket.hidden = true;
     get('pause').disabled = false;
@@ -120,15 +118,14 @@ export async function mountFridge(root) {
     else if (urgent) {
       text = target ? 'Pounce on ' + target.letter + '!' : game.leap ? 'Pounce on list!' :
         high ? 'Slide X down!' : 'Tap X to lure her!';
-      if (!warned) {
-        speak(text);
-        warned = true;
-      }
     } else if (board.time < expires) text = message;
     else if (target) text = 'Watching ' + target.letter;
     else if (high) text = 'Move X down for bait';
     else text = game.checked.size ? 'Tap a word to pack it' : 'Tap X for bait';
-    if (tip.data !== text) tip.data = text;
+    if (tip.data !== text) {
+      tip.data = text;
+      if (urgent) speak(text);
+    }
     if (timer.hidden === playing) timer.hidden = !playing;
     if (playing) {
       const value = game.remaining.toFixed(1) + 's';
