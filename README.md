@@ -3,6 +3,23 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Spiral Stairlift (v0.104.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Spiral Stairlift](http://localhost:5173/?game=spiral-stairlift). Get every
+neighbor home, then wind the giant out through the skylight.
+
+- Drag right and hold, press **Lift**, or hold **→ / D** to wind the stairs.
+  Let go when the guide reaches the colored band. Stay still until the
+  matching door opens. Overshot? Ease back with a left drag, **Back** or **← / A**.
+- **Space / Brake** stops a slow turn. Brake or reverse in the red and the
+  giant lands on a lower coil. Neighbors already home stay home.
+- Pick a building in the lobby. **G** toggles the coasting guide, **H** opens
+  help, **P** pauses, **R** retries and **M** toggles sound (muted by default).
+
+Canvas 2D, original stairwell and character artwork, synthesized Web Audio,
+reduced motion, Signika and Lora (SIL OFL).
+
 ## Windshield Ferry (v0.103.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

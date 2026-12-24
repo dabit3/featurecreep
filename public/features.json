@@ -3131,15 +3131,27 @@
   },
   {
     "id": "spiral-stairlift",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Spiral Stairlift",
     "description": "Twist the spiral staircase to lift a giant. Ease to a stop when a step matches a neighbor’s door so they can get home. Brake too hard and the giant sits back down.",
     "prompt": "A giant is stuck halfway up a spiral staircase. Turn the whole thing like a screw to lift him out. Pause whenever a step matches the color of a neighbor's door so they can get home. Brake too hard and the giant sits down again.",
     "author": "@zermx07",
     "sourceUrl": "https://x.com/zermx07/status/2134714487731298443",
-    "plannedVersion": "v0.104.0",
+    "version": "v0.104.0",
     "queuedAt": "2026-12-20T18:27:00Z",
-    "startedAt": "2026-12-24T12:28:00Z"
+    "startedAt": "2026-12-24T12:28:00Z",
+    "shippedAt": "2026-12-24T13:01:00Z",
+    "screenshots": [
+      { "src": "/media/v0.104.0/wind.webp", "alt": "The giant grips the rail as the painted staircase turns around its brass spindle." },
+      { "src": "/media/v0.104.0/welcome.webp", "alt": "A neighbor carrying groceries steps through the open red door after a gentle stop." },
+      { "src": "/media/v0.104.0/sit-down.webp", "alt": "A hard brake drops the giant onto the lower coil in a puff of dust." },
+      { "src": "/media/v0.104.0/portrait.webp", "alt": "Turning the stairs with a drag in a 390 × 844 portrait viewport with emulated Chromium touch." }
+    ],
+    "video": {
+      "src": "/media/v0.104.0/climb.mp4",
+      "poster": "/media/v0.104.0/wind.webp",
+      "caption": "Coast to three matching doors, lift the giant through the roof hatch, then see what happens when you slam the brake."
+    }
   },
   {
     "id": "ramen-rescue",
