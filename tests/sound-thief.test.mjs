@@ -186,3 +186,27 @@ test('tap navigation goes around a plinth, keyboard travel stops at its foot', (
     assert.ok(Math.hypot(game.player.x - o.x, game.player.y - o.y) >= o.radius - 0.01);
   }
 });
+
+test('edge taps and keyboard steps stay navigable beside ropes and clocks', () => {
+  for (const [index, id, y] of [[0, 'rope', 553], [2, 'rope', 553], [1, 'clock', 204], [1, 'cat', 553]]) {
+    for (const side of [-1, 1]) {
+      const game = new Heist(index);
+      const item = game.items[id];
+      const clearance = p => Math.hypot(p.x - item.x, p.y - item.y) - item.radius;
+      game.walk({ x: item.x + side, y });
+      assert.ok(game.path.length, id);
+      const goal = game.path.at(-1);
+      assert.equal(goal.y, y);
+      assert.ok(clearance(goal) >= -0.01 && (goal.x - item.x) * side > 0);
+
+      game.interact(game.player);
+      Object.assign(game.player, { x: item.x + side * (item.radius + 3), y });
+      wait(game, 0.3, -side, 0);
+      game.advance(0.05, -side, 0);
+      assert.ok(clearance(game.player) >= -0.01);
+      assert.ok((game.player.x - item.x) * side > 0);
+      game.walk({ x: 220, y: 498 });
+      assert.ok(game.path.length, 'can still walk away by tapping');
+    }
+  }
+});

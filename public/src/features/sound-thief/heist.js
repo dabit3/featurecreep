@@ -51,7 +51,7 @@ function guard(name, x, y, direction) {
   };
 }
 
-function move(actor, target, amount) {
+function move(actor, target, amount = Infinity) {
   const length = distance(actor, target);
   if (length < 0.001) return;
   const k = Math.min(1, amount / length);
@@ -104,11 +104,17 @@ function route(start, goal, obstacles) {
   }
 }
 
-function outside(point, obstacles) {
+function outside(point, obstacles, from = point) {
   for (const o of obstacles) {
     if (distance(point, o) < o.radius) {
       const angle = Math.atan2(point.y - o.y, point.x - o.x);
-      point = floor(o.x + Math.cos(angle) * o.radius, o.y + Math.sin(angle) * o.radius);
+      const y = o.y + Math.sin(angle) * o.radius;
+      point = floor(o.x + Math.cos(angle) * o.radius, y);
+      // At a wall, slide to the intersection with the rim instead of clipping inside it.
+      if (point.y !== y) {
+        const dx = Math.sqrt(o.radius ** 2 - (point.y - o.y) ** 2);
+        point.x = o.x + (from.x < o.x ? -dx : dx);
+      }
     }
   }
   return point;
@@ -365,7 +371,8 @@ export class Heist {
     if (dx || dy) {
       this.cancel();
       const k = dt * speed / Math.hypot(dx, dy);
-      move(p, outside(floor(p.x + k * dx, p.y + k * dy), this.objects), speed * dt);
+      // The step is already speed-limited. Truncating its projection can leave it inside a rim.
+      move(p, outside(floor(p.x + k * dx, p.y + k * dy), this.objects, p));
     } else if (this.path.length) {
       move(p, this.path[0], dt * speed);
       if (distance(p, this.path[0]) < 0.01) this.path.shift();
