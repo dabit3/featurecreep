@@ -137,6 +137,16 @@ test('visible footfalls, landing and reduced motion use the same measurements', 
   }
 });
 
+test('only a focused effort slider keeps native arrow keys', () => {
+  const target = { type: 'range' };
+  for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp']) {
+    assert.equal(shortcut({ key, target }), undefined);
+    assert.ok(shortcut({ key }));
+  }
+  assert.equal(shortcut({ key: 'a', target }), 'back');
+  assert.equal(shortcut({ key: 'Enter', target }), 'run');
+});
+
 test('bind by key and release the same physical key even if Shift changes', () => {
   const press = { key: 'A', code: 'KeyQ' };
   assert.equal(shortcut(press), 'back');

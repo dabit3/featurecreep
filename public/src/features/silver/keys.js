@@ -8,6 +8,7 @@ const bindings = {
 export function shortcut(event) {
   if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
   const key = event.key.toLowerCase();
+  if (event.target?.type === 'range' && key.startsWith('arrow')) return;
   if (Object.hasOwn(bindings, key)) return bindings[key];
 }
 
