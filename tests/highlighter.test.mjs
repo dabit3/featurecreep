@@ -150,6 +150,23 @@ test('flipping cancels unfinished motion, not ink, and never strands the worm un
   assert(leaf.facts[3].collected);
 });
 
+test('reduced motion skips animation but pays the same turn time, even at timeout', () => {
+  for (const remaining of [3, .6, .2]) {
+    const normal = new Leaf(), reduced = new Leaf();
+    for (const leaf of [normal, reduced]) {
+      leaf.draw({ x: 130, y: 150 });
+      leaf.tick(leaf.seconds - remaining);
+      leaf.flip(leaf === reduced);
+    }
+    normal.tick(FLIP_TIME);
+    assert.equal(reduced.turn, null);
+    assert.equal(reduced.phase, remaining > FLIP_TIME ? 'reading' : 'lost');
+    assert.equal(reduced.seconds, normal.seconds);
+    assert.equal(reduced.side, normal.side);
+    assert.deepEqual(reduced.worm, normal.worm);
+  }
+});
+
 test('scouting is free; pause freezes a turn; timeout stops the worm and retry is clean', () => {
   const leaf = new Leaf(2);
   leaf.flip();

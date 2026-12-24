@@ -116,7 +116,7 @@ export class Leaf {
     this.route.length = 0;
     this.turn = { from: this.side, elapsed: 0 };
     this.emit('flip');
-    if (instant) this.advanceTurn(FLIP_TIME);
+    if (instant) this.tick(FLIP_TIME);
   }
 
   advanceTurn(dt) {
