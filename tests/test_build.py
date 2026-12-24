@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#28120d"', html)
+            self.assertIn('<meta name="theme-color" content="#213e29"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Ramen Rescue · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/ramen/art/mark.svg"', html)
+            self.assertIn('<title>Highlighter Maze · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/highlighter/art/mark.svg"', html)
+            self.assertIn(f'href="{prefix}/highlighter.css"', html)
+            self.assertIn(f'src="{prefix}/src/features/highlighter/art/title.webp"', html)
+            highlighter = output / prefix.lstrip("/") / "src/features/highlighter/art"
+            for asset in ["desk", "cover", "title", "worm", "cheer", "botany", "ocean", "cosmos",
+                          "watch", "clip", "soft", "bright", "hand", "sprig"]:
+                self.assertTrue((highlighter / f"{asset}.webp").is_file())
+            self.assertIn(f'src="{prefix}/src/features/ramen/art/mark.svg"', html)
             self.assertIn(f'href="{prefix}/ramen.css"', html)
             ramen = output / prefix.lstrip("/") / "src/features/ramen/art"
             for asset in ["shoyu", "miso", "tonkotsu", "title", "counter", "spoon", "scallion",
@@ -599,6 +606,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "highlighter-maze")
+            self.assertNotIn("highlighter-maze", menu)
             self.assertEqual(menu.pop(0), "ramen-rescue")
             self.assertNotIn("ramen-rescue", menu)
             self.assertEqual(menu.pop(0), "spiral-stairlift")

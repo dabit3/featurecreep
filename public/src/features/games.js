@@ -1,4 +1,8 @@
 export const gamePages = {
+  'highlighter-maze': {
+    title: 'Highlighter Maze', section: '#highlighter', fallback: '#hmz-error',
+    icon: './highlighter/art/mark.svg',
+  },
   'ramen-rescue': {
     title: 'Ramen Rescue', section: '#ramen', fallback: '#ramen-error',
     icon: './ramen/art/mark.svg',
@@ -415,5 +419,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'ramen-rescue';
+  return Object.hasOwn(gamePages, game) ? game : 'highlighter-maze';
 }

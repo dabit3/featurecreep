@@ -73,7 +73,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'ramen-rescue') {
+  if (game === 'highlighter-maze') {
+    const { mountHighlighter } = await import('./features/highlighter/index.js');
+    await mountHighlighter(section);
+  } else if (game === 'ramen-rescue') {
     const { mountRamen } = await import('./features/ramen/index.js');
     await mountRamen(section);
   } else if (game === 'spiral-stairlift') {
