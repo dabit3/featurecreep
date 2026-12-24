@@ -3035,15 +3035,27 @@
   },
   {
     "id": "last-coin-teddy",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Last-Coin Teddy",
     "description": "A little girl has one coin left, and you’re the teddy bear in a rigged claw machine. When the claw opens early, grab it with one paw, swing over the chute and let go to ride home with her.",
     "prompt": "Let me play as the teddy bear in a rigged claw machine. A little girl’s down to her last coin.\n\nThe claw always opens too early. Grab it with one paw, swing yourself over the chute and let go.\n\nThe win screen is you buckled into the back seat of her dad’s car.",
     "author": "@wazukimusashi",
     "sourceUrl": "https://x.com/wazukimusashi/status/2134697197849678073",
-    "plannedVersion": "v0.100.0",
+    "version": "v0.100.0",
     "queuedAt": "2026-12-20T17:27:00Z",
-    "startedAt": "2026-12-24T07:32:00Z"
+    "startedAt": "2026-12-24T07:32:00Z",
+    "shippedAt": "2026-12-24T08:21:00Z",
+    "screenshots": [
+      { "src": "/media/v0.100.0/claw-opens.webp", "alt": "The claw springs open far short of the prize chute. A gold ring marks the prong to catch." },
+      { "src": "/media/v0.100.0/one-paw.webp", "alt": "Teddy hangs from the right prong by one paw, swinging above the toy pile toward the acrylic rim." },
+      { "src": "/media/v0.100.0/going-home.webp", "alt": "Teddy and the smiling girl ride home buckled into the back seat of her dad’s car at sunset." },
+      { "src": "/media/v0.100.0/last-coin.webp", "alt": "The girl holds up her last coin outside the glass. The 390 × 844 portrait view puts the play button below the cabinet." }
+    ],
+    "video": {
+      "src": "/media/v0.100.0/diner-lobby.mp4",
+      "poster": "/media/v0.100.0/one-paw.webp",
+      "caption": "Catch the rigged claw in Diner Lobby, swing over the rim and let go to win a ride home."
+    }
   },
   {
     "id": "wayang-be-the-shadow",

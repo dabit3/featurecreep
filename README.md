@@ -3,6 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Last-Coin Teddy (v0.100.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Last-Coin Teddy](http://localhost:5173/?game=last-coin-teddy). You’re the bear
+inside a rigged claw machine. The girl outside has one coin left.
+
+- Play the coin, then wait for the claw to open. Hold **Grab**, **Space**
+  or **Enter** on the gold flash to catch a prong with one paw.
+- Drag right while holding, press **D / →** or hold the right arrow with a
+  second thumb. Let go when the dotted arc turns mint. Missed the window?
+  Pump left (**A / ←**) and right with the swing before your grip runs out.
+- Clear the rim to ride home. The next two cabinets lift faster, raise the
+  divider and give you less time to swing. Use the cabinet name to switch.
+- **G** toggles the arc guide, **R** retries, **H** opens Help, **P** pauses
+  and **M** toggles sound (initially muted).
+
+Canvas 2D, a 120 Hz pendulum and shared flight predictor, original artwork,
+synthesized Web Audio, reduced motion, SN Pro and Momo Trust Display (SIL OFL).
+
 ## Panorama Dachshund (v0.99.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
