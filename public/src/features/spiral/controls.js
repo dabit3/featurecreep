@@ -89,8 +89,8 @@ export function controls(root, canvas, playing, shortcut) {
   // finish without a browser click. Act at touchend and eat its delayed click.
   document.addEventListener('touchend', e => {
     const button = e.target.closest('button');
-    if (!button || button.disabled || button.dataset.stair ||
-        !(root.contains(button) || button.matches('#history-trigger, #history-close'))) return;
+    if (!button || button.disabled ||
+        !(button.closest('#stair-nav') || button.matches('#history-trigger, #history-close'))) return;
     const point = e.changedTouches[0];
     if (!button.contains(document.elementFromPoint(point.clientX, point.clientY))) return;
     if (e.cancelable) e.preventDefault();
