@@ -3227,15 +3227,27 @@
   },
   {
     "id": "fridge-magnet-shuffle",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Fridge Magnet Shuffle",
     "description": "Slide fridge magnets to spell five shopping list items before the cat knocks the list off. Each push shoves nearby letters, and the cat pounces on the one that wobbles most.",
     "prompt": "Fridge Magnet Shuffle: Slide fridge magnets to spell a shopping list of five items while a curious cat bats at them. Pushing one magnet shoves its neighbors, and the cat pounces on whichever one wobbles most. Spell all five words before the cat knocks the list off.",
     "author": "@jakcytn",
     "sourceUrl": "https://x.com/jakcytn/status/2134711000779964567",
-    "plannedVersion": "v0.108.0",
+    "version": "v0.108.0",
     "queuedAt": "2026-12-20T19:27:00Z",
-    "startedAt": "2026-12-24T16:30:25Z"
+    "startedAt": "2026-12-24T16:30:25Z",
+    "shippedAt": "2026-12-24T17:19:46Z",
+    "screenshots": [
+      { "src": "/media/v0.108.0/chain-shove.webp", "alt": "A red M shoves L and K across the mint fridge. Rings show the three letters wobbling as Marmalade watches M." },
+      { "src": "/media/v0.108.0/cat-pounce.webp", "alt": "With four groceries checked off, Marmalade pounces on the spare X below OATS instead of the shopping list." },
+      { "src": "/media/v0.108.0/list-complete.webp", "alt": "JAM, MILK, EGGS, OATS and TEA are locked in place. All five items are crossed off and the clip still has three hearts." },
+      { "src": "/media/v0.108.0/touch-portrait.webp", "alt": "Dragging A up to complete JAM on a portrait phone, with the paper above the letters and Marmalade on the counter below." }
+    ],
+    "video": {
+      "src": "/media/v0.108.0/morning-run.mp4",
+      "poster": "/media/v0.108.0/cat-pounce.webp",
+      "caption": "Watch a Morning Run from the first shove to the last checkmark. A well-timed rattle of X saves the list just before TEA."
+    }
   },
   {
     "id": "geometry-affinity",

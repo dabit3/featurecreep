@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#07122f"', html)
+            self.assertIn('<meta name="theme-color" content="#fff4d9"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Mist Mirror Lake · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/mist/art/mark.svg"', html)
+            self.assertIn('<title>Fridge Magnet Shuffle · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/fridge/art/mark.webp"', html)
+            self.assertIn(f'href="{prefix}/fridge.css"', html)
+            fridge = output / prefix.lstrip("/") / "src/features/fridge/art"
+            for asset in ["title", "alphabet", "mark", "paper", "clip", "pin", "morning", "dinner", "holiday",
+                          "morning-tall", "dinner-tall", "holiday-tall", "market", "table", "cookies",
+                          "tomato", "cookie", "counter", "cat-marmalade"]:
+                self.assertTrue((fridge / f"{asset}.webp").is_file())
+            self.assertIn(f'src="{prefix}/src/features/mist/art/mark.svg"', html)
             self.assertIn(f'href="{prefix}/mist.css"', html)
             self.assertIn(f'src="{prefix}/src/features/mist/art/title.webp"', html)
             mist = output / prefix.lstrip("/") / "src/features/mist/art"
@@ -615,6 +622,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "fridge-magnet-shuffle")
+            self.assertNotIn("fridge-magnet-shuffle", menu)
             self.assertEqual(menu.pop(0), "mist-mirror-lake")
             self.assertNotIn("mist-mirror-lake", menu)
             self.assertEqual(menu.pop(0), "highlighter-maze")
