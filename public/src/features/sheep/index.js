@@ -75,6 +75,11 @@ export async function mountSheep(root) {
       ? 'Visual cues on for the last lap' : 'Sound on for the last lap';
   }
 
+  function cancelHold() {
+    clearTimeout(hold);
+    hold = null;
+  }
+
   function setPhase(next) {
     phase = root.dataset.phase = next;
     const running = phase === 'running';
@@ -82,7 +87,7 @@ export async function mountSheep(root) {
     get('break').hidden = phase !== 'paused';
     get('result').hidden = phase !== 'lost' && phase !== 'won';
     if (!running) {
-      clearTimeout(hold);
+      cancelHold();
       root.classList.remove('wool-dark');
     }
   }
@@ -199,7 +204,8 @@ export async function mountSheep(root) {
 
   function tick(now) {
     requestAnimationFrame(tick);
-    if (phase === 'paused' || document.hidden) return;
+    // In the dark, preserve the press time until release or long-press pause.
+    if (hold || phase === 'paused' || document.hidden) return;
     const active = phase === 'running' || phase === 'ending';
     if (!active && (motion.matches || phase === 'lost' || now - last < 40)) return;
     const dt = Math.min(.09, Math.max(0, (now - last) / 1000));
@@ -245,13 +251,20 @@ export async function mountSheep(root) {
     mix();
   });
   play.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || !e.isPrimary) return;
+    if (e.button !== 0 || !e.isPrimary || hold) return;
     e.preventDefault();
     play.setPointerCapture(e.pointerId);
-    run.tap();
     if (root.classList.contains('wool-dark')) hold = setTimeout(pause, 520);
+    else run.tap();
   });
-  play.addEventListener('lostpointercapture', () => clearTimeout(hold));
+  play.addEventListener('pointerup', e => {
+    if (!hold || !play.hasPointerCapture(e.pointerId)) return;
+    cancelHold();
+    run.tap();
+  });
+  play.addEventListener('lostpointercapture', e => {
+    if (e.isPrimary) cancelHold();
+  });
   play.addEventListener('click', e => { if (!e.detail) run.tap(); });
 
   const history = document.querySelector('#history-trigger');
