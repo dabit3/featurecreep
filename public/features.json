@@ -3260,15 +3260,27 @@
   },
   {
     "id": "geometry-affinity",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Geometry Affinity",
     "description": "Switch lanes and change shape to match the next circle, square, triangle or pentagon. Each match scores points, but a mismatch costs a life.",
     "prompt": "Geometry Affinity: A left-to-right platformer with 3 lanes (switch with Up/Down arrows). Morph shapes using Q (circle), W (square), E (triangle), and R (pentagon). Sequences of shapes move along each lane—match them to score points, or lose a life on a mismatch.",
     "author": "@Doug_Polo",
     "sourceUrl": "https://x.com/Doug_Polo/status/2134718441940779328",
-    "plannedVersion": "v0.109.0",
+    "version": "v0.109.0",
     "queuedAt": "2026-12-20T19:42:00Z",
-    "startedAt": "2026-12-24T17:56:09Z"
+    "startedAt": "2026-12-24T17:56:09Z",
+    "shippedAt": "2026-12-24T18:22:21Z",
+    "screenshots": [
+      { "src": "/media/v0.109.0/triangle-match.webp", "alt": "The runner has turned into a yellow triangle and matched the fifth gate on the middle rail of Sun Plaza." },
+      { "src": "/media/v0.109.0/harbor-hop.webp", "alt": "A ten-match streak at Blue Harbor. The triangle leaps from the middle rail toward a matching gate on the bottom rail." },
+      { "src": "/media/v0.109.0/course-complete.webp", "alt": "Dusk Circuit complete with all 40 gates matched, 7,450 points and three lives left." },
+      { "src": "/media/v0.109.0/touch-portrait.webp", "alt": "In portrait view, the coral circle scores its seventh match above four shape keys and the lane controls." }
+    ],
+    "video": {
+      "src": "/media/v0.109.0/sun-plaza.mp4",
+      "poster": "/media/v0.109.0/triangle-match.webp",
+      "caption": "A ten-gate streak at Sun Plaza. Follow the circle onto the high rail, then switch between pentagon, triangle and square to keep the streak alive."
+    }
   },
   {
     "id": "counting-sheep",

@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#fff4d9"', html)
+            self.assertIn('<meta name="theme-color" content="#f8f6ef"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,13 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Fridge Magnet Shuffle · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/fridge/art/mark.webp"', html)
+            self.assertIn('<title>Geometry Affinity · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/affinity/art/mark.svg"', html)
+            self.assertIn(f'href="{prefix}/affinity.css"', html)
+            affinity = output / prefix.lstrip("/") / "src/features/affinity/art"
+            for asset in ["forms", "plaza", "harbor", "sunset"]:
+                self.assertTrue((affinity / f"{asset}.webp").is_file())
+            self.assertIn(f'src="{prefix}/src/features/fridge/art/mark.webp"', html)
             self.assertIn(f'href="{prefix}/fridge.css"', html)
             fridge = output / prefix.lstrip("/") / "src/features/fridge/art"
             for asset in ["title", "alphabet", "mark", "paper", "clip", "pin", "morning", "dinner", "holiday",
@@ -622,6 +627,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "geometry-affinity")
+            self.assertNotIn("geometry-affinity", menu)
             self.assertEqual(menu.pop(0), "fridge-magnet-shuffle")
             self.assertNotIn("fridge-magnet-shuffle", menu)
             self.assertEqual(menu.pop(0), "mist-mirror-lake")
