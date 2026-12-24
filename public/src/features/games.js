@@ -1,4 +1,8 @@
 export const gamePages = {
+  'growing-cursor': {
+    title: 'Growing Cursor', section: '#cursor', fallback: '#gc-error',
+    icon: './cursor/art/mark.svg',
+  },
   'silver-sponsor': {
     title: 'Silver Sponsor', section: '#silver', fallback: '#slv-error',
     icon: './silver/art/crest.svg',
@@ -375,5 +379,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'silver-sponsor';
+  return Object.hasOwn(gamePages, game) ? game : 'growing-cursor';
 }
