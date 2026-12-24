@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 417 72">
+  <defs>
+    <path id="g" d="M11 0H44L54 10V23H36V16H18V56H36V44H27V30H54V62L44 72H10L0 62V11Z"/>
+  </defs>
+  <g fill="#f0f3ee" fill-rule="evenodd" transform="translate(9) skewX(-7)">
+    <use href="#g"/>
+    <path d="M60 0H104L114 10V36L104 46L117 72H96L85 48H78V72H60ZM78 16V32H96V16Z"/>
+    <path d="M132 0H166L176 10V62L166 72H132L122 62V10ZM140 16V56H158V16Z"/>
+    <path d="M181 0H199L204 46L213 0H230L238 46L244 0H262L251 72H229L221 35L214 72H192Z"/>
+    <path d="M268 0H286V72H268ZM293 0H312L331 38V0H348V72H330L310 33V72H293Z"/>
+    <use href="#g" x="354"/>
+  </g>
+</svg>

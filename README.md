@@ -3,6 +3,26 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Growing Cursor (v0.96.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Growing Cursor](http://localhost:5173/?game=growing-cursor). Collect all
+seven stars in any order on each of five courses. Only the tip counts for
+stars, but the whole arrow counts for mines.
+
+- Move onto the starting reticle, drag anywhere like a trackpad, or steer
+  with **WASD / arrows**. Hold **Shift** to slow down.
+- Click, tap, press **Space / Enter** or tap **Shed chunk** to cut back to
+  the original size. The cut stays live. Keep it outside the dark bands
+  swept by moving mines. A red crosshair shows the first contact.
+- **Undo** rewinds a pickup or cut, **R** restarts the course, **H** opens
+  Help, **P** pauses and **M** toggles sound (initially muted). Select a
+  course by name or use **Hint** to highlight a suggested next star.
+
+Canvas 2D, original vector instruments, continuous polygon and circular
+sweeps, synthesized Web Audio, reduced motion, Inter Tight and JetBrains
+Mono (SIL OFL).
+
 ## Silver Sponsor (v0.95.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

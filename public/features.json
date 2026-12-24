@@ -2939,15 +2939,27 @@
   },
   {
     "id": "growing-cursor",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Growing Cursor",
     "description": "Collect seven stars with the tip of a cursor that grows with each star. Click to shed a piece, but leave it clear of the mines’ circular paths. Even a piece you left behind can set one off.",
     "prompt": "Collect seven stars with the tip of the world’s smallest cursor. Each star fattens the arrow. One pixel brushes a mine and it’s all over. Click to shed a chunk. It stays exactly where you left it and it can still set off a mine. Check those circular tracks before you park. The mi",
     "author": "@Christo88442957",
     "sourceUrl": "https://x.com/Christo88442957/status/2134677427221880976",
-    "plannedVersion": "v0.96.0",
+    "version": "v0.96.0",
     "queuedAt": "2026-12-20T16:27:00Z",
-    "startedAt": "2026-12-24T03:13:00Z"
+    "startedAt": "2026-12-24T03:13:00Z",
+    "shippedAt": "2026-12-24T03:41:00Z",
+    "screenshots": [
+      { "src": "/media/v0.96.0/start.webp", "alt": "The tiny white arrow in its starting reticle, facing seven gold stars and three circular mine tracks on Calibration Bench." },
+      { "src": "/media/v0.96.0/growth.webp", "alt": "Three stars have grown the arrow to 2.8 times its starting size in the narrow gap between two orbits." },
+      { "src": "/media/v0.96.0/parked.webp", "alt": "Two striped pieces parked clear of the mine tracks as the tip takes the sixth star." },
+      { "src": "/media/v0.96.0/portrait.webp", "alt": "The portrait touch layout with a grown arrow inside a ring and the Shed Chunk button below the grid." }
+    ],
+    "video": {
+      "src": "/media/v0.96.0/calibration.mp4",
+      "poster": "/media/v0.96.0/growth.webp",
+      "caption": "Catch seven stars on Calibration Bench, cutting twice between the moving mines and leaving both pieces clear of the tracks."
+    }
   },
   {
     "id": "shadow-barber",

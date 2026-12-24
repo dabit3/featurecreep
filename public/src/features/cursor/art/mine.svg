@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="brass" x1="17%" y1="10%" x2="83%" y2="90%">
+      <stop stop-color="#fff0aa"/>
+      <stop offset=".08" stop-color="#ffcf79"/>
+      <stop offset=".115" stop-color="#fff6cf"/>
+      <stop offset=".17" stop-color="#e9a451"/>
+      <stop offset=".32" stop-color="#9e4c27"/>
+      <stop offset=".47" stop-color="#ffd88c"/>
+      <stop offset=".49" stop-color="#fff0bc"/>
+      <stop offset=".54" stop-color="#f0a754"/>
+      <stop offset=".74" stop-color="#7c3923"/>
+      <stop offset=".86" stop-color="#a35d34"/>
+      <stop offset=".92" stop-color="#bd7446"/>
+      <stop offset="1" stop-color="#ffcc89"/>
+    </linearGradient>
+    <linearGradient id="key" x1=".2" y1=".1" x2=".8" y2=".9">
+      <stop stop-color="#ffe8b1" stop-opacity=".4"/>
+      <stop offset=".08" stop-color="#ffa050" stop-opacity="0"/>
+      <stop offset=".66" stop-color="#260214" stop-opacity="0"/>
+      <stop offset=".95" stop-color="#220114" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#536278" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="bevel" x1="21%" y1="8%" x2="79%" y2="92%">
+      <stop stop-color="#fffde7"/>
+      <stop offset=".2" stop-color="#ffc271"/>
+      <stop offset=".45" stop-color="#703329"/>
+      <stop offset=".69" stop-color="#321a1c"/>
+      <stop offset=".9" stop-color="#476070"/>
+      <stop offset="1" stop-color="#bad5de"/>
+    </linearGradient>
+    <linearGradient id="lacquer" x1="0" y1=".6" x2=".9" y2=".1">
+      <stop stop-color="#840318"/>
+      <stop offset=".43" stop-color="#bf061e"/>
+      <stop offset=".58" stop-color="#f70b24"/>
+      <stop offset=".64" stop-color="#ff3533"/>
+      <stop offset=".81" stop-color="#fd0f19"/>
+      <stop offset="1" stop-color="#ff735d"/>
+    </linearGradient>
+    <radialGradient id="glass" fx="52%" fy="56%">
+      <stop stop-color="#fffac1"/>
+      <stop offset=".06" stop-color="#ffcb76"/>
+      <stop offset=".18" stop-color="#ff6f31"/>
+      <stop offset=".38" stop-color="#ff2b19"/>
+      <stop offset=".59" stop-color="#f90618"/>
+      <stop offset=".625" stop-color="#ff301c"/>
+      <stop offset=".65" stop-color="#fe061d"/>
+      <stop offset=".79" stop-color="#c20120"/>
+      <stop offset=".93" stop-color="#630019"/>
+      <stop offset=".975" stop-color="#b51323"/>
+      <stop offset="1" stop-color="#ff6651"/>
+    </radialGradient>
+    <linearGradient id="sky" x1=".3" y1="0" x2=".56" y2="1">
+      <stop stop-color="#ffe3b8" stop-opacity=".76"/>
+      <stop offset=".46" stop-color="#ffc5dc" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glint" x1=".7" y1=".1" x2=".3" y2="1">
+      <stop stop-color="#fff3d3" stop-opacity=".6"/>
+      <stop offset=".34" stop-color="#fffdec"/>
+      <stop offset=".65" stop-color="#ffefd8"/>
+      <stop offset="1" stop-color="#ffc7a6" stop-opacity=".3"/>
+    </linearGradient>
+    <g id="vane">
+      <path fill="url(#lacquer)" stroke="#700b19" d="M74 6.4A58.5 58.5 0 0 1 119.6 82.1L106.1 54.3A43.2 43.2 0 0 0 68.8 21L68 19.2Q74.7 15.6 74 6.4Z"/>
+      <path fill="#ff9c76" d="M74 6.4A58.5 58.5 0 0 1 119.6 82.1A59 59 0 0 0 73.8 8.3Z"/>
+      <path fill="#770418" d="M68.8 21A43.2 43.2 0 0 1 106.1 54.3L119.6 82.1L107.8 53A45 45 0 0 0 69.4 18.8Z"/>
+      <path fill="#0a0d16" d="M82 8L77 23L81 24.7L86.7 9.8ZM90 11.3L85 27L87.7 28.8L93.6 13.1Z"/>
+      <path fill="#ffb07c" d="M86.7 9.8L81 24.7L82.4 25.4ZM93.6 13.1L87.7 28.8L89 29.8Z"/>
+      <path fill="url(#brass)" d="M106.1 54.3L119.6 82.1L109.6 74.2Z"/>
+      <path fill="#ffe2ac" d="M106.1 54.3L119.6 82.1L111 73Z"/>
+      <path fill="none" stroke="#630722" stroke-width=".8" d="M95.4 18.4A55 55 0 0 1 119 64"/>
+      <path fill="none" stroke="#ffbc93" stroke-width=".6" d="M95.4 19.4A54.2 54.2 0 0 1 118.2 64"/>
+    </g>
+    <g id="contact">
+      <path fill="#340316" opacity=".65" d="M55.8 33L64 46L72.2 33Z"/>
+      <path fill="#0a0f1a" stroke="#080915" d="M57.5 27L60 23H68L70.5 27V33L64 43L57.5 33Z"/>
+      <path d="M57.5 33V27L60 23H68L61 24.5L59 28V33L64 43Z"/>
+      <path fill="currentColor" d="M64 43L69 33V27L68 23L70.5 27V33Z"/>
+      <path fill="#520b19" d="M61 27H67V32L64 37L61 32Z"/>
+      <path fill="#ff3623" d="M61.8 28H66.2L64 34Z"/>
+      <path fill="#ffb45c" d="M61.8 28H66.2L62.5 29Z"/>
+    </g>
+    <g id="screw">
+      <circle r="7.9" fill="#070912" stroke="#693b30"/>
+      <circle r="5.6" fill="url(#brass)" stroke="url(#bevel)" stroke-width="1.1"/>
+      <circle r="4.9" fill="none" stroke="#6e3224" stroke-width=".3"/>
+    </g>
+    <path id="slot" fill="#30181a" stroke="#fff5c0" stroke-width=".45" d="M-4.6 1.5L3.6-3.1L4.6-1.5L-3.6 3.1Z"/>
+    <path id="ratchet" d="M70.8 29.2
+      L76.8 24.7 84.6 28.2 80.7 32.7A35.5 35.5 0 0 1 91.6 41.7
+      L99 42.1 102.8 49.9 96.9 50.7A35.5 35.5 0 0 1 99.5 64.6
+      L104.9 69.7 102.8 78.1 97.8 75A35.5 35.5 0 0 1 90.8 87.3
+      L91.6 94.7 84.6 99.8 82.8 94.1A35.5 35.5 0 0 1 69.6 99.1
+      L65.4 105.3 56.8 104.7 59.1 99.2A35.5 35.5 0 0 1 45.7 94.4
+      L38.6 96.5 32.4 90.5 37.6 87.8A35.5 35.5 0 0 1 30.4 75.6
+      L23.6 72.6 22.7 64 28.5 65.2A35.5 35.5 0 0 1 30.9 51.3
+      L27.5 44.6 32.4 37.5 36 42.1A35.5 35.5 0 0 1 46.8 33
+      L48.5 25.7 56.8 23.3 56.6 29.3A35.5 35.5 0 0 1 70.8 29.2Z"/>
+  </defs>
+  <circle cx="64" cy="64" r="64" fill="url(#bevel)"/>
+  <circle cx="64" cy="64" r="62.4" fill="url(#brass)"/>
+  <circle cx="64" cy="64" r="59.5" fill="#0b101a" stroke="#452024"/>
+  <circle cx="64" cy="64" r="61.2" fill="none" stroke="#fff2c2" stroke-opacity=".52" stroke-width=".45"/>
+  <circle cx="64" cy="64" r="39" fill="none" stroke="#46505b" stroke-width="1.5" stroke-dasharray="1 3.084"/>
+  <use xlink:href="#vane"/>
+  <use xlink:href="#vane" transform="rotate(120 64 64)"/>
+  <use xlink:href="#vane" transform="rotate(240 64 64)"/>
+  <circle cx="64" cy="64" r="59" fill="url(#key)"/>
+  <use xlink:href="#screw" x="64" y="12"/>
+  <use xlink:href="#screw" x="109" y="90"/>
+  <use xlink:href="#screw" x="19" y="90"/>
+  <use xlink:href="#slot" transform="translate(64 12) rotate(-10)"/>
+  <use xlink:href="#slot" transform="translate(109 90) rotate(58)"/>
+  <use xlink:href="#slot" transform="translate(19 90) rotate(-47)"/>
+  <use xlink:href="#ratchet" fill="#3b1a16" stroke="#080a10" stroke-width="2.3" y="1.4"/>
+  <use xlink:href="#ratchet" fill="url(#brass)" stroke="url(#bevel)" stroke-width="1.2"/>
+  <circle cx="64" cy="64" r="34.6" fill="none" stroke="#ffda9d" stroke-width=".35"/>
+  <circle cx="64" cy="64" r="33.5" fill="#140b13" stroke="url(#bevel)" transform="rotate(180 64 64)"/>
+  <circle cx="64" cy="64" r="31" fill="url(#glass)"/>
+  <path fill="url(#sky)" d="M36 59A28.6 28.6 0 0 1 87 47Q64 43 37 69Z"/>
+  <path fill="#ff5840" d="M49 86Q83 97 91 57A28 28 0 0 1 49 86Z"/>
+  <path fill="#ffd396" d="M61 91Q84 88 90 69Q85 91 61 91Z"/>
+  <path fill="#e4f5ff" d="M84 81Q93 68 91 58Q95 69 84 81Z"/>
+  <path fill="url(#glint)" d="M40 51Q44 44 51 41L54 45Q47 49 44 55ZM52 40.4L56 39L57 42L55 43Z"/>
+  <path fill="#fff0cb" d="M44 43Q48 39 55 37Q48 40 44 43Z"/>
+  <use xlink:href="#contact" fill="url(#bevel)" color="#58697e"/>
+  <use xlink:href="#contact" transform="rotate(120 64 64)" fill="#996a50" color="#668aa0"/>
+  <use xlink:href="#contact" transform="rotate(240 64 64)" fill="#536276" color="#ffe5ae"/>
+</svg>

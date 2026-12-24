@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- Alternating radii 64 and 33 about (64,64), starting at -90 degrees. -->
+    <path id="cut" d="M64 0 83.396913 37.302439 124.867617 44.222912 95.384865 74.197561 101.618256 115.777088 64 97 26.381744 115.777088 32.615135 74.197561 3.132383 44.222912 44.603087 37.302439Z"/>
+    <path id="shade" d="M64 64 124.868 44.223 95.385 74.198ZM64 64 101.618 115.777 64 97Z"/>
+    <linearGradient id="rim" x2=".45" y2="1">
+      <stop offset="0" stop-color="#fffef7"/>
+      <stop offset=".42" stop-color="#fff9cd"/>
+      <stop offset=".65" stop-color="#ffcd43"/>
+      <stop offset=".85" stop-color="#effbff"/>
+      <stop offset="1" stop-color="#ffb335"/>
+    </linearGradient>
+    <linearGradient id="brass" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#d65e00"/>
+      <stop offset=".26" stop-color="#ffb709"/>
+      <stop offset=".36" stop-color="#fffef5"/>
+      <stop offset=".5" stop-color="#ffbd2a"/>
+      <stop offset=".65" stop-color="#b54103"/>
+      <stop offset=".78" stop-color="#ffbb29"/>
+      <stop offset=".81" stop-color="#f2f9ff"/>
+      <stop offset=".93" stop-color="#ffac19"/>
+      <stop offset="1" stop-color="#ac4800"/>
+    </linearGradient>
+    <linearGradient id="bounce" x1=".5" y1="0" x2=".75" y2="1">
+      <stop offset="0" stop-color="#8e3607"/>
+      <stop offset=".25" stop-color="#dd6f00"/>
+      <stop offset=".45" stop-color="#963706"/>
+      <stop offset=".77" stop-color="#b94000"/>
+      <stop offset=".79" stop-color="#ffe48a"/>
+      <stop offset="1" stop-color="#ca510a"/>
+    </linearGradient>
+    <linearGradient id="key" gradientUnits="userSpaceOnUse" x1="38" y1="24" x2="83" y2="92">
+      <stop offset="0" stop-color="#ffbb00"/>
+      <stop offset=".265" stop-color="#fff18c"/>
+      <stop offset=".27" stop-color="#ffffff"/>
+      <stop offset=".41" stop-color="#fffdb4"/>
+      <stop offset=".62" stop-color="#ffe02b"/>
+      <stop offset=".71" stop-color="#ffcd19"/>
+      <stop offset="1" stop-color="#ff9b00"/>
+    </linearGradient>
+    <radialGradient id="enamel" cx=".42" cy=".36" r=".68">
+      <stop offset="0" stop-color="#fffed0"/>
+      <stop offset=".34" stop-color="#ffde15"/>
+      <stop offset=".63" stop-color="#ff8500"/>
+      <stop offset="1" stop-color="#ffce2d"/>
+    </radialGradient>
+    <linearGradient id="amber" x1=".25" y1=".12" x2=".72" y2="1">
+      <stop offset="0" stop-color="#ffd008"/>
+      <stop offset=".57" stop-color="#e26300"/>
+      <stop offset=".58" stop-color="#ff9000"/>
+      <stop offset=".82" stop-color="#ffbf1b"/>
+      <stop offset="1" stop-color="#f07700"/>
+    </linearGradient>
+  </defs>
+
+  <use href="#cut" fill="url(#rim)"/>
+  <g transform="translate(2.24 2.24) scale(.965)">
+    <use href="#cut" fill="url(#brass)"/>
+    <path fill="#fff5a5" d="M3.132 44.223 44.603 37.302 64 0V64ZM83.397 37.302 124.868 44.223 64 64Z"/>
+    <path fill="#fffef6" d="M64 0 44.603 37.302 64 64ZM26.382 115.777 32.615 74.198 64 64Z"/>
+    <use href="#shade" fill="url(#bounce)"/>
+  </g>
+
+  <use href="#cut" transform="translate(9.6 9.6) scale(.85)" fill="url(#rim)"/>
+  <g transform="translate(11.52 11.52) scale(.82)">
+    <use href="#cut" fill="url(#enamel)"/>
+    <path fill="url(#key)" d="M3.132 44.223 44.603 37.302 64 0V64ZM64 64 83.397 37.302 124.868 44.223ZM64 64 26.382 115.777 32.615 74.198Z"/>
+    <use href="#shade" fill="url(#amber)"/>
+    <path fill="#fffbaa" d="M64 64 32.615 74.198 26.382 115.777Z" opacity=".24"/>
+    <path fill="#ffb000" d="M64 64 44.603 37.302 3.132 44.223Z" opacity=".1"/>
+    <path fill="#fffef3" d="M64 0 64 64 60.2 35ZM64 64 3.132 44.223 43 54.1ZM64 64 124.868 44.223 85 54.9Z"/>
+    <path fill="#fff7a8" d="M64 64 101.618 115.777 80.7 89ZM64 64 26.382 115.777 41.5 93Z"/>
+    <path fill="#fffefa" opacity=".35" d="M64 64 64 0 70 11.54Z"/>
+    <path fill="#fff5bb" opacity=".32" d="M64 64 95.385 74.198 96.2 79.63Z"/>
+  </g>
+</svg>
