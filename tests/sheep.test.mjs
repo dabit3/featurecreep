@@ -76,7 +76,7 @@ test('a dark-lap press spanning the bell leaves its full reaction window audible
   assert.deepEqual(events, ['bell']);
   run.advance(.2, true);
   run.tap(early);
-  assert.deepEqual(events, ['bell', 'early']);
+  assert.deepEqual(events, ['bell']);
   run.advance(run.window - run.clock - .001);
   run.tap();
   assert.equal(events.at(-1), 'jump');

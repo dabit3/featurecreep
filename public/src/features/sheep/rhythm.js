@@ -55,7 +55,7 @@ export class Run {
   tap(press = this.clock) {
     if (!this.waiting || this.buffered || press > this.window) return;
     if (press < -BUFFER) {
-      this.emit('early');
+      if (this.clock < 0) this.emit('early');
     } else if (this.clock < 0) {
       this.buffered = true;
     } else {
