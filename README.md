@@ -3,6 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Batik Flood (v0.112.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Batik Flood](http://localhost:5173/?game=batik-flood). Choose Kawung,
+Parang or Lotus on the pattern swatch. The first drop starts the clock.
+
+- Drag to trace the glowing loops in hot wax. Close each loop before
+  the dye reaches it. Green checks confirm seals; trace over a red gap
+  or tap a small one to patch it. **Z** undoes a stroke before the flood.
+- Saffron, soga and indigo flood the fabric ten seconds apart. Wax the
+  newly glowing loops between floods to keep the color underneath. After
+  the wax lifts, match 75% to win or 95% for mastery. Stray wax costs points.
+- Steer with **arrows / WASD**, hold **Space / Enter** to pour, or press
+  **G** to place the tip on the next open loop and then hold **Space + →**
+  to trace its curve. **L** reads progress. **C** opens the pattern book,
+  **P / Esc** pauses, **R** retries and **H** shows help and motion settings.
+  **M** opts in to sound. Best matches and sound preference are saved locally.
+
+Canvas 2D lights the wax and animates dye through connected fibers.
+All art is local and all sound is synthesized with Web Audio.
+Alegreya and Plus Jakarta Sans are licensed under the SIL OFL.
+
 ## Shifting Shards (v0.111.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

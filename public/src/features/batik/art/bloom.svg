@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>FeatureCreep</title>
+  <defs>
+    <linearGradient id="wax" x2=".3" y2="1">
+      <stop stop-color="#fff1bc"/><stop offset="1" stop-color="#e8a443"/>
+    </linearGradient>
+    <g id="petal">
+      <path fill="url(#wax)" fill-rule="evenodd" d="M22 22C9 23 3 16 5 5c11-2 18 4 17 17Zm-3-3c-1-7-4-10-11-11 1 7 4 10 11 11Z"/>
+      <path fill="#ffdc87" d="M24 0c6 6 3 10 0 15-3-5-6-9 0-15Z"/>
+      <circle cx="13" cy="13" r="1.5" fill="#ffe6a7"/>
+    </g>
+  </defs>
+  <use href="#petal"/><use href="#petal" transform="rotate(90 24 24)"/>
+  <use href="#petal" transform="rotate(180 24 24)"/><use href="#petal" transform="rotate(270 24 24)"/>
+  <path fill="#fff1b6" d="m24 18 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/>
+</svg>

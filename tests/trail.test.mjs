@@ -49,7 +49,7 @@ function steer(run, success) {
 
 test('the woodland and all earlier games remain reachable alongside shared spaces', () => {
   assert.ok(gamePages['breadcrumb-trail']);
-  assert.equal(Object.keys(gamePages).length, 111);
+  assert.equal(Object.keys(gamePages).length, 112);
   for (const id of Object.keys(gamePages)) {
     assert.equal(gameForUrl(new URL('https://example.org/?game=' + id)), id);
   }
