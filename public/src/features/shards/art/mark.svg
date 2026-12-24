@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44">
+  <title>FeatureCreep</title>
+  <defs>
+    <linearGradient id="glass" x1="0" y1=".1" x2=".7" y2="1">
+      <stop stop-color="#efffff"/><stop offset=".3" stop-color="#6cf6ff"/>
+      <stop offset=".7" stop-color="#88a0ff"/><stop offset="1" stop-color="#f297ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#glass)" d="M3 12 22 1 42 12 32 18 22 12 12 18 22 24 32 18 32 29 22 35 12 29 12 38 3 33Z"/>
+  <path fill="#84faff" d="M3 12 12 18 12 38 3 33Z"/>
+  <path fill="#458cad" d="M3 12 12 29 12 38Z"/>
+  <path fill="#f6fcff" d="M3 12 22 1 12 18Z"/>
+  <path fill="#47cde3" d="M22 1 22 12 12 18Z"/>
+  <path fill="#b397ff" d="M22 24 32 18 32 29 22 35Z"/>
+  <path fill="#f6bdff" d="M22 35 32 18 32 29Z"/>
+  <path fill="url(#glass)" d="M34 20 41 16 41 32 22 43 15 39 34 28Z"/>
+</svg>

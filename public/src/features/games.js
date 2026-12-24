@@ -1,4 +1,8 @@
 export const gamePages = {
+  'shifting-shards': {
+    title: 'Shifting Shards', section: '#shards', fallback: '#prsm-error',
+    icon: './shards/art/mark.svg',
+  },
   'counting-sheep': {
     title: 'Counting Sheep', section: '#sheep', fallback: '#wool-error',
     icon: './sheep/art/moon.webp',
@@ -435,5 +439,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'counting-sheep';
+  return Object.hasOwn(gamePages, game) ? game : 'shifting-shards';
 }

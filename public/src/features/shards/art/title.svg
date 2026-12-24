@@ -1,0 +1,40 @@
+<svg viewBox="0 0 544 180" width="544" height="180" xmlns="http://www.w3.org/2000/svg">
+  <title>Shifting Shards</title>
+  <defs>
+    <linearGradient id="silver" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".65" stop-color="#eff7ff"/>
+      <stop offset="1" stop-color="#c9dbec"/>
+    </linearGradient>
+    <linearGradient id="cut" x1=".15" y1=".2" x2=".75" y2=".9">
+      <stop stop-color="#dfffff"/>
+      <stop offset=".24" stop-color="#6cffff"/>
+      <stop offset=".51" stop-color="#49ccff"/>
+      <stop offset=".81" stop-color="#ac8aff"/>
+      <stop offset="1" stop-color="#edb0ff"/>
+    </linearGradient>
+    <path id="s" d="M3 98 18 83H80L71 103H26V119H64L79 134V162L64 177H1L10 157H56V140H18L3 125Z"/>
+  </defs>
+  <g fill="#ecf4fd">
+    <path d="M3 14 15 2H60L56 10H19L12 17V28H49L60 39V55L49 66H1L5 58H45L51 52V42L45 36H3Z"/>
+    <path d="M85 2H94V29H134V2H143V66H134V37H94V66H85Z"/>
+    <path d="M172 2H181V66H172ZM210 2H263L259 10H219V30H255L251 38H219V66H210Z"/>
+    <path d="M284 2H344L340 10H318V66H309V10H284Z"/>
+    <path d="M367 2H376V66H367ZM405 2H414L455 52V2H464V66H455L414 16V66H405Z" transform="translate(-6)"/>
+    <path d="M484 15 497 2H543L539 10H501L493 18V50L501 58H533V39H513L517 31H542V66H497L484 53Z"/>
+  </g>
+  <g fill="url(#silver)" fill-rule="evenodd">
+    <use href="#s"/>
+    <path d="M90 83H113V119H148V83H171V177H148V140H113V177H90Z"/>
+    <path d="M178 177 217 83H237L201 177Z"/>
+    <path d="M282 83H348L363 98V130L349 144H345L369 177H341L318 144H305V177H282ZM305 103V124H340V103Z"/>
+    <path d="M376 83H436L458 105V155L436 177H376ZM399 104V156H426L435 147V113L426 104Z"/>
+    <use href="#s" x="463"/>
+  </g>
+  <path fill="url(#cut)" d="M241 82 277 177H250L232 129 207 160Z"/>
+  <path fill="#bfffff" d="M241 82 232 129 207 160Z"/>
+  <path fill="#7afaff" d="M241 82 246 123 232 129Z"/>
+  <path fill="#eeefff" d="M241 82 277 177 261 151Z"/>
+  <path fill="#8d55ff" d="M232 129 261 151 250 177Z" opacity=".6"/>
+  <path fill="#fda3ff" d="M250 177 261 151 277 177Z" opacity=".75"/>
+</svg>

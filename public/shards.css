@@ -1,0 +1,335 @@
+@font-face {
+  font-family: 'Prism Sans';
+  src: url('./fonts/sora.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Prism Mono';
+  src: url('./fonts/geistmono.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+body:has(#shards:not([hidden])) {
+  --edge: clamp(16px, 3.6vw, 84px);
+  --sans: 'Prism Sans', system-ui, sans-serif;
+  --mono: 'Prism Mono', monospace;
+  --night: #10161e;
+  --ink: #f2f8ff;
+  --muted: #aebdce;
+  --signal: #8af5ff;
+  --amber: var(--signal);
+  --accent: var(--signal);
+  --line: #adc5e339;
+  background: #0d131d;
+  font-family: var(--sans);
+}
+#shards {
+  --inset: clamp(28px, 8.5vw, 210px);
+  --top: max(env(safe-area-inset-top), clamp(12px, 3vh, 38px));
+  --state: var(--signal);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  user-select: none;
+  isolation: isolate;
+  overflow: clip;
+  font-variant-numeric: tabular-nums;
+}
+#shards[data-stress="amber"] { --state: #ffd086; }
+#shards[data-stress="red"] { --state: #ff917b; }
+#shards button { border: 0; background: transparent; padding: 0; touch-action: manipulation; }
+#shards button:disabled { opacity: .45; cursor: wait; }
+#shards :is(button, a):focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+#shards button:active { transform: translateY(1px); }
+#shards svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+#prsm-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#prsm-studio { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; z-index: -1; }
+#shards[data-phase="playing"] #prsm-studio { cursor: crosshair; }
+#prsm-field { position: absolute; inset: 8% 5% 11% 43%; pointer-events: none; }
+#shards:is([data-phase="playing"], [data-phase="falling"]) #prsm-field {
+  inset: max(58px, 9%) 21% max(76px, 15%) 21%;
+}
+.prsm-bar {
+  position: absolute;
+  inset: var(--top) var(--edge) auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 34px);
+  pointer-events: none;
+}
+.prsm-bar :is(button,a) { pointer-events: auto; }
+.prsm-brand { display: flex; align-items: center; gap: 9px; min-height: 44px; color: var(--ink); font-size: 18px; letter-spacing: -.065em; font-weight: 600; text-decoration: none; }
+#shards .games-button { padding: 0 5px; font-size: 14px; color: #d7dfe8; font-weight: 500; }
+#shards .games-button::before { display: none; }
+#shards .games-button svg { width: 16px; height: 16px; }
+.prsm-tools { margin-left: auto; display: flex; gap: 9px; }
+#shards .prsm-tools button, #prsm-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 32px;
+  background: #1119238c;
+  border: 1px solid var(--line);
+}
+#shards #prsm-mute { gap: 9px; padding: 0 15px; font-size: 13px; }
+#prsm-mute[aria-pressed="true"] .prsm-cross, #prsm-mute[aria-pressed="false"] .prsm-waves { display: none; }
+@media (hover: hover) {
+  #shards button:not(.prsm-action, [data-shift]):hover { color: var(--signal); border-color: #9aecff8c; }
+}
+
+#prsm-intro, #prsm-launch, #prsm-summary, #prsm-error { margin-left: var(--inset); }
+#prsm-intro h1 { margin: 0 0 0 -.35%; width: min(36vw, 70dvh, 700px); }
+#prsm-intro img { display: block; width: 100%; height: auto; }
+#prsm-intro p, #prsm-cause {
+  margin: clamp(18px, 3.6vh, 40px) 0 0;
+  font-size: clamp(15px, min(1.45vw, 2.6vh), 24px);
+  line-height: 1.65;
+  color: #cbd5e1;
+  letter-spacing: -.025em;
+}
+#prsm-intro strong { font-weight: 600; color: var(--ink); }
+#prsm-launch, .prsm-choices { display: flex; gap: clamp(18px, 2.5vw, 44px); align-items: center; margin-top: clamp(24px, 5vh, 60px); }
+#shards .prsm-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: clamp(50px, 7.2vh, 68px);
+  padding: 0 clamp(24px, 2.2vw, 46px);
+  color: #081921;
+  font-size: clamp(17px, 1.4vw, 24px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  background: linear-gradient(112deg, #beffff, #76ecff 72%, #a1daff);
+  box-shadow: inset 0 1px 1px #fff, 0 0 26px #2cd7ff23;
+  border-radius: 9px;
+}
+#shards .prsm-action:hover { background: #d3fdff; box-shadow: 0 0 30px #2cd7ff4a; }
+#shards .prsm-action svg { width: 14px; height: 17px; }
+#shards kbd { font: 500 12px var(--mono); }
+#prsm-start kbd { padding: 2px 7px; border: 1px solid #093a5063; border-radius: 4px; margin-left: 14px; color: #174350; }
+#shards .prsm-link { min-height: 44px; font-size: clamp(14px, 1.1vw, 18px); font-weight: 500; border-bottom: 1px solid var(--line); }
+#prsm-error { color: #ffa794; }
+#prsm-error a { color: inherit; }
+#shards:has(#prsm-error:not([hidden])) #prsm-launch { display: none; }
+
+#prsm-hud { pointer-events: none; }
+.prsm-stats, .prsm-instruments {
+  position: absolute;
+  top: 47%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 5vh, 62px);
+}
+.prsm-stats { left: var(--inset); }
+.prsm-label { display: block; font: 500 clamp(11px, 1vw, 15px)/1.3 var(--mono); letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
+.prsm-stats b { font: 500 clamp(24px, 2.4vw, 42px)/1.1 var(--sans); letter-spacing: -.06em; }
+.prsm-stats small, #prsm-target, #prsm-quota { color: var(--muted); font: 500 clamp(14px, 1.3vw, 24px)/1.4 var(--mono); }
+.prsm-height b { font-size: clamp(42px, 5.2vw, 100px); }
+.prsm-height small { color: var(--signal); }
+.prsm-score small { display: block; font-size: clamp(12px, 1vw, 16px); margin-top: 6px; }
+#prsm-charges { display: flex; gap: 9px; margin: 14px 2px 0; }
+#prsm-charges i { display: block; width: 10px; height: 10px; border: 1px solid #b6d6f677; transform: rotate(45deg); }
+#prsm-charges i.lit { background: var(--signal); box-shadow: 0 0 10px #61fdffaa; }
+.prsm-instruments { right: var(--inset); text-align: center; width: clamp(112px, 12vw, 194px); }
+#shards .prsm-gauge svg { width: 100%; height: auto; color: #c7dcf2; display: block; stroke-width: 1; margin: 12px 0; }
+#prsm-angle { font: 500 clamp(19px, 2vw, 32px)/1 var(--mono); letter-spacing: -.06em; }
+#prsm-angle, #prsm-needle, #prsm-condition { color: var(--state); }
+#prsm-needle { transform-origin: 80px 7px; transition: transform .25s ease; }
+.prsm-track { height: 8px; margin: 14px 0 4px; position: relative; background: linear-gradient(to right,#f66f61 9%,#f7c575 9% 21%,#a2c6e454 21% 79%,#f7c575 79% 91%,#f66f61 91%); border-radius: 4px; }
+.prsm-track::before { content: ''; position: absolute; left: 50%; top: 0; height: 100%; border-left: 1px solid #fff8; }
+#prsm-load { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 5px; height: 18px; background: white; border-radius: 3px; box-shadow: 0 0 0 2px #101520; transition: left .24s ease; }
+.prsm-next div { display: flex; gap: 8px; justify-content: center; }
+.prsm-next canvas { width: 40%; height: auto; object-fit: contain; }
+#prsm-later { opacity: .65; transform: scale(.84); }
+#prsm-hint, .prsm-controls {
+  position: absolute;
+  margin: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+}
+#prsm-hint {
+  bottom: max(70px, 12%); font-size: clamp(13px, 1.15vw, 18px); font-weight: 500;
+  color: #deecf5; text-shadow: 0 1px 5px #000, 0 0 12px #000;
+}
+#shards:not([data-stress="safe"]) #prsm-hint { font-weight: 700; color: var(--state); }
+.prsm-controls { display: flex; align-items: center; gap: 6px; bottom: max(16px, 4%); color: #bccbda; font-size: 13px; }
+#shards .prsm-controls button { min-height: 44px; pointer-events: auto; display: flex; align-items: center; gap: 9px; touch-action: none; }
+#shards .prsm-controls kbd { min-width: 34px; padding: 5px 9px; line-height: 18px; color: #ebf6ff; border-radius: 6px; background: #16202ee0; border: 1px solid #8396ae5c; border-bottom-width: 2px; }
+#shards .prsm-controls [data-shift]:not([data-shift="drop"]) kbd { font: 18px/18px system-ui; }
+#shards .prsm-controls [data-shift="down"], #shards .prsm-controls [data-shift="drop"] { margin-left: 15px; }
+#shards .prsm-controls button:is(:hover,:focus-visible) kbd { color: var(--signal); border-color: var(--signal); }
+
+#prsm-summary { width: 35%; }
+#shards h2 { font: 600 clamp(32px, min(4.3vw, 8vh), 78px)/1.03 var(--sans); text-transform: none; letter-spacing: -.065em; text-wrap: balance; outline: none; }
+#prsm-record { font: 500 clamp(12px, 1vw, 18px)/1.8 var(--mono); color: var(--signal); margin-top: 20px; white-space: pre-line; }
+#prsm-guide {
+  width: min(480px, 94vw);
+  max-width: 94vw;
+  margin: auto;
+  inset: 0;
+  text-align: left;
+  max-height: 92dvh;
+  background: linear-gradient(144deg,#202f40f7,#0d121c);
+  border: 1px solid #b0cae151;
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 32px);
+  color: var(--ink);
+  line-height: 1.58;
+  font-size: 14px;
+  overscroll-behavior: contain;
+}
+#prsm-guide::backdrop { background: #02080fc9; }
+#shards #prsm-guide h2 { font-size: 30px; min-height: 40px; }
+#shards #prsm-close { float: right; margin: -6px -6px 0 0; }
+#prsm-guide p { color: #c8d5e4; margin: 14px 0; }
+#prsm-guide strong { font-weight: 600; color: #fff; }
+#prsm-guide dl { font-size: 12px; margin: 18px 0 0; }
+#prsm-guide dl div { display: flex; gap: 12px; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--line); }
+#prsm-guide dt { font-family: var(--mono); color: var(--signal); }
+#prsm-guide dd { margin: 0; text-align: right; }
+#prsm-tiers { display: block; width: 100%; height: auto; }
+
+body:has(#shards:not([hidden])) #games-menu {
+  max-height: calc(100dvh - var(--menu-top, 100px) - 12px);
+  background: #0f1721;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  width: min(288px, 97vw);
+  overscroll-behavior: contain;
+  scrollbar-color: #516679 transparent;
+}
+body:has(#shards:not([hidden])) #games-menu a { font-weight: 500; }
+body:has(#shards:not([hidden])) #games-menu a[aria-current] { color: var(--signal); background: #a2f6ff12; }
+body:has(#shards:not([hidden])) #history-title { font: 600 26px/1.2 var(--sans); letter-spacing: -.055em; text-transform: none; }
+#shards:not([hidden]) ~ .site-footer { color: var(--muted); bottom: max(10px, env(safe-area-inset-bottom)); }
+#shards:not([hidden]) ~ .site-footer :is(.devin-credit, .history-trigger) { font-size: 12px; }
+#shards:not([hidden]) ~ .site-footer .history-trigger svg { display: block; }
+#shards:not([hidden]) ~ .site-footer .status-dot { border-radius: 0; transform: rotate(45deg); }
+
+@media (pointer: coarse), (max-width: 850px) {
+  #prsm-start kbd, .prsm-controls > span, #shards [data-shift="down"] span, #shards [data-shift="drop"] kbd { display: none; }
+  .prsm-controls { gap: 8px; }
+  #shards .prsm-controls [data-shift] { margin: 0; min-width: 54px; justify-content: center; background: #b7dfff12; border: 1px solid var(--line); border-radius: 8px; }
+  #shards .prsm-controls kbd { background: none; border: 0; }
+  #shards .prsm-controls [data-shift="drop"] { min-width: 76px; color: #061624; background: var(--signal); font-weight: 700; }
+  #shards .prsm-controls [data-shift="drop"]:active { background: white; }
+}
+@media (max-width: 850px) {
+  #shards { --inset: 6vw; }
+  #prsm-audio, #shards:not([hidden]) ~ .site-footer .devin-credit span:last-child { display: none; }
+  #shards #prsm-mute { padding: 0; }
+  #prsm-intro h1 { width: 37vw; }
+  #prsm-intro p, #prsm-cause { font-size: 14px; }
+}
+@media (max-aspect-ratio: 1/1) and (min-height: 501px), (max-width: 560px) and (min-height: 501px) {
+  #shards { --inset: 5vw; --top: max(5px,env(safe-area-inset-top)); align-items: center; text-align: center; }
+  #prsm-intro, #prsm-launch, #prsm-summary { margin: 0; position: absolute; }
+  #prsm-intro { top: max(60px, 10%); }
+  #prsm-intro h1 { width: min(70vw, 33dvh); margin: auto; }
+  #prsm-intro p { margin-top: 1.5dvh; font-size: clamp(13px, 1.9dvh, 19px); line-height: 1.45; }
+  #prsm-launch { bottom: max(49px, 9%); }
+  #prsm-field { inset: max(166px, 31%) 0 max(112px, 19%); }
+  #shards:is([data-phase="playing"], [data-phase="falling"]) #prsm-field { inset: max(114px,16%) 0 max(188px, 26%); }
+  .prsm-stats, .prsm-instruments { left: var(--inset); right: var(--inset); transform: none; width: auto; flex-direction: row; justify-content: space-between; align-items: center; gap: 0; }
+  .prsm-stats { top: max(55px, 7.5%); text-align: left; }
+  .prsm-stats b { font-size: clamp(22px, 3.6dvh, 40px); }
+  .prsm-stats small, #prsm-quota, #prsm-target { font-size: 13px; }
+  .prsm-label { margin: 0 0 4px; font-size: 10px; }
+  #prsm-charges, .prsm-score small { display: none; }
+  .prsm-instruments { top: auto; bottom: max(103px, 13%); }
+  .prsm-gauge, .prsm-next { width: 26%; }
+  .prsm-stability { width: 34%; }
+  #shards .prsm-gauge svg { height: clamp(23px, 3.6dvh, 40px); margin: 0 0 2px; }
+  #prsm-angle { font-size: 15px; }
+  .prsm-next canvas { max-width: 60px; }
+  .prsm-next div { gap: 2px; }
+  #prsm-hint { bottom: max(172px, 22%); font-size: clamp(11px, 3.2vw, 15px); }
+  .prsm-controls { bottom: max(46px, 6%); }
+  #prsm-summary { bottom: max(50px, 8%); width: 94%; }
+  #prsm-cause, #prsm-record { margin-top: 10px; line-height: 1.45; }
+  .prsm-choices { justify-content: center; margin-top: 1.8dvh; }
+  #shards:not([data-phase="ready"], [data-phase="playing"], [data-phase="falling"]) #prsm-field { top: 10%; bottom: max(260px, 39%); }
+}
+@media (max-width: 670px) {
+  .prsm-bar { gap: 6px; }
+  .prsm-tools { gap: 4px; }
+  .prsm-brand { gap: 5px; font-size: 14px; }
+  .prsm-brand img { width: 28px; height: 28px; }
+  #shards .games-button { font-size: 12px; gap: 2px; }
+  #shards:not([hidden]) ~ .site-footer { bottom: max(0px, env(safe-area-inset-bottom)); }
+  #shards:not([hidden]) ~ .site-footer .version { margin: 0; padding-right: 8px; }
+}
+@media (max-width: 370px) {
+  .prsm-brand span, #shards:not([hidden]) ~ .site-footer .history-trigger span:not(.feature-count) { display: none; }
+  #shards .prsm-controls [data-shift] { min-width: 46px; }
+}
+@media (max-height: 500px) {
+  #shards { --top: max(2px, env(safe-area-inset-top)); --inset: 5vw; }
+  .prsm-brand { font-size: 15px; }
+  .prsm-brand img { width: 29px; height: 29px; }
+  #prsm-intro h1 { width: min(37vw, 68dvh); }
+  #prsm-intro p, #prsm-cause { margin-top: 12px; font-size: clamp(12px, 1.7vw, 15px); line-height: 1.4; }
+  #prsm-record { margin-top: 10px; line-height: 1.4; }
+  #prsm-launch, .prsm-choices { margin-top: 12px; }
+  #shards .prsm-action { font-size: 15px; min-height: 44px; padding: 0 19px; }
+  #shards .prsm-link { font-size: 13px; }
+  #shards:is([data-phase="playing"], [data-phase="falling"]) #prsm-field { inset: 4% 24% 20%; }
+  .prsm-stats, .prsm-instruments { gap: clamp(10px, 4vh, 20px); top: 49%; }
+  .prsm-label { font-size: 10px; margin-bottom: 3px; }
+  .prsm-stats b { font-size: 21px; }
+  .prsm-height b { font-size: 28px; }
+  .prsm-stats small, #prsm-target, #prsm-quota { font-size: 12px; }
+  #prsm-charges, .prsm-score small { display: none; }
+  #shards .prsm-gauge svg { margin: 5px 0; height: min(10vh, 48px); }
+  .prsm-instruments { width: 15vw; }
+  #prsm-angle { font-size: 15px; }
+  .prsm-next canvas { max-height: 9vh; }
+  #prsm-hint { bottom: 53px; font-size: 12px; }
+  #prsm-guide { font-size: 13px; padding-block: 16px; }
+  #prsm-guide p { margin: 9px 0; }
+  .prsm-controls { bottom: max(3px, env(safe-area-inset-bottom)); }
+  #shards:not([hidden]) ~ .site-footer { bottom: max(0px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 560px) and (max-height: 500px) {
+  #prsm-intro, #prsm-launch { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; }
+  #prsm-intro { top: 13%; }
+  #prsm-intro p { display: none; }
+  #prsm-intro h1 { width: 42dvh; }
+  #prsm-launch { bottom: 11%; }
+  #prsm-field { inset: 29% 0 24%; }
+  #shards:is([data-phase="playing"], [data-phase="falling"]) #prsm-field { inset: 13% 19% 28%; }
+  #prsm-hint { bottom: 94px; font-size: 11px; }
+  .prsm-controls { bottom: 44px; }
+  #shards { --inset: 3vw; }
+  .prsm-label { font-size: 9px; letter-spacing: .04em; }
+  .prsm-stats b { font-size: 16px; }
+  .prsm-stats small, #prsm-target, #prsm-quota { font-size: 10px; }
+  .prsm-instruments { width: 18%; }
+  .prsm-next div { gap: 1px; }
+  #prsm-summary { width: 55%; }
+  #shards #prsm-result { font-size: 25px; }
+  #shards:not([data-phase="ready"], [data-phase="playing"], [data-phase="falling"]) #prsm-field { inset: 14% 0 22% 57%; }
+}
+@media (max-height: 325px) {
+  .prsm-score, .prsm-next, #prsm-intro p, #prsm-start kbd { display: none; }
+  #prsm-intro h1 { width: min(35vw, 53dvh); }
+  #prsm-record, #prsm-cause, .prsm-choices { margin-top: 6px; font-size: 11px; }
+  #shards h2 { font-size: 25px; }
+  #shards:not([hidden]) ~ .site-footer .history-trigger span, #shards:not([hidden]) ~ .site-footer .devin-credit span:last-child { display: none; }
+}
+@media (max-height: 500px) and (max-width: 670px) {
+  #shards:not([hidden]) ~ .site-footer .history-trigger span:not(.feature-count) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #prsm-load, #prsm-needle { transition: none; }
+}
