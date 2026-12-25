@@ -3,10 +3,31 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Subak: One River, Forty Farms (v0.120.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Subak](http://localhost:5173/). Water all forty rice terraces before
+the dry season. The first open gate starts the one-minute clock.
+
+- Tap a gate or use **arrows / WASD** to select it and **Space / Enter**
+  to open or close it. Each gate serves four farms in order. Split the
+  river between gates to slow their flow. Tap a sitting duck to shoo it.
+- Close when the fourth farm turns jade, before the red ring fills.
+  Water stays in the soil. Extra water costs balance and risks a flood.
+- **P / Esc** pauses, **H** opens Help, **M** toggles sound, **L** reads
+  the selected gate and **R** retries. Switch to the 26-second Dry Wind
+  season from Help or Pause. Each mode saves best time, water balance
+  and ducks shooed on this device.
+
+Canvas 2D maps the same farms onto two painted hillside layouts. Original
+art made with Nano Banana Pro via fal.ai and custom rice and water layers.
+Web Audio synthesizes the stream, gates, ducks and gamelan-inspired bells.
+Type: Calistoga and Nunito.
+
 ## Please Wait (v0.119.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
-[Please Wait](http://localhost:5173/). Carry a battery to the socket across
+[Please Wait](http://localhost:5173/?game=please-wait). Carry a battery to the socket across
 the canyon. You have 18 seconds from the first move. Jumping off a letter
 erases it. The dots are reusable, but lose the last letter and the bridge fails.
 

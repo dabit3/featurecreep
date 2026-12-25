@@ -1,4 +1,8 @@
 export const gamePages = {
+  'subak-one-river-forty-farms': {
+    title: 'Subak: One River, Forty Farms', section: '#subak', fallback: '#sk-error',
+    icon: './subak/art/emblem.webp',
+  },
   'please-wait': {
     title: 'Please Wait', section: '#canyon', fallback: '#pw-error',
     icon: './canyon/art/flash.svg',
@@ -471,5 +475,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'please-wait';
+  return Object.hasOwn(gamePages, game) ? game : 'subak-one-river-forty-farms';
 }
