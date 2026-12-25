@@ -3524,15 +3524,27 @@
   },
   {
     "id": "overdue-moons",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Overdue Moons",
     "description": "On a library planet, the books are moons. Tow each overdue moon back to its shelf orbit before the librarian charges you in starlight. One is hiding behind another planet to dodge the fine.",
     "prompt": "library planet where the books are moons and they're all overdue. you have to tow each one back to its shelf orbit before the librarian starts charging you in starlight, and one of them is definitely hiding behind another planet to dodge the fine",
     "author": "@Lotus30114691",
     "sourceUrl": "https://x.com/Lotus30114691/status/2134455049862705481",
-    "plannedVersion": "v0.118.0",
+    "version": "v0.118.0",
     "queuedAt": "2026-12-20T21:57:00Z",
-    "startedAt": "2026-12-25T04:11:00Z"
+    "startedAt": "2026-12-25T04:11:00Z",
+    "shippedAt": "2026-12-25T04:40:10Z",
+    "screenshots": [
+      { "src": "/media/v0.118.0/orrery.webp", "alt": "Four gilded books drift around a domed library planet. A brass tug waits beside The Sun, call number 523.7." },
+      { "src": "/media/v0.118.0/tow.webp", "alt": "A glowing tractor line stretches from the tug to the green book, Voyages, on the way to shelf 910.4." },
+      { "src": "/media/v0.118.0/flank.webp", "alt": "Three books are shelved. The tug swings around the ringed planet to catch the purple volume hiding in its shadow." },
+      { "src": "/media/v0.118.0/portrait.webp", "alt": "A phone in portrait orientation shows the library above the ringed planet, with the owl librarian watching the due bell." }
+    ],
+    "video": {
+      "src": "/media/v0.118.0/overdue-moons.mp4",
+      "poster": "/media/v0.118.0/orrery.webp",
+      "caption": "Tow three books into their numbered orbits, outflank Moon Tales behind the ringed planet and return all four before the due bell."
+    }
   },
   {
     "id": "please-wait",

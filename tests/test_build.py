@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#fff3d8"', html)
+            self.assertIn('<meta name="theme-color" content="#0b1022"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,14 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Ketchup Physics · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/ketchup/art/tomato.webp"', html)
+            self.assertIn('<title>Overdue Moons · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/overdue/art/crest.webp"', html)
+            self.assertIn(f'href="{prefix}/overdue.css" data-game-style="overdue-moons"', html)
+            overdue = output / prefix.lstrip("/") / "src/features/overdue/art"
+            for image in ["crest", "title", "firmament", "library", "umbra", "tug", "sun", "compass",
+                          "saturn", "crescent", "walnut", "warden"]:
+                self.assertTrue((overdue / f"{image}.webp").is_file(), image)
+            self.assertIn(f'src="{prefix}/src/features/ketchup/art/tomato.webp"', html)
             self.assertIn(f'href="{prefix}/ketchup.css" data-game-style="ketchup-physics"', html)
             ketchup = output / prefix.lstrip("/") / "src/features/ketchup/art"
             for image in ["tomato", "sign", "dog", "bottle", "diner", "booth", "mess", "spill", "wave"]:
@@ -679,6 +685,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "overdue-moons")
+            self.assertNotIn("overdue-moons", menu)
             self.assertEqual(menu.pop(0), "ketchup-physics")
             self.assertNotIn("ketchup-physics", menu)
             self.assertEqual(menu.pop(0), "wonky-cart")
