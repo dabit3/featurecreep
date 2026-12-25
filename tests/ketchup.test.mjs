@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { advance, distance, EXIT, newOrder, primed, strike, target } from '../public/src/features/ketchup/order.js';
+import { advance, bestOf, distance, EXIT, newOrder, primed, strike, target } from '../public/src/features/ketchup/order.js';
 import { boatX, geometry } from '../public/src/features/ketchup/view.js';
 import { physicalKey, shortcut } from '../public/src/features/ketchup/controls.js';
 
@@ -108,6 +108,16 @@ test('a perfect shift chains six ribbons and rings once, regardless of the shuff
       assert.deepEqual(sounds, [...Array(6).fill('clean'), 'won']);
     }
   }
+});
+
+test('a later win preserves the best score and time from another tab or this session', () => {
+  const first = { score: 710, time: 12.93 };
+  const slower = { score: 382, time: 13.29 };
+  assert.deepEqual(bestOf(undefined, first, slower), first);
+  assert.deepEqual(bestOf(first, null, slower), first);
+  const faster = { score: 450, time: 12.89 };
+  assert.deepEqual(bestOf(slower, first, faster), { score: 710, time: 12.89 });
+  assert.deepEqual(bestOf(first, faster, { score: 735, time: 13 }), { score: 735, time: 12.89 });
 });
 
 test('the opening boat fits and no two boats overlap at the counter on touch or desktop', () => {

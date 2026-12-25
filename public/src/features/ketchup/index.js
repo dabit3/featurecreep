@@ -1,4 +1,4 @@
-import { advance, newOrder, primed, strike, target } from './order.js';
+import { advance, bestOf, newOrder, primed, strike, target } from './order.js';
 import { dinerView } from './view.js';
 import { DinerSounds } from './audio.js';
 import { bindButton, bindSmack, physicalKey, shortcut } from './controls.js';
@@ -51,7 +51,7 @@ export async function mountDiner(root) {
   const view = await dinerView(scene);
   const sound = new DinerSounds();
   sound.on = read('sound') === true;
-  const records = { classic: read('classic'), rush: read('rush') };
+  const records = {};
   let s = newOrder();
   let last = 0, clock = 0, finish = 0, painted = 0;
   let keyboard = false, restore = scene;
@@ -60,9 +60,10 @@ export async function mountDiner(root) {
   const blocked = () => document.hidden || external.some(dialog => dialog.open) || guide.open;
   const recordKey = () => s.rush ? 'rush' : 'classic';
   function best() {
-    const record = records[recordKey()];
+    const key = recordKey();
+    const record = bestOf(records[key], read(key));
     const mode = s.rush ? 'Lunch rush' : 'Classic';
-    return mode + (Number.isFinite(record?.time) ?
+    return mode + (Number.isFinite(record.time) ?
       ' bests · ' + record.score + ' pts · ' + record.time.toFixed(2) + 's' :
       ' · Finish an order to set a record.');
   }
@@ -158,11 +159,7 @@ export async function mountDiner(root) {
     sound.play(name, name === 'clean' ? 1 + s.served / 16 : 1);
     if (name === 'won') {
       const key = recordKey();
-      const record = records[key];
-      records[key] = {
-        time: Math.min(s.time, record?.time || Infinity),
-        score: Math.max(s.score, record?.score || 0),
-      };
+      records[key] = bestOf(records[key], read(key), s);
       store(key, records[key]);
     }
   }

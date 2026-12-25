@@ -7,6 +7,15 @@ const BURST = 1.46;
 const TAIL = .18;
 const FLIGHT = .105;
 
+export function bestOf(...orders) {
+  let time = Infinity, score = 0;
+  for (const order of orders) {
+    if (Number.isFinite(order?.time) && order.time > 0) time = Math.min(time, order.time);
+    if (Number.isFinite(order?.score)) score = Math.max(score, order.score);
+  }
+  return { time, score };
+}
+
 export function newOrder(rush = false, random = Math.random) {
   const pace = rush ? 1.35 : 1;
   const gaps = [2.05, 2.35, 1.94, 2.16];
