@@ -3,6 +3,28 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Homework Transfer (v0.114.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Homework Transfer](http://localhost:5173/?game=homework-transfer).
+Every word you wipe off the board lands on Mia’s homework. Clear three
+periods before the bell, including the teacher’s last-minute additions.
+
+- Drag slowly through a blue star word or hold on it. Lift when the meter
+  hits green (12–25% residue). A hard or fast wipe, or scrubbing a wet ghost
+  again, blurs the answer. Two smudged stars in one period fail it.
+- Swipe quickly on other notes for 90 points instead of 50. Chain readable
+  stars for a bonus and keep every star clear to earn an A+.
+- **Arrows / WASD** aim, **N** finds the next word, **Space** wipes gently,
+  **Shift** wipes briskly and **L** reads the board. **P / Esc** pauses,
+  **R** retries, **H** opens help and motion settings, **M** toggles sound.
+  Best grade, score and preferences are saved locally.
+
+Canvas 2D draws the ink and residue. The classroom art includes original
+illustrations made with Nano Banana Pro via fal.ai. Web Audio synthesizes
+the classroom, eraser and bell. Caveat Brush and Figtree (SIL OFL),
+Schoolbell (Apache 2.0).
+
 ## Snow Globe Mayor (v0.113.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

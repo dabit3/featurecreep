@@ -3428,15 +3428,27 @@
   },
   {
     "id": "homework-transfer",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Homework Transfer",
     "description": "Clear the whiteboard before the bell as the teacher keeps writing. Every word you erase lands on a student’s homework. Leave just enough residue to keep the important parts readable.",
     "prompt": "You’re the only eraser on a whiteboard that a teacher keeps rewriting. Every time you erase a word, that word appears on the student’s homework instead. You have to erase the entire board before the bell, but if you erase too aggressively the homework becomes unreadable and the student fails. Leave exactly the right amount of residue so the student can still read the important parts.",
     "author": "@imlmhq",
     "sourceUrl": "https://x.com/imlmhq/status/2134646200720933159",
-    "plannedVersion": "v0.114.0",
+    "version": "v0.114.0",
     "queuedAt": "2026-12-20T20:57:00Z",
-    "startedAt": "2026-12-24T23:43:01Z"
+    "startedAt": "2026-12-24T23:43:01Z",
+    "shippedAt": "2026-12-25T00:15:20Z",
+    "screenshots": [
+      { "src": "/media/v0.114.0/opening.webp", "alt": "Eight marker words on the Astronomy board, a wood and felt eraser and Mia’s blank homework with 32 seconds until the bell." },
+      { "src": "/media/v0.114.0/mid-scrub.webp", "alt": "The teacher writes Moon as the eraser leaves 20% of Gravity behind. Mia’s page has two readable stars and one smudged answer." },
+      { "src": "/media/v0.114.0/honor-roll.webp", "alt": "An A+ for all three periods with 15 seconds to spare and all seven Botany key words readable." },
+      { "src": "/media/v0.114.0/portrait.webp", "alt": "On a phone, a fast note earns 90 points and the teacher marks where the next star will go. Solar stays sharp on the sheet below." }
+    ],
+    "video": {
+      "src": "/media/v0.114.0/homework-transfer.mp4",
+      "poster": "/media/v0.114.0/opening.webp",
+      "caption": "Clear Astronomy before the bell, including the teacher’s extra word. Watch the ghosted ink on the board and each new line on Mia’s page."
+    }
   },
   {
     "id": "static-cling",

@@ -39,6 +39,14 @@ window.addEventListener('focus', refreshHistory);
 
 const game = gameForUrl(location);
 const page = gamePages[game];
+// Opt in per game: unrelated body:has() rules otherwise run on every transfer.
+// Older games still use the full cascade, including cross-game styles.
+const gameStyle = document.head.querySelector('link[data-game-style="' + game + '"]');
+if (gameStyle) {
+  for (const link of document.head.querySelectorAll('link[rel="stylesheet"]:not([data-shared])')) {
+    if (link !== gameStyle) link.disabled = true;
+  }
+}
 const games = document.querySelector('#games-menu');
 const section = document.querySelector(page.section);
 section.hidden = false;
@@ -73,7 +81,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'snow-globe-mayor') {
+  if (game === 'homework-transfer') {
+    const { mountHomework } = await import('./features/homework/index.js');
+    await mountHomework(section);
+  } else if (game === 'snow-globe-mayor') {
     const { mountFlurry } = await import('./features/flurry/index.js');
     await mountFlurry(section);
   } else if (game === 'batik-flood') {
