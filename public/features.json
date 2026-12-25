@@ -3500,15 +3500,27 @@
   },
   {
     "id": "ketchup-physics",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Ketchup Physics",
     "description": "Smack the bottle to land one squirt of ketchup on each of six hot dogs sliding down the counter. Every smack builds pressure you can’t see. Hit too hard and a wave of ketchup floods the diner.",
     "prompt": "Add Ketchup Physics. Smack the bottle: nothing, nothing, then everything. Sauce 6 hot dogs sliding down a diner counter, one squirt each. Each smack builds hidden pressure, so hit it too hard and the whole diner gets a ketchup wave.",
     "author": "@GGGODLIN",
     "sourceUrl": "https://x.com/GGGODLIN/status/2134689898817089986",
-    "plannedVersion": "v0.117.0",
+    "version": "v0.117.0",
     "queuedAt": "2026-12-20T21:42:00Z",
-    "startedAt": "2026-12-25T03:11:40Z"
+    "startedAt": "2026-12-25T03:11:40Z",
+    "shippedAt": "2026-12-25T03:37:54Z",
+    "screenshots": [
+      { "src": "/media/v0.117.0/counter.webp", "alt": "A tilted glass ketchup bottle hangs above a speckled diner counter. The first of six hot dogs approaches in a checkered paper boat." },
+      { "src": "/media/v0.117.0/ribbon.webp", "alt": "A glossy red stream zigzags across a sliding hot dog as the order ticket gets its third tomato stamp." },
+      { "src": "/media/v0.117.0/wave.webp", "alt": "A giant curl of ketchup breaks over the hot dog and splashes the pie stand, chrome napkin dispenser and checkerboard backsplash." },
+      { "src": "/media/v0.117.0/portrait.webp", "alt": "The portrait counter with a bead of ketchup at the bottle’s mouth, the first hot dog and two large smack buttons." }
+    ],
+    "video": {
+      "src": "/media/v0.117.0/ketchup-physics.mp4",
+      "poster": "/media/v0.117.0/counter.webp",
+      "caption": "Two dry taps, then a squirt. All six dogs get one ribbon each before two hard hits on the next order flood the diner."
+    }
   },
   {
     "id": "overdue-moons",

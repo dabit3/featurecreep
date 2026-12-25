@@ -1,4 +1,8 @@
 export const gamePages = {
+  'ketchup-physics': {
+    title: 'Ketchup Physics', section: '#ketchup', fallback: '#kp-error',
+    icon: './ketchup/art/tomato.webp',
+  },
   'wonky-cart': {
     title: 'Wonky Cart', section: '#wonky', fallback: '#wc-error',
     icon: './wonky/art/market.svg',
@@ -459,5 +463,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'wonky-cart';
+  return Object.hasOwn(gamePages, game) ? game : 'ketchup-physics';
 }
