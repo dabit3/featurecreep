@@ -3,6 +3,26 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Ketchup Physics (v0.117.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Ketchup Physics](http://localhost:5173/?game=ketchup-physics). Sauce all
+six moving hot dogs exactly once before they leave the diner counter.
+
+- Tap the bottle or counter, or press **Space / Enter / Z**. Two light smacks
+  build pressure. Look for the bead, then tap a third time over a bare dog.
+  Chain center shots for bonus points. A spill costs 25 points and the streak.
+- **Hard hit / X** primes a settled bottle in one go. Two hard hits or
+  smacking through a pour can send a wave across the diner.
+- **P / Esc** pauses, **H** opens help, **M** turns on sound and **R**
+  restarts. The end-of-shift ticket offers Lunch Rush at 35% higher speed.
+  Each mode keeps its own high score and fastest win on this device.
+
+Canvas 2D animates a shear-thinning jet, glossy ribbon and splashing wave
+over original diner art made with Nano Banana Pro via fal.ai. Web Audio
+synthesizes the glass, glug, splat and bell. Type: Lobster, Lilita One
+and Sofia Sans Condensed.
+
 ## Wonky Cart (v0.116.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
