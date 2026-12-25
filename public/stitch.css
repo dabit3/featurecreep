@@ -46,6 +46,7 @@ body:has(#stitch:not([hidden])) {
 #stitch button:focus-visible { outline-offset: 3px; }
 #stitch svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
 #sew-world { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; }
+#sew-world, #sew-shuttle { -webkit-tap-highlight-color: transparent; }
 #sew-frame {
   position: absolute;
   pointer-events: none;
@@ -139,6 +140,8 @@ body:has(#stitch:not([hidden])) #games-menu a[aria-current]::after { rotate: 45d
   isolation: isolate;
   min-width: clamp(195px, 19vw, 330px);
   min-height: clamp(52px, 7.8dvh, 78px);
+  padding-inline: 2em;
+  white-space: nowrap;
   margin-top: 1.7dvh;
   color: #211507;
   letter-spacing: .075em;
@@ -172,8 +175,21 @@ body:has(#stitch:not([hidden])) #games-menu a[aria-current]::after { rotate: 45d
   text-underline-offset: .38em;
 }
 #stitch .sew-link:hover { color: var(--amber); }
-#stitch:has(#sew-error:not([hidden])) :is(#sew-start, #sew-help, #sew-audio) { display: none; }
+#stitch:has(#sew-error:not([hidden])) :is(#sew-start, #sew-help, #sew-chart, #sew-audio) { display: none; }
 #sew-error a { color: var(--amber); }
+.sew-links { display: flex; justify-content: center; align-items: center; gap: clamp(14px, 2vw, 30px); }
+#stitch #sew-loading {
+  position: absolute;
+  top: 27%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--night);
+  padding: .7em 1em;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-align: center;
+  pointer-events: none;
+}
 
 #sew-hud { position: absolute; inset: 0; pointer-events: none; text-align: center; text-shadow: 0 2px 10px #01030b, 0 1px 4px black; }
 #sew-hud, #sew-ending { animation: sew-in .42s ease-out both; }
@@ -240,11 +256,12 @@ body:has(#stitch:not([hidden])) #games-menu a[aria-current]::after { rotate: 45d
 #sew-clock i { position: absolute; inset: -6px auto -6px -2px; width: 4px; background: white; box-shadow: 0 0 6px #000; }
 
 .sew-kicker { text-transform: uppercase; font: 650 clamp(13px, 1.3vw, 22px)/1.4 var(--sans); letter-spacing: .32em; color: var(--amber); }
+#stitch #sew-planet { font-size: clamp(12px, 1.05vw, 20px); letter-spacing: .15em; margin-bottom: .6em; }
 #sew-fate { margin-top: 1.6dvh; font-size: clamp(38px, min(5.7vw, 10dvh), 100px); letter-spacing: -.04em; }
 #sew-score { display: flex; width: 100%; justify-content: space-evenly; margin-block: 2dvh; }
 #sew-score dt { font: 550 clamp(11px, 1vw, 18px)/1 var(--sans); color: var(--muted); }
 #sew-score dd { color: var(--amber); margin-top: .35em; font: 400 clamp(21px, 2.2vw, 40px)/1 var(--display); }
-#sew-book {
+#sew-book, #sew-atlas {
   background: radial-gradient(ellipse at top, #20354c, #08111e 70%);
   width: min(92vw, 485px);
   max-width: none;
@@ -257,15 +274,57 @@ body:has(#stitch:not([hidden])) #games-menu a[aria-current]::after { rotate: 45d
   overflow: auto;
   touch-action: pan-y;
 }
-#sew-close { position: absolute; top: 10px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; }
-#sew-book h2 { font-size: clamp(25px, 5vmin, 36px); }
+#sew-close, #sew-exit { position: absolute; top: 10px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; }
+#sew-book h2, #sew-atlas h2 { font-size: clamp(25px, 5vmin, 36px); }
 #sew-book ol { padding: 0 0 0 1.65em; margin: 1.35em auto 1em; text-align: left; }
 #sew-book li, #sew-book p { font-size: clamp(14px, 2.2vmin, 17px); line-height: 1.4; color: var(--muted); }
 #sew-book li { padding-left: .25em; margin: 0 auto .85em; }
 #sew-book b, #sew-book li::marker { color: var(--amber); font-weight: 650; }
 #sew-book p { border-top: 1px solid var(--line); padding: 1em 0 .35em; color: var(--ink); text-wrap: balance; }
-#sew-book button:not(#sew-close) { display: block; margin-inline: auto; }
-#sew-book #sew-restart { margin-top: .5em; }
+#sew-options { margin-top: .45em; }
+#sew-atlas { width: min(95vw, 720px); border-radius: 0 38px 0 38px; }
+#stitch #sew-progress { margin-block: .7em 1.4em; font-size: clamp(11px, 1.3vw, 15px); letter-spacing: .22em; }
+#sew-worlds {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(10px, 3dvh, 30px) 6px;
+}
+#sew-worlds button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .38em;
+  font-size: clamp(12px, 1.6vw, 16px);
+  color: var(--ink);
+}
+#sew-worlds button::before {
+  content: '';
+  width: min(100%, 14vw, 104px);
+  aspect-ratio: 1;
+  background: url('./src/features/stitch/art/chart.webp') calc(var(--slot) * 100% / 9) center / 1000% 100%;
+}
+#sew-worlds button:disabled::before { filter: grayscale(.7) brightness(.62); }
+#sew-worlds button:not(:disabled):is(:hover, :focus-visible)::before { filter: drop-shadow(0 0 9px #ffe3a880); }
+#sew-worlds strong { font: 400 1.15em/1.1 var(--display); }
+#sew-worlds span { font-size: .88em; color: var(--amber); }
+#sew-worlds button:disabled, #sew-worlds button:disabled span { color: #a1b3c5; }
+@media (max-width: 590px) and (min-height: 451px), (max-width: 515px) {
+  #sew-atlas { padding-inline: 14px; }
+  #sew-worlds { grid-template-columns: 1fr 1fr; gap: min(1.6dvh, 15px) 8px; }
+  #sew-worlds button {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    align-content: center;
+    justify-items: start;
+    text-align: left;
+    gap: 0 .5em;
+    font-size: clamp(12px, 3.5vw, 16px);
+    min-height: 48px;
+  }
+  #sew-worlds button::before { grid-row: 1 / 3; width: min(14vw, 9dvh); }
+  #sew-worlds strong { align-self: end; }
+  #sew-worlds span { align-self: start; margin-top: .32em; }
+}
 
 body:has(#stitch:not([hidden])) .site-footer { color: var(--muted); bottom: max(1.4dvh, env(safe-area-inset-bottom)); }
 body:has(#stitch:not([hidden])) :is(.version, .feature-count, .devin-credit, .history-trigger) { font: 500 clamp(13px, 1.02vw, 18px)/1 var(--sans); }
@@ -303,7 +362,7 @@ body:has(#stitch:not([hidden])) #history-title { text-transform: none; font-weig
   }
   #sew-dock::after { transform: rotate(180deg); }
   #sew-dock #sew-start { margin: 0; }
-  #sew-cover #sew-help { position: absolute; right: calc(var(--edge) + 60px); top: var(--mast); min-height: 44px; }
+  #sew-cover .sew-links { position: absolute; right: calc(var(--edge) + 60px); top: var(--mast); min-height: 44px; }
   #sew-ending { inset: 50% auto auto 25%; width: min(37vw, 66dvh); transform: translate(-50%, -50%); }
 }
 @media (max-aspect-ratio: 11/10) {
@@ -324,9 +383,10 @@ body:has(#stitch:not([hidden])) #history-title { text-transform: none; font-weig
   #stitch[data-view="play"] #sew-frame { top: 44%; width: min(58vw, 31dvh); }
   #sew-gauge, #sew-control { left: 50%; width: 94%; }
   #sew-gauge { top: 15%; }
+  #stitch #sew-planet { margin-bottom: .1em; }
   #sew-round, #sew-seal { display: inline; font-size: clamp(18px, 3.3dvh, 32px); vertical-align: middle; }
   #sew-seal { padding-left: 3vw; font-size: clamp(13px, 2dvh, 19px); }
-  #sew-selvedge { position: absolute; top: 100%; margin: 1.3dvh 0 0; width: 45%; left: 27.5%; }
+  #sew-selvedge { position: absolute; top: 100%; margin: 1dvh 0 0; width: 45%; left: 27.5%; }
   #sew-control { top: 79%; }
   #sew-shuttle { width: min(82vw, 420px); height: clamp(64px, 10.8dvh, 110px); aspect-ratio: auto; border-radius: 50%; gap: .45dvh; }
   #stitch #sew-shuttle svg { display: none; }
@@ -362,9 +422,12 @@ body:has(#stitch:not([hidden])) #history-title { text-transform: none; font-weig
   #sew-book ol { margin-block: .8em; }
   #sew-book li { margin-bottom: .45em; }
 }
+@media (max-height: 690px) and (max-aspect-ratio: 11/10) {
+  #sew-cover .sew-launch { top: 67%; }
+}
 @media (max-height: 650px) and (max-aspect-ratio: 11/10) {
   #stitch[data-view="end"] #sew-frame { top: 40%; width: min(62vw, 32dvh); }
-  #sew-ending .sew-launch { top: 61%; }
+  #sew-ending .sew-launch { top: 59%; }
 }
 @media (max-height: 540px) and (max-aspect-ratio: 11/10) {
   #sew-cover h1, #sew-epilogue { top: max(68px, 17%); }
@@ -387,7 +450,8 @@ body:has(#stitch:not([hidden])) #history-title { text-transform: none; font-weig
   #sew-story { align-self: end; }
   #sew-score { align-self: start; }
   #sew-score dt { font-size: 11px; }
-  #stitch .sew-launch .sew-gilt { min-width: min(46vw, 186px); margin: 0; }
+  #stitch .sew-launch .sew-gilt { min-width: min(46vw, 186px); margin: 0; padding-inline: 1.3em; font-size: 12px; }
+  .sew-launch .sew-links { gap: 7px; }
   #stitch .sew-launch .sew-link { font-size: 14px; }
 }
 @media (max-height: 440px) and (max-aspect-ratio: 11/10) {
@@ -406,6 +470,9 @@ body:has(#stitch:not([hidden])) #history-title { text-transform: none; font-weig
   #sew-cover h1 { top: max(15.6%, 46px + 5dvh); width: min(78vw, 91dvh); }
   #sew-frame { width: min(38vw, 62dvh); }
   #sew-gauge { left: 14%; }
+  #stitch #sew-planet { letter-spacing: .07em; }
+  #sew-selvedge { width: 18vw; }
+  #sew-selvedge i { width: min(1.4vw, 12px); }
   #sew-control { left: 86%; width: 26%; }
   #sew-shuttle { width: min(23vw, 40dvh); gap: 1.8dvh; }
   #sew-guide, #sew-seal { font-size: 14px; }
@@ -422,11 +489,29 @@ body:has(#stitch:not([hidden])) #history-title { text-transform: none; font-weig
   body:has(#stitch:not([hidden])) :is(.version, .feature-count, .devin-credit, .history-trigger) { font-size: clamp(10px, 1.88vw, 13px); }
   #stitch .sew-link { min-height: 36px; font-size: 14px; }
   #stitch .sew-gilt { min-width: 174px; }
+  #sew-cover .sew-links { gap: 10px; right: calc(var(--edge) + 49px); }
+  #sew-cover .sew-links .sew-link { font-size: 13px; }
+  #sew-atlas { padding: 12px; }
+  #stitch #sew-progress { margin-block: .5em 1em; }
+  #sew-worlds { gap: 8px 4px; }
+  #sew-worlds button::before { width: min(13vw, 16dvh); }
   #sew-round { font-size: clamp(16px, 3vw, 22px); }
   #sew-score dd { margin-top: .2em; }
   #sew-book { width: min(90vw, 630px); border-radius: 22px; padding: 12px 26px; }
   #sew-book p { padding-block: .45em; }
   #sew-book ol { margin-block: .45em; }
   #sew-book li { margin-bottom: .35em; }
-  #sew-book button:not(#sew-close) { display: inline-block; margin: 0 8px; }
+  #sew-actions { display: flex; justify-content: center; align-items: center; gap: 24px; }
+  #sew-options { margin: 0; }
+  #stitch #sew-book #sew-return { min-width: 140px; min-height: 42px; margin: 0; }
+}
+@media (max-height: 510px) {
+  #sew-book form { display: flex; flex-direction: column; }
+  #sew-book #sew-book-title { order: -2; }
+  #sew-actions { order: -1; margin-block: .45em; }
+  #sew-book ol { margin-top: .2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sew-hud, #sew-ending { animation: none; }
+  #stitch .sew-gilt { transition: none; }
 }

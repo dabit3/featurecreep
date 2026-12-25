@@ -1,10 +1,18 @@
 import { along, clamp, polar, smooth } from './flight.js';
+import { planets } from './planets.js';
 
-export async function loadArt() {
-  const art = {};
-  await Promise.all(['plates', 'mantle', 'whole', 'needle', 'needle-small', 'shards'].map(async name => {
+function texture(planet, name) {
+  const prefix = planet === planets[0] ? '' : planet.name.toLowerCase() + '-';
+  return new URL('./art/' + prefix + name + '.webp', import.meta.url).href;
+}
+
+export async function loadArt(planet = planets[0]) {
+  const art = { planet, halo: light(...planet.color) };
+  const files = ['plates', 'whole'];
+  if (planet === planets[0]) files.push('mantle', 'needle', 'needle-small', 'shards');
+  await Promise.all(files.map(async name => {
     const image = new Image();
-    image.src = new URL('./art/' + name + '.webp', import.meta.url);
+    image.src = texture(planet, name);
     await image.decode();
     art[name] = image;
   }));
@@ -27,7 +35,6 @@ function light(r, g, b) {
 export const ice = light(51, 196, 255);
 export const sun = light(255, 157, 53);
 const melt = light(255, 64, 5);
-const frost = light(59, 127, 250);
 const white = light(255, 255, 239);
 export const shade = light(0, 4, 12);
 
@@ -64,7 +71,7 @@ export function globe(c, art, gap, time, healed, core) {
   const hot = (1 - healed) * (.75 + Math.cos(time * 2.8) * .12);
   const offset = 1020 / 944;
   const size = 2048 / 944;
-  glow(c, frost, -.55 - gap, -.45, 1.34, .65);
+  glow(c, art.halo, -.55 - gap, -.45, 1.34, .65);
   glow(c, ice, .36, .1, 2.2, healed * .61);
   if (healed < 1) {
     glow(c, melt, .03, 0, .68, hot, 1.68);

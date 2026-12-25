@@ -1,3 +1,5 @@
+import { planets } from './planets.js';
+
 export const Hz = 120;
 export const orbit = 1.42;
 export const pullTime = 2;
@@ -14,31 +16,26 @@ export function smooth(x) {
   return t * t * (3 - 2 * t);
 }
 
-// In planet radii: center of the fault, half-rise of the stitch, radius of its eyes.
-const rows = [
-  [.032, -.67, .075, .166],
-  [-.034, -.34, -.095, .151],
-  [-.056, 0, .105, .137],
-  [-.05, .34, -.087, .125],
-  [.012, .67, .064, .115],
-];
-export const stitches = rows.length;
-export const gapAt = count => .207 - count * .033;
+export const stitches = planets[0].rows.length;
+export const gapAt = (count, total = stitches) => .207 - .165 * count / total;
 
-export function seam(index, gap) {
-  const [x, y, dy] = rows[index];
+export function seam(index, gap, planet = planets[0]) {
+  const [x, y, dy] = planet.rows[index];
   return [{ x: x - .205 - gap, y: y - dy }, { x: x + .205 + gap, y: y + dy }];
 }
 
-function makeTarget(index) {
-  const final = index === stitches;
-  const eyes = final ? [{ x: -.052, y: 0 }] : seam(index, gapAt(index));
+function makeTarget(planet, level, index) {
+  const total = planet.rows.length;
+  const final = index === total;
+  const gap = gapAt(index, total);
+  const eyes = final ? [{ x: -.052, y: 0 }] : seam(index, gap, planet);
   if (index % 2) eyes.reverse();
   const axis = final ? Math.PI - .74 : heading(...eyes);
-  const aperture = final ? .177 : rows[index][3];
+  const progress = index / (total - 1);
+  const radius = final ? .177 : level === 0 ? [.166, .151, .137, .125, .115][index] : mix(.166, .115, progress);
+  const aperture = radius * (1 - .022 * level);
   const forward = polar(axis, 1);
-  const normal = polar(axis + Math.PI / 2, 1);
-  const reach = final ? .89 : Math.hypot(.205 + gapAt(index), rows[index][2]) + .125 + index * .055;
+  const reach = final ? .89 : Math.hypot(.205 + gap, planet.rows[index][2]) + .125 + progress * .22;
   const focus = along(eyes[0], forward, reach);
   // Intersect the two sight lines grazing the first eye with the orbit.
   // The second eye is closer to the focus, so a clear shot threads both.
@@ -47,12 +44,21 @@ function makeTarget(index) {
   }
   const spread = Math.atan(aperture / reach);
   return {
-    index, final, eyes, axis, aperture, forward, normal, focus, reach,
+    index, final, eyes, axis, aperture, forward, focus, reach,
     start: launch(axis - spread), center: launch(axis), end: launch(axis + spread),
   };
 }
 
-export const targets = Array.from({ length: stitches + 1 }, (_, i) => makeTarget(i));
+const routes = planets.map((planet, level) =>
+  Array.from({ length: planet.rows.length + 1 }, (_, i) => makeTarget(planet, level, i)));
+export const targets = routes[0];
+
+function orbitDirection(planet, index) {
+  return planet.course === 'reverse' || (planet.course === 'alternate' && index % 2) ? -1 : 1;
+}
+
+export const windStart = 1.65;
+export const windEnd = .24;
 
 export function sight(target, angle) {
   const start = polar(angle, orbit);
@@ -63,7 +69,7 @@ export function sight(target, angle) {
   return { start, bearing, error, hit: error <= 1 + 1e-9 };
 }
 
-function trajectory(target, angle) {
+function trajectory(target, angle, planet, route) {
   const shot = sight(target, angle);
   const direction = polar(shot.bearing, 1);
   const crossings = target.eyes.map(eye =>
@@ -71,13 +77,18 @@ function trajectory(target, angle) {
   const length = crossings.at(-1) + .23;
   const bend = along(shot.start, direction, length);
   const exit = Math.atan2(shot.start.y, shot.start.x);
-  const returnAngle = 2 * shot.bearing - exit + Math.PI + .8;
-  return { ...shot, direction, crossings, length, bend, returnAngle, passed: 0 };
+  const next = target.index + (shot.hit && !target.final ? 1 : 0);
+  const sense = orbitDirection(planet, next);
+  const center = route[next].center;
+  let returnAngle = 2 * shot.bearing - exit + Math.PI + sense * .8;
+  // Carry the swing beyond the gate rather than re-entering on top of it.
+  if (Math.abs(turn(returnAngle - center)) < .95) returnAngle = center + sense * .95;
+  return { ...shot, direction, crossings, length, bend, returnAngle, sense, passed: 0 };
 }
 
-function swing(p, velocity, angle, t) {
+function swing(p, velocity, angle, t, sense) {
   const end = polar(angle, orbit);
-  const tangent = polar(angle + Math.PI / 2, 1.03);
+  const tangent = polar(angle + sense * Math.PI / 2, 1.03);
   const t2 = t * t, t3 = t2 * t;
   function coordinate(k) {
     return p[k] + (end[k] - p[k]) * (3 * t2 - 2 * t3) +
@@ -95,8 +106,13 @@ const swingTime = .78;
 const perfect = .22;
 
 export class Flight {
-  constructor(cue = () => {}) {
+  constructor(cue = () => {}, level = 0) {
     this.cue = cue;
+    this.level = level;
+    this.planet = planets[level];
+    this.stitches = this.planet.rows.length;
+    this.roll = this.planet.tilt;
+    this.tideTime = 0;
     this.time = 0;
     this.holding = false;
     this.misses = 0;
@@ -104,18 +120,41 @@ export class Flight {
     this.gap = gapAt(0);
     this.phase = 'orbit';
     this.ticks = 0;
-    this.angle = targets[0].center - 2.38;
-    this.speed = .81;
-    this.pose = { ...polar(this.angle, orbit), bearing: this.angle + Math.PI / 2 };
-    this.target = targets[0];
+    this.target = routes[level][0];
+    this.angle = this.target.center - this.sense * 2.38;
+    this.speed = this.pace;
+    this.pose = { ...polar(this.angle, orbit), bearing: this.angle + this.sense * Math.PI / 2 };
     this.locked = false;
     this.centered = false;
     this.ending = null;
   }
 
   get age() { return this.ticks / Hz; }
+  get sense() { return orbitDirection(this.planet, this.target.index); }
+  get pace() { return .81 + this.level * .071 + .615 * this.target.index / this.stitches; }
   get closed() { return 1 - this.gap / gapAt(0); }
   get clear() { return this.phase === 'pull' && this.ticks >= Hz; }
+  // Red hazards eat into the physical sight line, but never cover the diamond.
+  // Drawing, locking and releasing all use the same interval.
+  get arc() {
+    const { guard } = this.planet;
+    if (!guard) return this.target;
+    const { start, center, end, index } = this.target;
+    const wave = Math.sin(this.age * (2.8 + this.level * .23) + index);
+    const bite = guard === 'edge' ? index % 2 : .5 + .5 * wave;
+    const depth = guard === 'edge' ? .30 : .42;
+    const left = guard === 'pulse' ? Math.min(.14 + .18 * bite, 1 - .26 / (end - start)) : depth * bite;
+    const right = guard === 'pulse' ? left : depth * (1 - bite);
+    return { start: mix(start, center, left), end: mix(end, center, right) };
+  }
+
+  get blocked() {
+    if (!this.planet.guard) return false;
+    const { start, end } = this.arc;
+    const a = this.target.center + turn(this.angle - this.target.center);
+    return (a >= this.target.start && a < start) || (a <= this.target.end && a > end);
+  }
+
   get accuracy() {
     const hits = this.marks.reduce((sum, mark) => sum + mark, 0);
     return Math.round(100 * hits / Math.max(1, this.marks.length + this.misses));
@@ -146,12 +185,17 @@ export class Flight {
   release() {
     if (!this.holding) return;
     this.holding = false;
-    const delta = turn(this.angle - this.target.center);
+    if (this.blocked) {
+      this.misses++;
+      this.cue('burn', this.pose);
+      return;
+    }
+    const delta = this.sense * turn(this.angle - this.target.center);
     if (Math.abs(delta) > .52) {
       this.miss(delta);
       return;
     }
-    this.shot = trajectory(this.target, this.angle);
+    this.shot = trajectory(this.target, this.angle, this.planet, routes[this.level]);
     this.enter('dive');
     this.cue('dive', this.pose);
   }
@@ -162,25 +206,34 @@ export class Flight {
   }
 
   coast() {
-    const delta = turn(this.angle - this.target.center);
+    const delta = this.sense * turn(this.angle - this.target.center);
     const distance = Math.abs(delta);
     // Ease into the sight line, but accelerate away from a missed window.
-    const focus = mix(.36, 1.95, smooth((distance - .4) / (delta < 0 ? .84 : .36)));
-    const speed = (.81 + this.target.index * .123) * (this.holding ? focus : 1);
+    const focus = mix(.36 + .01 * this.level, 1.95, smooth((distance - .4) / (delta < 0 ? .84 : .36)));
+    const gust = (this.planet.wind ?? 0) * smooth((windStart + delta) / .5) * smooth((-delta - windEnd) / .5);
+    const speed = this.pace * (this.holding ? focus : 1) * (1 + gust);
     this.speed += (speed - this.speed) * (this.holding ? .22 : .057);
-    this.angle += this.speed / Hz;
+    this.angle += this.sense * this.speed / Hz;
+    if (this.planet.tide) {
+      // Planet-local coordinates: carry the orbiting ship past the moving rift.
+      this.tideTime += 1 / Hz;
+      const roll = this.planet.tilt + this.planet.tide * Math.sin(this.tideTime * 1.2);
+      this.angle -= roll - this.roll;
+      this.roll = roll;
+    }
     const aim = sight(this.target, this.angle);
-    const tangent = this.angle + Math.PI / 2;
+    const tangent = this.angle + this.sense * Math.PI / 2;
     const bank = smooth((.92 - distance) / .4);
     this.pose = { ...aim.start, bearing: tangent + bank * turn(aim.bearing - tangent) };
-    if (!this.locked && aim.hit) this.cue('lock', this.pose);
-    this.locked = aim.hit;
+    const locked = aim.hit && !this.blocked;
+    if (!this.locked && locked) this.cue('lock', this.pose);
+    this.locked = locked;
     this.centered = aim.error < perfect;
   }
 
   rejoin() {
     this.angle = this.shot.returnAngle;
-    this.target = targets[this.marks.length];
+    this.target = routes[this.level][this.marks.length];
     this.speed = 1.03 / (swingTime * orbit);
     this.enter('orbit');
   }
@@ -211,12 +264,12 @@ export class Flight {
         this.marks.push(1 - s.error * .5);
         this.cue(s.error < perfect ? 'perfect' : 'stitch', this.target.eyes[1]);
       } else {
-        this.miss(turn(this.angle - this.target.center));
+        this.miss(this.sense * turn(this.angle - this.target.center));
       }
     }
     const t = clamp((this.age - s.length / diveSpeed) / swingTime);
-    this.pose = swing(s.bend, polar(s.bearing, diveSpeed * swingTime), s.returnAngle, t);
-    if (s.hit) this.gap = mix(gapAt(this.target.index), gapAt(this.marks.length), smooth(t * 1.45));
+    this.pose = swing(s.bend, polar(s.bearing, diveSpeed * swingTime), s.returnAngle, t, s.sense);
+    if (s.hit) this.gap = mix(gapAt(this.target.index, this.stitches), gapAt(this.marks.length, this.stitches), smooth(t * 1.45));
     if (t >= 1) this.rejoin();
   }
 
@@ -231,7 +284,7 @@ export class Flight {
       return;
     }
     if (this.ticks === Hz) this.cue('clear', this.pose);
-    this.pose = swing(this.surface, s.direction, s.returnAngle, this.age - 1);
+    this.pose = swing(this.surface, s.direction, s.returnAngle, this.age - 1, s.sense);
     if (this.age >= pullTime) {
       this.misses++;
       this.cue('slip', this.pose);
@@ -241,12 +294,12 @@ export class Flight {
 
   close() {
     const t = smooth(this.age / 1.25);
-    this.gap = gapAt(stitches) * (1 - t);
+    this.gap = gapAt(this.stitches, this.stitches) * (1 - t);
     const p = this.pullFrom;
     if (this.ending === 'core') {
       this.pose = { x: p.x * (1 - t), y: p.y * (1 - t), bearing: p.bearing + t * Math.PI };
     } else {
-      this.pose = swing(p, polar(p.bearing, 1.2), this.shot.returnAngle + 1.48, t);
+      this.pose = swing(p, polar(p.bearing, 1.2), this.shot.returnAngle + this.sense * 1.48, t, this.sense);
     }
     if (this.age >= 2) {
       this.enter('won');

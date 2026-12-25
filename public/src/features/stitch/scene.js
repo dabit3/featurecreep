@@ -1,6 +1,22 @@
-import { clamp, gapAt, Hz, mix, polar, smooth, stitches, tau } from './flight.js';
+import { clamp, gapAt, Hz, mix, polar, smooth, tau } from './flight.js';
 import { fragments, glint, globe, glow, ice, needle, silk, stroke, sun, tail } from './materials.js';
 import { gates, pullLine, track, weave } from './weave.js';
+
+function rings(c, planet) {
+  if (!planet.ring) return;
+  c.save();
+  c.rotate(planet.ring);
+  c.scale(1, .28);
+  c.globalCompositeOperation = 'lighter';
+  const color = 'rgb(' + planet.color + ')';
+  for (const [r, width, alpha] of [[1.25, .18, .1], [1.23, .068, .26], [1.3, .01, .55], [1.34, .015, .32]]) {
+    c.beginPath();
+    c.arc(0, 0, r, 0, tau);
+    c.globalAlpha = alpha;
+    stroke(c, width, color);
+  }
+  c.restore();
+}
 
 function cover(c, art, time) {
   const rise = Math.sin(.78 * time);
@@ -13,7 +29,7 @@ function cover(c, art, time) {
   c.ellipse(0, 0, 1.58, .64, -.8, 0, tau);
   silk(c, .006);
   globe(c, art, .19, time, 0, false);
-  weave(c, .19, 3);
+  weave(c, .19, 3, art.planet);
   fragments(c, art.shards, time, 1, true);
   c.beginPath();
   c.ellipse(0, 0, 1.58, .64, -.8, 0, Math.PI);
@@ -30,7 +46,7 @@ function cover(c, art, time) {
 function verdict(c, art, flight, time, t) {
   const core = flight.ending === 'core';
   c.save();
-  c.rotate((core ? -.28 : .34) * t);
+  c.rotate(mix(flight.roll, core ? -.28 : .34, t));
   if (!core) {
     c.save();
     c.globalAlpha = t;
@@ -63,7 +79,7 @@ function verdict(c, art, flight, time, t) {
     const end = tail(ship, length);
     c.save();
     c.globalAlpha = t;
-    weave(c, 0, stitches);
+    weave(c, 0, flight.stitches, flight.planet);
     c.beginPath();
     c.ellipse(0, 0, 1.51, .54, -.63, 0, Math.PI);
     c.bezierCurveTo(-1.55, .48, .08, 1.31, end.x, end.y);
@@ -150,7 +166,7 @@ export class Scene {
   resize(at) {
     this.camera = at === undefined ? null : { at, x: this.x, y: this.y, radius: this.radius };
     const { width, height } = this.canvas.getBoundingClientRect();
-    this.setResolution(width, height, 2900000);
+    this.setResolution(width, height, this.budget ?? 2900000);
     this.frames = this.slowFrames = 0;
     const frame = this.frame.getBoundingClientRect();
     this.radius = frame.width / 2;
@@ -167,18 +183,19 @@ export class Scene {
   }
 
   pace(elapsed) {
-    // If supersampling costs us every other frame, favor the timing window.
-    if (this.ratio <= 1 || this.frames >= 45) return;
+    // Large displays can miss every other frame even below 1x device scale.
+    if (this.canvas.width * this.canvas.height <= 1260000 || this.frames >= 30) return;
     if (elapsed > .026) this.slowFrames++;
-    if (++this.frames === 45 && this.slowFrames > 22) {
+    if (++this.frames === 30 && this.slowFrames >= 12) {
       const { width, height } = this.canvas.getBoundingClientRect();
-      this.setResolution(width, height, Math.max(width * height, 1450000));
+      this.budget = 1250000;
+      this.setResolution(width, height, this.budget);
     }
   }
 
   cue(name, p, time) {
     if (name === 'perfect' || name === 'stitch') this.tension = time;
-    const tint = ['early', 'late', 'slip', 'core', 'lock'].includes(name) ? sun : ice;
+    const tint = ['early', 'late', 'slip', 'burn', 'core', 'lock'].includes(name) ? sun : ice;
     const size = ['core', 'escape'].includes(name) ? 1.62 : name === 'perfect' ? .95 : .44;
     this.events.push({ ...p, time, tint, size });
   }
@@ -196,12 +213,13 @@ export class Scene {
     const healed = phase === 'closing' ? smooth((age - .62) / .65) : 0;
     const tension = smooth((flight.time - this.tension) / .46);
     fragments(c, art.shards, time, .9 * (1 - healed), false);
+    c.rotate(flight.roll);
     globe(c, art, gap, time, healed, ending === 'core');
     embers(c, time, gap);
     c.save();
     c.globalAlpha = 1 - healed;
     track(c, flight, time, 1 / this.radius);
-    weave(c, gap, marks.length, tension);
+    weave(c, gap, marks.length, flight.planet, tension);
     gates(c, flight, false, time);
     c.restore();
     const end = tail(pose, length);
@@ -210,6 +228,13 @@ export class Scene {
     const color = phase === 'pull' ? (flight.clear ? ice : sun) : flight.locked ? sun : ice;
     glow(c, color, pose.x, pose.y, .33, flight.locked ? .91 : .49);
     needle(c, art['needle-small'], pose, length, time, phase === 'dive' ? 1 : .52, color === sun);
+    if (phase === 'orbit') {
+      c.beginPath();
+      c.arc(pose.x, pose.y, .031, 0, tau);
+      stroke(c, .02, '#071323');
+      c.fillStyle = flight.locked ? '#ffda75' : flight.blocked ? '#ff506a' : '#ceffff';
+      c.fill();
+    }
     gates(c, flight, true, time);
     this.events = this.events.filter(event => event.time + .59 > flight.time);
     for (const event of this.events) ripple(c, event, (flight.time - event.time) / .59, this.reduced.matches);
@@ -227,6 +252,7 @@ export class Scene {
     c.setTransform(radius * ratio, 0, 0, radius * ratio, x * ratio, y * ratio);
     c.lineJoin = 'round';
     c.lineCap = 'round';
+    rings(c, art.planet);
     if (view === 'cover') {
       cover(c, art, time);
       embers(c, time, gapAt(0));

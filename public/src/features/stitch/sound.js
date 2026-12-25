@@ -2,17 +2,20 @@
 export class Strings {
   on = false;
 
-  toggle() {
+  toggle(paused) {
     if (!window.AudioContext) return;
     if (!this.context) {
-      this.context = new AudioContext();
+      try {
+        this.context = new AudioContext();
+      } catch { return; }
       this.output = this.context.createGain();
+      this.output.gain.value = 0;
       this.output.connect(this.context.destination);
     }
     this.on = !this.on;
     if (this.on) this.context.resume().catch(() => {});
-    this.mute(!this.on);
-    this.play('launch');
+    this.mute(paused);
+    if (!paused) this.play('launch');
   }
 
   mute(paused) {
@@ -42,7 +45,7 @@ export class Strings {
       note(pitch, duration, .31, delay);
       note(pitch * 2.002, duration * .45, .095, delay);
     };
-    const root = [220, 247, 277, 330, 370, 440][row];
+    const root = [220, 247, 277, 330, 370, 440, 494, 554, 659][row];
     if (name === 'launch') [220, 330, 554].forEach((v, i) => pluck(v, .08 * i));
     if (name === 'lock') pluck(root * 2, 0, .35);
     if (name === 'dive') note(490, .45, .32, 0, 67);
@@ -53,6 +56,10 @@ export class Strings {
       if (name === 'perfect') pluck(root * 2, .15);
     }
     if (['late', 'early', 'slip'].includes(name)) note(233, .41, .42, 0, 94);
+    if (name === 'burn') {
+      note(360, .18, .32, 0, 105);
+      note(290, .23, .25, .09, 78);
+    }
     if (name === 'threaded') note(90, 1.1, .5, 0, 440);
     if (name === 'clear') pluck(880, 0, .65);
     if (name === 'core' || name === 'escape') {

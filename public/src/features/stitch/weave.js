@@ -1,5 +1,6 @@
-import { along, clamp, mix, orbit, polar, seam, sight, smooth, stitches, tau, turn } from './flight.js';
+import { along, clamp, mix, orbit, polar, seam, sight, smooth, tau, turn, windEnd, windStart } from './flight.js';
 import { glint, glow, ice, shade, silk, stroke, sun } from './materials.js';
+import { planets } from './planets.js';
 
 function diamond(c, p, r, fill) {
   c.beginPath();
@@ -13,9 +14,55 @@ function diamond(c, p, r, fill) {
   c.fill();
 }
 
+function wind(c, center, sense, time) {
+  c.save();
+  c.rotate(center);
+  c.scale(1, sense);
+  c.beginPath();
+  c.arc(0, 0, orbit - .09, -windStart, -windEnd);
+  stroke(c, .076, '#0acdf222');
+  stroke(c, .013, '#60ccff73');
+  for (let i = 0; i < 8; i++) {
+    const t = (i / 8 + time * .55) % 1;
+    c.save();
+    c.rotate(mix(-windStart, -windEnd, t));
+    c.globalAlpha *= Math.sin(t * Math.PI);
+    c.beginPath();
+    c.moveTo(orbit - .123, -.034);
+    c.lineTo(orbit - .09, .015);
+    c.lineTo(orbit - .057, -.034);
+    stroke(c, .016, '#a5f5ff');
+    c.restore();
+  }
+  c.restore();
+}
+
+function thorns(c, start, end) {
+  if (end <= start) return;
+  c.beginPath();
+  c.arc(0, 0, orbit, start, end);
+  stroke(c, .13, '#fd20403b');
+  stroke(c, .065, '#d92a44');
+  stroke(c, .022, '#ffac98');
+  c.beginPath();
+  for (let i = 0; i < 3; i++) {
+    const a = mix(start, end, i / 3);
+    const b = mix(start, end, (i + 1) / 3);
+    const tip = polar((a + b) / 2, orbit + .09);
+    const base = polar(a, orbit);
+    const back = polar(b, orbit);
+    c.moveTo(base.x, base.y);
+    c.lineTo(tip.x, tip.y);
+    c.lineTo(back.x, back.y);
+  }
+  c.fillStyle = '#ff405f';
+  c.fill();
+  stroke(c, .008, '#ffaba2');
+}
+
 export function track(c, flight, time, px) {
-  const { target, angle, holding, locked, phase } = flight;
-  const { start, end, center } = target;
+  const { target, angle, holding, locked, phase, sense } = flight;
+  const { center } = target;
   c.save();
   c.beginPath();
   c.arc(0, 0, orbit, 0, tau);
@@ -30,6 +77,10 @@ export function track(c, flight, time, px) {
   }
   stroke(c, Math.max(.004, px), '#b4d2df82');
   if (phase === 'orbit') {
+    const { start, end } = flight.arc;
+    if (flight.planet.wind) wind(c, center, sense, time);
+    thorns(c, target.start, start);
+    thorns(c, end, target.end);
     const pulse = locked ? 1 : .55 + Math.sin(3.7 * time) * .2;
     c.beginPath();
     c.arc(0, 0, orbit, start, end);
@@ -52,10 +103,12 @@ export function track(c, flight, time, px) {
     diamond(c, mid, flight.centered ? .084 : .061, '#fff8db');
     const next = turn(center - angle);
     if (next > .57 || next < -.6) {
-      const arrow = polar(angle + .34, orbit);
+      const ahead = angle + sense * .34;
+      const arrow = polar(ahead, orbit);
       c.save();
       c.translate(arrow.x, arrow.y);
-      c.rotate(angle + .34);
+      c.rotate(ahead);
+      c.scale(1, sense);
       c.beginPath();
       c.moveTo(-.033, -.023);
       c.lineTo(0, .012);
@@ -81,7 +134,7 @@ export function track(c, flight, time, px) {
       c.moveTo(aim.start.x, aim.start.y);
       c.lineTo(projected.x, projected.y);
       stroke(c, .03, '#04192d66');
-      stroke(c, .011, locked ? '#fff8b6' : '#a2f9ff');
+      stroke(c, .011, locked ? '#fff8b6' : flight.blocked ? '#ff5965' : '#a2f9ff');
     }
   }
   c.restore();
@@ -112,11 +165,11 @@ function stud(c, p, radius) {
   c.restore();
 }
 
-export function weave(c, gap, count, tension = 1) {
-  for (let i = 0; i < stitches; i++) {
-    const [a, b] = seam(i, gap);
+export function weave(c, gap, count, planet = planets[0], tension = 1) {
+  for (let i = 0; i < planet.rows.length; i++) {
+    const [a, b] = seam(i, gap, planet);
     const done = i < count;
-    for (const p of [a, b]) stud(c, p, done ? .054 : .026);
+    for (const p of [a, b]) stud(c, p, done ? (planet.rows.length > 6 ? .045 : .054) : .026);
     if (!done) continue;
     const sag = (i % 2 ? -1 : 1) * (i === count - 1 ? mix(.29, .066, tension) : .066);
     const mx = (a.x + b.x) * .5;
@@ -144,7 +197,7 @@ export function gates(c, flight, front, time) {
   if (phase === 'dive' && shot.settled) return;
   const { axis, eyes, aperture, final } = target;
   if (final && !front) {
-    const a = seam(2, flight.gap)[0];
+    const a = seam(flight.stitches - 1, flight.gap, flight.planet)[0];
     c.beginPath();
     c.moveTo(a.x, a.y);
     c.quadraticCurveTo(a.x - .036, .2, eyes[0].x + .1, .14);
