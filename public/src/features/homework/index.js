@@ -80,7 +80,8 @@ export async function mountHomework(root) {
 
   function updateSheet() {
     const submitted = day.sheet.filter(w => w.star).length;
-    label(el.words, day.left + (day.left === 1 ? ' word left' : ' words left'));
+    const left = day.left;
+    label(el.words, !left && day.warning ? 'More ink soon' : left + (left === 1 ? ' word left' : ' words left'));
     label(el.readable, submitted ? (submitted - day.mistakes) + '/' + submitted : '—');
     label(el.mistakes, day.mistakes + '/2');
     label(el.score, String(day.score));

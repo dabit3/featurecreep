@@ -215,10 +215,9 @@ export class SchoolDay {
     this.report('transfer', word);
     this.checkGrade();
     if (this.phase !== 'playing') return;
-    if (!this.left) {
+    if (!this.left && this.written === this.lesson.rewrites.length) {
       this.score += Math.ceil(this.remaining) * 10;
       this.phase = this.index === periods.length - 1 ? 'won' : 'between';
-      this.warning = null;
       this.report('clear');
     } else {
       this.planRewrite();

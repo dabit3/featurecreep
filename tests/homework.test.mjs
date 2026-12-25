@@ -145,13 +145,24 @@ test('all three lessons, including six rewrites, can be completed before the bel
   assert.equal(day.phase, 'won');
 });
 
-test('one lost star per period carries into the final grade but never combines to fail the next period', () => {
+test('fast clears still require every rewrite and carry one lost star per period into the final grade', () => {
   const day = new SchoolDay();
   for (const lesson of periods) {
     day.start();
     for (const word of day.slots) {
       if (word) pass(day, word, word.star && !day.mistakes ? 1 : .2);
     }
+    for (const star of lesson.rewrites) {
+      assert.equal(day.phase, 'playing');
+      assert.equal(day.left, 0);
+      const { at, slot } = day.warning;
+      day.tick(at - day.elapsed);
+      day.tick(writeTime + .01);
+      assert.equal(day.left, 1);
+      assert.equal(day.slots[slot].star, star);
+      pass(day, day.slots[slot]);
+    }
+    assert.equal(day.written, lesson.rewrites.length);
     assert.equal(day.mistakes, 1);
     assert.ok(day.phase === 'between' || day.phase === 'won');
     day.next();
