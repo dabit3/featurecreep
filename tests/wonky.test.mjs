@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Run, records, handling } from '../public/src/features/wonky/run.js';
 import { groceries, constrain, cartRadius } from '../public/src/features/wonky/floor.js';
 import { inputFor, PushKeys } from '../public/src/features/wonky/controls.js';
+import { groceryTarget } from '../public/src/features/wonky/market.js';
 
 const desktop = ['bread', 'flour', [1240, 759], [1240, 492], 'cereal', [641, 472],
   [651, 157], 'melon', 'milk', 'exit'];
@@ -38,6 +39,22 @@ test('clean runs are possible with taps on both floor plans, even on the express
       assert.deepEqual(records(previous, run), { best: 12, clean: 4 });
     }
   }
+});
+
+test('the whole rendered grocery label targets its item, not the neighboring floor', () => {
+  const run = new Run();
+  const items = run.floor.items;
+  const ctx = { measureText: () => ({ width: 149 }) };
+  const bread = items.find(item => item.id === 'bread');
+  for (const dx of [-85, 85]) {
+    assert.equal(groceryTarget(ctx, items, 38, { x: bread.x + dx, y: bread.y + 22 }), bread);
+  }
+  const outside = { x: bread.x + 90, y: bread.y + 22 };
+  assert.equal(groceryTarget(ctx, items, 38, outside), outside);
+  const edge = { x: bread.x + 82, y: bread.y + 22 };
+  tap(run, groceryTarget(ctx, items, 38, edge).id);
+  assert.equal(run.load[0], bread);
+  assert.equal(groceryTarget(ctx, items, 38, edge), edge);
 });
 
 test('tapping the back wall steers to reachable floor and releases the push', () => {

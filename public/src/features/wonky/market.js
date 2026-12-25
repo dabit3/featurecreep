@@ -219,8 +219,28 @@ export function drawStack(ctx, art, { x, y, broken }, width, height) {
   ctx.restore();
 }
 
+const groceryY = item => item.y < 240 ? item.y - 16 : item.y;
+
+function labelBounds(ctx, item, size) {
+  ctx.font = '700 ' + size + 'px WcLabel, sans-serif';
+  const width = Math.ceil(ctx.measureText(item.name).width) + 26;
+  const height = size + 9;
+  return { left: item.x - width / 2, top: groceryY(item) + 45 - height, width, height };
+}
+
+export function groceryTarget(ctx, items, labelSize, point) {
+  for (const item of items) {
+    if (item.collected || Math.abs(point.y - item.y) > 60) continue;
+    const { left, top, width, height } = labelBounds(ctx, item, labelSize);
+    if (point.x >= left && point.x <= left + width && point.y >= top && point.y <= top + height) {
+      return item;
+    }
+  }
+  return point;
+}
+
 export function drawGrocery(ctx, art, item, t, labelSize) {
-  const { x, y, id, name } = item;
+  const { x, id, name } = item;
   if (item.collected) return;
   const phase = t * 3 + x;
   const bounce = 4 * Math.sin(phase);
@@ -228,7 +248,7 @@ export function drawGrocery(ctx, art, item, t, labelSize) {
   const w = 75 * Math.min(1.14, icon.width / icon.height);
   const h = w * icon.height / icon.width;
   ctx.save();
-  ctx.translate(x, y < 240 ? y - 16 : y);
+  ctx.translate(x, groceryY(item));
   ctx.shadowColor = gold;
   ctx.shadowBlur = 19;
   oval(ctx, 0, 1, 55 + bounce / 2, 32, '#ffd64cac');
@@ -248,14 +268,14 @@ export function drawGrocery(ctx, art, item, t, labelSize) {
   ctx.shadowBlur = ctx.shadowOffsetY = 0;
   gleam(ctx, -w / 2 - 6, -31, 10 + bounce, '#fff');
   gleam(ctx, w / 2 + 7, -45, 10 - bounce, '#ffb411');
-  ctx.font = '700 ' + labelSize + 'px WcLabel, sans-serif';
-  const label = Math.ceil(ctx.measureText(name).width) + 26;
-  const height = labelSize + 9;
-  pill(ctx, -label / 2, 48 - height, label, height, 12, '#61371c8c');
-  pill(ctx, -label / 2, 45 - height, label, height, 12, green);
+  ctx.restore();
+  ctx.save();
+  const { left, top, width, height } = labelBounds(ctx, item, labelSize);
+  pill(ctx, left, top + 3, width, height, 12, '#61371c8c');
+  pill(ctx, left, top, width, height, 12, green);
   ctx.lineWidth = 2;
   ctx.strokeStyle = cream;
   ctx.stroke();
-  stamp(ctx, name, 0, 46 - height / 2, labelSize, '#fffde1');
+  stamp(ctx, name, x, top + height / 2 + 1, labelSize, '#fffde1');
   ctx.restore();
 }

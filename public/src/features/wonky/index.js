@@ -2,6 +2,7 @@ import { groceries } from './floor.js';
 import { Run, records } from './run.js';
 import { inputFor, PushKeys } from './controls.js';
 import { MarketSound } from './audio.js';
+import { groceryTarget } from './market.js';
 import { loadArt, MarketView } from './view.js';
 
 function read(key) {
@@ -249,10 +250,10 @@ export async function mountMarket(root) {
   function point(event) {
     const box = canvas.getBoundingClientRect();
     const { width, height } = run.floor;
-    run.aim({
+    run.aim(groceryTarget(view.ctx, run.floor.items, view.labelSize, {
       x: (event.clientX - box.left) / box.width * width,
       y: (event.clientY - box.top) / box.height * height,
-    });
+    }));
   }
 
   document.addEventListener('pointerdown', () => { keyboard = false; }, true);
