@@ -142,7 +142,9 @@ export async function mountCling(root) {
       nextThud = game.time + .49;
       announce(game.cycle.name + '. Climb above the heart and shake to fall.');
     } else if (name === 'match') {
-      best.score = Math.max(best.score, game.score);
+      const saved = records();
+      best.score = Math.max(best.score, saved.score, game.score);
+      if (saved.time) best.time = Math.min(best.time ?? Infinity, saved.time);
       if (game.pairs === cycles.length) best.time = Math.min(best.time ?? Infinity, game.time);
       try { localStorage.setItem(storageKey, JSON.stringify(best)); } catch { /* Session best only. */ }
       announce('Pair ' + game.pairs + ' matched. Score ' + game.score + '.');
