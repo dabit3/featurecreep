@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#132634"', html)
+            self.assertIn('<meta name="theme-color" content="#103e36"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,13 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Please Wait · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/canyon/art/flash.svg"', html)
+            self.assertIn('<title>Subak: One River, Forty Farms · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/subak/art/emblem.webp"', html)
+            self.assertIn(f'href="{prefix}/subak.css" data-game-style="subak-one-river-forty-farms"', html)
+            subak = output / prefix.lstrip("/") / "src/features/subak/art"
+            for image in ["valley", "valley-jade", "valley-gold", "ravine", "ravine-jade", "ravine-gold",
+                          "gate", "duck", "emblem", "banner", "buttons", "title", "rice", "sun", "flower", "drop"]:
+                self.assertTrue((subak / f"{image}.webp").is_file(), image)
             self.assertIn(f'href="{prefix}/canyon.css" data-game-style="please-wait"', html)
             canyon = output / prefix.lstrip("/") / "src/features/canyon/art"
             self.assertTrue((canyon / "flash.svg").is_file())
@@ -691,6 +696,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "subak-one-river-forty-farms")
+            self.assertNotIn("subak-one-river-forty-farms", menu)
             self.assertEqual(menu.pop(0), "please-wait")
             self.assertNotIn("please-wait", menu)
             self.assertEqual(menu.pop(0), "overdue-moons")

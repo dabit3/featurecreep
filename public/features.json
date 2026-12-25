@@ -3572,14 +3572,26 @@
   },
   {
     "id": "subak-one-river-forty-farms",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Subak: One River, Forty Farms",
     "description": "Open and close bamboo gates to water forty rice terraces from one river. Work around ducks perched on the gates and give every terrace enough water without flooding it. Beat the dry season to turn the whole hillside gold.",
     "prompt": "Add SUBAK: ONE RIVER, FORTY FARMS. Open and close bamboo gates to split one river across glowing rice terraces. Every terrace must drink, none may flood, and the ducks keep sitting on your gates. Finish before the dry season and the whole hillside turns gold at once.",
     "author": "@cekingzZ",
     "sourceUrl": "https://x.com/cekingzZ/status/2134483261309227023",
-    "plannedVersion": "v0.120.0",
+    "version": "v0.120.0",
     "queuedAt": "2026-12-20T22:27:06Z",
-    "startedAt": "2026-12-25T06:16:00Z"
+    "startedAt": "2026-12-25T06:16:00Z",
+    "shippedAt": "2026-12-25T06:41:00Z",
+    "screenshots": [
+      { "src": "/media/v0.120.0/spring.webp", "alt": "Sunlight over the water temple and forty dry rice terraces, with a white duck perched on a bamboo gate." },
+      { "src": "/media/v0.120.0/channels.webp", "alt": "Blue channels split the river across jade and ochre paddies while ducks block the bamboo sluices." },
+      { "src": "/media/v0.120.0/harvest.webp", "alt": "Golden Harvest! All forty rice farms shimmer gold around the cascading river." },
+      { "src": "/media/v0.120.0/portrait.webp", "alt": "A portrait touch view of the water temple, five pairs of gates and their stepped rice fields." }
+    ],
+    "video": {
+      "src": "/media/v0.120.0/subak.mp4",
+      "poster": "/media/v0.120.0/channels.webp",
+      "caption": "Split the river, shoo the ducks and close each gate as its four farms turn jade. A complete harvest in accelerated browser gameplay."
+    }
   }
 ]
