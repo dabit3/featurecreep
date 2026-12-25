@@ -3524,14 +3524,15 @@
   },
   {
     "id": "overdue-moons",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Overdue Moons",
     "description": "On a library planet, the books are moons. Tow each overdue moon back to its shelf orbit before the librarian charges you in starlight. One is hiding behind another planet to dodge the fine.",
     "prompt": "library planet where the books are moons and they're all overdue. you have to tow each one back to its shelf orbit before the librarian starts charging you in starlight, and one of them is definitely hiding behind another planet to dodge the fine",
     "author": "@Lotus30114691",
     "sourceUrl": "https://x.com/Lotus30114691/status/2134455049862705481",
     "plannedVersion": "v0.118.0",
-    "queuedAt": "2026-12-20T21:57:00Z"
+    "queuedAt": "2026-12-20T21:57:00Z",
+    "startedAt": "2026-12-25T04:11:00Z"
   },
   {
     "id": "please-wait",
