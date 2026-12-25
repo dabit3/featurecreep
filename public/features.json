@@ -3452,15 +3452,27 @@
   },
   {
     "id": "static-cling",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Static Cling",
     "description": "Climb the dryer wall with static and find your matching sock before the cycle ends. Laundry weighs you down and buries your match. Shake it off and you’ll fall, too.",
     "prompt": "You’re a single sock in a dryer. Static lets you stick to the walls and climb, but every piece of clothing that sticks to you makes you heavier. Shake them off and you lose your grip and fall. You need to collect your matching pair before the cycle ends, but the matching sock keeps getting buried under other clothes that stick to you.",
     "author": "@imlmhq",
     "sourceUrl": "https://x.com/imlmhq/status/2134646458301436121",
-    "plannedVersion": "v0.115.0",
+    "version": "v0.115.0",
     "queuedAt": "2026-12-20T21:12:00Z",
-    "startedAt": "2026-12-25T01:01:30Z"
+    "startedAt": "2026-12-25T01:01:30Z",
+    "shippedAt": "2026-12-25T01:33:26Z",
+    "screenshots": [
+      { "src": "/media/v0.115.0/warm-spin.webp", "alt": "A striped sock crackles with blue static on the dryer wall as a scarf sticks to it. A heart marks the matching sock below." },
+      { "src": "/media/v0.115.0/heavy-load.webp", "alt": "Jeans and a red tee pull the sock to 80% weight just before a shake. A yellow ring marks its twin under the laundry." },
+      { "src": "/media/v0.115.0/matched-pair.webp", "alt": "The two socks touch toes on the Matched Pair screen after three catches for 6,722 points in 15.58 seconds." },
+      { "src": "/media/v0.115.0/portrait.webp", "alt": "In portrait, the sock lines up over the heart. A dotted path and the glowing Shake button cue a dive." }
+    ],
+    "video": {
+      "src": "/media/v0.115.0/static-cling.mp4",
+      "poster": "/media/v0.115.0/warm-spin.webp",
+      "caption": "Climb the spinning drum and shake free to dive for the heart. In Heavy Load, a final drop scatters the pile hiding the third match."
+    }
   },
   {
     "id": "wonky-cart",

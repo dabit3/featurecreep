@@ -1,0 +1,547 @@
+@font-face {
+  font-family: ClingChrome;
+  src: url('./fonts/yellowtail.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: ClingStamp;
+  src: url('./fonts/staatliches.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: ClingText;
+  src: url('./fonts/roboto-condensed.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body:has(#cling:not([hidden])) {
+  --cl-ink: #102e36;
+  --cl-bevel: 0 1px 0 #ffffdb90;
+  --cl-edge: clamp(14px, 2.6vw, 64px);
+  --cl-base: max(44px, 5.8dvh);
+  --cl-top: clamp(56px, 8.2dvh, 92px);
+  --accent: #a61913;
+  color-scheme: light;
+  background: #81cabe url('./src/features/cling/art/enamel.webp') center/cover;
+  box-shadow: inset 0 0 4px #264d4a, inset 0 4px 7px #ffffd98a, inset 0 -9px 16px -8px #073037ad;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+#cling {
+  --u: min(1vw, 1.72dvh, 20px);
+  --drum: min(51vw, calc(100dvh - var(--cl-base) - var(--cl-top) - 3 * var(--u)), 1090px);
+  --panel: min(22vw, 22.5 * var(--u));
+  --key: min(85%, 16 * var(--u));
+  color: var(--cl-ink);
+  font: 600 16px/1.15 ClingText, sans-serif;
+  text-shadow: var(--cl-bevel);
+  user-select: none;
+  -webkit-user-select: none;
+  height: calc(100dvh - var(--cl-base));
+  min-height: 285px;
+  padding: 0 var(--cl-edge);
+}
+#cling [hidden], #cling .cl-muted, #cling .cl-play,
+#cling #cl-sound[aria-pressed=true] .cl-loud, #cling[data-phase=paused] .cl-stop { display: none; }
+#cling #cl-sound[aria-pressed=true] .cl-muted, #cling[data-phase=paused] .cl-play { display: block; }
+#cling :is(p,h1,h2) { margin: 0; }
+#cling button { touch-action: manipulation; }
+#cling .cl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cl-make, .cl-make > a, .cl-switches { display: flex; align-items: center; }
+.cl-make { gap: 1.4em; height: var(--cl-top); padding-inline: .25vw; }
+.cl-make > a {
+  gap: .22em;
+  color: #123b3e;
+  font: clamp(24px, 2.5vw, 44px)/1 ClingChrome, cursive;
+  text-decoration: none;
+  text-shadow: 0 1px 0 #fff8d9, 0 2px 1px #a4e4ca, -1px -1px 0 #00232c;
+}
+.cl-make img { width: 1.08em; height: 1.08em; filter: drop-shadow(-1px 2px 1px #02393955); }
+#cling .games-button { color: inherit; font: 750 clamp(16px, 1.26vw, 21px) ClingText, sans-serif; text-shadow: inherit; }
+#cling .games-button::before { border-color: #24545468; box-shadow: 1px 0 #ffffd67a; }
+#cling .games-button svg { stroke-width: 2.5; }
+.cl-switches { margin-left: auto; gap: clamp(4px, .6vw, 12px); }
+.cl-switches button, .cl-key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  padding: 0 0 .04em;
+  background: transparent url('./src/features/cling/art/control.webp') center/100% 100% no-repeat;
+  color: #302219;
+  font: 900 24px/1 ClingText, sans-serif;
+  text-shadow: 0 1px 0 #fff0c1;
+  filter: drop-shadow(-2px 3px 2px #122a2c69);
+}
+.cl-switches button {
+  position: relative;
+  width: clamp(56px, 6.7dvh, 78px);
+  aspect-ratio: 1.55;
+}
+.cl-switches button::after { content: ''; position: absolute; inset: -4px 0; }
+.cl-switches svg { width: 37%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cl-switches button:disabled { filter: saturate(.56) drop-shadow(-2px 3px 2px #122a2c62); color: #726044; cursor: default; }
+.cl-face {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--panel) var(--drum) var(--panel);
+  align-items: center;
+  justify-content: center;
+  height: calc(100% - var(--cl-top));
+  margin: 0 calc(-.43 * var(--cl-edge));
+  border: 2px solid #395c54;
+  border-radius: clamp(15px, 2.2vw, 48px);
+  background: linear-gradient(109deg, #fffed524, transparent 27% 70%, #ffe8ae28);
+  box-shadow: 0 1px 0 2px #d6f4db, 0 3px 0 3px #1736339c, 0 6px 9px #1d484552,
+    inset 0 2px 1px #fffde3, inset 0 5px 3px #f5ffff57, inset 0 -3px 4px #0b373a76;
+  text-align: center;
+}
+.cl-rivets {
+  position: absolute;
+  inset: 1.1vw;
+  pointer-events: none;
+}
+.cl-rivets::before, .cl-rivets::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(12px, 1.4vw, 26px);
+  filter: drop-shadow(-1px 2px 1px #23463e99);
+  background: url('./src/features/cling/art/screw.webp') left/auto 100% no-repeat,
+              url('./src/features/cling/art/screw.webp') right/auto 100% no-repeat;
+}
+.cl-rivets::after { inset: auto 0 0; transform: scaleX(-1); }
+
+.cl-label, .cl-dash { display: flex; align-items: center; flex-direction: column; }
+.cl-label { gap: calc(1.7 * var(--u)); }
+.cl-label h1 { width: 100%; }
+.cl-label img { display: block; margin: auto; width: 98%; filter: drop-shadow(-2px 4px 2px #093f3c68); }
+#cl-goal {
+  font-size: max(16px, 2.05 * var(--u));
+  line-height: 1.04;
+  font-weight: 850;
+  text-wrap: balance;
+  max-width: 94%;
+}
+.cl-key {
+  width: var(--key);
+  aspect-ratio: 2.7;
+  font: max(18px, 2.38 * var(--u))/.96 ClingStamp, sans-serif;
+  color: #fff2c9;
+  background-image: url('./src/features/cling/art/start.webp');
+  letter-spacing: .025em;
+  text-shadow: 0 -1px 1px #740903, 0 1px 2px #a21e04;
+  filter: drop-shadow(-3px 5px 3px #17323188);
+  padding: 0 8% .07em;
+  white-space: nowrap;
+}
+.cl-key:disabled { cursor: default; filter: saturate(.2) brightness(.86); }
+.cl-key:enabled:hover, .cl-switches button:enabled:hover { filter: brightness(1.085) drop-shadow(-2px 3px 2px #17323188); }
+.cl-key:enabled:active, .cl-switches button:enabled:active { filter: brightness(.89); transform: translateY(2px); }
+.cl-guide, .cl-release p { font-size: max(14px, 1.26 * var(--u)); }
+.cl-guide { display: grid; gap: .32em; }
+#cling kbd {
+  display: inline-block;
+  min-width: 1.55em;
+  border: 1px solid #17383796;
+  padding: 0 .23em;
+  background: #ffffcf59;
+  border-radius: .3em;
+  font: 750 .88em/1.4 ClingText, sans-serif;
+  box-shadow: 0 1px #264f4e;
+  vertical-align: middle;
+}
+#cl-scoreboard {
+  width: var(--key);
+  font: max(14px, 1.46 * var(--u))/1.35 ClingStamp, sans-serif;
+  letter-spacing: .08em;
+}
+#cl-scoreboard div { display: flex; justify-content: space-between; align-items: center; }
+#cl-scoreboard strong {
+  width: 60%;
+  background: linear-gradient(#0f2020, #253332);
+  border: 2px solid #42463b;
+  color: #ffe6ab;
+  border-radius: .21em;
+  box-shadow: inset 1px 2px 4px black, var(--cl-bevel);
+  text-shadow: 0 0 4px #ffbc55b3;
+  font: 700 1.12em/1.25 var(--mono);
+  letter-spacing: .17em;
+  text-indent: .17em;
+}
+#cl-scoreboard div + div { margin-top: .28em; }
+
+/* The drum and the laundry rotate behind a stationary steel bezel and curved glass. */
+.cl-door {
+  width: var(--drum);
+  height: var(--drum);
+  position: relative;
+  isolation: isolate;
+  border-radius: 50%;
+  background: #292823;
+  box-shadow: .14em -.12em .15em #fff5cd, -.15em .2em .2em #032a2ed6,
+    calc(-.94 * var(--u)) calc(1.1 * var(--u)) calc(1.3 * var(--u)) #0e3833a6;
+}
+.cl-ring, .cl-ring::after, .cl-glass, .cl-glass > * { position: absolute; inset: 0; }
+.cl-ring { background: url('./src/features/cling/art/porthole.webp') center/100%; pointer-events: none; }
+.cl-ring::after {
+  content: '';
+  inset: 39% -5.1% 39% auto;
+  width: 10.95%;
+  background: url('./src/features/cling/art/hinge.webp') center/100% 100% no-repeat;
+  filter: drop-shadow(-3px 5px 3px #142321b3);
+}
+.cl-glass {
+  inset: 6.65%;
+  border-radius: 50%;
+  overflow: hidden;
+  container-type: inline-size;
+  contain: paint;
+  background: #142128;
+}
+#cl-drum { width: 100%; height: 100%; will-change: transform; pointer-events: none; }
+.cl-light {
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 20% 15% at 64% 5%, #fffed1 0, #fff7a6 6%, #ffb727c9 18%, #ff981533 70%, transparent),
+    radial-gradient(ellipse 78% 87% at 60% 13%, #ffba4c77, #ffa42532 46%, transparent 85%),
+    radial-gradient(ellipse 63% 92% at 2% 60%, #008aff48, transparent 89%),
+    linear-gradient(125deg, #35170477, #19090036 54%, #16132b88);
+}
+#cl-window {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  will-change: transform;
+  touch-action: none;
+  border-radius: 50%;
+}
+#cl-window:focus-visible { outline: 4px solid #a2faff; outline-offset: -9px; }
+.cl-reflection {
+  pointer-events: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 3cqw .9cqw #020d1caf, inset 0 1.5cqw 1.6cqw #241004b0;
+  background:
+    radial-gradient(ellipse 13% 6% at 35% 10%, #ffffff30, transparent),
+    radial-gradient(circle at 53% 52%, transparent 64%, #e1fcff16 65%, transparent 66%),
+    radial-gradient(circle at 45% 44%, transparent 66%, #fff8d723 68%, transparent 70%);
+}
+.cl-reflection::before {
+  content: '';
+  position: absolute;
+  width: 29%;
+  height: 7%;
+  left: 8%;
+  top: 15%;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #fffef36b, #e4fffe08);
+  transform: rotate(-43deg);
+  filter: blur(.48cqw);
+}
+
+.cl-dash { gap: calc(var(--u) * 1.36); padding-left: 6%; }
+.cl-indicators { display: contents; }
+.cl-dial {
+  position: relative;
+  width: min(80%, 17 * var(--u));
+  aspect-ratio: 1;
+  background: url('./src/features/cling/art/timer.webp') center/contain no-repeat;
+  filter: drop-shadow(-3px 5px 3px #14363885);
+  container-type: inline-size;
+}
+.cl-dial svg { width: 100%; display: block; fill: #35281e; }
+.cl-dial text { font: 14px ClingStamp, sans-serif; text-anchor: middle; }
+.cl-dial #cl-marks text { font-size: 16px; }
+#cl-needle { transform-origin: 100px 100px; }
+#cl-clock {
+  position: absolute;
+  width: 34%;
+  top: 64%;
+  left: 33%;
+  color: #ffcb7b;
+  text-shadow: 0 0 3px #ff7c1caa;
+  background: #311f19;
+  border-radius: 2cqw;
+  border: 1cqw solid #775e48;
+  box-shadow: inset 1px 2px 3px #000c, 0 1px 1px #fff3cf;
+  font: 700 11.2cqw/1.24 var(--mono);
+}
+#cling[data-urgent] #cl-clock { color: #fff2c6; background: #ac1006; }
+.cl-program, .cl-scale { width: min(80%, 14.6 * var(--u)); }
+.cl-line, #cl-grip { font: max(14px, 1.34 * var(--u)) ClingStamp, sans-serif; letter-spacing: .095em; }
+.cl-line, .cl-bulbs { display: flex; align-items: center; justify-content: space-between; }
+.cl-bulbs { gap: .42em; }
+.cl-bulbs i {
+  width: .85em;
+  height: .85em;
+  border-radius: 50%;
+  border: 1px solid #524731;
+  background: radial-gradient(circle at 36% 24%, #fff9d8, #7a5037 25%, #340d09 78%);
+  box-shadow: 0 0 0 1px #fff8dbb0, 0 0 0 2px #25424196, -1px 2px 3px #21312c99;
+}
+.cl-bulbs i:first-child, .cl-bulbs i.lit {
+  background: radial-gradient(circle at 45% 30%, #ffffe7 6%, #ff9428 20%, #ff2600 45%, #b41400 70%);
+  box-shadow: 0 0 0 1px #fff8db, 0 0 0 2px #934527, 0 0 .6em .06em #ff8120cc;
+}
+#cl-name { display: block; margin-top: .16em; font: 850 max(16px, 1.87 * var(--u))/1.1 ClingText, sans-serif; }
+.cl-scale { border-top: 2px groove #ffffff72; padding-top: calc(1.12 * var(--u)); }
+#cl-meter {
+  --fill: 0%;
+  height: max(15px, 1.68 * var(--u));
+  padding: 3px;
+  margin: .38em auto .26em;
+  border-radius: 4px;
+  background: linear-gradient(#0a1515, #193335);
+  box-shadow: inset 0 2px 2px #000, 0 -1px 2px #1f42439e, 0 1px 0 1px #fffed894;
+}
+#cl-meter::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: linear-gradient(to right, transparent var(--fill), #001412b8 var(--fill)),
+    linear-gradient(to right, #37ffc2 35%, #ede771 53%, #faaf29 73%, #ff4626 88%);
+  mask: repeating-linear-gradient(to right, black 0 8.7%, transparent 8.7% 10%);
+}
+#cl-grip { font-size: max(12px, 1.1 * var(--u)); letter-spacing: .12em; }
+#cling[data-heavy] #cl-grip, #cling[data-heavy] #cl-percent { color: #9a180d; }
+.cl-release { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: calc(.85 * var(--u)); }
+#cl-shake {
+  background-image: url('./src/features/cling/art/shake.webp');
+  color: #372213;
+  text-shadow: 0 1px 0 #ffe393;
+  gap: .19em;
+}
+#cl-shake svg { width: .81em; height: .81em; fill: currentColor; }
+#cl-shake.cl-aligned:enabled { filter: brightness(1.2) drop-shadow(0 0 6px #ffde5f) drop-shadow(-2px 4px 3px #17323199); }
+
+#cl-finish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  color: #fff2c9;
+  background: radial-gradient(ellipse, #042131ee 15%, #071929d9 53%, #05203392 78%, transparent);
+  text-shadow: 0 2px 4px #001525;
+}
+#cl-finish h2 { font: 12cqw/.94 ClingStamp, sans-serif; text-shadow: 0 .48cqw #ad220e, 0 1.2cqw #072b33; }
+#cl-finish p { font-size: 4.2cqw; font-weight: 800; }
+#cl-finish #cl-record { font-size: 3.6cqw; font-weight: 600; color: #ffe198; }
+#cl-finish button { width: 40cqw; font-size: 6cqw; }
+#cl-final-art { height: 21cqw; width: 56%; position: relative; }
+#cl-final-art::before, #cl-final-art::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: url('./src/features/cling/art/sock-pressed.webp') center/contain no-repeat;
+  filter: drop-shadow(0 1cqw 1cqw #0110258a);
+}
+#cl-final-art::after { display: none; }
+#cling[data-phase=won] #cl-final-art::before, #cling[data-phase=won] #cl-final-art::after {
+  background-image: url('./src/features/cling/art/sock-joy.webp');
+  transform: translateX(-18%) rotate(-14deg);
+}
+#cling[data-phase=won] #cl-final-art::after { display: block; transform: translateX(18%) scaleX(-1) rotate(-14deg); }
+#cling[data-phase=lost] #cl-result { width: 65%; text-wrap: balance; font-size: 8.8cqw; }
+#cling[data-phase=paused] :is(#cl-final-art,#cl-record) { display: none; }
+#cl-manual, #cl-error {
+  width: min(440px, 93vw);
+  max-height: 92dvh;
+  padding: clamp(17px, 3vw, 32px);
+  border: 5px double #80603c;
+  border-radius: 14px;
+  color: var(--cl-ink);
+  background: #fff0cd;
+  box-shadow: 0 8px 35px #001c25a1;
+  font: 500 clamp(16px, 1.32vw, 19px)/1.3 ClingText, sans-serif;
+}
+#cl-error { position: absolute; justify-self: center; }
+#cl-manual::backdrop { background: #001e26b9; }
+#cl-manual h2 { color: #af2514; font: 40px/1 ClingStamp, sans-serif; margin-bottom: .25em; }
+#cl-manual ol { padding-left: 1.2em; }
+#cl-manual li + li { margin-top: .52em; }
+#cl-manual .cl-shortcuts { font-size: .88em; margin: 1em 0; font-weight: 750; }
+#cl-manual .cl-key { width: 150px; font-size: 24px; margin: auto; }
+body:has(#cling:not([hidden])) .site-footer {
+  height: var(--cl-base);
+  inset: auto var(--cl-edge) 0;
+  color: #103436;
+  text-shadow: var(--cl-bevel);
+  font-weight: 600;
+  --signal: #016649;
+  --line: #10343669;
+}
+body:has(#cling:not([hidden])) .site-footer :is(.feature-count,.history-trigger,.devin-credit,.version) { font-weight: 700; text-shadow: var(--cl-bevel); color: inherit; }
+body:has(#cling:not([hidden])) :is(.site-footer a,.site-footer button,.games-button):hover { color: #8a190c; }
+body:has(#cling:not([hidden])) #games-menu { background: #fff2cd; border: 4px double #5a4831; max-height: 74dvh; }
+body:has(#cling:not([hidden])) #games-menu a { font: 700 17px ClingText, sans-serif; color: #103639; }
+body:has(#cling:not([hidden])) #games-menu a:is([aria-current],:hover,:focus-visible) { background: #ffd889; color: #901701; }
+body:has(#cling:not([hidden])) .history-dialog { --night: #0e3038; --amber: #ffcf72; --accent: #ffcf72; color-scheme: dark; }
+body:has(#cling:not([hidden])) #history-title { font: 31px ClingStamp, sans-serif; letter-spacing: .03em; }
+
+@media (max-width: 970px), (max-height: 580px) {
+  #cling { --key: 89%; }
+  .cl-label { gap: max(11px, 1.56 * var(--u)); }
+  .cl-dash { gap: max(9px, 1.16 * var(--u)); }
+  .cl-dial { width: min(86%, 18.5 * var(--u)); }
+  .cl-program, .cl-scale { width: 87%; }
+  .cl-switches button { width: 51px; font-size: 21px; }
+  .cl-guide, .cl-release p { font-size: 13px; }
+  .cl-line { letter-spacing: .05em; }
+  .cl-make { gap: 12px; }
+  .cl-bulbs { gap: .35em; }
+  .cl-bulbs i { width: .69em; height: .69em; }
+}
+@media (max-width: 640px), (max-height: 520px) {
+  body:has(#cling:not([hidden])) { --cl-top: 48px; --cl-base: 40px; --cl-edge: 13px; }
+  .cl-make { gap: 7px; }
+  .cl-make > a { font-size: 20px; }
+  .cl-switches { gap: 1px; }
+  .cl-switches button { width: 45px; min-height: 31px; font-size: 20px; }
+  #cling .games-button { gap: 1px; font-size: 14px; }
+  #cling .games-button::before { margin-right: 5px; }
+  #cling .games-button svg { width: 13px; }
+  .cl-rivets { inset: 8px; }
+  .cl-rivets::before, .cl-rivets::after { height: 10px; }
+  .cl-dash { gap: 7px; }
+  .cl-label { gap: 10px; }
+  .cl-key { font-size: max(15px, 2.44 * var(--u)); min-height: 40px; }
+  #cl-goal { font-size: max(14px, 2.1 * var(--u)); }
+  .cl-release p, .cl-guide { font-size: 12px; }
+  #cl-meter { height: 13px; }
+  #cl-grip { font-size: 11px; }
+  .cl-line { font-size: 13px; }
+  .cl-guide span + span { display: none; }
+  .cl-dial { width: min(86%, 21 * var(--u)); }
+  #cl-scoreboard { font-size: 12px; }
+  #cl-scoreboard strong { font-size: 12px; letter-spacing: 0; text-indent: 0; }
+}
+@media (max-width: 580px) {
+  #cling { --panel: 21vw; --drum: min(46vw, calc(100dvh - var(--cl-top) - var(--cl-base) - 26px)); }
+  .cl-face { align-content: center; }
+  #cl-goal { font-size: 13px; }
+  #cl-name { font-size: 13px; }
+  .cl-line { font-size: 11px; letter-spacing: .02em; }
+  .cl-program, .cl-scale { width: 94%; }
+  .cl-dial { width: 98%; }
+  .cl-bulbs i { width: 6px; height: 6px; }
+  .cl-bulbs { gap: 5px; }
+  .cl-release p { display: none; }
+  .cl-label h1 { width: 100%; }
+  .cl-guide { font-size: 12px; }
+  .cl-key { font-size: clamp(12px, 3.45vw, 18px); width: 100%; padding-inline: 0; }
+  .cl-switches button { min-height: 31px; }
+  #cl-clock { width: 42%; left: 29%; font-size: 14cqw; }
+  .cl-dash { padding-left: 8%; }
+  #cl-meter { margin: 3px auto 0; }
+}
+@media (max-height: 455px) {
+  .cl-dial { width: min(86%, 26dvh); }
+  .cl-release p { display: none; }
+  .cl-dash { gap: 6px; }
+  .cl-face { align-content: center; }
+  .cl-scale { padding-top: 4px; }
+  .cl-line { font-size: 12px; }
+  .cl-key { max-height: 13dvh; }
+  #cling { --drum: min(47vw, calc(100dvh - var(--cl-top) - var(--cl-base) - 20px)); }
+}
+@media (max-width: 455px) and (max-height: 509px) {
+  .cl-program .cl-line { flex-direction: column-reverse; gap: 5px; }
+}
+@media (max-height: 370px) {
+  body:has(#cling:not([hidden])) { --cl-base: 35px; --cl-top: 43px; }
+  #cling { min-height: 0; }
+  .cl-dial { width: min(88%, 25dvh); }
+  .cl-label { gap: 7px; }
+  .cl-label h1 { max-width: 39dvh; }
+  .cl-dash { gap: 4px; }
+  .cl-release p, .cl-guide { display: none; }
+  .cl-key { width: min(90%, 36dvh); }
+}
+@media (max-width: 362px) {
+  .cl-make > a span, .cl-bulbs { display: none; }
+  .cl-make > a img { width: 30px; height: 30px; }
+  .cl-program .cl-line { justify-content: center; }
+}
+
+/* On an upright machine the switches sit below the door within thumb reach. */
+@media (max-aspect-ratio: 1/1) and (min-height: 510px), (max-aspect-ratio: 3/4) {
+  body:has(#cling:not([hidden])) { --cl-top: clamp(48px, 6.8dvh, 78px); --cl-base: max(42px, 5dvh); }
+  #cling {
+    --u: min(1vw, .51dvh);
+    --drum: min(92vw, 46dvh, calc(100dvh - 330px));
+    --key: min(62vw, 26dvh);
+    min-height: 475px;
+  }
+  .cl-face {
+    grid-template-areas: 'title goal' 'door door' 'dash dash' 'key key' 'hint hint';
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 1fr auto auto auto auto;
+    justify-items: center;
+    align-content: center;
+    padding: 1dvh 0 max(1.6dvh, 9px);
+    row-gap: max(.6dvh, 4px);
+  }
+  .cl-label { display: contents; }
+  .cl-label h1 { grid-area: title; width: min(41vw, 18.5dvh); justify-self: end; margin-right: 1vw !important; }
+  #cl-goal {
+    grid-area: goal;
+    font: 850 clamp(16px, min(5.14vw, 2.65dvh), 26px)/1.04 ClingText, sans-serif;
+    max-width: 42vw;
+    margin-left: 2.25vw !important;
+    text-align: left;
+    justify-self: start;
+  }
+  .cl-door { grid-area: door; }
+  .cl-ring::after { width: 8%; inset: 40% -1.65% 40% auto; }
+  .cl-dash { display: contents; }
+  .cl-indicators {
+    display: grid;
+    align-items: center;
+    padding: 0;
+    width: min(88vw, 58dvh);
+    height: min(29vw, 13.7dvh);
+    grid-area: dash;
+    gap: min(2vw, 1.5dvh);
+    grid-template-columns: 32% 31% 1fr;
+  }
+  .cl-dial { width: min(28vw, 13.6dvh); justify-self: center; }
+  .cl-scale { border: none; padding: 0; }
+  .cl-scale, .cl-program { width: 100%; }
+  .cl-line { justify-content: center; font-size: clamp(12px, 1.88dvh, 20px); gap: 6px; letter-spacing: .05em; }
+  .cl-bulbs { display: flex; justify-content: center; gap: .48em; }
+  .cl-bulbs i { width: .62em; height: .62em; }
+  .cl-program .cl-line { flex-direction: column-reverse; }
+  #cl-name { font-size: clamp(15px, 2.26dvh, 25px); }
+  #cl-meter { margin-top: 5px; height: max(14px, 2dvh); }
+  #cl-grip { font-size: clamp(11px, 1.48dvh, 16px); }
+  .cl-guide, .cl-release p { grid-area: hint; font-size: clamp(13px, 1.9dvh, 22px); }
+  .cl-guide span + span, .cl-release p, #cl-scoreboard { display: none; }
+  #cling .cl-release { display: contents; }
+  #cl-start, #cl-shake { grid-area: key; width: var(--key); height: min(22vw, 9.2dvh); font-size: max(20px, 3.55dvh); }
+  #cl-shake:disabled { display: none; }
+  #cling:is([data-phase=won],[data-phase=lost],[data-phase=paused],[data-phase=paired]) #cl-scoreboard {
+    grid-area: key;
+    display: block;
+    font-size: max(14px, 2dvh);
+  }
+  #cling:not([data-phase=ready]) .cl-face { grid-template-rows: 1fr auto auto min(22vw, 9.2dvh) auto; }
+  #cling:is([data-phase=won],[data-phase=lost],[data-phase=paused]) .cl-guide span:first-child { display: none; }
+  #cling[data-phase=won] .cl-guide::before, #cling[data-phase=lost] .cl-guide::before,
+  #cling[data-phase=paused] .cl-guide::before { content: 'Tap the button inside the drum'; }
+  #cl-finish button { min-height: 40px; }
+}
+@media (max-aspect-ratio: 3/4) and (max-height: 509px) {
+  body:has(#cling:not([hidden])) { --cl-top: 42px; --cl-base: 35px; }
+  #cling { min-height: 0; --drum: min(90vw, 43dvh, calc(100dvh - 235px)); }
+  .cl-face { padding-block: 4px; row-gap: 3px; }
+  .cl-label h1 { width: 15dvh; }
+  #cl-goal, #cl-name { font-size: 13px; }
+  .cl-indicators { height: max(54px, 14dvh); }
+  .cl-guide { display: none; }
+  #cl-finish button { min-height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#cling:not([hidden])) .history-dialog { animation: none; }
+}

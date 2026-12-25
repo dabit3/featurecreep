@@ -3,6 +3,27 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Static Cling (v0.115.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Static Cling](http://localhost:5173/?game=static-cling).
+Find your matching sock in Warm Spin, Permanent Press and Heavy Load
+before each cycle buzzes.
+
+- Tap or drag along the rim to climb, or tap inside the drum to line up
+  above a spot. Use **← → / A D** to circle or **↑ ↓ / W S** to climb
+  and descend. At 100% weight you lose your grip and can't make a catch.
+- Hit **Shake / Space** above the heart to shed the load and fall. Steer
+  through the yellow ring to scatter the laundry hiding your twin. A
+  diving catch adds 250 points. Best score and fastest win stay on device.
+- **P / Esc** pauses, **R** restarts, **H** opens help, **M** toggles
+  opt-in sound and **L** reads positions. The game honors reduced motion.
+
+Canvas 2D animates the knit sprites over a turning steel drum. Original
+appliance and laundry art includes Nano Banana Pro via fal.ai. Web Audio
+synthesizes the motor, static and buzzer. Type: Yellowtail, Staatliches
+and Roboto Condensed.
+
 ## Homework Transfer (v0.114.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

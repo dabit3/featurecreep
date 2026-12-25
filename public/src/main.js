@@ -81,7 +81,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'homework-transfer') {
+  if (game === 'static-cling') {
+    const { mountCling } = await import('./features/cling/index.js');
+    await mountCling(section);
+  } else if (game === 'homework-transfer') {
     const { mountHomework } = await import('./features/homework/index.js');
     await mountHomework(section);
   } else if (game === 'snow-globe-mayor') {
