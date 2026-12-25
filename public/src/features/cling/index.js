@@ -267,7 +267,8 @@ export async function mountCling(root) {
       event.preventDefault();
       return;
     }
-    if (activate && event.target.closest?.('button, a') && (fromKeyboard || paused || finished())) return;
+    if (activate && event.target.closest?.('button, a') &&
+        (command === 'start' || fromKeyboard || paused || finished())) return;
     event.preventDefault();
     if (event.repeat || held.has(key)) return;
     if (command === 'help') return help();
