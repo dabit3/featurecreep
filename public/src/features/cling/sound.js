@@ -1,6 +1,6 @@
 export function makeSound() {
   let context, output, motor, drive, noise;
-  let muted = false;
+  let muted = true;
 
   function gain(to, level) {
     const node = context.createGain();

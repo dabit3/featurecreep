@@ -17,7 +17,7 @@ before each cycle buzzes.
   through the yellow ring to scatter the laundry hiding your twin. A
   diving catch adds 250 points. Best score and fastest win stay on device.
 - **P / Esc** pauses, **R** restarts, **H** opens help, **M** toggles
-  sound and **L** reads positions. The game honors reduced motion.
+  opt-in sound and **L** reads positions. The game honors reduced motion.
 
 Canvas 2D animates the knit sprites over a turning steel drum. Original
 appliance and laundry art includes Nano Banana Pro via fal.ai. Web Audio
