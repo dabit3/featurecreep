@@ -532,6 +532,16 @@ body:has(#cling:not([hidden])) #history-title { font: 31px ClingStamp, sans-seri
   #cling[data-phase=paused] .cl-guide::before { content: 'Tap the button inside the drum'; }
   #cl-finish button { min-height: 40px; }
 }
+@media (max-aspect-ratio: 3/4) and (max-height: 509px) {
+  body:has(#cling:not([hidden])) { --cl-top: 42px; --cl-base: 35px; }
+  #cling { min-height: 0; --drum: min(90vw, 43dvh, calc(100dvh - 235px)); }
+  .cl-face { padding-block: 4px; row-gap: 3px; }
+  .cl-label h1 { width: 15dvh; }
+  #cl-goal, #cl-name { font-size: 13px; }
+  .cl-indicators { height: max(54px, 14dvh); }
+  .cl-guide { display: none; }
+  #cl-finish button { min-height: 28px; }
+}
 @media (prefers-reduced-motion: reduce) {
   body:has(#cling:not([hidden])) .history-dialog { animation: none; }
 }
