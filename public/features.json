@@ -3548,14 +3548,15 @@
   },
   {
     "id": "please-wait",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Please Wait",
     "description": "Carry a battery across a canyon before it runs out. Jump along the floating letters of “PLEASE WAIT...” and each letter vanishes as you leap off it. Make it across before only the three dots remain.",
     "prompt": "Deliver a battery across a canyon before it drains by jumping across the floating letters of a giant \"PLEASE WAIT...\" message. Every letter you jump off deletes itself permanently, so you have to finish the crossing before only the three dots are left.",
     "author": "@KovaAIlabs",
     "sourceUrl": "https://x.com/KovaAIlabs/status/2134641514605126054",
     "plannedVersion": "v0.119.0",
-    "queuedAt": "2026-12-20T22:12:00Z"
+    "queuedAt": "2026-12-20T22:12:00Z",
+    "startedAt": "2026-12-25T05:19:00Z"
   },
   {
     "id": "subak-one-river-forty-farms",
