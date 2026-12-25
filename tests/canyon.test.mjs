@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Crossing, arcPoint, dock, limits, message, platforms, trajectory, updateRecords }
   from '../public/src/features/canyon/crossing.js';
-import { binding } from '../public/src/features/canyon/controls.js';
+import { bindControls, binding } from '../public/src/features/canyon/controls.js';
 
 function settle(game, fps = 60) {
   while (!game.ground && game.active) game.advance(1 / fps);
@@ -164,4 +164,33 @@ test('typed keys win over keyboard position; keyup pairs by physical code across
   assert.equal(binding({ key: 's', code: 'KeyJ' }).action, 'dive');
   assert.equal(binding({ code: 'ArrowDown' }).action, 'dive');
   assert.equal(binding({ key: ' ', code: 'Space' }).action, 'jump');
+});
+
+test('click-only controls take a step, release, and can cross without pointer or key events', t => {
+  globalThis.document = new EventTarget();
+  t.after(() => { delete globalThis.document; });
+  const timers = [];
+  t.mock.method(globalThis, 'setTimeout', (callback, delay) => timers.push({ callback, delay }));
+  const game = new Crossing();
+  const buttons = {};
+  const get = name => buttons[name] ??= Object.assign(new EventTarget(), { toggleAttribute() {} });
+  bindControls({ get, view: { canvas: new EventTarget() }, play: input => input(game) });
+  const click = name => {
+    get(name).dispatchEvent(new Event('click'));
+    const timer = timers.shift();
+    if (timer) {
+      game.advance(timer.delay / 1000);
+      timer.callback();
+    }
+    settle(game);
+  };
+  const start = game.x;
+  click('right');
+  assert.ok(game.x > start + 10);
+  assert.equal(game.direction, 0);
+  click('left');
+  assert.ok(Math.abs(game.x - start) < .01);
+  for (let i = 0; i < 7; i++) click('jump');
+  assert.equal(game.phase, 'won');
+  assert.equal(game.letters, 5);
 });

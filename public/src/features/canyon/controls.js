@@ -72,8 +72,10 @@ export function bindControls({ get, view, away, blocked, play, command, hint }) 
     }
     button.addEventListener('click', event => {
       if (event.detail) return;
-      press('activate', action, false);
-      lift('activate');
+      // Click-only input needs a short step or a full boost without a keyup.
+      const id = Symbol(action);
+      press(id, action, false);
+      setTimeout(() => lift(id), action === 'jump' ? 200 : 70);
     });
   }
 
