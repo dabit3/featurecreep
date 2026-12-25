@@ -297,7 +297,11 @@ export async function mountHomework(root) {
     const from = pointer.point;
     const to = contact(event, pointer.bounds);
     const distance = Math.hypot(to.x - from.x, to.y - from.y);
-    if (distance < (pointer.word ? 7 : .5)) return;
+    if (distance < (pointer.word ? 7 : .5)) {
+      // A pen can press harder mid-hold without moving the tip.
+      from.force = to.force;
+      return;
+    }
     pointer.point = to;
     pointer.word = wipe = null;
     const speed = distance / Math.max(1 / 240, to.t - from.t);
