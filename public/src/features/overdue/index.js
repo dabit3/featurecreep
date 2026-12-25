@@ -95,9 +95,9 @@ export async function mountOrrery(root) {
   function toggleSound() {
     sound.on = !sound.on;
     if (!sound.on) sound.silence();
-    else if (!blocked()) {
+    else {
       sound.unlock();
-      sound.play('on');
+      if (!blocked()) sound.play('on');
     }
     save('sound', sound.on);
     soundLabel();
