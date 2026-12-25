@@ -174,6 +174,21 @@ test('a rotation preserves the basket, timer and pursuing cans without trapping 
   }
 });
 
+test('braking suspends steering without forgetting directions still held on release', () => {
+  const held = new PushKeys();
+  held.press('KeyW', 'up', 0);
+  held.press('Space', 'brake', 180);
+  assert.deepEqual(held.read(300), { x: 0, y: 0 });
+  held.release('Space');
+  assert.deepEqual(held.read(301), { x: 0, y: -1 });
+  held.press('Space', 'brake', 400);
+  held.release('KeyW');
+  held.press('KeyA', 'left', 410);
+  assert.deepEqual(held.read(425), { x: 0, y: 0 });
+  held.release('Space');
+  assert.deepEqual(held.read(430), { x: -1, y: 0 });
+});
+
 test('key text takes priority; physical codes pair releases across layout and modifier changes', () => {
   assert.equal(inputFor({ key: 'a', code: 'KeyQ' }).action, 'left');
   assert.equal(inputFor({ key: 'w', code: 'KeyA' }).action, 'up');

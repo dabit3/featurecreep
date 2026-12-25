@@ -16,6 +16,7 @@ export function inputFor(event) {
 
 export function steering(held) {
   const keys = new Set(held.values());
+  if (keys.has('brake')) return { x: 0, y: 0 };
   return {
     x: Number(keys.has('right')) - Number(keys.has('left')),
     y: Number(keys.has('down')) - Number(keys.has('up')),
@@ -30,7 +31,7 @@ export class PushKeys {
   }
 
   press(code, action, now) {
-    this.keys.set(code, { action, until: now + 65, down: true });
+    this.keys.set(code, { action, until: action === 'brake' ? now : now + 65, down: true });
   }
 
   release(code) {

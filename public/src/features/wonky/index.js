@@ -116,11 +116,15 @@ export async function mountMarket(root) {
       '. Checkout at top center.');
   }
 
-  function release() {
-    held.clear();
+  function cancelAim() {
     if (pointer !== null && canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer);
     pointer = null;
     run.destination = null;
+  }
+
+  function release() {
+    held.clear();
+    cancelAim();
   }
 
   function suspend() {
@@ -292,7 +296,8 @@ export async function mountMarket(root) {
     if (action === 'help' || action === 'pause') return show(action);
     if (action === 'locate') return locate();
     if (action === 'brake') {
-      release();
+      cancelAim();
+      held.press(physical, action, performance.now());
       run.cart.vx = run.cart.vy = 0;
       return;
     }
