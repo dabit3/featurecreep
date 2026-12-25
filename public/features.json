@@ -3500,14 +3500,15 @@
   },
   {
     "id": "ketchup-physics",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Ketchup Physics",
     "description": "Smack the bottle to land one squirt of ketchup on each of six hot dogs sliding down the counter. Every smack builds pressure you can’t see. Hit too hard and a wave of ketchup floods the diner.",
     "prompt": "Add Ketchup Physics. Smack the bottle: nothing, nothing, then everything. Sauce 6 hot dogs sliding down a diner counter, one squirt each. Each smack builds hidden pressure, so hit it too hard and the whole diner gets a ketchup wave.",
     "author": "@GGGODLIN",
     "sourceUrl": "https://x.com/GGGODLIN/status/2134689898817089986",
     "plannedVersion": "v0.117.0",
-    "queuedAt": "2026-12-20T21:42:00Z"
+    "queuedAt": "2026-12-20T21:42:00Z",
+    "startedAt": "2026-12-25T03:11:40Z"
   },
   {
     "id": "overdue-moons",
