@@ -1,4 +1,8 @@
 export const gamePages = {
+  'static-cling': {
+    title: 'Static Cling', section: '#cling', fallback: '#cl-error',
+    icon: './cling/art/spin.svg',
+  },
   'homework-transfer': {
     title: 'Homework Transfer', section: '#homework', fallback: '#hw-error',
     icon: './homework/art/eraser.svg',
@@ -451,5 +455,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'homework-transfer';
+  return Object.hasOwn(gamePages, game) ? game : 'static-cling';
 }

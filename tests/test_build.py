@@ -74,7 +74,7 @@ class BuildTests(unittest.TestCase):
             output = Path(directory) / "dist"
             prefix = build(source, output)
             html = (output / "index.html").read_text()
-            self.assertIn('<meta name="theme-color" content="#85b6ab"', html)
+            self.assertIn('<meta name="theme-color" content="#8ecec0"', html)
             ids = re.findall(r'\sid="([^"]+)"', html)
             self.assertEqual(len(set(ids)), len(ids), "Game controls need unique ids across routes")
             self.assertIn(f'href="{prefix}/sunrise.css"', html)
@@ -178,8 +178,15 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / prefix.lstrip("/") / "src/features/rail/art/express.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/reflection/art/crane.svg").is_file())
             self.assertTrue((output / prefix.lstrip("/") / "src/features/market/art/mint.svg").is_file())
-            self.assertIn('<title>Homework Transfer · FeatureCreep</title>', html)
-            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/homework/art/eraser.svg"', html)
+            self.assertIn('<title>Static Cling · FeatureCreep</title>', html)
+            self.assertIn(f'<link rel="icon" href="{prefix}/src/features/cling/art/spin.svg"', html)
+            self.assertIn(f'href="{prefix}/cling.css" data-game-style="static-cling"', html)
+            cling = output / prefix.lstrip("/") / "src/features/cling/art"
+            for image in ["drum", "porthole", "title", "enamel", "hinge", "screw", "timer", "control",
+                          "start", "shake", "sock", "sock-joy", "sock-pressed", "hoodie", "jeans",
+                          "towel", "tee", "scarf", "mint", "pink"]:
+                self.assertTrue((cling / f"{image}.webp").is_file())
+            self.assertIn(f'src="{prefix}/src/features/homework/art/eraser.svg"', html)
             for shared in ("styles", "galaxy", "gravity"):
                 self.assertIn(f'href="{prefix}/{shared}.css" data-shared', html)
             self.assertIn(f'href="{prefix}/homework.css" data-game-style="homework-transfer"', html)
@@ -660,6 +667,8 @@ class BuildTests(unittest.TestCase):
                           "heap", "wreck", "cutter", "devin", "loader", "crawler", "shield"]:
                 self.assertTrue((yard / f"{image}.webp").is_file())
             menu = re.findall('data-game="([^"]+)"', html.partition('</nav>')[0])
+            self.assertEqual(menu.pop(0), "static-cling")
+            self.assertNotIn("static-cling", menu)
             self.assertEqual(menu.pop(0), "homework-transfer")
             self.assertNotIn("homework-transfer", menu)
             self.assertEqual(menu.pop(0), "snow-globe-mayor")
