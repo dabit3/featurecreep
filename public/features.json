@@ -3476,15 +3476,27 @@
   },
   {
     "id": "wonky-cart",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Wonky Cart",
     "description": "Steer a cart that pulls left and grab five items before closing. Each pickup changes the wobble. Clip a display and 200 soup cans chase you to checkout.",
     "prompt": "Add Wonky Cart. Your shopping cart has one bad wheel that always pulls left. Grab 5 items before the store closes. Every item you drop in shifts the weight and changes the wobble. Clip an end-cap display and 200 soup cans roll after you to the checkout.",
     "author": "@GGGODLIN",
     "sourceUrl": "https://x.com/GGGODLIN/status/2134684848673735148",
-    "plannedVersion": "v0.116.0",
+    "version": "v0.116.0",
     "queuedAt": "2026-12-20T21:27:00Z",
-    "startedAt": "2026-12-25T01:58:45Z"
+    "startedAt": "2026-12-25T01:58:45Z",
+    "shippedAt": "2026-12-25T02:34:03Z",
+    "screenshots": [
+      { "src": "/media/v0.116.0/opening.webp", "alt": "Five glowing groceries, eight towers of tomato soup and a cart with a crooked left wheel. The store closes in 45 seconds." },
+      { "src": "/media/v0.116.0/countersteer.webp", "alt": "With flour, cereal and a baguette in the basket, the cart swings between two soup displays. The wheel pulls 13 degrees left." },
+      { "src": "/media/v0.116.0/stampede.webp", "alt": "All five items are checked off and the lane is open. A wave of 200 soup cans chases the cart to the register." },
+      { "src": "/media/v0.116.0/portrait.webp", "alt": "On a phone, the first tap sends the cart left to catch a baguette. The shopping list gets its first check mark." }
+    ],
+    "video": {
+      "src": "/media/v0.116.0/wonky-cart.mp4",
+      "poster": "/media/v0.116.0/opening.webp",
+      "caption": "The cart clips a soup display on the turn after the cereal. Two hundred cans follow it past the watermelon and milk to a 15.57-second checkout."
+    }
   },
   {
     "id": "ketchup-physics",

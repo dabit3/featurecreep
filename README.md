@@ -3,6 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Wonky Cart (v0.116.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Wonky Cart](http://localhost:5173/?game=wonky-cart). Pick up five groceries
+and reach the checkout at the top before the closing bell.
+
+- Tap a spot to push toward it, drag to steer, or use **WASD / arrows**.
+  Brake with **Space**. The front-left caster pulls the cart off course.
+- Basket slots alternate sides. Grab something light first, then put the
+  watermelon on the right to offset the pull. Each soup pyramid you hit
+  releases 200 cans that bounce off the shelves and follow you.
+- **P / Esc** pauses, **H** opens help, **M** enables sound, **L** reads
+  positions and **R** retries. The 22-second Express run on the receipt
+  shuffles the groceries. Best times and clean runs stay on this device.
+
+Canvas 2D combines original cart and can models with supermarket art made
+using Nano Banana Pro via fal.ai. Web Audio synthesizes the caster, clatter,
+scanner and bell. Type: Shrikhand, Signika, Gochi Hand and Quantico.
+
 ## Static Cling (v0.115.0)
 
 Run `python3 -m http.server 5173 --directory public` and open

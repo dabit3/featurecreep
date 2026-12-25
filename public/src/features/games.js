@@ -1,4 +1,8 @@
 export const gamePages = {
+  'wonky-cart': {
+    title: 'Wonky Cart', section: '#wonky', fallback: '#wc-error',
+    icon: './wonky/art/market.svg',
+  },
   'static-cling': {
     title: 'Static Cling', section: '#cling', fallback: '#cl-error',
     icon: './cling/art/spin.svg',
@@ -455,5 +459,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'static-cling';
+  return Object.hasOwn(gamePages, game) ? game : 'wonky-cart';
 }
