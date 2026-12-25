@@ -6,17 +6,19 @@ import { bindChart, guiding, hitBook } from './view.js';
 import { direction, physical, shortcut, touchClick } from './controls.js';
 import { ObservatoryAudio } from './audio.js';
 
-const memory = new Map();
+const unsaved = new Map();
 function read(key) {
-  if (!memory.has(key)) {
-    try { memory.set(key, JSON.parse(localStorage.getItem('overdue-moons:' + key))); } catch { return null; }
-  }
-  return memory.get(key);
+  if (unsaved.has(key)) return unsaved.get(key);
+  try { return JSON.parse(localStorage.getItem('overdue-moons:' + key)); } catch { return null; }
 }
 
 function save(key, value) {
-  memory.set(key, value);
-  try { localStorage.setItem('overdue-moons:' + key, JSON.stringify(value)); } catch { /* Session only. */ }
+  try {
+    localStorage.setItem('overdue-moons:' + key, JSON.stringify(value));
+    unsaved.delete(key);
+  } catch {
+    unsaved.set(key, value);
+  }
 }
 
 const focus = element => element.focus({ preventScroll: true });
