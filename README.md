@@ -1874,17 +1874,22 @@ Schibsted Grotesk is served locally under the OFL.
 
 ## Stitch the Planet (v0.25.0)
 
-Open `/?game=stitch-the-planet`. Your needle orbits clockwise.
-Sew five stitches, then fly through the last loop and pull the thread.
+Open `/?game=stitch-the-planet`. The ten-world campaign (v0.120.1)
+starts with five clockwise stitches on Caelia. Each new planet has a
+faster orbit and its own pattern, up to eight stitches on Solstice.
 
 - Hold anywhere or hold **Space** to slow near the gold arc. Release in
   gold, or tap as you cross it. The center diamond gives the best precision.
   A miss costs precision, not your previous stitches.
+- Blue winds accelerate the needle. Follow the diamond as the rift drifts
+  and avoid red spikes on the edges of the arc. Watch the arrow: some
+  orbits run backward or reverse after each stitch.
 - After threading the last loop, tap or press **Space** again. Pull in
   the first second to become the core, or in the second to escape.
   Wait too long and you have to thread that loop again.
-- **P / Esc** pauses with a restart option. **M** toggles sound.
-  Both endings are tracked on the device.
+- Either ending unlocks the next planet. Use the star chart on the title
+  screen to replay a world. Best precision and endings stay on the device.
+- **P / Esc** pauses with retry and title options. **M** toggles sound.
 
 The 120 Hz flight model projects each shot through paired eyelets.
 Canvas 2D layers a rotating mantle, separate crust plates, drifting shards

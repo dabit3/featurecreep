@@ -3593,5 +3593,25 @@
       "poster": "/media/v0.120.0/channels.webp",
       "caption": "Split the river, shoo the ducks and close each gate as its four farms turn jade. A complete harvest in accelerated browser gameplay."
     }
+  },
+  {
+    "id": "stitch-the-planet-ten-worlds",
+    "status": "shipped",
+    "patch": true,
+    "version": "v0.120.1",
+    "shippedAt": "2026-12-25T08:01:00Z",
+    "title": "Stitch the Planet: ten worlds",
+    "description": "Start on Caelia and sew your way to Solstice. Each orbit gets faster as blue winds, drifting rifts, red flares and reversals test your timing. Escape or become the core to unlock the next planet. Revisit saved worlds on the star chart to beat your best precision.",
+    "screenshots": [
+      { "src": "/media/v0.120.1/brine.webp", "alt": "Two gold eyelets straddle a diagonal rift as the needle follows the drifting arc around turquoise Brine." },
+      { "src": "/media/v0.120.1/verdant.webp", "alt": "Verdant’s seven-stitch course starts with red spikes guarding the gold arc." },
+      { "src": "/media/v0.120.1/solstice.webp", "alt": "The needle flies into the blue winds around Solstice, a ringed world streaked with gold." },
+      { "src": "/media/v0.120.1/core.webp", "alt": "All ten worlds saved on a phone screen. The needle glows inside the new core of Solstice." }
+    ],
+    "video": {
+      "src": "/media/v0.120.1/solstice-flight.mp4",
+      "poster": "/media/v0.120.1/solstice.webp",
+      "caption": "Hold to aim, release between flares and reverse course after each stitch on Solstice."
+    }
   }
 ]
