@@ -3476,14 +3476,15 @@
   },
   {
     "id": "wonky-cart",
-    "status": "queued",
+    "status": "in_progress",
     "title": "Wonky Cart",
     "description": "Steer a cart that pulls left and grab five items before closing. Each pickup changes the wobble. Clip a display and 200 soup cans chase you to checkout.",
     "prompt": "Add Wonky Cart. Your shopping cart has one bad wheel that always pulls left. Grab 5 items before the store closes. Every item you drop in shifts the weight and changes the wobble. Clip an end-cap display and 200 soup cans roll after you to the checkout.",
     "author": "@GGGODLIN",
     "sourceUrl": "https://x.com/GGGODLIN/status/2134684848673735148",
     "plannedVersion": "v0.116.0",
-    "queuedAt": "2026-12-20T21:27:00Z"
+    "queuedAt": "2026-12-20T21:27:00Z",
+    "startedAt": "2026-12-25T01:58:45Z"
   },
   {
     "id": "ketchup-physics",
