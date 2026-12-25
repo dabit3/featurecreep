@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#21110d" />
-    <meta name="description" content="Play Snow Globe Mayor. Shake a tiny Alpine town to fill its Christmas snow orders without tipping a house or upsetting the snowman." />
-    <title>Snow Globe Mayor · FeatureCreep</title>
-    <link rel="icon" href="/src/features/flurry/art/crest.svg" />
-    <link rel="stylesheet" href="/styles.css" />
-    <link rel="stylesheet" href="/galaxy.css" />
+    <meta name="theme-color" content="#85b6ab" />
+    <meta name="description" content="Play Homework Transfer. Wipe a classroom whiteboard before the bell. Each word lands on Mia’s homework, so go gently on the stars." />
+    <title>Homework Transfer · FeatureCreep</title>
+    <link rel="icon" href="/src/features/homework/art/eraser.svg" />
+    <link rel="stylesheet" href="/styles.css" data-shared />
+    <link rel="stylesheet" href="/galaxy.css" data-shared />
     <link rel="stylesheet" href="/warehouse.css" />
-    <link rel="stylesheet" href="/gravity.css" />
+    <link rel="stylesheet" href="/gravity.css" data-shared />
     <link rel="stylesheet" href="/rewind.css" />
     <link rel="stylesheet" href="/delivery.css" />
     <link rel="stylesheet" href="/wedding.css" />
@@ -120,6 +120,7 @@
     <link rel="stylesheet" href="/shards.css" />
     <link rel="stylesheet" href="/batik.css" />
     <link rel="stylesheet" href="/flurry.css" />
+    <link rel="stylesheet" href="/homework.css" data-game-style="homework-transfer" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -129,6 +130,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=homework-transfer" data-game="homework-transfer">Homework Transfer</a>
         <a href="/?game=snow-globe-mayor" data-game="snow-globe-mayor">Snow Globe Mayor</a>
         <a href="/?game=batik-flood" data-game="batik-flood">Batik Flood</a>
         <a href="/?game=shifting-shards" data-game="shifting-shards">Shifting Shards</a>
@@ -242,6 +244,139 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="homework" aria-label="Homework Transfer" data-phase="ready" aria-busy="true" hidden>
+      <header class="hw-header">
+        <div class="hw-brand">
+          <a href="/?game=homework-transfer" aria-label="FeatureCreep">
+            <img src="/src/features/homework/art/eraser.svg" alt="" width="50" height="44" loading="lazy" />
+            <span>FeatureCreep</span>
+          </a>
+          <button class="games-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="games-menu">
+            Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+        </div>
+        <div class="hw-time" role="timer" aria-label="Time until the bell">
+          <div class="hw-clock" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45.84" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray=".95 3.85" />
+              <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="1.9 21.14" />
+              <text x="50" y="27">12</text><text x="82" y="56">3</text><text x="50" y="89">6</text><text x="18" y="56">9</text>
+              <path d="M49 8h2l2 44h-6zM29 56l-1-4 23-6 2 7z"/>
+              <g id="hw-hand" fill="#c92324"><path d="M49.8 4h.4L52 62h-4z"/><circle cx="50" cy="50" r="4.2"/></g>
+            </svg>
+          </div>
+          <div><span>Bell in</span><strong id="hw-timer">0:32</strong></div>
+        </div>
+        <div class="hw-tools">
+          <button id="hw-sound" type="button" title="Sound (M)" aria-label="Sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/>
+              <path class="hw-on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/>
+              <path class="hw-off" d="m16 10 5 5m-5 0 5-5"/>
+            </svg>
+          </button>
+          <button id="hw-pause" type="button" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.5" d="M8 5v14m8-14v14"/></svg>
+          </button>
+          <button id="hw-help" type="button" title="How to play (H)" aria-label="How to play" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12.6 12 14m0 3v.1"/>
+            </svg>
+            <span>How to play</span>
+          </button>
+        </div>
+      </header>
+      <div class="hw-class">
+        <section class="hw-frame" aria-label="Teacher’s whiteboard">
+          <div class="hw-porcelain">
+            <h1>
+              <img id="hw-left" alt="" />
+              <img src="/src/features/homework/art/lettering.webp" alt="Homework Transfer" loading="lazy" />
+              <img id="hw-right" alt="" />
+            </h1>
+            <div class="hw-period">
+              <strong id="hw-period">Period 1 / 3</strong>
+              <span id="hw-subject">Astronomy</span>
+              <span id="hw-words">8 words left</span>
+            </div>
+            <div class="hw-surface">
+              <canvas id="hw-board" tabindex="0" role="application" aria-label="Whiteboard" aria-describedby="hw-directions">Drag across each word to erase it.</canvas>
+              <img id="hw-pad" src="/src/features/homework/art/eraser.webp" alt="" loading="lazy" />
+              <div id="hw-feedback" aria-hidden="true" hidden></div>
+            </div>
+            <div class="hw-strip">
+              <p id="hw-hint"><span>Drag to erase. <b>Slow on ★</b>, fast on notes!</span><span id="hw-tip" hidden></span></p>
+              <div class="hw-speed" id="hw-speed">
+                <div><span>Pressure</span> <strong id="hw-force">Lifted</strong></div>
+                <div class="hw-gauge"><i id="hw-needle"></i></div>
+              </div>
+            </div>
+            <div id="hw-teacher" hidden>
+              <b id="hw-call">One more word!</b>
+              <img src="/src/features/homework/art/teacher.webp" loading="lazy" alt="" />
+            </div>
+            <section id="hw-result" aria-labelledby="hw-outcome" hidden>
+              <p id="hw-mark"></p>
+              <h2 id="hw-outcome"></h2>
+              <p id="hw-summary"></p>
+              <div>
+                <button id="hw-continue" class="hw-primary" type="button">Next period</button>
+                <button id="hw-new" type="button">Start over</button>
+              </div>
+            </section>
+          </div>
+          <div class="hw-tray" aria-hidden="true">
+            <img src="/src/features/homework/art/navy.webp" alt="" loading="lazy" />
+            <img src="/src/features/homework/art/red.webp" alt="" loading="lazy" />
+            <img src="/src/features/homework/art/green.webp" alt="" loading="lazy" />
+            <img id="hw-parked" src="/src/features/homework/art/eraser.webp" alt="" hidden loading="lazy" />
+          </div>
+        </section>
+        <section class="hw-sheet" aria-label="Mia’s homework">
+          <div class="hw-paper">
+            <h2>Mia’s Homework</h2>
+            <div class="hw-legibility">
+              <span>★ Readable <b id="hw-readable">—</b></span>
+              <span>★ Smudges <b id="hw-mistakes">0/2</b></span>
+            </div>
+            <div class="hw-lines">
+              <div id="hw-empty" aria-hidden="true">
+                <svg viewBox="0 0 190 98" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+                  <path stroke-width="2" stroke-dasharray="6 4" d="M7 78Q61 97 74 66T53 58C36 83 98 99 122 47"/>
+                  <path stroke-width="3" d="m103 33 72-26-28 58-11-20-21 9 6-17zM121 37l54-30-39 38-15 6z"/>
+                </svg>
+                <p>Erase a word to<br /> send it here!</p>
+              </div>
+              <ol id="hw-notes" aria-label="Transferred words"></ol>
+            </div>
+            <div class="hw-gradebook">
+              <span>Score <b id="hw-score">0</b></span>
+              <span>Best <b id="hw-best">—</b></span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <a class="hw-credit" href="https://x.com/imlmhq/status/2134646200720933159" target="_blank" rel="noopener noreferrer">Idea by @imlmhq ↗</a>
+      <dialog id="hw-dialog" aria-labelledby="hw-heading">
+        <h2 id="hw-heading">How to play</h2>
+        <div id="hw-rules">
+          <p>Clear the board before the bell. Every word you erase lands on Mia’s homework. Her teacher can write more in the gaps.</p>
+          <p><b>★ Key words:</b> drag slowly through the ink. Aim for <b>12–25% residue</b> in the green band, then lift. A fast swipe, hard pen or second scrub on a wet ghost blurs the answer.</p>
+          <p><b>Other notes:</b> swipe fast for 90 points instead of 50. Only stars count against Mia. Two smudged stars in one period fail it.</p>
+          <p><b>Honor Roll:</b> keep every star legible for three periods to earn an A+. Readable stars start at 200 points and gain 25 per streak step. Save 10 points per second left.</p>
+          <p id="hw-directions">Drag to erase, or hold on a word until it transfers. Use arrows or WASD to aim. Hold Space to wipe gently or Shift to wipe briskly. Release on transfer. N finds the next word. L reads the board.</p>
+          <p class="hw-keys">P / Esc pause · R retry · H help · M sound</p>
+        </div>
+        <label><input id="hw-motion" type="checkbox" /> Reduce motion</label>
+        <div class="hw-actions">
+          <button id="hw-back" type="button" class="hw-primary" autofocus>Got it</button>
+          <button id="hw-retry" type="button">Retry period</button>
+        </div>
+      </dialog>
+      <p id="hw-live" aria-live="polite" aria-atomic="true"></p>
+      <p id="hw-error" role="alert" hidden>Class couldn’t start. <a href="/?game=homework-transfer">Reload the board</a></p>
+    </main>
+
     <main id="flurry" aria-label="Snow Globe Mayor" data-phase="ready" aria-busy="true" hidden>
       <header class="sgmy-bar">
         <a class="sgmy-brand" href="/?game=snow-globe-mayor" aria-label="FeatureCreep">
@@ -10401,7 +10536,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.113.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.114.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

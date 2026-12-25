@@ -1,4 +1,8 @@
 export const gamePages = {
+  'homework-transfer': {
+    title: 'Homework Transfer', section: '#homework', fallback: '#hw-error',
+    icon: './homework/art/eraser.svg',
+  },
   'snow-globe-mayor': {
     title: 'Snow Globe Mayor', section: '#flurry', fallback: '#sgmy-error',
     icon: './flurry/art/crest.svg',
@@ -447,5 +451,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'snow-globe-mayor';
+  return Object.hasOwn(gamePages, game) ? game : 'homework-transfer';
 }
