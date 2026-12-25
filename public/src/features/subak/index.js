@@ -196,10 +196,12 @@ export async function mountSubak(root) {
   }
 
   function show(help, keyboard) {
-    if (paused()) return;
-    if (game.active) paint(step());
-    restore = keyboard && document.activeElement !== document.body ? document.activeElement :
-      game.active ? buttons[selected] : get('retry');
+    if (away()) return;
+    if (!panel.open) {
+      if (game.active) paint(step());
+      restore = keyboard && document.activeElement !== document.body ? document.activeElement :
+        game.active ? buttons[selected] : get('retry');
+    }
     write(get('heading'), help ? 'How to play' : game.active ? 'River paused' : 'Harvest log');
     const summary = help ? 'Water all 40 farms in ' + game.season.duration + ' seconds. The first gate starts the clock.' :
       game.watered + '/40 farms · ' + stats(game);
@@ -210,7 +212,7 @@ export async function mountSubak(root) {
     get('reset').hidden = game.phase === 'ready';
     write(get('resume'), game.phase === 'running' ? 'Resume' : 'Back');
     write(get('switch'), game.mode === 'wind' ? 'Bali · 60s' : 'Dry Wind · 26s');
-    panel.showModal();
+    if (!panel.open) panel.showModal();
     panel.scrollTop = 0;
     sync();
   }
@@ -239,7 +241,7 @@ export async function mountSubak(root) {
     if (action === 'retry') retry();
     else if (action === 'sound') audio();
     else if (action === 'help' || action === 'pause') {
-      if (panel.open) panel.close();
+      if (panel.open && (action === 'pause' || !get('manual').hidden)) panel.close();
       else show(action === 'help', true);
     } else if (paused() || !game.active) return false;
     else if (action === 'use') use(selected);
