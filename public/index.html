@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fff3d8" />
-    <meta name="description" content="Play Ketchup Physics. Smack a stubborn glass bottle to sauce six sliding hot dogs. One squirt apiece, or the whole diner gets drenched." />
-    <title>Ketchup Physics · FeatureCreep</title>
-    <link rel="icon" href="/src/features/ketchup/art/tomato.webp" />
+    <meta name="theme-color" content="#0b1022" />
+    <meta name="description" content="Play Overdue Moons. Tow four runaway books back to the library planet before the librarian fines you in starlight. Watch the shadows!" />
+    <title>Overdue Moons · FeatureCreep</title>
+    <link rel="icon" href="/src/features/overdue/art/crest.webp" />
     <link rel="stylesheet" href="/styles.css" data-shared />
     <link rel="stylesheet" href="/galaxy.css" data-shared />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -124,6 +124,7 @@
     <link rel="stylesheet" href="/cling.css" data-game-style="static-cling" />
     <link rel="stylesheet" href="/wonky.css" data-game-style="wonky-cart" />
     <link rel="stylesheet" href="/ketchup.css" data-game-style="ketchup-physics" />
+    <link rel="stylesheet" href="/overdue.css" data-game-style="overdue-moons" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -133,6 +134,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=overdue-moons" data-game="overdue-moons">Overdue Moons</a>
         <a href="/?game=ketchup-physics" data-game="ketchup-physics">Ketchup Physics</a>
         <a href="/?game=wonky-cart" data-game="wonky-cart">Wonky Cart</a>
         <a href="/?game=static-cling" data-game="static-cling">Static Cling</a>
@@ -250,6 +252,98 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="overdue" aria-label="Overdue Moons" data-phase="ready" aria-busy="true" hidden>
+      <header class="od-mast">
+        <div class="od-nav">
+          <a href="/?game=overdue-moons" aria-label="FeatureCreep">
+            <img src="/src/features/overdue/art/crest.webp" loading="lazy" width="48" height="44" alt="" />
+            <span>FeatureCreep</span>
+          </a>
+          <button type="button" class="games-button" aria-haspopup="dialog" aria-expanded="false">
+            Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </div>
+        <h1><img src="/src/features/overdue/art/title.webp" loading="lazy" alt="Overdue Moons" width="1080" height="246" /></h1>
+        <div class="od-tools">
+          <button id="od-help" type="button" aria-label="Help" title="Help (H)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8a4.5 4.5 0 0 1 9 0c0 4-4.5 3.6-4.5 7M12 19v.5"/></svg>
+          </button>
+          <button id="od-sound" type="button" aria-label="Sound" title="Sound (M)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-5v16l-5-5H3z"/>
+              <path class="od-mute" d="m16 10 5 5m0-5-5 5"/><path class="od-on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
+            </svg>
+          </button>
+          <button id="od-pause" type="button" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+          </button>
+        </div>
+      </header>
+      <canvas id="od-sky" tabindex="0" role="application" aria-label="Orbital library. Tap a book then its matching numbered shelf, or steer with arrows and latch or release with Space. L reads positions. H opens help."></canvas>
+      <p id="od-error" role="alert" hidden>The library is closed. <a href="/?game=overdue-moons">Try again</a></p>
+      <div class="od-instruction">
+        <span id="od-tip">Tap a book, then its matching shelf to tow it home.</span>
+      </div>
+      <div class="od-desk">
+        <div class="od-instruments">
+          <div class="od-due">
+            <img src="/src/features/overdue/art/warden.webp" loading="lazy" alt="The owl librarian" width="84" height="84" />
+            <div>
+              <span class="od-label" id="od-bell">Due bell</span>
+              <strong id="od-time">0:24</strong>
+            </div>
+          </div>
+          <div class="od-light">
+            <div>
+              <span class="od-label">Starlight</span>
+              <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 0 2.6 8.2 6-4.7-4.7 6L24 12l-8.1 2.5 4.7 6-6-4.7L12 24l-2.6-8.2-6 4.7 4.7-6L0 12l8.1-2.5-4.7-6 6 4.7z"/></svg><span id="od-balance">100</span></strong>
+            </div>
+            <div class="od-glass" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="od-count">
+            <span class="od-label">Shelved</span>
+            <strong><span id="od-count">0</span> / 4</strong>
+          </div>
+          <button id="od-line" class="od-brass" type="button" aria-keyshortcuts="Space E">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-3-3 2-2a4.3 4.3 0 0 1 6 6l-3 3m-3 3-2 2a4.3 4.3 0 0 1-6-6l3-3"/></svg>
+            <span>Latch</span>
+          </button>
+        </div>
+        <div class="od-keys" aria-hidden="true">
+          <kbd>WASD</kbd> or <kbd>← ↑ ↓ →</kbd> Fly
+          <kbd>Space</kbd> Tether
+          <kbd>R</kbd> Retry
+        </div>
+      </div>
+      <div id="od-read" role="status" class="od-sr"></div>
+
+      <dialog id="od-log" aria-labelledby="od-heading">
+        <div class="od-sheet">
+          <button id="od-close" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+          </button>
+          <img src="/src/features/overdue/art/warden.webp" loading="lazy" width="88" height="88" alt="" />
+          <div id="od-shift" class="od-label">Library service</div>
+          <h2 id="od-heading">Flight manual</h2>
+          <div id="od-manual">
+            <p><b>1 · Latch.</b> Tap a loose book to fly over and hook it. Tap empty space or drag to steer. Use Release to let it coast.</p>
+            <p><b>2 · Shelve.</b> Tap the matching numbered socket, or tow the book through it. The tether stretches on sharp turns.</p>
+            <p><b>3 · Flank.</b> The purple book hides behind the ringed planet. Swing around to the violet star, then latch while it peeks out.</p>
+            <p id="od-terms"></p>
+            <p><b>Keyboard</b> · Arrows or WASD to fly, Space or E to latch and release. P pauses, H shows help, M toggles sound, R retries and L reads positions.</p>
+          </div>
+          <p id="od-receipt" hidden></p>
+          <p id="od-best"></p>
+          <p id="od-rules"></p>
+          <div class="od-choices">
+            <button type="button" id="od-resume" class="od-brass" autofocus>Resume</button>
+            <button type="button" id="od-retry">Retry</button>
+            <button type="button" id="od-mode">Night shift</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
     <main id="ketchup" aria-label="Ketchup Physics" data-phase="ready" aria-busy="true" hidden>
       <header class="kp-top">
         <a href="/?game=ketchup-physics" class="kp-brand" aria-label="FeatureCreep">
@@ -10804,7 +10898,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.117.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.118.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

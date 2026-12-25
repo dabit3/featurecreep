@@ -1,4 +1,8 @@
 export const gamePages = {
+  'overdue-moons': {
+    title: 'Overdue Moons', section: '#overdue', fallback: '#od-error',
+    icon: './overdue/art/crest.webp',
+  },
   'ketchup-physics': {
     title: 'Ketchup Physics', section: '#ketchup', fallback: '#kp-error',
     icon: './ketchup/art/tomato.webp',
@@ -463,5 +467,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'ketchup-physics';
+  return Object.hasOwn(gamePages, game) ? game : 'overdue-moons';
 }
