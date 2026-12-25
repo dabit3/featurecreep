@@ -3548,15 +3548,27 @@
   },
   {
     "id": "please-wait",
-    "status": "in_progress",
+    "status": "shipped",
     "title": "Please Wait",
     "description": "Carry a battery across a canyon before it runs out. Jump along the floating letters of “PLEASE WAIT...” and each letter vanishes as you leap off it. Make it across before only the three dots remain.",
     "prompt": "Deliver a battery across a canyon before it drains by jumping across the floating letters of a giant \"PLEASE WAIT...\" message. Every letter you jump off deletes itself permanently, so you have to finish the crossing before only the three dots are left.",
     "author": "@KovaAIlabs",
     "sourceUrl": "https://x.com/KovaAIlabs/status/2134641514605126054",
-    "plannedVersion": "v0.119.0",
+    "version": "v0.119.0",
     "queuedAt": "2026-12-20T22:12:00Z",
-    "startedAt": "2026-12-25T05:19:00Z"
+    "startedAt": "2026-12-25T05:19:00Z",
+    "shippedAt": "2026-12-25T05:52:00Z",
+    "screenshots": [
+      { "src": "/media/v0.119.0/bridge.webp", "alt": "A battery courier on the west cliff faces a bridge of floating PLEASE WAIT... letters across a sunlit red-rock canyon." },
+      { "src": "/media/v0.119.0/mid.webp", "alt": "The courier leaps toward W. Glowing backspace marks hang in the gaps where E and S vanished." },
+      { "src": "/media/v0.119.0/leap.webp", "alt": "Past the last of the three dots, the courier jumps to the socket with 57% charge remaining." },
+      { "src": "/media/v0.119.0/portrait.webp", "alt": "A portrait phone view follows the courier across the gap to WAIT, with touch controls below the canyon." }
+    ],
+    "video": {
+      "src": "/media/v0.119.0/please-wait.mp4",
+      "poster": "/media/v0.119.0/bridge.webp",
+      "caption": "Jump across the sign, erasing six letters on takeoff, then hop along the three dots to restore power. Captured in Chromium."
+    }
   },
   {
     "id": "subak-one-river-forty-farms",
