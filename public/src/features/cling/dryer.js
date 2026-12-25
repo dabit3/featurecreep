@@ -305,7 +305,7 @@ export class Dryer {
     }
     if (!buried && this.weight < 100 && dist(sock, mate) < 65) {
       this.pairs++;
-      this.score += 1000 + Math.ceil(this.remaining * 50) + (this.burst ? 250 : 0);
+      this.score += 1000 + Math.ceil(this.remaining * 50) + (this.burst && !sock.grip ? 250 : 0);
       this.phase = 'paired';
       this.celebrate = 1.2;
       this.emit('match');

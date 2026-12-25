@@ -128,6 +128,22 @@ test('tapping the top then shaking has a forgiving opening and in-air steering s
   assert.ok(game.sock.x > 50);
 });
 
+test('only a midair catch earns the diving bonus, not a catch after landing', () => {
+  const dive = machine(), landing = machine();
+  dive.aimAt(0, -250);
+  play(dive, .7);
+  play(landing, 289 * dt, 1);
+  for (const game of [dive, landing]) {
+    game.shake();
+    play(game, .8);
+    assert.equal(game.pairs, 1);
+    assert.ok(game.burst > 0);
+    assert.equal(game.sock.grip, game === landing);
+    const base = 1000 + Math.ceil(game.remaining * 50);
+    assert.equal(game.score, base + (game === dive ? 250 : 0));
+  }
+});
+
 test('rim taps and timed shakes can clear all three increasingly fast, heavy loads', () => {
   const events = [], game = machine(events);
   for (let i = 0; i < cycles.length; i++) {
