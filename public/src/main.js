@@ -81,7 +81,10 @@ try {
   document.title = page.title + ' · FeatureCreep';
   document.querySelector('link[rel="icon"]').href = new URL(
     page.icon ? './features/' + page.icon : '../favicon.svg', import.meta.url).href;
-  if (game === 'overdue-moons') {
+  if (game === 'please-wait') {
+    const { mountCanyon } = await import('./features/canyon/index.js');
+    await mountCanyon(section);
+  } else if (game === 'overdue-moons') {
     const { mountOrrery } = await import('./features/overdue/index.js');
     await mountOrrery(section);
   } else if (game === 'ketchup-physics') {

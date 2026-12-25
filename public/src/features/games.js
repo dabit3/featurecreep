@@ -1,4 +1,8 @@
 export const gamePages = {
+  'please-wait': {
+    title: 'Please Wait', section: '#canyon', fallback: '#pw-error',
+    icon: './canyon/art/flash.svg',
+  },
   'overdue-moons': {
     title: 'Overdue Moons', section: '#overdue', fallback: '#od-error',
     icon: './overdue/art/crest.webp',
@@ -467,5 +471,5 @@ export const gamePages = {
 export function gameForUrl({ hash, search }) {
   if (/^#space=[\w-]+$/.test(hash)) return 'irl-spaces';
   const game = new URLSearchParams(search).get('game');
-  return Object.hasOwn(gamePages, game) ? game : 'overdue-moons';
+  return Object.hasOwn(gamePages, game) ? game : 'please-wait';
 }

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1022" />
-    <meta name="description" content="Play Overdue Moons. Tow four runaway books back to the library planet before the librarian fines you in starlight. Watch the shadows!" />
-    <title>Overdue Moons · FeatureCreep</title>
-    <link rel="icon" href="/src/features/overdue/art/crest.webp" />
+    <meta name="theme-color" content="#132634" />
+    <meta name="description" content="Play Please Wait. Carry a battery across a canyon on a bridge of floating letters. Each jump deletes a letter. Can you reach the socket before the charge runs out?" />
+    <title>Please Wait · FeatureCreep</title>
+    <link rel="icon" href="/src/features/canyon/art/flash.svg" />
     <link rel="stylesheet" href="/styles.css" data-shared />
     <link rel="stylesheet" href="/galaxy.css" data-shared />
     <link rel="stylesheet" href="/warehouse.css" />
@@ -125,6 +125,7 @@
     <link rel="stylesheet" href="/wonky.css" data-game-style="wonky-cart" />
     <link rel="stylesheet" href="/ketchup.css" data-game-style="ketchup-physics" />
     <link rel="stylesheet" href="/overdue.css" data-game-style="overdue-moons" />
+    <link rel="stylesheet" href="/canyon.css" data-game-style="please-wait" />
     <script type="module" src="/src/main.js"></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -134,6 +135,7 @@
   <body>
     <dialog id="games-menu" aria-label="Games">
       <nav>
+        <a href="/?game=please-wait" data-game="please-wait">Please Wait</a>
         <a href="/?game=overdue-moons" data-game="overdue-moons">Overdue Moons</a>
         <a href="/?game=ketchup-physics" data-game="ketchup-physics">Ketchup Physics</a>
         <a href="/?game=wonky-cart" data-game="wonky-cart">Wonky Cart</a>
@@ -252,6 +254,104 @@
         <a href="/?game=night-shift" data-game="night-shift">Night Shift</a>
       </nav>
     </dialog>
+    <main id="canyon" aria-label="Please Wait" data-phase="ready" aria-busy="true" hidden>
+      <h1 class="pw-sr">Please Wait</h1>
+      <canvas id="pw-terrain" aria-hidden="true"></canvas>
+      <canvas id="pw-scene" tabindex="0" aria-label="Please Wait canyon crossing" aria-describedby="pw-instructions">
+        Jump over the canyon on the letters of PLEASE WAIT... and deliver the battery.
+      </canvas>
+      <div id="pw-instructions" class="pw-sr">
+        Space, W or Up jumps forward. Hold to skip a letter. A and D or left and right to run and steer. S or Down dives.
+        Each letter vanishes when you jump off it. Leave at least one intact. L reads your location,
+        H opens help, P pauses, M toggles sound, R restarts.
+      </div>
+      <p class="pw-sr" id="pw-live" role="status"></p>
+      <header class="pw-head">
+        <div class="pw-nav">
+          <a href="/?game=please-wait" aria-label="FeatureCreep">
+            <img src="/src/features/canyon/art/flash.svg" loading="lazy" width="49" height="46" alt="" />
+            <span>FeatureCreep</span>
+          </a>
+          <button type="button" class="games-button" aria-haspopup="dialog" aria-controls="games-menu" aria-expanded="false">
+            Games <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </div>
+        <div class="pw-meter">
+          <div class="pw-battery" role="meter" aria-label="Battery charge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <svg viewBox="0 0 20 28" aria-hidden="true"><path d="M9 1h10l-7 10h7L5 27l3-12H1Z"/></svg>
+            <span class="pw-cells"><span id="pw-charge"></span></span>
+            <span id="pw-percent">100%</span>
+          </div>
+          <div class="pw-readouts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6m-3 0v3m7 3 2-2M12 9v5l3 2"/><circle cx="12" cy="14" r="8"/></svg>
+            <span id="pw-time">0.00s</span>
+            <span class="pw-divider"></span>
+            <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M9 2h15v16H9L2 10Zm4 5 6 6m0-6-6 6"/></svg>
+            <span id="pw-count">10 left</span>
+          </div>
+        </div>
+        <div class="pw-tools">
+          <button type="button" id="pw-sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="pw-off" d="m16 10 5 5m0-5-5 5"/><path class="pw-on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+          </button>
+          <button type="button" id="pw-help" aria-label="Help" title="Help (H)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a5 5 0 1 1 8 4c-2 1-3 1.5-3 3M12 19.5v.25"/></svg>
+          </button>
+          <button type="button" id="pw-pause" aria-label="Pause" title="Pause (P)" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z" stroke="none" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="pw-console">
+        <div class="pw-brief">
+          <strong id="pw-mission">Deliver the battery</strong>
+          <span id="pw-hint">Jump off a letter and it vanishes. Skip at least one.</span>
+        </div>
+        <div class="pw-controls" role="group" aria-label="Courier controls">
+          <button type="button" id="pw-left" aria-label="Move left" title="Move left (A / Left)">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24 14H4m9-9-9 9 9 9"/></svg>
+          </button>
+          <button type="button" id="pw-right" aria-label="Move right" title="Move right (D / Right)">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h20M15 5l9 9-9 9"/></svg>
+          </button>
+          <button type="button" id="pw-jump" aria-label="Jump, hold to skip" title="Jump (Space / W / Up)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 8-8 8 8M4 20l8-8 8 8"/></svg>
+            Jump <kbd>Space</kbd>
+          </button>
+        </div>
+        <span class="pw-tip">Tap a letter or hold Jump to leap farther</span>
+      </div>
+      <dialog id="pw-panel" aria-labelledby="pw-title" aria-describedby="pw-copy">
+        <div class="pw-sheet">
+          <div class="pw-rivet">
+            <span id="pw-label">Please Wait</span><i></i>
+            <button id="pw-close" type="button" aria-label="Close and return to game">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg>
+            </button>
+          </div>
+          <h2 id="pw-title"></h2>
+          <p id="pw-copy"></p>
+          <div id="pw-guide" hidden>
+            <p><b>Tap a nearby letter</b> to jump to it. Or tap <b>Jump</b> for one step and hold it to skip one. The three dots are safe to reuse.</p>
+            <p><b>Run and steer</b> with ← / → or A / D. Press <b>Space, W or ↑</b> to jump. Steering or diving with <b>S / ↓</b> cancels the guided landing.</p>
+            <p class="pw-shortcuts">P / Esc &nbsp; Pause · M &nbsp; Sound · R &nbsp; Retry<br>H &nbsp; Help · L &nbsp; Read position</p>
+            <p>Idea by <a href="https://x.com/KovaAIlabs/status/2134641514605126054" target="_blank" rel="noopener noreferrer">@KovaAIlabs</a></p>
+          </div>
+          <div id="pw-result" hidden></div>
+          <div id="pw-records"></div>
+          <div class="pw-actions">
+            <button type="button" id="pw-continue" autofocus>Resume</button>
+            <button type="button" id="pw-retry">Retry</button>
+            <button type="button" id="pw-mode">Overclock</button>
+          </div>
+          <div class="pw-options">
+            <button type="button" id="pw-audio" aria-pressed="false">Sound off</button>
+            <button type="button" id="pw-reduce" aria-pressed="false">Reduce motion</button>
+          </div>
+        </div>
+      </dialog>
+      <p id="pw-error" role="alert" hidden>Relay offline. Reload to reconnect or choose another game.</p>
+    </main>
     <main id="overdue" aria-label="Overdue Moons" data-phase="ready" aria-busy="true" hidden>
       <header class="od-mast">
         <div class="od-nav">
@@ -10898,7 +10998,7 @@
 
     <footer class="site-footer">
       <div class="footer-meta">
-        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.118.0</span></span>
+        <span class="version"><span class="status-dot" aria-hidden="true"></span><span id="version-label">v0.119.0</span></span>
         <a class="devin-credit" href="https://devin.ai/" aria-label="Engineered by Devin" target="_blank" rel="noopener noreferrer">
           <span class="devin-logo" aria-hidden="true"></span>
           <span>Engineered by Devin</span>

@@ -3,6 +3,25 @@
 A community-driven collection of games, starting with nothing and growing one
 unreasonable idea at a time.
 
+## Please Wait (v0.119.0)
+
+Run `python3 -m http.server 5173 --directory public` and open
+[Please Wait](http://localhost:5173/). Carry a battery to the socket across
+the canyon. You have 18 seconds from the first move. Jumping off a letter
+erases it. The dots are reusable, but lose the last letter and the bridge fails.
+
+- Tap a nearby letter, dot or the socket to aim a jump. Tap **Jump / Space /
+  W / ↑** for the next foothold, or hold to skip one. **A / D** or **← / →**
+  run and steer. **S / ↓** dives. Both override the guided landing.
+- **H** opens Help, **P / Esc** pauses, **M** toggles sound, **L** reads
+  your position and **R** retries. Switch to the six-second Overclock run
+  from the pause, Help or result screen. Each mode tracks fastest delivery,
+  most charge left and fewest letters erased on this device.
+
+Canvas 2D layers a custom extruded type atlas, courier and relay over
+original canyon art. Web Audio synthesizes the motor, wind and relay cues.
+Type: Tektur, Saira and Tomorrow.
+
 ## Ketchup Physics (v0.117.0)
 
 Run `python3 -m http.server 5173 --directory public` and open
